@@ -1,0 +1,176 @@
+/* dice experiments (dx-). No Show me and no teacher unlock in this lesson: wrong tries lead to a new version instead. */
+#showMe,#unlock{display:none !important}
+
+/* speaker button, at the end of the prompt */
+.dx-spk{display:inline-grid;place-items:center;width:1.9rem;height:1.9rem;margin-left:.3rem;padding:0;border:0;border-radius:50%;background:var(--desk);color:var(--ink);cursor:pointer;vertical-align:-.35rem}
+.dx-spk svg{width:1.15rem;height:1.15rem}
+.dx-spk:hover{background:#DCE1EE}
+.dx-spk.on{background:var(--ink);color:#fff}
+
+/* the 3-second lock after a wrong try */
+.dx-hold{opacity:.5;transition:opacity .2s}
+
+/* stacked fraction */
+.dx-fr{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;font-family:var(--maths);font-weight:400;font-size:.8em;line-height:1.08;margin:0 .14em;font-variant-numeric:lining-nums}
+.dx-fr span{padding:0 .2em}
+.dx-fr span+span{border-top:.09em solid currentColor}
+.dx-sfr text{font:600 13.5px var(--body);fill:var(--ink)}
+.dx-sfr line{stroke:var(--ink);stroke-width:1.4}
+.dx-p{stroke:var(--ink);stroke-width:1.8;stroke-dasharray:5 4}
+
+/* pictures */
+.dx-picbox{display:flex;justify-content:center;width:100%}
+.dx-pic{display:flex;justify-content:center;width:100%}
+.dx-bigpic{font-size:2rem;padding:.4rem 1rem;white-space:nowrap}
+.dx-bigpic .dx-fr{font-size:1em}
+.dx-dice{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:.35rem}
+.dx-die{display:block;width:2.3rem;height:2.3rem}
+.dx-d{fill:#fff;stroke:var(--ink);stroke-width:1.6}
+.dx-pip{fill:var(--ink)}
+.dx-qd,.dx-coin{width:2.3rem;height:2.3rem;display:grid;place-items:center;border:2px dashed var(--ink-2);border-radius:.45rem;font:700 1.2rem var(--body);color:var(--ink-2)}
+.dx-coin{border:2px solid var(--ink);border-radius:50%;color:var(--ink);background:#fff}
+.dx-ctr{width:1.7rem;height:1.7rem;border-radius:50%;background:#C9CED8;border:2px solid #8E96A3}
+.dx-ctr.r{background:#D93A3A;border-color:#A32222}
+.dx-spin{display:block;width:6.6rem;height:auto}
+.dx-sp-t{font:600 9px var(--body)}
+.wy-pic .dx-spin{width:9rem}
+
+/* number line */
+.dx-nl-wrap{width:100%;display:flex;justify-content:center}
+.dx-nl{display:block;width:min(100%,32rem);height:auto;overflow:visible}
+.dx-nl-ax{stroke:var(--ink);stroke-width:2.5;stroke-linecap:round}
+.dx-nl-n{font:600 15px var(--body);fill:var(--ink)}
+.dx-nl-w{font:13px var(--body);fill:var(--ink-2)}
+.dx-tick{cursor:pointer}
+.dx-tick:focus{outline:none}
+.dx-tk-hit{fill:transparent}
+.dx-tk{stroke:var(--ink);stroke-width:2.5;stroke-linecap:round}
+.dx-tk-dot{fill:var(--var);opacity:0;stroke:#fff;stroke-width:2}
+.dx-tick:hover .dx-tk-dot{opacity:.2}
+.dx-tick:focus-visible .dx-tk-dot{opacity:.35;fill:var(--ink)}
+.dx-tick.on .dx-tk-dot{opacity:1}
+.dx-tick.bad .dx-tk-dot{opacity:1;fill:var(--no)}
+.dx-tick.good .dx-tk-dot{opacity:1;fill:var(--go)}
+.wy-pic .dx-nl-wrap{width:22rem;max-width:100%}
+
+/* roller and tally chart */
+.dx-exp{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:.6rem 2.2rem;width:100%}
+.dx-exp-l{flex:0 0 auto}
+.dx-exp-r{flex:0 1 21rem;min-width:0}
+.dx-roller{display:flex;flex-direction:column;align-items:center;gap:.45rem;min-width:9rem}
+.dx-big .dx-die{width:5rem;height:5rem}
+.dx-roll{border:0;border-radius:999px;background:var(--var);color:#fff;font:700 1.25rem var(--body);padding:.75rem 2.2rem;cursor:pointer;box-shadow:0 .25rem 0 var(--var-deep);margin-bottom:.25rem}
+.dx-roll:active{transform:translateY(.18rem);box-shadow:0 .07rem 0 var(--var-deep)}
+.dx-count,.dx-read{margin:0;font-size:1rem;text-align:center}
+.dx-tally{display:grid;gap:.18rem;width:100%;max-width:21rem}
+.dx-trow{display:grid;grid-template-columns:2rem minmax(0,1fr) 1.9rem;align-items:center;gap:.6rem;width:100%;padding:.12rem .5rem;border:2px solid transparent;border-radius:.6rem;background:rgba(255,255,255,.9);text-align:left;font:inherit;color:inherit}
+.dx-tally.wide{max-width:27rem}
+.dx-tally.wide .dx-trow{grid-template-columns:7.2rem minmax(0,1fr) 1.9rem}
+button.dx-trow{cursor:pointer;border-color:var(--line)}
+button.dx-trow:disabled{cursor:default;border-color:transparent}
+button.dx-trow[aria-pressed=true]{border-color:var(--var);background:var(--var-soft)}
+.dx-trow.hi{border-color:var(--var);background:var(--var-soft)}
+.dx-trow.bad{border-color:var(--no);background:var(--no-soft)}
+.dx-trow.good{border-color:var(--go);background:var(--go-soft)}
+.dx-tlab{font-weight:600;font-size:.95rem;white-space:nowrap}
+.dx-tlab .dx-die{width:1.65rem;height:1.65rem}
+.dx-tmk{display:block;min-width:0}
+.dx-tm{display:block;width:100%;max-width:15rem;height:auto}
+.dx-tm path{fill:none;stroke:var(--ink);stroke-width:2.4;stroke-linecap:round}
+.dx-tnum{font:400 1.2rem var(--maths);text-align:center;background:var(--num-soft);border:1px solid var(--num-deep);border-radius:.4rem;line-height:1.4}
+.wy-pic .dx-tally{width:19rem;max-width:100%}
+
+/* fraction boxes */
+.dx-blanks{gap:.5rem .7rem}
+.dx-fbx{display:inline-flex;flex-direction:column;align-items:center;gap:.22rem}
+.dx-fbx i{display:block;width:100%;height:.16rem;background:var(--ink);border-radius:.1rem}
+.answer.dx-blanks input{width:5.2rem;padding:.12rem .3rem;font-size:1.35rem}
+
+/* choices in rows, and the two tiers */
+.choices.dx-row2{grid-template-columns:repeat(2,minmax(0,1fr));gap:.5rem}
+.choices.dx-row3{grid-template-columns:repeat(3,minmax(0,1fr));gap:.5rem}
+.choices.dx-row4,.choices.dx-spins{grid-template-columns:repeat(4,minmax(0,1fr));gap:.5rem}
+.choices.dx-col1{grid-template-columns:1fr;gap:.35rem}
+.dx-row2 .choice,.dx-row3 .choice,.dx-row4 .choice,.dx-col1 .choice{min-height:2.45rem;padding:.4rem .8rem;font-size:.97rem;line-height:1.25}
+.dx-row4 .choice{text-align:center}
+.dx-spins .choice{display:flex;justify-content:center;padding:.4rem}
+.dx-spins .dx-spin{width:min(100%,6.4rem)}
+.dx-tiers{display:flex;flex-direction:column;gap:.3rem}
+.dx-tl{margin:.1rem 0 0;font-weight:600;font-size:.93rem;color:var(--ink-2)}
+
+/* hidden-spinner results */
+.dx-res{display:flex;flex-wrap:wrap;justify-content:center;gap:.4rem 1rem;width:100%}
+.dx-res-i{display:inline-flex;align-items:center;gap:.4rem;background:#fff;border:1px solid var(--line);border-radius:.7rem;padding:.3rem .8rem;font-size:1.05rem}
+.dx-res-i i{width:1.1rem;height:1.1rem;border-radius:50%;display:block}
+.dx-res-i b{font:400 1.25rem var(--maths)}
+
+/* class pool bars */
+.dx-pool{display:block;width:min(100%,21rem,46vh);height:auto}
+.dx-bar{fill:#C9CED8}
+.dx-bar.hi{fill:var(--var)}
+.dx-bar-n{font:600 13.5px var(--body);fill:var(--ink)}
+.wy-pic .dx-pool{width:17rem}
+
+/* gap chart */
+.dx-lanes{display:block;width:min(100%,21rem);height:auto}
+.dx-ln-name{font:600 13px var(--body);fill:var(--ink)}
+.dx-ln-tr{stroke:#DCE1EE;stroke-width:2}
+.dx-ln-gap{stroke:var(--ink);stroke-width:3.5}
+.dx-ln-dot{fill:var(--var);stroke:#fff;stroke-width:1.5}
+.dx-ln-v{font:600 12.5px var(--body);fill:var(--ink)}
+.dx-ln-g{font:12px var(--body);fill:var(--ink-2)}
+.wy-pic .dx-lanes{width:20rem}
+
+/* running-fraction graph beside its Roll button and gap chart */
+.dx-sim{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:.4rem 1.2rem;width:100%}
+.dx-sim-g{flex:0 1 21rem;min-width:0}
+.dx-sim-s{flex:1 1 17rem;min-width:0;display:flex;flex-direction:column;align-items:center;gap:.45rem}
+.dx-sim .sg,.dx-brg .sg{width:100%}
+.dx-brg{max-width:min(100%,26rem,62vh)}
+.sg-wrap{display:flex;flex-direction:column;align-items:center;gap:.15rem;width:100%}
+.sg{display:block;width:min(100%,28rem,66vh);height:auto;overflow:visible}
+.sg-bg{fill:#fff}
+.sg-l{stroke:#DCE1EE;stroke-width:1}
+.sg-ax{fill:none;stroke:var(--ink);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.sg-n{font:14.5px var(--body);fill:var(--ink-2)}
+.sg-t{font:600 14.5px var(--body);fill:var(--ink)}
+.sg-line{fill:none;stroke:var(--var);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;pointer-events:none}
+.sg-dot{fill:var(--var);stroke:#fff;stroke-width:1.5;pointer-events:none}
+
+/* sentence builder */
+.dx-sen{display:flex;flex-direction:column;gap:.4rem}
+.dx-sen-live{margin:0;font-size:1.08rem;line-height:1.9;background:#fff;border:2px solid var(--line);border-radius:.9rem;padding:.3rem .8rem}
+.dx-slot{display:inline-block;min-width:2.4rem;padding:0 .5rem;border-radius:.5rem;border:2px dashed var(--ink-2);text-align:center;color:var(--ink-2);line-height:1.5}
+.dx-slot.full{border:2px solid var(--var);background:var(--var-soft);color:var(--ink)}
+.dx-slot.bad{border-color:var(--no);background:var(--no-soft)}
+.dx-slot.good{border-color:var(--go);background:var(--go-soft)}
+.dx-sen-row{display:flex;flex-wrap:wrap;align-items:center;gap:.4rem}
+.dx-sen-n{width:1.6rem;height:1.6rem;flex:none;border-radius:50%;border:2px dashed var(--ink-2);display:grid;place-items:center;font-weight:700;font-size:.9rem;color:var(--ink-2)}
+.dx-piece{border:0;background:var(--paper);border-radius:.8rem;padding:.3rem .75rem;box-shadow:0 .2rem 0 var(--line),inset 0 0 0 2px var(--line);cursor:pointer;font-size:.97rem;line-height:1.3;margin-bottom:.2rem}
+.dx-piece[aria-pressed=true]{box-shadow:0 .2rem 0 var(--var-deep),inset 0 0 0 3px var(--var);background:var(--var-soft)}
+
+/* agree or disagree */
+.dx-claims{gap:.4rem}
+.dx-claims .claim{padding:.4rem .8rem;gap:.25rem .7rem}
+.dx-claims .claim p{font-size:.97rem;line-height:1.35}
+.dx-claims .yn button{padding:.45rem .7rem}
+
+/* movement break */
+.dx-brk{display:flex;flex-direction:column;align-items:center;gap:.5rem;width:100%}
+.dx-timer{font:700 3.4rem/1 var(--body);font-variant-numeric:tabular-nums}
+.dx-steps{margin:0;padding-left:1.4rem;font-size:1.1rem;line-height:1.7}
+.dx-brk-n{margin:0;font-weight:700;color:var(--go-deep);min-height:1.5rem}
+
+/* Why? panels */
+.wy{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:.5rem 2rem}
+.wy-pic{flex:0 1 auto;min-width:0;max-width:100%;display:flex;justify-content:center}
+.wy-t{flex:1 1 17rem;min-width:0}
+.wy-t p{margin:.3rem 0}
+.wy-pic .sg-wrap{width:22rem;max-width:100%}
+.wy-pic .sg{width:100%}
+
+@media (max-width:34rem){
+  .choices.dx-row3,.choices.dx-row4{grid-template-columns:1fr}
+  .choices.dx-spins{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .dx-tally.wide .dx-trow{grid-template-columns:6.4rem minmax(0,1fr) 1.9rem}
+}

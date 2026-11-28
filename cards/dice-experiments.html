@@ -1,0 +1,2288 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>Dice experiments: predicted and actual</title>
+<meta name="description" content="Year 7 card lesson on chance experiments: predict how many sixes in 30 rolls, roll a virtual die, then compare your result with a class pool and 10,000 simulated rolls to see the fraction settle near 1/6.">
+<meta name="lesson-id" content="dice-experiments">
+<meta name="lesson-format" content="card">
+<meta name="lesson-version" content="1">
+<meta name="ac9-descriptor" content="AC9M7P02">
+<meta name="sa-year" content="7">
+<meta name="sa-strand" content="Probability">
+<style>
+
+:root{
+  /* Shared card frame. Approved style 17 Nov 2026: white page, sans-serif text, maths font for maths only,
+     full-width Check in a bottom bar, feedback that slides up (green right, amber not yet).
+     Colour carries meaning: blue is always the variable; yellow is always a known number;
+     purple is a second variable in the same problem and means nothing else. */
+  --ink:#1C1E21; --ink-2:#5F6670; --desk:#F3F4F6; --paper:#FFFFFF; --grid:#E6E9EE; --line:#D8DCE3;
+  --charcoal:#2B2D2F; --charcoal-deep:#121314;
+  --var:#2F6FED; --var-deep:#1F55C8; --var-soft:#E6EEFF;
+  --var2:#8A2BB8; --var2-deep:#6B1F91; --var2-soft:#F2E3FA;
+  --num:#FFCB3D; --num-deep:#D9A300; --num-soft:#FFF4D1;
+  --go:#2EAD5B; --go-deep:#1F8A45; --go-soft:#E7F7EC;
+  --no:#E0A100; --no-soft:#FFF4D6; --no-ink:#6B4E00;
+  --body:"Segoe UI Variable Text","Segoe UI",system-ui,-apple-system,Roboto,"Helvetica Neue",Arial,sans-serif;
+  --display:var(--body);
+  --maths:"Schola","Century Schoolbook","Cambria","Georgia",serif;
+  color-scheme:light;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{height:100%;font-size:clamp(15px,min(1.2vw + 6px,2.4vh + 1px),40px);-webkit-text-size-adjust:100%}
+body{height:100%;margin:0;background:var(--desk);color:var(--ink);font:400 1rem/1.5 var(--body);overflow:hidden}
+button,input{font:inherit;color:inherit}
+[hidden]{display:none !important}
+:focus-visible{outline:3px solid var(--var);outline-offset:3px}
+.app{height:100%;display:grid;grid-template-rows:auto minmax(0,1fr) auto}
+.wrap{width:100%;max-width:47rem;margin:0 auto;padding:0 1rem}
+
+/* top bar */
+.top{padding:.45rem 0 .2rem}
+.top .wrap{position:relative}
+.top-row{display:flex;align-items:center;gap:.4rem}
+.title{flex:1;margin:0;font:700 1rem/1.2 var(--display);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.count{font-size:.85rem;color:var(--ink-2);font-variant-numeric:tabular-nums;white-space:nowrap}
+.icon-btn{width:2.1rem;height:2.1rem;flex:none;border:0;border-radius:.65rem;background:transparent;display:grid;place-items:center;cursor:pointer}
+.icon-btn svg{width:1.15rem;height:1.15rem}
+.icon-btn:hover{background:#DCE1EE}
+.icon-btn:disabled{opacity:.3;cursor:default;background:transparent}
+.progress{display:flex;gap:3px;margin-top:.1rem}
+.seg{flex:1;height:1.2rem;padding:0;border:0;background:none;cursor:pointer;position:relative;min-width:0}
+.seg::after{content:"";position:absolute;left:0;right:0;top:50%;height:.45rem;margin-top:-.225rem;border-radius:.25rem;background:#D2D8E7;transition:background .25s}
+.seg.sec{margin-left:.5rem}
+.seg.done::after{background:var(--ink)}
+.seg.now::after{background:var(--var);height:.7rem;margin-top:-.35rem;border-radius:.35rem}
+.seg:disabled{cursor:default}
+.menu{position:absolute;right:1rem;top:2.6rem;z-index:20;background:var(--paper);border:1px solid var(--line);border-radius:1rem;padding:.4rem;box-shadow:0 12px 30px rgba(28,35,64,.18);display:grid;min-width:15rem}
+.menu button{border:0;background:none;text-align:left;padding:.65rem .8rem;border-radius:.7rem;cursor:pointer}
+.menu button:hover{background:var(--desk)}
+
+/* card */
+main{overflow:auto;overscroll-behavior:contain}
+.card{display:flex;flex-direction:column;gap:.65rem;padding-top:.45rem;padding-bottom:1rem}
+.prompt{margin:0;font:700 1.42rem/1.24 var(--display);text-wrap:balance}
+.sub{margin:0;color:var(--ink-2);max-width:62ch;line-height:1.4}
+.stage{position:relative;container-type:inline-size;background-color:var(--paper);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:1.5rem 1.5rem;background-position:-1px -1px;border:1px solid var(--line);border-radius:1.4rem;padding:.8rem .9rem;display:flex;flex-direction:column;align-items:center;gap:.5rem;-webkit-user-select:none;user-select:none}
+.ctl{display:flex;flex-direction:column;gap:.65rem;-webkit-user-select:none;user-select:none}
+
+/* maths */
+.m{font-family:var(--maths);white-space:nowrap;font-size:1.1em;font-variant-numeric:lining-nums}
+i.v{font-style:italic;font-weight:400;color:var(--var);font-family:var(--maths)}
+.prompt .m{font-size:1em;font-weight:400}
+
+/* drawn objects */
+.mb-b{fill:var(--num);stroke:var(--num-deep);stroke-width:1.5}
+.mb-h{fill:#fff;opacity:.8}
+.mb.rm{cursor:pointer}
+.bag-body,.bag-neck{fill:var(--var);stroke:var(--var-deep);stroke-width:2;stroke-linejoin:round}
+.bag-tie{fill:var(--var-deep)}
+.bag.xray .bag-body{fill:var(--var-soft)}
+.bag-txt{font:700 26px var(--maths);fill:#fff}
+.bag-tag rect{fill:#fff;stroke:var(--var-deep);stroke-width:1.5}
+.bag-tag line{stroke:var(--var-deep);stroke-width:1.5}
+.bag-tag text{font:italic 400 15px var(--maths);fill:var(--var)}
+
+/* balance */
+.scale-wrap{width:min(100%,36rem,calc(34vh * 2.42))}
+.scale{display:block;width:100%;height:auto;overflow:visible}
+.sc-ink{fill:var(--ink)}
+.sc-plate{fill:#8B95B4}
+.sc-beam{transform-origin:280px 214.5px;transition:transform .6s cubic-bezier(.3,1.35,.5,1)}
+.sc-pan{transition:transform .6s cubic-bezier(.3,1.35,.5,1)}
+.sc-hit{fill:transparent}
+.sc-hit.drop-hot{fill:var(--var-soft);stroke:var(--var);stroke-width:2;stroke-dasharray:6 5}
+.sc-pivot{fill:var(--paper);stroke:var(--ink);stroke-width:4;transition:fill .3s}
+.scale.level .sc-pivot{fill:var(--go)}
+.eqbar{display:grid;grid-template-columns:35.6% 28.8% 35.6%;text-align:center;align-items:start;font-size:1.2rem;line-height:1.25;margin-top:.2rem}
+.eqbar small{display:block;font-size:.85rem;color:var(--ink-2);font-family:var(--body)}
+.eq-m{font-family:var(--maths);font-size:1.5rem;color:var(--ink-2)}
+.eq-m.ok{color:var(--go);font-weight:700}
+.eq-m.word{font-family:var(--body);font-size:.95rem;padding-top:.2rem}
+
+/* slider */
+.slider{display:flex;align-items:center;gap:.8rem;background:var(--paper);border:1px solid var(--line);border-radius:1rem;padding:.35rem 1rem}
+.slider label{font-size:1.35rem;min-width:4.6rem;white-space:nowrap}
+.slider .end{font-size:.85rem;color:var(--ink-2)}
+.slider input{flex:1;min-width:0}
+input[type=range]{-webkit-appearance:none;appearance:none;height:2.2rem;background:transparent;margin:0;cursor:pointer}
+input[type=range]::-webkit-slider-runnable-track{height:.55rem;border-radius:.3rem;background:linear-gradient(90deg,var(--var) var(--fill,0%),#D2D8E7 var(--fill,0%))}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:1.8rem;height:1.8rem;border-radius:50%;background:var(--var);border:.22rem solid #fff;box-shadow:0 2px 6px rgba(28,35,64,.4);margin-top:-.63rem}
+input[type=range]::-moz-range-track{height:.55rem;border-radius:.3rem;background:#D2D8E7}
+input[type=range]::-moz-range-progress{height:.55rem;border-radius:.3rem;background:var(--var)}
+input[type=range]::-moz-range-thumb{width:1.4rem;height:1.4rem;border-radius:50%;background:var(--var);border:.22rem solid #fff;box-shadow:0 2px 6px rgba(28,35,64,.4)}
+
+/* sources and mat */
+.tray{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:.6rem 1rem}
+.src{display:flex;align-items:center;gap:.6rem;text-align:left;background:var(--paper);border:0;border-radius:1rem;padding:.4rem 1rem .4rem .6rem;cursor:grab;touch-action:none;box-shadow:0 .22rem 0 var(--line),inset 0 0 0 2px var(--line);line-height:1.25}
+.src:active{cursor:grabbing}
+.src svg{width:2.5rem;height:2.5rem;flex:none}
+.src small{display:block;color:var(--ink-2);font-size:.8rem}
+.linkbtn{border:0;background:none;color:var(--ink-2);text-decoration:underline;cursor:pointer;padding:.5rem}
+.mat{width:100%;display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:center;gap:.5rem .7rem;padding:.6rem;border-radius:1rem;border:2px dashed transparent}
+.mat.droppable{border-color:var(--line);min-height:9.6rem}
+.mat.drop-hot{border-color:var(--var);background:rgba(227,233,255,.65)}
+.it{border:0;background:none;padding:0;display:block;line-height:0}
+button.it{cursor:pointer}
+.bagit svg{width:5.4rem;height:5.9rem;display:block}
+.mbit svg{width:2.3rem;height:2.3rem;display:block}
+.mbs{display:flex;flex-wrap:wrap-reverse;gap:.25rem;max-width:8rem;justify-content:center}
+.mat-empty{align-self:center;color:var(--ink-2)}
+.live{font-size:1.2rem;text-align:center;min-height:1.9rem;line-height:1.3}
+.live .lab{font-size:.9rem;color:var(--ink-2);margin-right:.5rem}
+.live small{display:block;font-size:.95rem;color:var(--ink-2)}
+.note{background:var(--var-soft);border-radius:2rem;padding:.15rem .9rem;font-size:1.15rem}
+.pic{height:8.5rem;display:block}
+
+/* tiles */
+.tile{min-width:3rem;height:3.1rem;padding:0 .6rem;border:0;border-radius:.75rem;display:inline-grid;place-items:center;font:400 1.5rem/1 var(--maths);cursor:grab;touch-action:none;margin-bottom:.22rem}
+.tile.var{background:var(--var);color:#fff;font-style:italic;box-shadow:0 .22rem 0 var(--var-deep)}
+.tile.num{background:var(--num);color:var(--ink);box-shadow:0 .22rem 0 var(--num-deep)}
+.tile.op{background:var(--paper);color:var(--ink);box-shadow:0 .22rem 0 var(--line),inset 0 0 0 2px var(--line)}
+.tile.still{cursor:default}
+.strip{width:100%;min-height:4.3rem;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:.4rem;padding:.5rem .7rem .3rem;border:2px dashed var(--line);border-radius:1rem;background:rgba(255,255,255,.8)}
+.strip .tile{cursor:pointer}
+.strip.drop-hot{border-color:var(--var);background:var(--var-soft)}
+.strip .ph{color:var(--ink-2);font-size:.95rem;padding-bottom:.2rem}
+.tiles{display:flex;flex-wrap:wrap;justify-content:center;gap:.5rem}
+
+/* tile pattern */
+.pat{display:flex;gap:.25rem;justify-content:center;align-items:flex-start;padding:.9rem 0 0;--pt:min(3rem,calc((100cqw - 5.5rem) / 14))}
+.pt{flex:none;width:var(--pt);height:var(--pt);border-radius:.4rem}
+.pt.e{background:var(--num);box-shadow:inset 0 -.2rem 0 var(--num-deep)}
+.pt.n{background:var(--var);box-shadow:inset 0 -.2rem 0 var(--var-deep)}
+.pat-mid{display:flex;flex-direction:column;align-items:stretch}
+.pat-row{display:flex;gap:.25rem}
+.brace{height:.5rem;margin-top:.35rem;border:2px solid var(--var);border-top:0;border-radius:0 0 .4rem .4rem}
+.brace-l{text-align:center;font-size:1.15rem;white-space:nowrap;line-height:1.5}
+.readout{font-size:1.1rem;text-align:center}
+
+/* sorter */
+.bins{display:grid;grid-template-columns:1fr 1fr;gap:.7rem;width:100%}
+.bin{min-height:8.2rem;border:2px dashed var(--line);border-radius:1rem;padding:.5rem;display:flex;flex-direction:column;gap:.5rem;background:rgba(255,255,255,.8);cursor:pointer}
+.bin.drop-hot{border-color:var(--var);background:var(--var-soft)}
+.bin-h{border:0;background:none;font-weight:600;font-size:.95rem;padding:.2rem;cursor:pointer}
+.bin-c{display:flex;flex-wrap:wrap;gap:.5rem;justify-content:center}
+.chips{display:flex;flex-wrap:wrap;gap:.6rem;justify-content:center;min-height:4rem;border-radius:1rem;padding:.2rem}
+.chips.drop-hot{background:var(--var-soft)}
+.chip{border:0;background:var(--paper);border-radius:.9rem;padding:.4rem .8rem .45rem;box-shadow:0 .22rem 0 var(--line),inset 0 0 0 2px var(--line);cursor:grab;touch-action:none;text-align:center;line-height:1.25;margin-bottom:.22rem}
+.chip .m{display:block;font-size:1.3rem}
+.chip small{color:var(--ink-2);font-size:.78rem}
+.chip.sel{box-shadow:0 .22rem 0 var(--var-deep),inset 0 0 0 3px var(--var);background:var(--var-soft)}
+.chip.bad{box-shadow:0 .22rem 0 var(--no),inset 0 0 0 3px var(--no);background:var(--no-soft);animation:shake .4s}
+.chip.good{box-shadow:0 .22rem 0 var(--go),inset 0 0 0 3px var(--go);background:var(--go-soft)}
+
+/* machine */
+.mach{display:flex;align-items:center;justify-content:center;row-gap:2rem;width:100%;padding-top:1.6rem}
+.m-slot{width:4.8rem;height:4.8rem;flex:none;border-radius:1rem;border:2px dashed var(--line);display:grid;place-items:center;background:rgba(255,255,255,.85);position:relative}
+.m-slot .tile,.m-wide .tile{margin-bottom:0}
+.cap{position:absolute;top:-1.5rem;left:0;right:0;text-align:center;font-size:.82rem;color:var(--ink-2)}
+.m-in.drop-hot{border-color:var(--var);background:var(--var-soft)}
+.m-pipe{flex:0 1 2.6rem;min-width:.8rem;height:.7rem;background:var(--ink)}
+.m-body{width:8.6rem;height:6.4rem;flex:none;border-radius:1.4rem;background:var(--ink);display:grid;place-items:center}
+.m-body svg{width:3.3rem;height:3.3rem}
+.m-body.run svg{animation:spin .6s cubic-bezier(.4,0,.2,1)}
+.m-wide{flex:1 1 12rem;min-width:11rem;position:relative}
+.mach.wide{flex-wrap:wrap}
+.m-log{display:flex;flex-wrap:wrap;gap:.4rem .5rem;justify-content:center;min-height:2.2rem}
+.pair{font-family:var(--maths);font-size:1.1rem;background:var(--paper);border:1px solid var(--line);border-radius:.6rem;padding:.1rem .6rem;white-space:nowrap}
+.pop{animation:pop .22s cubic-bezier(.3,1.5,.5,1)}
+
+/* answers */
+.choices{display:grid;grid-template-columns:1fr 1fr;gap:.6rem}
+.choice{border:0;background:var(--paper);border-radius:1rem;padding:.7rem 1rem;text-align:left;cursor:pointer;box-shadow:0 .22rem 0 var(--line),inset 0 0 0 2px var(--line);min-height:3.3rem;margin-bottom:.22rem;line-height:1.3}
+.choice .m{font-size:1.35rem}
+.choice[aria-pressed=true]{box-shadow:0 .22rem 0 var(--var-deep),inset 0 0 0 3px var(--var);background:var(--var-soft)}
+.choice.bad{box-shadow:0 .22rem 0 var(--no),inset 0 0 0 3px var(--no);background:var(--no-soft)}
+.choice.good{box-shadow:0 .22rem 0 var(--go-deep),inset 0 0 0 3px var(--go);background:var(--go-soft)}
+.choice:disabled{cursor:default;color:var(--ink)}
+.answer{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:.5rem .8rem;font-size:1.05rem}
+.answer input{width:6rem;font:400 1.5rem var(--maths);text-align:center;padding:.3rem .5rem;border:2px solid var(--line);border-radius:.8rem;background:var(--paper);-webkit-user-select:text;user-select:text}
+.answer input:focus{outline:3px solid var(--var);outline-offset:2px;border-color:var(--var)}
+.answer input.bad{border-color:var(--no);background:var(--no-soft)}
+.answer input.good{border-color:var(--go);background:var(--go-soft)}
+.claims{display:grid;gap:.45rem}
+.claim{background:var(--paper);border:2px solid var(--line);border-radius:1rem;padding:.5rem .9rem;display:grid;grid-template-columns:auto 1fr auto;gap:.5rem .9rem;align-items:center}
+.av{width:2.2rem;height:2.2rem;border-radius:50%;background:#DCE1EE;display:grid;place-items:center;font:700 1.05rem var(--display)}
+.claim p{margin:0;line-height:1.4}
+.claim .who{font-weight:600}
+.claim.bad{border-color:var(--no);background:var(--no-soft)}
+.claim.good{border-color:var(--go);background:var(--go-soft)}
+.claim .why{grid-column:2 / -1;font-size:.93rem;line-height:1.35}
+.yn{display:inline-flex;border-radius:.8rem;box-shadow:inset 0 0 0 2px var(--line);background:var(--paper);overflow:hidden}
+.yn button{border:0;background:none;padding:.5rem .85rem;cursor:pointer;font-size:.93rem}
+.yn button[aria-pressed=true]{background:var(--ink);color:#fff}
+.yn button:disabled{cursor:default}
+
+/* dock */
+.dock{background:var(--paper);border-top:1px solid var(--line);transition:background .25s}
+.dock .wrap{display:flex;align-items:center;gap:1rem;min-height:4.5rem;padding-top:.65rem;padding-bottom:.8rem}
+.dock.good{background:var(--go-soft)}
+.dock.bad{background:var(--no-soft)}
+.dock.info{background:var(--var-soft)}
+.fb{flex:1;min-width:0;display:flex;gap:.7rem;align-items:flex-start;font-size:.96rem;line-height:1.4}
+.fb.in{animation:rise .22s ease-out}
+.fb .ic{flex:none;width:1.6rem;height:1.6rem;border-radius:50%;display:grid;place-items:center;color:#fff;margin-top:.1rem}
+.fb .ic svg{width:1rem;height:1rem}
+.good .ic{background:var(--go)} .bad .ic{background:var(--no)} .info .ic{background:var(--var)}
+.verdict{display:block;font-weight:700}
+.good .verdict{color:var(--go-deep)} .bad .verdict{color:var(--no)} .info .verdict{color:var(--var-deep)}
+.acts{display:flex;gap:.6rem;flex:none;align-items:center;justify-content:flex-end}
+.btn{font-weight:600;font-size:1.05rem;border:0;border-radius:.9rem;padding:.7rem 1.5rem;cursor:pointer;white-space:nowrap}
+.primary{background:var(--ink);color:#fff;box-shadow:0 .25rem 0 #080C20;margin-bottom:.25rem}
+.primary:active:not(:disabled){transform:translateY(.18rem);box-shadow:0 .07rem 0 #080C20}
+.primary:disabled{background:#C3C9DA;box-shadow:0 .25rem 0 #AAB1C6;color:#F3F5FA;cursor:not-allowed}
+.dock.good .primary{background:var(--go);box-shadow:0 .25rem 0 var(--go-deep)}
+.ghost{background:transparent;box-shadow:inset 0 0 0 2px var(--line);margin-bottom:.25rem}
+.ghost:hover{background:rgba(255,255,255,.6)}
+
+/* recap */
+.recap{display:grid;gap:.6rem;width:100%;margin:0;padding:0;list-style:none}
+.recap li{display:grid;grid-template-columns:4.6rem 1fr;gap:.9rem;align-items:center;background:rgba(255,255,255,.9);border:1px solid var(--line);border-radius:.9rem;padding:.55rem .8rem;line-height:1.4}
+.recap .art{display:flex;justify-content:center;align-items:flex-end;gap:.15rem}
+.recap .art svg{height:2.7rem;display:block}
+.recap .art .pt{width:.85rem;height:.85rem;border-radius:.2rem;box-shadow:none}
+.recap .art .tile{min-width:1.35rem;height:1.6rem;padding:0 .2rem;font-size:1rem;border-radius:.4rem;box-shadow:none;margin:0;cursor:default}
+
+.drag-ghost{position:fixed;left:0;top:0;z-index:60;pointer-events:none;margin:0 !important;animation:none !important;transform:translate(-50%,-50%) scale(1.08) !important;filter:drop-shadow(0 8px 10px rgba(28,35,64,.28))}
+.drag-ghost svg{width:2.6rem;height:2.6rem;display:block}
+.dragging{opacity:.45}
+
+@keyframes pop{from{transform:scale(.5);opacity:0}}
+@keyframes shake{20%{transform:translateX(-5px)}40%{transform:translateX(5px)}60%{transform:translateX(-3px)}80%{transform:translateX(3px)}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes rise{from{transform:translateY(.5rem);opacity:0}}
+@media (max-width:34rem){
+  .choices{grid-template-columns:1fr}
+  .dock .wrap{flex-direction:column;align-items:stretch;gap:.5rem}
+  .claim{grid-template-columns:auto 1fr}
+  .claim .yn{grid-column:2;justify-self:start}
+  .mach.wide .p2{display:none}
+  .prompt{font-size:1.25rem}
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms !important;transition-duration:.01ms !important}}
+
+
+/* ===================== approved style (17 Nov 2026) ===================== */
+body{background:#fff}
+.top{padding:.6rem 0 .3rem}
+.top-row{gap:.7rem}
+.top-row .progress{flex:1;margin:0}
+a.icon-btn{color:var(--ink-2);text-decoration:none}
+.icon-btn:hover{background:var(--desk)}
+.seg{height:1.4rem}
+.seg::after{height:.62rem;margin-top:-.31rem;border-radius:.31rem;background:#E6E9EE}
+.seg.sec{margin-left:.35rem}
+.seg.done::after{background:var(--go)}
+.seg.now::after{background:#9EDDB5;height:.62rem;margin-top:-.31rem;border-radius:.31rem;box-shadow:0 0 0 2px var(--go)}
+.count{min-width:3.2rem;text-align:right}
+.menu{top:2.9rem}
+.card{gap:.6rem;padding-top:.55rem}
+.prompt{font:650 1.42rem/1.24 var(--body);letter-spacing:-.005em}
+.prompt .m{font-size:1.12em}
+.stage{background:transparent;background-image:none;border:0;border-radius:0;padding:.3rem 0}
+.card{padding-bottom:.6rem}
+.dock .wrap{padding-top:.6rem;padding-bottom:.8rem}
+.tools{display:flex;justify-content:flex-end;margin-top:-.4rem}
+.again{border:0;background:none;color:var(--ink-2);font-size:.95rem;cursor:pointer;padding:.3rem .5rem;border-radius:.6rem;display:inline-flex;align-items:center;gap:.35rem}
+.again:hover{background:var(--desk);color:var(--ink)}
+.again svg{width:1rem;height:1rem}
+.m-body,.m-pipe{background:var(--charcoal)}
+.m-body{box-shadow:inset 0 -.3rem 0 var(--charcoal-deep),0 .5rem 1.1rem rgba(0,0,0,.12)}
+.tile.num{box-shadow:0 .22rem 0 var(--num-deep)}
+i.v2{font-style:italic;font-weight:400;color:var(--var2);font-family:var(--maths)}
+.tile.var2{background:var(--var2);color:#fff;font-style:italic;box-shadow:0 .22rem 0 var(--var2-deep)}
+
+/* bottom bar and feedback sheet */
+.dock{background:#fff;border-top:0;position:relative;z-index:5}
+.dock .wrap{flex-direction:column;align-items:stretch;gap:.65rem;min-height:0;padding-top:.75rem;padding-bottom:1rem}
+.dock.good,.dock.bad,.dock.info{border-radius:1.2rem 1.2rem 0 0;box-shadow:0 -.4rem 1.2rem rgba(0,0,0,.06);animation:sheet .25s ease-out}
+.dock.good{background:var(--go-soft)} .dock.bad{background:var(--no-soft)} .dock.info{background:var(--var-soft)}
+.fb:empty{display:none}
+.fb{font-size:1rem}
+.verdict{font-size:1.15rem;margin-bottom:.1rem}
+.bad .verdict{color:var(--no-ink)}
+.bad .ic{background:var(--no)}
+.acts{width:100%;justify-content:stretch}
+.acts .primary{flex:1}
+.btn{border-radius:999px;padding:.78rem 1.4rem}
+.primary{background:var(--charcoal);box-shadow:0 .25rem 0 var(--charcoal-deep);font-size:1.1rem}
+.primary:active:not(:disabled){box-shadow:0 .07rem 0 var(--charcoal-deep)}
+.primary:disabled{background:#E9ECEF;box-shadow:none;color:#A9B0B9}
+.dock.good .primary{background:var(--go);box-shadow:0 .25rem 0 var(--go-deep)}
+.dock.bad .primary{background:#F2B01E;color:#3A2A00;box-shadow:0 .25rem 0 #C98F00}
+.dock.info .primary{background:var(--var);box-shadow:0 .25rem 0 var(--var-deep)}
+.ghost{background:rgba(0,0,0,.06);box-shadow:none}
+.again-btn{display:inline-flex;align-items:center;gap:.4rem;color:var(--ink-2);background:none;padding-left:.6rem;padding-right:.9rem}
+.again-btn svg{width:1.05rem;height:1.05rem}
+.again-btn:hover{background:var(--desk);color:var(--ink)}
+/* With feedback showing on a wide screen, message left and buttons right, so the card keeps its height. */
+@media (min-width:34.01rem){
+  .dock.good .wrap,.dock.bad .wrap,.dock.info .wrap{flex-direction:row;align-items:center;gap:1.2rem}
+  .dock.good .acts,.dock.bad .acts,.dock.info .acts{width:auto;flex:none}
+  .dock.good .acts .primary,.dock.bad .acts .primary,.dock.info .acts .primary{flex:none;min-width:11rem}
+}
+/* Why? sits beside the verdict ("Correct!  Why?"), so the sheet's text keeps the full width. */
+.why-chip{margin-left:.6rem;font:600 .85rem/1 var(--body);padding:.34rem .8rem;border:0;border-radius:999px;background:rgba(0,0,0,.08);color:var(--ink);cursor:pointer;vertical-align:.12rem}
+.why-chip:hover{background:rgba(0,0,0,.14)}
+.why-chip:focus-visible{outline:3px solid var(--var);outline-offset:2px}
+
+/* Phones: Start over, Show me and Try again must fit side by side in 390px. */
+@media (max-width:34rem){
+  .acts{gap:.45rem}
+  .acts .btn{padding-left:1rem;padding-right:1rem}
+  .acts .again-btn{padding-left:.25rem;padding-right:.45rem}
+}
+/* Short laptop screens: keep the answered sheet to two lines where possible, so nothing scrolls. */
+@media (min-width:34.01rem) and (max-height:760px){
+  .dock.good .wrap,.dock.bad .wrap,.dock.info .wrap{gap:1rem;padding-top:.55rem;padding-bottom:.7rem}
+  .dock.good .acts .primary,.dock.bad .acts .primary,.dock.info .acts .primary{min-width:9rem}
+  .fb{font-size:.93rem;line-height:1.36}
+}
+.ghost:hover{background:rgba(0,0,0,.1)}
+
+/* Why? panel */
+/* the overlay is .whysheet, not .why: lesson claim cards use <p class="why"> for their notes */
+.whysheet{position:fixed;inset:0;z-index:70;background:rgba(28,30,33,.35);display:flex;align-items:flex-end}
+.why-panel{width:100%;max-height:85%;overflow:auto;background:#fff;border-radius:1.3rem 1.3rem 0 0;padding:1.1rem 0 1.2rem;animation:sheet .25s ease-out}
+.why-panel h2{margin:0 0 .6rem;font:700 1.2rem/1.3 var(--body)}
+.why-body{line-height:1.5}
+.why-panel .primary{width:100%;margin-top:1rem}
+
+/* two-part cards: part 1, answered, shrinks to one line above part 2 */
+.part1{display:flex;gap:.45rem;align-items:flex-start;margin:0 0 .3rem;color:var(--ink-2);font-size:.92rem;line-height:1.35}
+.part1 svg{width:1.05rem;height:1.05rem;color:var(--go);flex:none;margin-top:.1rem}
+.part1[hidden]{display:none}
+.card.part2 .prompt{animation:rise .22s ease-out}
+
+/* Level Check finish */
+.lc-score{font:700 2.6rem/1 var(--body);color:var(--ink);margin:.4rem 0 .2rem}
+.lc-list{list-style:none;margin:.6rem 0 0;padding:0;display:grid;gap:.45rem;width:100%;max-width:30rem}
+.lc-list li{display:flex;justify-content:space-between;gap:1rem;align-items:center;border:2px solid var(--line);border-radius:.9rem;padding:.55rem .9rem;background:#fff}
+.lc-list li.miss{border-color:var(--no);background:var(--no-soft)}
+.lc-list a{color:var(--var-deep);font-weight:600}
+.lc-list small{color:var(--ink-2);white-space:nowrap}
+
+/* bridge cards: text only */
+.card.bridge .prompt{font-size:1.3rem;font-weight:600;margin-top:12vh}
+.card.bridge.shows .prompt{margin-top:1.5rem}
+.card.bridge .prompt b,.card.bridge .prompt strong{font-weight:800}
+
+@keyframes sheet{from{transform:translateY(1rem);opacity:0}}
+@media (max-width:34rem){.prompt{font-size:1.25rem}}
+
+
+/* ===================== this lesson ===================== */
+/* dice experiments (dx-). No Show me and no teacher unlock in this lesson: wrong tries lead to a new version instead. */
+#showMe,#unlock{display:none !important}
+
+/* speaker button, at the end of the prompt */
+.dx-spk{display:inline-grid;place-items:center;width:1.9rem;height:1.9rem;margin-left:.3rem;padding:0;border:0;border-radius:50%;background:var(--desk);color:var(--ink);cursor:pointer;vertical-align:-.35rem}
+.dx-spk svg{width:1.15rem;height:1.15rem}
+.dx-spk:hover{background:#DCE1EE}
+.dx-spk.on{background:var(--ink);color:#fff}
+
+/* the 3-second lock after a wrong try */
+.dx-hold{opacity:.5;transition:opacity .2s}
+
+/* stacked fraction */
+.dx-fr{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;font-family:var(--maths);font-weight:400;font-size:.8em;line-height:1.08;margin:0 .14em;font-variant-numeric:lining-nums}
+.dx-fr span{padding:0 .2em}
+.dx-fr span+span{border-top:.09em solid currentColor}
+.dx-sfr text{font:600 13.5px var(--body);fill:var(--ink)}
+.dx-sfr line{stroke:var(--ink);stroke-width:1.4}
+.dx-p{stroke:var(--ink);stroke-width:1.8;stroke-dasharray:5 4}
+
+/* pictures */
+.dx-picbox{display:flex;justify-content:center;width:100%}
+.dx-pic{display:flex;justify-content:center;width:100%}
+.dx-bigpic{font-size:2rem;padding:.4rem 1rem;white-space:nowrap}
+.dx-bigpic .dx-fr{font-size:1em}
+.dx-dice{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:.35rem}
+.dx-die{display:block;width:2.3rem;height:2.3rem}
+.dx-d{fill:#fff;stroke:var(--ink);stroke-width:1.6}
+.dx-pip{fill:var(--ink)}
+.dx-qd,.dx-coin{width:2.3rem;height:2.3rem;display:grid;place-items:center;border:2px dashed var(--ink-2);border-radius:.45rem;font:700 1.2rem var(--body);color:var(--ink-2)}
+.dx-coin{border:2px solid var(--ink);border-radius:50%;color:var(--ink);background:#fff}
+.dx-ctr{width:1.7rem;height:1.7rem;border-radius:50%;background:#C9CED8;border:2px solid #8E96A3}
+.dx-ctr.r{background:#D93A3A;border-color:#A32222}
+.dx-spin{display:block;width:6.6rem;height:auto}
+.dx-sp-t{font:600 9px var(--body)}
+.wy-pic .dx-spin{width:9rem}
+
+/* number line */
+.dx-nl-wrap{width:100%;display:flex;justify-content:center}
+.dx-nl{display:block;width:min(100%,32rem);height:auto;overflow:visible}
+.dx-nl-ax{stroke:var(--ink);stroke-width:2.5;stroke-linecap:round}
+.dx-nl-n{font:600 15px var(--body);fill:var(--ink)}
+.dx-nl-w{font:13px var(--body);fill:var(--ink-2)}
+.dx-tick{cursor:pointer}
+.dx-tick:focus{outline:none}
+.dx-tk-hit{fill:transparent}
+.dx-tk{stroke:var(--ink);stroke-width:2.5;stroke-linecap:round}
+.dx-tk-dot{fill:var(--var);opacity:0;stroke:#fff;stroke-width:2}
+.dx-tick:hover .dx-tk-dot{opacity:.2}
+.dx-tick:focus-visible .dx-tk-dot{opacity:.35;fill:var(--ink)}
+.dx-tick.on .dx-tk-dot{opacity:1}
+.dx-tick.bad .dx-tk-dot{opacity:1;fill:var(--no)}
+.dx-tick.good .dx-tk-dot{opacity:1;fill:var(--go)}
+.wy-pic .dx-nl-wrap{width:22rem;max-width:100%}
+
+/* roller and tally chart */
+.dx-exp{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:.6rem 2.2rem;width:100%}
+.dx-exp-l{flex:0 0 auto}
+.dx-exp-r{flex:0 1 21rem;min-width:0}
+.dx-roller{display:flex;flex-direction:column;align-items:center;gap:.45rem;min-width:9rem}
+.dx-big .dx-die{width:5rem;height:5rem}
+.dx-roll{border:0;border-radius:999px;background:var(--var);color:#fff;font:700 1.25rem var(--body);padding:.75rem 2.2rem;cursor:pointer;box-shadow:0 .25rem 0 var(--var-deep);margin-bottom:.25rem}
+.dx-roll:active{transform:translateY(.18rem);box-shadow:0 .07rem 0 var(--var-deep)}
+.dx-count,.dx-read{margin:0;font-size:1rem;text-align:center}
+.dx-tally{display:grid;gap:.18rem;width:100%;max-width:21rem}
+.dx-trow{display:grid;grid-template-columns:2rem minmax(0,1fr) 1.9rem;align-items:center;gap:.6rem;width:100%;padding:.12rem .5rem;border:2px solid transparent;border-radius:.6rem;background:rgba(255,255,255,.9);text-align:left;font:inherit;color:inherit}
+.dx-tally.wide{max-width:27rem}
+.dx-tally.wide .dx-trow{grid-template-columns:7.2rem minmax(0,1fr) 1.9rem}
+button.dx-trow{cursor:pointer;border-color:var(--line)}
+button.dx-trow:disabled{cursor:default;border-color:transparent}
+button.dx-trow[aria-pressed=true]{border-color:var(--var);background:var(--var-soft)}
+.dx-trow.hi{border-color:var(--var);background:var(--var-soft)}
+.dx-trow.bad{border-color:var(--no);background:var(--no-soft)}
+.dx-trow.good{border-color:var(--go);background:var(--go-soft)}
+.dx-tlab{font-weight:600;font-size:.95rem;white-space:nowrap}
+.dx-tlab .dx-die{width:1.65rem;height:1.65rem}
+.dx-tmk{display:block;min-width:0}
+.dx-tm{display:block;width:100%;max-width:15rem;height:auto}
+.dx-tm path{fill:none;stroke:var(--ink);stroke-width:2.4;stroke-linecap:round}
+.dx-tnum{font:400 1.2rem var(--maths);text-align:center;background:var(--num-soft);border:1px solid var(--num-deep);border-radius:.4rem;line-height:1.4}
+.wy-pic .dx-tally{width:19rem;max-width:100%}
+
+/* fraction boxes */
+.dx-blanks{gap:.5rem .7rem}
+.dx-fbx{display:inline-flex;flex-direction:column;align-items:center;gap:.22rem}
+.dx-fbx i{display:block;width:100%;height:.16rem;background:var(--ink);border-radius:.1rem}
+.answer.dx-blanks input{width:5.2rem;padding:.12rem .3rem;font-size:1.35rem}
+
+/* choices in rows, and the two tiers */
+.choices.dx-row2{grid-template-columns:repeat(2,minmax(0,1fr));gap:.5rem}
+.choices.dx-row3{grid-template-columns:repeat(3,minmax(0,1fr));gap:.5rem}
+.choices.dx-row4,.choices.dx-spins{grid-template-columns:repeat(4,minmax(0,1fr));gap:.5rem}
+.choices.dx-col1{grid-template-columns:1fr;gap:.35rem}
+.dx-row2 .choice,.dx-row3 .choice,.dx-row4 .choice,.dx-col1 .choice{min-height:2.45rem;padding:.4rem .8rem;font-size:.97rem;line-height:1.25}
+.dx-row4 .choice{text-align:center}
+.dx-spins .choice{display:flex;justify-content:center;padding:.4rem}
+.dx-spins .dx-spin{width:min(100%,6.4rem)}
+.dx-tiers{display:flex;flex-direction:column;gap:.3rem}
+.dx-tl{margin:.1rem 0 0;font-weight:600;font-size:.93rem;color:var(--ink-2)}
+
+/* hidden-spinner results */
+.dx-res{display:flex;flex-wrap:wrap;justify-content:center;gap:.4rem 1rem;width:100%}
+.dx-res-i{display:inline-flex;align-items:center;gap:.4rem;background:#fff;border:1px solid var(--line);border-radius:.7rem;padding:.3rem .8rem;font-size:1.05rem}
+.dx-res-i i{width:1.1rem;height:1.1rem;border-radius:50%;display:block}
+.dx-res-i b{font:400 1.25rem var(--maths)}
+
+/* class pool bars */
+.dx-pool{display:block;width:min(100%,21rem,46vh);height:auto}
+.dx-bar{fill:#C9CED8}
+.dx-bar.hi{fill:var(--var)}
+.dx-bar-n{font:600 13.5px var(--body);fill:var(--ink)}
+.wy-pic .dx-pool{width:17rem}
+
+/* gap chart */
+.dx-lanes{display:block;width:min(100%,21rem);height:auto}
+.dx-ln-name{font:600 13px var(--body);fill:var(--ink)}
+.dx-ln-tr{stroke:#DCE1EE;stroke-width:2}
+.dx-ln-gap{stroke:var(--ink);stroke-width:3.5}
+.dx-ln-dot{fill:var(--var);stroke:#fff;stroke-width:1.5}
+.dx-ln-v{font:600 12.5px var(--body);fill:var(--ink)}
+.dx-ln-g{font:12px var(--body);fill:var(--ink-2)}
+.wy-pic .dx-lanes{width:20rem}
+
+/* running-fraction graph beside its Roll button and gap chart */
+.dx-sim{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:.4rem 1.2rem;width:100%}
+.dx-sim-g{flex:0 1 21rem;min-width:0}
+.dx-sim-s{flex:1 1 17rem;min-width:0;display:flex;flex-direction:column;align-items:center;gap:.45rem}
+.dx-sim .sg,.dx-brg .sg{width:100%}
+.dx-brg{max-width:min(100%,26rem,62vh)}
+.sg-wrap{display:flex;flex-direction:column;align-items:center;gap:.15rem;width:100%}
+.sg{display:block;width:min(100%,28rem,66vh);height:auto;overflow:visible}
+.sg-bg{fill:#fff}
+.sg-l{stroke:#DCE1EE;stroke-width:1}
+.sg-ax{fill:none;stroke:var(--ink);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.sg-n{font:14.5px var(--body);fill:var(--ink-2)}
+.sg-t{font:600 14.5px var(--body);fill:var(--ink)}
+.sg-line{fill:none;stroke:var(--var);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;pointer-events:none}
+.sg-dot{fill:var(--var);stroke:#fff;stroke-width:1.5;pointer-events:none}
+
+/* sentence builder */
+.dx-sen{display:flex;flex-direction:column;gap:.4rem}
+.dx-sen-live{margin:0;font-size:1.08rem;line-height:1.9;background:#fff;border:2px solid var(--line);border-radius:.9rem;padding:.3rem .8rem}
+.dx-slot{display:inline-block;min-width:2.4rem;padding:0 .5rem;border-radius:.5rem;border:2px dashed var(--ink-2);text-align:center;color:var(--ink-2);line-height:1.5}
+.dx-slot.full{border:2px solid var(--var);background:var(--var-soft);color:var(--ink)}
+.dx-slot.bad{border-color:var(--no);background:var(--no-soft)}
+.dx-slot.good{border-color:var(--go);background:var(--go-soft)}
+.dx-sen-row{display:flex;flex-wrap:wrap;align-items:center;gap:.4rem}
+.dx-sen-n{width:1.6rem;height:1.6rem;flex:none;border-radius:50%;border:2px dashed var(--ink-2);display:grid;place-items:center;font-weight:700;font-size:.9rem;color:var(--ink-2)}
+.dx-piece{border:0;background:var(--paper);border-radius:.8rem;padding:.3rem .75rem;box-shadow:0 .2rem 0 var(--line),inset 0 0 0 2px var(--line);cursor:pointer;font-size:.97rem;line-height:1.3;margin-bottom:.2rem}
+.dx-piece[aria-pressed=true]{box-shadow:0 .2rem 0 var(--var-deep),inset 0 0 0 3px var(--var);background:var(--var-soft)}
+
+/* agree or disagree */
+.dx-claims{gap:.4rem}
+.dx-claims .claim{padding:.4rem .8rem;gap:.25rem .7rem}
+.dx-claims .claim p{font-size:.97rem;line-height:1.35}
+.dx-claims .yn button{padding:.45rem .7rem}
+
+/* movement break */
+.dx-brk{display:flex;flex-direction:column;align-items:center;gap:.5rem;width:100%}
+.dx-timer{font:700 3.4rem/1 var(--body);font-variant-numeric:tabular-nums}
+.dx-steps{margin:0;padding-left:1.4rem;font-size:1.1rem;line-height:1.7}
+.dx-brk-n{margin:0;font-weight:700;color:var(--go-deep);min-height:1.5rem}
+
+/* Why? panels */
+.wy{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:.5rem 2rem}
+.wy-pic{flex:0 1 auto;min-width:0;max-width:100%;display:flex;justify-content:center}
+.wy-t{flex:1 1 17rem;min-width:0}
+.wy-t p{margin:.3rem 0}
+.wy-pic .sg-wrap{width:22rem;max-width:100%}
+.wy-pic .sg{width:100%}
+
+@media (max-width:34rem){
+  .choices.dx-row3,.choices.dx-row4{grid-template-columns:1fr}
+  .choices.dx-spins{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .dx-tally.wide .dx-trow{grid-template-columns:6.4rem minmax(0,1fr) 1.9rem}
+}
+
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="top"><div class="wrap">
+    <div class="top-row">
+      <a class="icon-btn" id="close" href="index.html" aria-label="Back to the course map"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 5l10 10M15 5L5 15" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></a>
+      <div class="progress" id="progress"></div>
+      <span class="count" id="count"></span>
+      <button type="button" class="icon-btn" id="menuBtn" aria-label="Lesson menu" aria-expanded="false"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="4" cy="10" r="1.8" fill="currentColor"/><circle cx="10" cy="10" r="1.8" fill="currentColor"/><circle cx="16" cy="10" r="1.8" fill="currentColor"/></svg></button>
+    </div>
+    <div class="menu" id="menu" hidden>
+      <button type="button" id="back">Previous card</button>
+      <button type="button" id="restart">Restart the lesson</button>
+      <button type="button" id="unlock">Unlock all cards (teacher)</button>
+    </div>
+  </div></header>
+  <main id="main"><div class="wrap card" id="card">
+    <p class="part1" id="part1" hidden></p>
+    <h1 class="prompt" id="prompt"></h1>
+    <p class="sub" id="sub"></p>
+    <div class="stage" id="stage"></div>
+    <div class="ctl" id="ctl"></div>
+  </div></main>
+  <footer class="dock" id="dock"><div class="wrap">
+    <div class="fb" id="fb" role="status" aria-live="polite"></div>
+    <div class="acts">
+      <button type="button" class="btn ghost again-btn" id="startOver"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4.5 10a5.5 5.5 0 1 0 1.7-4" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><path d="M5.4 2.6v3.8h3.8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Start over</span></button>
+      <button type="button" class="why-chip" id="whyBtn" hidden>Why?</button>
+      <button type="button" class="btn ghost" id="showMe" hidden>Show me</button>
+      <button type="button" class="btn ghost" id="skip" hidden>Next</button>
+      <button type="button" class="btn ghost" id="again" hidden>Start again</button>
+      <button type="button" class="btn primary" id="primary" disabled>Check</button>
+    </div>
+  </div></footer>
+  <div class="whysheet" id="why" hidden role="dialog" aria-modal="true" aria-labelledby="whyTitle">
+    <div class="why-panel"><div class="wrap">
+      <h2 id="whyTitle">Why</h2>
+      <div class="why-body" id="whyBody"></div>
+      <button type="button" class="btn primary" id="whyOk">Got it</button>
+    </div></div>
+  </div>
+</div>
+
+<script>
+(() => {
+'use strict';
+
+/* ---------- lesson settings (written by build_cards.py) ---------- */
+const LESSON = {"slug": "dice-experiments", "title": "Dice experiments: predicted and actual", "version": 1, "map": "index.html", "next": null};
+
+/* ===================== this lesson: helpers, components, cards ===================== */
+/* ---------- helpers ---------- */
+const $ = (s, r = document) => r.querySelector(s);
+const h = html => { const t = document.createElement('template'); t.innerHTML = html.trim(); return t.content.firstElementChild; };
+const plural = (n, w) => n + ' ' + w + (n === 1 ? '' : 's');
+
+// "24 − 18 = 6" -> maths markup. Single lower-case letters become variables.
+function mx(s) {
+  return '<span class="m">' + String(s).split(' ').map(t => /^[a-z]$/.test(t) ? '<i class="v">' + t + '</i>' : t).join(' ') + '</span>';
+}
+const andList = a => a.length < 2 ? String(a[0]) : a.slice(0, -1).join(', ') + ' and ' + a[a.length - 1];
+const val = x => typeof x === 'function' ? x() : x;
+const nf = n => Number(n).toLocaleString('en-AU');
+const DIGITS = 'Type a whole number, using digits only.';
+function shuffled(a) { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+
+// A stacked fraction. data-say is what the speaker button reads.
+const ORD = { 2: 'half', 3: 'third', 4: 'quarter', 5: 'fifth', 6: 'sixth', 8: 'eighth', 10: 'tenth' };
+const sayFr = (a, b) => ORD[b] && a > 0 && a < b ? (a === 1 ? 'one ' + ORD[b] : a + ' ' + ORD[b] + 's') : a + ' over ' + b;
+const fr = (a, b) => '<span class="dx-fr" data-say="' + sayFr(a, b) + '"><span>' + nf(a) + '</span><span>' + nf(b) + '</span></span>';
+const svgFr = (x, y, a, b) => '<g class="dx-sfr"><text x="' + x + '" y="' + y + '" text-anchor="middle">' + a + '</text><line x1="' + (x - 7) + '" y1="' + (y + 4) + '" x2="' + (x + 7) + '" y2="' + (y + 4) + '"/><text x="' + x + '" y="' + (y + 18) + '" text-anchor="middle">' + b + '</text></g>';
+const SIXTH = fr(1, 6);
+
+/* ---------- this student's data (kept in the browser, like the frame's progress) ---------- */
+const DKEY = 'card-lesson:' + LESSON.slug + ':v' + LESSON.version + ':data';
+// r1, r2: the two sets of 30 rolls. sim: the computer's 100, 1,000 and 10,000 rolls. w: wrong tries per card. brk: when the break ends.
+const freshD = () => ({ r1: [], r2: [], sim: {}, w: {}, brk: 0 });
+let D = freshD();
+try { const d = JSON.parse(localStorage.getItem(DKEY)); if (d && Array.isArray(d.r1) && Array.isArray(d.r2)) D = Object.assign(freshD(), d); } catch (_) {}
+const saveD = () => { try { localStorage.setItem(DKEY, JSON.stringify(D)); } catch (_) {} };
+const resetD = () => { D = freshD(); saveD(); };
+$('#restart').addEventListener('click', resetD);
+$('#again').addEventListener('click', resetD);
+
+const rollDie = () => 1 + Math.floor(Math.random() * 6);
+const countsOf = r => [1, 2, 3, 4, 5, 6].map(f => r.filter(x => x === f).length);
+// A card that needs rolls the student has not made (only when cards are opened out of order) gets them rolled for it.
+function fill30(r) { let ch = false; while (r.length < 30) { r.push(rollDie()); ch = true; } if (ch) saveD(); return countsOf(r); }
+const own30 = () => fill30(D.r1), own60 = () => fill30(D.r2);
+
+// N rolls: the count of sixes, the running fraction of sixes (sampled for the graph), and whether the line moves more
+// in the first tenth of the rolls than in the rest.
+function runSim(N, rand) {
+  const cut = N / 10, step = Math.max(1, Math.round(N / 150)), pts = [];
+  let s = 0, lo1 = 1, hi1 = 0, lo2 = 1, hi2 = 0;
+  for (let i = 1; i <= N; i++) {
+    if (rand() * 6 < 1) s++;
+    if (i < 6) continue;
+    const f = s / i;
+    if (i <= cut) { lo1 = Math.min(lo1, f); hi1 = Math.max(hi1, f); } else { lo2 = Math.min(lo2, f); hi2 = Math.max(hi2, f); }
+    if (i <= 40 || i % step === 0 || i === N) pts.push([i, +Math.min(0.5, f).toFixed(4)]);
+  }
+  return { s, pts, jump: hi1 - lo1 > hi2 - lo2 };
+}
+function simN(N) {
+  if (!D.sim[N]) { let r; do { r = runSim(N, Math.random); } while (N === 1000 && !r.jump); D.sim[N] = r; saveD(); }
+  return D.sim[N];
+}
+// Other students, for the new versions of a question: fixed tallies, and rolls from a seeded generator.
+function mulberry(a) { return () => { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+const OTH = {};
+function person(name, c1, c2, seed) {
+  return { own: false, who: name, lab: name + '’s', of: name + '’s', c1, c2, n: c1[5], n2: c2 ? c2[5] : 0,
+    sim(N) { const k = name + N; if (!OTH[k]) { const rnd = mulberry(seed * 7919 + N); let r; do { r = runSim(N, rnd); } while (N === 1000 && !r.jump); OTH[k] = r; } return OTH[k]; } };
+}
+const JO = person('Jo', [4, 6, 5, 7, 5, 3], [5, 4, 6, 4, 5, 6], 11);
+const ALI = person('Ali', [6, 3, 4, 5, 4, 8], [4, 5, 6, 5, 6, 4], 23);
+const RIA = person('Ria', [5, 4, 6, 5, 5, 5], null, 37);
+const ME = { own: true, who: 'You', lab: 'My', of: 'your', get c1() { return own30(); }, get c2() { return own60(); }, get n() { return own30()[5]; }, get n2() { return own60()[5]; }, sim: simN };
+
+// The gap between a fraction and 1/6, as a percentage to one decimal place. Cards mark against this displayed value.
+const gap = (a, b) => Math.round(Math.abs(a / b - 1 / 6) * 1000 + 1e-9) / 10;
+const gtxt = g => g.toFixed(1) + '%';
+const POOL = [114, 121, 109, 122, 116, 118];      // a class pool of 700 rolls, faces 1 to 6
+
+/* ---------- read aloud ---------- */
+const SYN = window.speechSynthesis && window.SpeechSynthesisUtterance ? window.speechSynthesis : null;
+if (SYN) { try { SYN.getVoices(); } catch (_) {} }
+function sayText(el) {
+  if (el.hasAttribute('data-say')) return el.getAttribute('data-say');
+  const c = el.cloneNode(true);
+  c.querySelectorAll('[data-say]').forEach(n => n.replaceWith(' ' + n.getAttribute('data-say') + ' '));
+  c.querySelectorAll('.dx-spk, svg').forEach(n => n.remove());
+  return c.textContent;
+}
+const sayFix = t => t.replace(/÷/g, ' divided by ').replace(/×/g, ' times ').replace(/=/g, ' equals ').replace(/[“”…]/g, ' ').replace(/\s+/g, ' ').trim();
+function stopSpeak() { if (SYN) { try { SYN.cancel(); } catch (_) {} } }
+function speakCard(btn) {
+  const was = btn.classList.contains('on');
+  stopSpeak();
+  if (was) { btn.classList.remove('on'); return; }
+  const els = [promptEl, subEl].concat([...stage.querySelectorAll('.dx-say')], [...ctl.querySelectorAll('.choice, .dx-say')]);
+  const lines = els.filter(e => !e.closest('[hidden]')).map(e => sayFix(sayText(e))).filter(Boolean);
+  const vs = SYN.getVoices();
+  const voice = vs.find(v => /^en[-_]AU/i.test(v.lang)) || vs.find(v => /^en[-_]GB/i.test(v.lang)) || vs.find(v => /^en/i.test(v.lang));
+  btn.classList.add('on');
+  lines.forEach((t, i) => {
+    const u = new SpeechSynthesisUtterance(t);
+    u.rate = 0.9; u.lang = voice ? voice.lang : 'en-AU';
+    if (voice) u.voice = voice;
+    if (i === lines.length - 1) u.onend = u.onerror = () => btn.classList.remove('on');
+    SYN.speak(u);
+  });
+}
+// The speaker button sits at the end of the prompt. No speech in this browser: no button.
+function addSpeak() {
+  if (!SYN) return;
+  const b = h('<button type="button" class="dx-spk" aria-label="Read this card aloud"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 7.5h3l4-3.5v12l-4-3.5H3z" fill="currentColor"/><path d="M13 7a4 4 0 0 1 0 6M15.2 4.6a7.2 7.2 0 0 1 0 10.8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>');
+  b.onclick = () => speakCard(b);
+  promptEl.append(' ', b);
+}
+
+/* ---------- anti-guessing: tries, worked examples and new versions ---------- */
+// Every scored card is a list of three versions of one question. A wrong try locks the card for 3 seconds, then clears
+// and reshuffles it. The 2nd wrong try on a version shows that version worked through, then swaps in the next version.
+// After the 6th wrong try (two new versions used) the card shows the answer with its working and lets the student go on.
+let LIVE = null, HOLD = 0, MUTE = false;
+function freeHold() {
+  HOLD++;
+  [$('#stage'), $('#ctl')].forEach(e => { e.inert = false; e.classList.remove('dx-hold'); });
+}
+function hold(swap, c) {
+  const my = ++HOLD;
+  [stage, ctl].forEach(e => { e.inert = true; e.classList.add('dx-hold'); });
+  if (swap) setTimeout(() => { if (my === HOLD) { primary.disabled = true; primary.textContent = 'New question'; } }, 0);
+  setTimeout(() => {
+    if (my !== HOLD) return;
+    if (swap) { primary.disabled = false; return; }       // stays locked until New question is pressed
+    freeHold();
+    if (c.again) c.again();
+  }, 3000);
+}
+// New question: swap the version in before the frame's own handler takes the card back to Check.
+$('#primary').addEventListener('click', () => { if (LIVE && LIVE.pending && LIVE.at === S.i && mode === 'retry') LIVE.swap(); });
+
+function guard(vs, isThen) {
+  return function (stage, ctl, ctx, p1) {
+    const at = S.i, key = at + (isThen ? 'b' : 'a');
+    let w = D.w[key] || 0, ver = Math.min(2, w >> 1), cur = null;
+    freeHold(); stopSpeak();
+    if (w) attempts = w;                                   // tries used before a reload still count
+    const gctx = { touch(r) { if (!MUTE) ctx.touch(r); }, submit() { ctx.submit(); } };
+    function mount(first) {
+      const v = vs[ver];
+      if (!first || ver) { promptEl.innerHTML = val(v.prompt); const s = val(v.sub); subEl.innerHTML = s || ''; subEl.hidden = !s; }
+      ctl.replaceChildren();
+      if (!isThen || ver) { stage.replaceChildren(); stage.hidden = false; }
+      MUTE = true;
+      try { cur = v.build(stage, ctl, gctx, p1); } finally { MUTE = false; }
+      addSpeak();
+    }
+    const live = LIVE = { at, pending: false, why: () => val(vs[ver].why) || '', swap() { live.pending = false; freeHold(); mount(false); } };
+    mount(true);
+    return {
+      check() {
+        const r = cur.check();
+        if (r === true) return true;
+        w++; D.w[key] = w; saveD();
+        if (w >= 6) {
+          cur.solve();
+          setTimeout(() => { if (S.i === at && LIVE === live) finishCard('info', false, 'Here’s the answer.'); }, 0);
+          return '';
+        }
+        const swap = w % 2 === 0;
+        hold(swap, cur);
+        if (!swap) return r;
+        const eg = cur.win();
+        ver++; live.pending = true;
+        return '<b>Worked example:</b> ' + eg + ' <b>Now try a new question.</b>';
+      },
+      win: () => cur.win(),
+      won() { freeHold(); if (cur.won) cur.won(); },
+      solve() { cur.solve(); },
+      recap: () => cur.recap ? cur.recap() : val(vs[ver].prompt)
+    };
+  };
+}
+function card(vs, then) {
+  const why = () => LIVE ? LIVE.why() : '';
+  const c = { get prompt() { return val(vs[0].prompt); }, get sub() { return val(vs[0].sub); }, reset: false, why, build: guard(vs, false) };
+  if (then) c.then = { get prompt() { return val(then[0].prompt); }, get sub() { return val(then[0].sub); }, reset: false, why, build: guard(then, true) };
+  return c;
+}
+function bridgeInit() { freeHold(); stopSpeak(); LIVE = null; addSpeak(); }
+
+/* ---------- components ---------- */
+// Choices: items are HTML strings, or { html, say } when the label is a picture. The order is shuffled, and
+// again() clears the selection and shuffles once more.
+function makeChoices(host, items, ctx, multi, cls) {
+  const wrap = h('<div class="choices' + (cls ? ' ' + cls : '') + '" role="group"></div>');
+  const btns = items.map(it => {
+    const b = h('<button type="button" class="choice" aria-pressed="false">' + (it.html || it) + '</button>');
+    if (it.say) b.setAttribute('data-say', it.say);
+    b.onclick = () => {
+      if (multi) b.setAttribute('aria-pressed', b.getAttribute('aria-pressed') !== 'true');
+      else btns.forEach(x => x.setAttribute('aria-pressed', x === b));
+      btns.forEach(x => x.classList.remove('bad', 'good'));
+      ctx.touch(sel().length > 0);
+    };
+    return b;
+  });
+  const mix = () => shuffled(btns).forEach(b => wrap.append(b));
+  const sel = () => btns.map((b, i) => b.getAttribute('aria-pressed') === 'true' ? i : -1).filter(i => i >= 0);
+  mix();
+  host.append(wrap);
+  return {
+    sel,
+    mark: (i, c) => btns[i].classList.add(c),
+    set: arr => btns.forEach((b, i) => b.setAttribute('aria-pressed', arr.includes(i))),
+    lock: () => btns.forEach(b => { b.disabled = true; }),
+    again() { btns.forEach(b => { b.setAttribute('aria-pressed', 'false'); b.classList.remove('bad', 'good'); }); mix(); },
+    show(on) { wrap.hidden = !on; }
+  };
+}
+
+// A sentence with one or more whole-number boxes. parts: a string is text, null is a box.
+function makeAnswer(host, parts, ctx) {
+  if (typeof parts === 'string') parts = [parts, null];
+  let n = 0;
+  const row = h('<div class="answer dx-say">' + parts.map((p, k) => p == null
+    ? '<input id="ans' + (n++) + '" type="text" inputmode="numeric" autocomplete="off" maxlength="6" data-say="blank">'
+    : parts[k + 1] === null ? '<label for="ans' + n + '">' + p + '</label>' : '<span>' + p + '</span>').join('') + '</div>');
+  const inps = [...row.querySelectorAll('input')];
+  inps.forEach(inp => {
+    inp.addEventListener('input', () => { inps.forEach(x => x.classList.remove('bad', 'good')); ctx.touch(inps.every(x => x.value.trim() !== '')); });
+    inp.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); ctx.submit(); } });
+  });
+  host.append(row);
+  const num = inp => { const v = inp.value.trim(); return /^\d+$/.test(v) ? +v : NaN; };
+  return {
+    value: () => num(inps[0]),
+    values: () => inps.map(num),
+    mark: (c, i) => (i == null ? inps : [inps[i]]).forEach(x => x.classList.add(c)),
+    set: v => [].concat(v).forEach((x, i) => { inps[i].value = x; }),
+    lock: () => inps.forEach(x => { x.disabled = true; }),
+    enable: on => inps.forEach(x => { x.disabled = !on; }),
+    again() { inps.forEach(x => { x.value = ''; x.classList.remove('bad', 'good'); }); },
+    show(on) { row.hidden = !on; }
+  };
+}
+
+// Answer boxes inside an expression: each {} becomes a box that takes a whole number, negatives allowed.
+function makeBlanks(host, html, ctx, onInput) {
+  const row = h('<div class="answer dx-blanks dx-say">' + html.replace(/\{\}/g, '<input type="text" inputmode="numeric" autocomplete="off" spellcheck="false" maxlength="6" data-say="blank">') + '</div>');
+  const inps = [...row.querySelectorAll('input')];
+  inps.forEach((inp, i) => {
+    inp.setAttribute('aria-label', 'Box ' + (i + 1) + ' of ' + inps.length);
+    inp.addEventListener('input', () => { inps.forEach(n => n.classList.remove('bad', 'good')); ctx.touch(inps.every(n => n.value.trim() !== '')); if (onInput) onInput(); });
+    inp.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); ctx.submit(); } });
+  });
+  host.append(row);
+  const num = s => { s = s.trim().replace(/^[−–]/, '-'); return /^-?\d+$/.test(s) ? +s : NaN; };
+  return {
+    inps,
+    vals: () => inps.map(n => num(n.value)),
+    mark: c => inps.forEach(n => n.classList.add(c)),
+    set(a) { a.forEach((v, i) => { inps[i].value = v; }); if (onInput) onInput(); },
+    lock: () => inps.forEach(n => { n.disabled = true; }),
+    again() { inps.forEach(n => { n.value = ''; n.classList.remove('bad', 'good'); }); }
+  };
+}
+// A fraction typed as two boxes: top number over bottom number.
+function makeFrac(host, label, ctx) {
+  const b = makeBlanks(host, '<span>' + label + '</span><span class="dx-fbx">{}<i></i>{}</span>', ctx);
+  b.inps[0].setAttribute('aria-label', 'Top number of the fraction');
+  b.inps[1].setAttribute('aria-label', 'Bottom number of the fraction');
+  return b;
+}
+
+// Two-tier question (Treagust 1988): an answer and a reason. Ready when both are chosen.
+function makeTiers(host, q1, a, q2, r, ctx) {
+  const box = h('<div class="dx-tiers"></div>');
+  host.append(box);
+  let A = null, R = null;
+  const sub = { touch: () => ctx.touch(A.sel().length > 0 && R.sel().length > 0), submit: ctx.submit };
+  box.append(h('<p class="dx-tl dx-say">' + q1 + '</p>'));
+  A = makeChoices(box, a, sub, false, a.length === 2 ? 'dx-row2' : 'dx-row3');
+  box.append(h('<p class="dx-tl dx-say">' + q2 + '</p>'));
+  R = makeChoices(box, r, sub, false, 'dx-col1');
+  return {
+    sel: () => [A.sel()[0], R.sel()[0]],
+    A, R,
+    set(p) { A.set([p[0]]); R.set([p[1]]); },
+    lock() { A.lock(); R.lock(); },
+    again() { A.again(); R.again(); }
+  };
+}
+
+// A die face. n = 0 draws a blank die.
+const PIP = [[], [4], [0, 6], [0, 4, 6], [0, 1, 5, 6], [0, 1, 4, 5, 6], [0, 1, 2, 3, 5, 6]];
+const PXY = [[0.27, 0.27], [0.73, 0.27], [0.27, 0.5], [0.73, 0.5], [0.5, 0.5], [0.27, 0.73], [0.73, 0.73]];
+function dieG(x, y, sz, n) {
+  return '<rect class="dx-d" x="' + (x + 1) + '" y="' + (y + 1) + '" width="' + (sz - 2) + '" height="' + (sz - 2) + '" rx="' + (sz * 0.18).toFixed(1) + '"/>' +
+    PIP[n].map(k => '<circle class="dx-pip" cx="' + (x + PXY[k][0] * sz).toFixed(1) + '" cy="' + (y + PXY[k][1] * sz).toFixed(1) + '" r="' + (sz * 0.085).toFixed(1) + '"/>').join('');
+}
+const dieSvg = (n, cls) => '<svg class="dx-die' + (cls ? ' ' + cls : '') + '" viewBox="0 0 40 40" role="img" aria-label="' + (n ? 'Die face ' + n : 'Die') + '">' + dieG(0, 0, 40, n) + '</svg>';
+// A row of dice, with an optional question-mark die at the end.
+const diceRow = (faces, q) => '<div class="dx-dice">' + faces.map(f => dieSvg(f)).join('') + (q ? '<span class="dx-qd" aria-label="next roll">?</span>' : '') + '</div>';
+
+// Tally marks: bundles of five, the fifth mark drawn across the other four.
+function tallySvg(n) {
+  let s = '';
+  for (let k = 0; k < n; k++) {
+    const x = Math.floor(k / 5) * 40, j = k % 5;
+    s += j < 4 ? '<path d="M' + (x + 5 + j * 7) + ' 3V23"/>' : '<path d="M' + x + ' 20L' + (x + 31) + ' 6"/>';
+  }
+  return '<svg class="dx-tm" viewBox="0 0 244 26" aria-hidden="true">' + s + '</svg>';
+}
+// Tally chart. rows: [{ lab (HTML), say, n, hi, num }]. With tap: true a row can be chosen. num: true prints the count.
+function makeTally(host, rows, o, onPick) {
+  o = o || {};
+  const wrap = h('<div class="dx-tally' + (o.wide ? ' wide' : '') + '"' + (o.tap ? ' role="group" aria-label="Tally chart"' : '') + '></div>');
+  let sel = null, locked = false;
+  const els = rows.map((r, i) => {
+    const el = h(o.tap
+      ? '<button type="button" class="dx-trow dx-say" aria-pressed="false" data-say="' + r.say + '" aria-label="' + r.say + '"></button>'
+      : '<div class="dx-trow"></div>');
+    el.innerHTML = '<span class="dx-tlab">' + r.lab + '</span><span class="dx-tmk">' + tallySvg(r.n) + '</span><span class="dx-tnum"' + (r.num ? '' : ' hidden') + '>' + r.n + '</span>';
+    if (r.hi) el.classList.add('hi');
+    if (o.tap) el.onclick = () => { if (locked) return; sel = i; paint(); if (onPick) onPick(i); };
+    wrap.append(el);
+    return el;
+  });
+  function paint() { els.forEach((el, i) => { el.classList.remove('bad', 'good'); if (o.tap) el.setAttribute('aria-pressed', i === sel); }); }
+  host.append(wrap);
+  return {
+    sel: () => sel,
+    set(i) { sel = i; paint(); },
+    setN(i, n) { rows[i].n = n; $('.dx-tmk', els[i]).innerHTML = tallySvg(n); $('.dx-tnum', els[i]).textContent = n; },
+    showNum(i) { $('.dx-tnum', els[i]).hidden = false; },
+    mark(i, c) { els[i].classList.add(c); },
+    enable(on) { if (o.tap) els.forEach(el => { el.disabled = !on; }); },
+    lock() { locked = true; },
+    again() { sel = null; paint(); }
+  };
+}
+const faceRows = (c, hi, nums) => c.map((n, i) => ({ lab: dieSvg(i + 1), say: 'The row for face ' + (i + 1), n, hi: i === hi, num: !!nums && (nums === true || nums.includes(i)) }));
+function tallyHtml(rows, o) { const d = document.createElement('div'); makeTally(d, rows, o); return d.innerHTML; }
+
+// The die and its Roll button. o: { per, total, n(): rolls made so far, roll(): makes one roll and returns the face, done() }.
+function makeRoller(host, o) {
+  const box = h('<div class="dx-roller"><div class="dx-big"></div><button type="button" class="dx-roll">' + (o.per > 1 ? 'Roll ' + o.per : 'Roll') + '</button><p class="dx-count" aria-live="polite"></p></div>');
+  const big = $('.dx-big', box), btn = $('.dx-roll', box), cnt = $('.dx-count', box);
+  function paint(face) {
+    const n = o.n();
+    if (face != null) big.innerHTML = dieSvg(face, 'pop');
+    cnt.textContent = n >= o.total ? 'All ' + o.total + ' rolls done.' : 'Rolls: ' + n + ' of ' + o.total;
+    btn.hidden = n >= o.total;
+  }
+  btn.onclick = () => {
+    let f = null;
+    for (let k = 0; k < o.per && o.n() < o.total; k++) f = o.roll();
+    paint(f);
+    if (o.n() >= o.total) o.done();
+  };
+  big.innerHTML = dieSvg(0);
+  paint(null);
+  host.append(box);
+  return { paint };
+}
+
+// Number line from 0 to 1 cut into n equal steps. Tap a mark, or use Tab and Enter.
+function makeLine(host, n, ctx) {
+  const X = k => 30 + k / n * 360, wd = 360 / n;
+  let s = '<line class="dx-nl-ax" x1="30" y1="46" x2="390" y2="46"/>';
+  for (let k = 0; k <= n; k++) {
+    s += '<g class="dx-tick" data-k="' + k + '" tabindex="0" role="button" aria-pressed="false" aria-label="Mark ' + (k + 1) + ' of ' + (n + 1) + ', counting from 0">' +
+      '<rect class="dx-tk-hit" x="' + (X(k) - wd / 2) + '" y="20" width="' + wd + '" height="52"/><line class="dx-tk" x1="' + X(k) + '" y1="34" x2="' + X(k) + '" y2="58"/><circle class="dx-tk-dot" cx="' + X(k) + '" cy="46" r="9"/></g>';
+  }
+  s += '<text class="dx-nl-n" x="30" y="80" text-anchor="middle">0</text><text class="dx-nl-n" x="390" y="80" text-anchor="middle">1</text>' +
+    '<text class="dx-nl-w" x="30" y="14" text-anchor="middle">impossible</text><text class="dx-nl-w" x="390" y="14" text-anchor="middle">certain</text>';
+  if (n % 2 === 0) s += svgFr(210, 76, 1, 2) + '<text class="dx-nl-w" x="210" y="14" text-anchor="middle">even chance</text>';
+  const wrap = h('<div class="dx-nl-wrap"><svg class="dx-nl" viewBox="-14 0 448 98" role="group" aria-label="Number line from 0 to 1 in ' + n + ' equal steps">' + s + '</svg></div>');
+  const ticks = [...wrap.querySelectorAll('.dx-tick')];
+  let sel = null, locked = false;
+  function paint() { ticks.forEach((t, k) => { t.classList.remove('bad', 'good'); t.classList.toggle('on', k === sel); t.setAttribute('aria-pressed', k === sel); }); }
+  function pick(k) { if (locked) return; sel = k; paint(); ctx.touch(true); }
+  ticks.forEach((t, k) => {
+    t.addEventListener('click', () => pick(k));
+    t.addEventListener('keydown', e => { if (e.key !== 'Enter' && e.key !== ' ') return; e.preventDefault(); e.stopPropagation(); pick(k); });
+  });
+  host.append(wrap);
+  return {
+    sel: () => sel,
+    set(k) { sel = k; paint(); },
+    mark(k, c) { ticks[k].classList.add(c); },
+    lock() { locked = true; ticks.forEach(t => t.removeAttribute('tabindex')); },
+    again() { sel = null; paint(); }
+  };
+}
+function lineStill(n, k) {
+  const d = document.createElement('div'), ln = makeLine(d, n, { touch() {} });
+  ln.set(k); ln.mark(k, 'good'); ln.lock();
+  return d.innerHTML;
+}
+
+// Spinner with equal sectors. cols: one colour key per sector.
+const SC = { r: ['#D93A3A', 'red', '#fff'], b: ['#2F6FED', 'blue', '#fff'], g: ['#7BD49A', 'green', '#1C1E21'], y: ['#FFCB3D', 'yellow', '#1C1E21'], n: ['#E6E9EE', '', '#1C1E21'] };
+function spinSvg(cols, lab) {
+  const n = cols.length, R = 46, p = a => (R * Math.cos(a)).toFixed(2) + ' ' + (R * Math.sin(a)).toFixed(2);
+  let s = '';
+  cols.forEach((c, i) => {
+    const a0 = i / n * 2 * Math.PI - Math.PI / 2, a1 = (i + 1) / n * 2 * Math.PI - Math.PI / 2, am = (a0 + a1) / 2;
+    s += '<path d="M0 0L' + p(a0) + 'A' + R + ' ' + R + ' 0 0 1 ' + p(a1) + 'Z" fill="' + SC[c][0] + '" stroke="#fff" stroke-width="1.5"/>';
+    if (lab && SC[c][1]) s += '<text class="dx-sp-t" fill="' + SC[c][2] + '" x="' + (28 * Math.cos(am)).toFixed(1) + '" y="' + (28 * Math.sin(am) + 3.5).toFixed(1) + '" text-anchor="middle">' + SC[c][1] + '</text>';
+  });
+  return '<svg class="dx-spin" viewBox="-52 -58 104 112" aria-hidden="true">' + s + '<circle r="46" fill="none" stroke="#2B2D2F" stroke-width="2"/><circle r="3.5" fill="#2B2D2F"/><path d="M-6 -58H6L0 -45Z" fill="#2B2D2F"/></svg>';
+}
+function spinSay(cols) {
+  const names = ['r', 'b', 'g', 'y'].filter(c => cols.includes(c)).map(c => cols.filter(x => x === c).length + ' ' + SC[c][1]);
+  return 'A spinner with ' + cols.length + ' equal sectors: ' + andList(names);
+}
+const spinPic = (cols, lab) => '<div class="dx-pic dx-say" data-say="' + spinSay(cols) + '">' + spinSvg(cols, lab) + '</div>';
+const sectors = (r, b, g) => 'r'.repeat(r) + 'b'.repeat(b) + 'g'.repeat(g);
+// Results of a hidden spinner: [[colour key, count], ...].
+const resRow = res => '<div class="dx-res dx-say" data-say="' + res.map(x => SC[x[0]][1] + ' ' + x[1]).join(', ') + '">' +
+  res.map(x => '<span class="dx-res-i"><i style="background:' + SC[x[0]][0] + '"></i>' + SC[x[0]][1] + ' <b>' + x[1] + '</b></span>').join('') + '</div>';
+
+// Class pool bar chart: the count sits on each bar and the die face under it.
+function poolSvg(hi) {
+  let s = '<line class="dx-nl-ax" x1="20" y1="132" x2="340" y2="132"/>';
+  POOL.forEach((c, i) => {
+    const x = 34 + i * 52, bh = c / 130 * 100;
+    s += '<rect class="dx-bar' + (i === hi ? ' hi' : '') + '" x="' + x + '" y="' + (132 - bh).toFixed(1) + '" width="34" height="' + bh.toFixed(1) + '" rx="3"/>' +
+      '<text class="dx-bar-n" x="' + (x + 17) + '" y="' + (126 - bh).toFixed(1) + '" text-anchor="middle">' + c + '</text>' + dieG(x + 5, 138, 24, i + 1);
+  });
+  const say = 'Class pool of 700 rolls. ' + POOL.map((c, i) => 'Face ' + (i + 1) + ': ' + c).join('. ');
+  return '<div class="dx-pic dx-say" data-say="' + say + '"><svg class="dx-pool" viewBox="0 0 360 166" role="img" aria-label="' + say + '">' + s + '</svg></div>';
+}
+
+// Gap chart: one lane per sample. The dot is the sample's fraction of sixes, the dashed line is 1/6, and the bar
+// between them is the gap. rows: [{ name, a, b }] for the fraction a / b.
+function lanes(rows) {
+  const x0 = 112, x1 = 232, top = 34, rh = 34, H = top + rows.length * rh + 2;
+  const X = f => x0 + Math.min(f, 1 / 3) * 3 * (x1 - x0), px = X(1 / 6);
+  let s = svgFr(px, 11, 1, 6);
+  rows.forEach((r, i) => {
+    const y = top + i * rh + rh / 2, x = X(r.a / r.b);
+    s += '<text class="dx-ln-name" x="0" y="' + (y + 4.5) + '">' + r.name + '</text><line class="dx-ln-tr" x1="' + x0 + '" y1="' + y + '" x2="' + x1 + '" y2="' + y + '"/>' +
+      '<line class="dx-ln-gap" x1="' + x.toFixed(1) + '" y1="' + y + '" x2="' + px + '" y2="' + y + '"/><circle class="dx-ln-dot" cx="' + x.toFixed(1) + '" cy="' + y + '" r="6"/>' +
+      '<text class="dx-ln-v" x="' + (x1 + 12) + '" y="' + (y - 2) + '">' + nf(r.a) + ' / ' + nf(r.b) + '</text><text class="dx-ln-g" x="' + (x1 + 12) + '" y="' + (y + 13) + '">gap ' + gtxt(gap(r.a, r.b)) + '</text>';
+  });
+  s += '<line class="dx-p" x1="' + px + '" y1="' + (top - 2) + '" x2="' + px + '" y2="' + H + '"/>';
+  const say = rows.map(r => r.name + ': ' + r.a + ' sixes out of ' + r.b + ', a gap of ' + gap(r.a, r.b).toFixed(1) + ' percent from one sixth').join('. ');
+  return '<div class="dx-pic dx-say" data-say="' + say + '"><svg class="dx-lanes" viewBox="0 0 340 ' + H + '" role="img" aria-label="' + say + '">' + s + '</svg></div>';
+}
+const lane30 = P => ({ name: P.lab + ' 30 rolls', a: P.n, b: 30 });
+const laneN = (P, N) => ({ name: nf(N) + ' rolls', a: P.sim(N).s, b: N });
+
+// Line graph with labelled axes (from stories-from-graphs, cut down to what this lesson uses).
+// o: { x: { max, step, every, fmt, title }, y: { max, step, every, fmt, title }, lines: [{ pts: [[x, y], ...] }], dots: bool, alt }
+const GL = 46, GT = 28, GW = 360, GH = 180, GB = GT + GH, GVW = GL + GW + 34, GVH = GB + 42;
+function gScale(o) {
+  const x0 = o.x.min || 0;
+  return { X: v => GL + (v - x0) / (o.x.max - x0) * GW, Y: v => GB - v / o.y.max * GH };
+}
+function makeGraph(host, o) {
+  const { X, Y } = gScale(o), x0 = o.x.min || 0, fx = o.x.fmt || String, fy = o.y.fmt || String;
+  const nx = Math.round((o.x.max - x0) / o.x.step), ny = Math.round(o.y.max / o.y.step);
+  const ex = o.x.every || 1, ey = o.y.every || 1;
+  const path = pts => pts.map(p => X(p[0]).toFixed(1) + ',' + Y(p[1]).toFixed(1)).join(' ');
+  let s = '<rect class="sg-bg" x="' + GL + '" y="' + GT + '" width="' + GW + '" height="' + GH + '"/>';
+  for (let k = 0; k <= nx; k++) {
+    const v = x0 + k * o.x.step;
+    if (k) s += '<line class="sg-l" x1="' + X(v) + '" y1="' + GT + '" x2="' + X(v) + '" y2="' + GB + '"/>';
+    if (k % ex === 0) s += '<text class="sg-n" x="' + X(v) + '" y="' + (GB + 17) + '" text-anchor="middle">' + fx(v) + '</text>';
+  }
+  for (let k = 0; k <= ny; k++) {
+    const v = k * o.y.step;
+    if (k) s += '<line class="sg-l" x1="' + GL + '" y1="' + Y(v) + '" x2="' + (GL + GW) + '" y2="' + Y(v) + '"/>';
+    if (k % ey === 0) s += '<text class="sg-n" x="' + (GL - 7) + '" y="' + (Y(v) + 4.5) + '" text-anchor="end">' + fy(v) + '</text>';
+  }
+  s += '<path class="sg-ax" d="M' + GL + ' ' + (GT - 6) + 'V' + GB + 'H' + (GL + GW + 6) + '"/>' +
+    '<text class="sg-t" x="4" y="' + (GT - 13) + '">' + o.y.title + '</text>' +
+    '<text class="sg-t" x="' + (GL + GW / 2) + '" y="' + (GB + 36) + '" text-anchor="middle">' + o.x.title + '</text>';
+  o.lines.forEach(ln => {
+    s += '<polyline class="sg-line" points="' + path(ln.pts) + '"/>';
+    if (o.dots !== false) s += ln.pts.map(p => '<circle class="sg-dot" r="4" cx="' + X(p[0]) + '" cy="' + Y(p[1]) + '"/>').join('');
+  });
+  const wrap = h('<div class="sg-wrap"><svg class="sg" viewBox="0 0 ' + GVW + ' ' + GVH + '" role="img" aria-label="' + (o.alt || 'Line graph').replace(/"/g, '') + '">' + s + '<g class="sg-top"></g></svg></div>');
+  const top = $('.sg-top', wrap), line = $('.sg-line', wrap);
+  host.append(wrap);
+  return {
+    // Draw extra SVG (guides, value labels) on top of the graph.
+    add(str) { top.insertAdjacentHTML('beforeend', str); },
+    // Redraw the first line, for a graph that grows as the rolls come in.
+    setLine(pts) { line.setAttribute('points', path(pts)); }
+  };
+}
+// The running fraction of sixes over N rolls, with a dashed line at 1/6.
+const simOpts = (N, pts) => ({ x: { max: N, step: N / 10, every: 2, fmt: nf, title: 'Number of rolls' }, y: { max: 0.5, step: 0.1, fmt: v => v.toFixed(1), title: 'Fraction of rolls that are sixes' },
+  lines: [{ pts }], dots: false, alt: 'Line graph of the fraction of sixes after each roll, up to ' + nf(N) + ' rolls, with a dashed line at one sixth' });
+function simGraph(host, N, pts) {
+  const o = simOpts(N, pts), g = makeGraph(host, o), y = gScale(o).Y(1 / 6);
+  g.add('<line class="dx-p" x1="' + GL + '" y1="' + y + '" x2="' + (GL + GW) + '" y2="' + y + '"/>' + svgFr(GL + GW + 18, y - 3, 1, 6));
+  return g;
+}
+function simStill(P, N) { const d = document.createElement('div'); simGraph(d, N, P.sim(N).pts); return d.innerHTML; }
+
+/* ---------- still pictures for Why? panels and bridges ---------- */
+const wy = (pic, lines) => '<div class="wy"><div class="wy-pic">' + pic + '</div><div class="wy-t">' + lines.map(l => '<p>' + l + '</p>').join('') + '</div></div>';
+const bigPic = html => '<div class="dx-bigpic">' + html + '</div>';
+
+/* ---------- question makers: each returns one version of a card ---------- */
+function choiceV(o) {
+  return { prompt: o.prompt, sub: o.sub, why: o.why, build(stage, ctl, ctx) {
+    if (o.pic) stage.append(h('<div class="dx-picbox">' + val(o.pic) + '</div>')); else stage.hidden = true;
+    const ch = makeChoices(ctl, val(o.items), ctx, o.multi, o.cls), ok = () => [].concat(val(o.ok));
+    return {
+      check() {
+        const s = ch.sel(), k = ok();
+        if (o.multi ? s.length === k.length && s.every(i => k.includes(i)) : k.includes(s[0])) return true;
+        if (!o.multi) ch.mark(s[0], 'bad');
+        return typeof o.fb === 'function' ? o.fb(o.multi ? s : s[0], k) : o.fb[s[0]];
+      },
+      win: () => val(o.win),
+      won() { const s = ch.sel(); ch.lock(); s.forEach(i => ch.mark(i, 'good')); },
+      solve() { const k = ok(); ch.set(o.multi ? k : [k[0]]); },
+      again: () => ch.again()
+    };
+  } };
+}
+function numV(o) {
+  return { prompt: o.prompt, sub: o.sub, why: o.why, build(stage, ctl, ctx) {
+    if (o.pic) stage.append(h('<div class="dx-picbox">' + val(o.pic) + '</div>')); else stage.hidden = true;
+    const ans = makeAnswer(ctl, val(o.parts), ctx);
+    return {
+      check() { const v = ans.value(); if (!isNaN(v) && o.ok(v)) return true; ans.mark('bad'); return isNaN(v) ? DIGITS : o.fb(v); },
+      win: () => val(o.win),
+      won() { ans.mark('good'); ans.lock(); },
+      solve() { ans.set(val(o.sol)); },
+      again: () => ans.again()
+    };
+  } };
+}
+function fracV(o) {
+  return { prompt: o.prompt, sub: o.sub, why: o.why, build(stage, ctl, ctx) {
+    if (o.pic) stage.append(h('<div class="dx-picbox">' + val(o.pic) + '</div>')); else stage.hidden = true;
+    const bl = makeFrac(ctl, val(o.label), ctx);
+    return {
+      check() {
+        const [a, b] = bl.vals();
+        if (!isNaN(a) && !isNaN(b) && a >= 0 && b > 0 && o.ok(a, b)) return true;
+        bl.mark('bad');
+        if (isNaN(a) || isNaN(b) || a < 0 || b < 0) return 'Type a whole number in each box, using digits only.';
+        if (b === 0) return 'The bottom number of a fraction cannot be 0. It counts all the tries.';
+        return o.fb(a, b);
+      },
+      win: () => val(o.win),
+      won() { bl.mark('good'); bl.lock(); },
+      solve() { bl.set(val(o.sol)); },
+      again: () => bl.again()
+    };
+  } };
+}
+// o: { q1, a, q2, r, ok: [answer, reason], fa: feedback per wrong answer, fr: feedback per wrong reason }
+function tierV(o) {
+  return { prompt: o.prompt, sub: o.sub, why: o.why, build(stage, ctl, ctx) {
+    if (o.pic) stage.append(h('<div class="dx-picbox">' + val(o.pic) + '</div>')); else stage.hidden = true;
+    const t = makeTiers(ctl, o.q1 || 'Pick an answer:', o.a, o.q2 || 'Pick a reason:', o.r, ctx);
+    return {
+      check() {
+        const [x, y] = t.sel();
+        if (x === o.ok[0] && y === o.ok[1]) return true;
+        if (x !== o.ok[0]) t.A.mark(x, 'bad');
+        if (y !== o.ok[1]) t.R.mark(y, 'bad');
+        return x !== o.ok[0] ? o.fa[x] : o.fr[y];
+      },
+      win: () => val(o.win),
+      won() { t.lock(); t.A.mark(o.ok[0], 'good'); t.R.mark(o.ok[1], 'good'); },
+      solve() { t.set(o.ok); },
+      again: () => t.again()
+    };
+  } };
+}
+
+/* ---------- card 1: where the chance sits on the line ---------- */
+function lineV(o) {
+  return { prompt: o.prompt, sub: o.sub, why: () => wy(lineStill(o.n, 1), o.whyT), build(stage, ctl, ctx) {
+    stage.append(h('<div class="dx-picbox">' + o.pic + '</div>'));
+    const ln = makeLine(stage, o.n, ctx);
+    return {
+      check() {
+        const k = ln.sel();
+        if (k === 1) return true;
+        ln.mark(k, 'bad');
+        if (k === 0) return 'That mark means impossible. Can ' + o.it + ' happen at all?';
+        if (k === o.n) return 'That mark means certain. Does ' + o.it + ' happen every single time?';
+        if (k * 2 === o.n) return 'That mark is an even chance, like heads on a coin. “It happens or it doesn’t” are not equal chances here. ' + o.count;
+        return 'The line is cut into ' + o.n + ' equal steps, one for each ' + o.unit + '. ' + o.count;
+      },
+      win: () => o.win,
+      won() { ln.mark(1, 'good'); ln.lock(); },
+      solve() { ln.set(1); },
+      again: () => ln.again()
+    };
+  } };
+}
+
+/* ---------- cards 4 to 7 and 10: the 30-roll experiments ---------- */
+function expBox(stage) {
+  const box = h('<div class="dx-exp"><div class="dx-exp-l"></div><div class="dx-exp-r"></div></div>');
+  stage.append(box);
+  return [box.firstElementChild, box.lastElementChild];
+}
+const FACE = ['ones', 'twos', 'threes', 'fours', 'fives', 'sixes'];
+const ONE = ['one', 'two', 'three', 'four', 'five', 'six'];
+const cnt = (n, f) => n + ' ' + (n === 1 ? ONE[f] : FACE[f]);
+const DOTS = ['one dot', 'two dots', 'three dots', 'four dots', 'five dots', 'six dots'];
+
+// Roll 30 times, then tap the row for sixes.
+const rollOwn = {
+  prompt: 'Roll the die 30 times. Then tap the row that shows your sixes.',
+  sub: 'Press Roll. The tally chart fills itself.',
+  why: () => wy(tallyHtml(faceRows(own30(), 5)), [
+    'Each row starts with a die face. The bottom row starts with the face that has six dots, so its marks are your sixes.',
+    'Every roll added one tally mark, so the 6 rows hold all 30 of your rolls.'
+  ]),
+  build(stage, ctl, ctx) {
+    const [l, r] = expBox(stage);
+    const tl = makeTally(r, faceRows(countsOf(D.r1)), { tap: true }, () => ctx.touch(D.r1.length >= 30));
+    const ro = makeRoller(l, { per: 1, total: 30, n: () => D.r1.length,
+      roll() { const f = rollDie(); D.r1.push(f); saveD(); tl.setN(f - 1, D.r1.filter(x => x === f).length); return f; },
+      done() { tl.enable(true); } });
+    tl.enable(D.r1.length >= 30);
+    return {
+      check() {
+        const s = tl.sel();
+        if (s === 5) return true;
+        tl.mark(s, 'bad');
+        return 'That row starts with the die face showing ' + DOTS[s] + '. Look at the die face at the start of each row: which one stands for a 6?';
+      },
+      win: () => 'The bottom row is for sixes. Your chart shows what really happened in your 30 rolls.',
+      won() { tl.mark(5, 'good'); tl.lock(); },
+      solve() { const c = own30(); c.forEach((n, i) => tl.setN(i, n)); ro.paint(D.r1[29]); tl.enable(true); tl.set(5); },
+      again: () => tl.again()
+    };
+  }
+};
+function rowV(P, f) {
+  return { prompt: 'Here are ' + P.lab + ' 30 rolls. Tap the row that shows ' + P.lab + ' ' + FACE[f] + '.',
+    why: () => wy(tallyHtml(faceRows(P.c1, f)), ['Each row starts with a die face. The row for ' + FACE[f] + ' starts with the face that has ' + DOTS[f] + '.', 'The 6 rows together hold all 30 rolls.']),
+    build(stage, ctl, ctx) {
+      const tl = makeTally(stage, faceRows(P.c1), { tap: true }, () => ctx.touch(true));
+      return {
+        check() { const s = tl.sel(); if (s === f) return true; tl.mark(s, 'bad'); return 'That row starts with the die face showing ' + DOTS[s] + '. Count the dots on the face at the start of each row.'; },
+        win: () => 'The row for ' + FACE[f] + ' starts with the die face showing ' + DOTS[f] + '.',
+        won() { tl.mark(f, 'good'); tl.lock(); },
+        solve() { tl.set(f); },
+        again: () => tl.again()
+      };
+    } };
+}
+// Count the tally marks in one row.
+function countV(P, f) {
+  const c = () => P.c1;
+  return numV({
+    prompt: P.own ? 'How many sixes did you roll? Count the tally marks in the highlighted row.' : 'Here are ' + P.lab + ' 30 rolls. How many ' + FACE[f] + ' did ' + P.who + ' roll?',
+    pic: () => tallyHtml(faceRows(c(), f)),
+    parts: () => [P.own ? 'I rolled' : P.who + ' rolled', null, FACE[f]],
+    ok: v => v === c()[f], sol: () => c()[f],
+    fb(v) {
+      const n = c()[f];
+      if (v === 30) return '30 is all the rolls. Count only the marks in the highlighted row.';
+      if (c().some((x, i) => i !== f && x === v)) return 'That is the count for a different row. Count the marks in the highlighted row only.';
+      if (Math.abs(v - n) <= 2) return 'Close. A bundle with a line across it is 5 marks. Count the bundles in fives, then add the loose marks.';
+      return 'Count the marks in the highlighted row. A bundle with a line across it is 5 marks.';
+    },
+    win: () => (P.own ? 'You rolled ' : P.who + ' rolled ') + cnt(c()[f], f) + ': ' + bundles(c()[f]) + '.',
+    why: () => wy(tallyHtml(faceRows(c(), f, [f])), ['A bundle with a line across it is 5 marks. Count the bundles in fives, then add the loose marks.', 'Here: ' + bundles(c()[f]) + ', so the count is ' + c()[f] + '.'])
+  });
+}
+function bundles(n) {
+  const b = Math.floor(n / 5), l = n % 5;
+  if (!n) return 'no marks at all';
+  return (b ? plural(b, 'bundle') + ' of 5' : '') + (b && l ? ' and ' : '') + (l ? plural(l, 'loose mark') : '');
+}
+// The fraction of one face, typed as two boxes.
+function fracOfV(P, f) {
+  const n = () => P.c1[f];
+  return fracV({
+    prompt: () => P.own ? 'You rolled ' + cnt(n(), 5) + ' in 30 rolls. Type your fraction of sixes.' : P.who + ' rolled ' + cnt(n(), f) + ' in 30 rolls. Type ' + P.lab + ' fraction of ' + FACE[f] + '.',
+    pic: () => tallyHtml(faceRows(P.c1, f, [f])),
+    label: () => 'Fraction of ' + FACE[f] + ' =',
+    ok: (a, b) => a * 30 === n() * b, sol: () => [n(), 30],
+    fb(a, b) {
+      const k = n();
+      if (a === 30 && b === k) return 'Your numbers are upside down. The top number counts the ' + FACE[f] + '. The bottom number counts all the rolls.';
+      if (a === 1 && b === 6) return 'That is the probability. This asks what really happened: the ' + FACE[f] + ' out of all the rolls.';
+      if (b === 6) return 'The 6 on the bottom is the number of faces on the die. Use the number of rolls instead.';
+      if (a === k) return 'The top number is right. The bottom number is how many rolls were made altogether.';
+      if (b === 30) return 'The bottom number is right. The top number is the count of ' + FACE[f] + ': read it from the highlighted row.';
+      return 'Fraction of ' + FACE[f] + ' = number of ' + FACE[f] + ' over number of rolls.';
+    },
+    win: () => fr(n(), 30) + ': ' + n() + ' ' + FACE[f] + ' out of 30 rolls.' + (n() === 5 ? ' That equals ' + SIXTH + ', because 5 × 6 = 30.' : ''),
+    why: () => wy(bigPic(fr(n(), 30)), ['The top number counts what you are looking for: ' + n() + ' ' + FACE[f] + '.', 'The bottom number counts every roll: 30.'])
+  });
+}
+// More, fewer or the same as the prediction of 5.
+function moreV(P) {
+  const n = () => P.n, rows = () => [{ lab: 'Predicted', n: 5, num: true }, { lab: P.own ? 'My rolls' : P.lab + ' rolls', n: n(), num: true, hi: true }];
+  return choiceV({
+    prompt: () => P.own ? 'You predicted 5 sixes. Did you roll more, fewer or the same?' : P.who + ' predicted 5 sixes in 30 rolls and rolled ' + n() + '. Is that more, fewer or the same?',
+    pic: () => tallyHtml(rows(), { wide: true }),
+    items: ['More than 5', 'Fewer than 5', 'The same: exactly 5'], cls: 'dx-row3',
+    ok: () => n() > 5 ? 0 : n() < 5 ? 1 : 2,
+    fb: ['More means the bottom row has extra marks past one full bundle of 5. Compare the two rows.', 'Fewer means the bottom row stops before a full bundle of 5. Compare the two rows.', 'The prediction row is exactly one bundle of 5. Is the bottom row exactly one bundle too?'],
+    win: () => n() === 5 ? 'The same: exactly 5 sixes. That happens in only about 1 experiment in 5.'
+      : (P.own ? 'You rolled ' : P.who + ' rolled ') + n() + ': ' + Math.abs(n() - 5) + (n() > 5 ? ' more' : ' fewer') + ' than the 5 predicted. Landing near 5, not on it, is normal.',
+    why: () => wy(tallyHtml(rows(), { wide: true }), ['The prediction is one sixth of 30, which is 5. The real count was ' + n() + '.', 'A prediction says where results are likely to land. Real rolls land near it, sometimes on it.'])
+  });
+}
+// Roll another 30 (five at a time), then type the sixes.
+const rollTwo = {
+  prompt: 'Roll another 30. How many sixes this time?',
+  sub: 'Each press rolls the die 5 times.',
+  why: () => wy(tallyHtml(faceRows(own60(), 5, [5])), ['The highlighted row is the row for sixes. Count its bundles in fives, then add the loose marks.', 'These are 30 new rolls, so the count can be different from your first 30.']),
+  build(stage, ctl, ctx) {
+    const [l, r] = expBox(stage);
+    const tl = makeTally(r, faceRows(countsOf(D.r2), 5));
+    const ans = makeAnswer(ctl, ['Sixes in my second 30 rolls:', null], ctx);
+    const ro = makeRoller(l, { per: 5, total: 30, n: () => D.r2.length,
+      roll() { const f = rollDie(); D.r2.push(f); saveD(); tl.setN(f - 1, D.r2.filter(x => x === f).length); return f; },
+      done() { ans.enable(true); } });
+    ans.enable(D.r2.length >= 30);
+    return {
+      check() {
+        const v = ans.value(), n = countsOf(D.r2)[5];
+        if (v === n) return true;
+        ans.mark('bad');
+        if (isNaN(v)) return DIGITS;
+        if (v === 30) return '30 is all the rolls. Count only the marks in the highlighted row.';
+        if (v === own30()[5]) return 'That was your first 30 rolls. Count the highlighted row in this new chart.';
+        return 'Count the marks in the highlighted row. A bundle with a line across it is 5 marks.';
+      },
+      win: () => 'Your second 30 rolls gave ' + cnt(countsOf(D.r2)[5], 5) + '.',
+      won() { ans.mark('good'); ans.lock(); tl.showNum(5); },
+      solve() { const c = own60(); c.forEach((n, i) => tl.setN(i, n)); ro.paint(D.r2[29]); ans.enable(true); ans.set(c[5]); },
+      again: () => ans.again(),
+      recap: () => 'Second 30 rolls: ' + cnt(countsOf(D.r2)[5], 5) + '.'
+    };
+  }
+};
+function count2V(P) {
+  return numV({
+    prompt: P.who + ' rolled another 30. How many sixes this time?',
+    pic: () => tallyHtml(faceRows(P.c2, 5)),
+    parts: ['Sixes in ' + P.lab + ' second 30 rolls:', null],
+    ok: v => v === P.n2, sol: P.n2,
+    fb: v => v === 30 ? '30 is all the rolls. Count only the marks in the highlighted row.' : v === P.n ? 'That was ' + P.lab + ' first 30 rolls. Count the highlighted row in this chart.' : 'Count the marks in the highlighted row. A bundle with a line across it is 5 marks.',
+    win: P.lab + ' second 30 rolls gave ' + P.n2 + ' sixes: ' + bundles(P.n2) + '.',
+    why: () => wy(tallyHtml(faceRows(P.c2, 5, [5])), ['The highlighted row is the row for sixes: ' + bundles(P.n2) + '.', 'These are 30 new rolls, so the count can be different from the first 30.'])
+  });
+}
+// Part 2: the same number of sixes both times?
+function sameV(P) {
+  const rows = () => [{ lab: 'First 30', n: P.n, num: true }, { lab: 'Second 30', n: P.n2, num: true }];
+  const v = choiceV({
+    prompt: P.own ? 'Did you get the same number of sixes as the first time?' : 'Did ' + P.who + ' get the same number of sixes both times?',
+    pic: () => tallyHtml(rows(), { wide: true }),
+    items: ['Yes, the same number', 'No, more sixes the second time', 'No, fewer sixes the second time'], cls: 'dx-row3',
+    ok: () => P.n2 === P.n ? 0 : P.n2 > P.n ? 1 : 2,
+    fb: ['Count the marks in each row. Do the two rows match exactly?', 'More the second time means the bottom row is longer. Compare the two rows.', 'Fewer the second time means the bottom row is shorter. Compare the two rows.'],
+    win: () => P.n2 === P.n ? 'The same this time: ' + P.n + ' and ' + P.n2 + '. That is chance too. Roll again and the counts will likely differ.'
+      : 'First ' + P.n + ', then ' + P.n2 + '. Same die, same number of rolls, different result. Small experiments jump around.',
+    why: () => wy(tallyHtml(rows(), { wide: true }), ['The die did not change and the chance of a 6 stayed at ' + SIXTH + '.', 'Each set of 30 rolls is a fresh run of chance, so the counts move around from one set to the next.'])
+  });
+  const build = v.build;
+  v.build = (stage, ctl, ctx) => { stage.replaceChildren(); stage.hidden = false; return build(stage, ctl, ctx); };
+  return v;
+}
+
+/* ---------- cards 13 to 15: the computer's rolls ---------- */
+// o: { prompt(P), items(P), ok(P), fb(sel, ok, P), win(P), lanes(P), multi, cls, whyT(P) }
+function simV(N, P, o) {
+  return { prompt: () => o.prompt(P), why: () => wy(simStill(P, N), o.whyT(P)), build(stage, ctl, ctx) {
+    const box = h('<div class="dx-sim"><div class="dx-sim-g"></div><div class="dx-sim-s"></div></div>');
+    stage.append(box);
+    const g = simGraph(box.firstElementChild, N, []), side = box.lastElementChild;
+    const ch = makeChoices(ctl, o.items(P), ctx, o.multi, o.cls);
+    let shown = false, run = 0;
+    ch.show(false);
+    function reveal(animate) {
+      const sim = P.sim(N), my = ++run;
+      const finish = () => {
+        if (my !== run) return;
+        shown = true;
+        g.setLine(sim.pts);
+        side.innerHTML = '<p class="dx-read dx-say"><b>' + nf(N) + ' rolls:</b> ' + nf(sim.s) + ' sixes</p>' + lanes(o.lanes(P));
+        ch.show(true);
+      };
+      if (!animate) return finish();
+      side.innerHTML = '<p class="dx-read">Rolling…</p>';
+      let k = 2;
+      const inc = Math.max(1, Math.ceil(sim.pts.length / 70));
+      const step = () => {
+        if (my !== run || !box.isConnected) return;
+        if (k >= sim.pts.length) return finish();
+        g.setLine(sim.pts.slice(0, k)); k += inc;
+        requestAnimationFrame(step);
+      };
+      step();
+    }
+    if (P.own && !D.sim[N]) {
+      const btn = h('<button type="button" class="dx-roll">Roll ' + nf(N) + '</button>');
+      btn.onclick = () => reveal(true);
+      side.append(btn, h('<p class="dx-read">The computer rolls a die ' + nf(N) + ' times.</p>'));
+    } else reveal(false);
+    const ok = () => [].concat(o.ok(P));
+    return {
+      check() {
+        const s = ch.sel(), k = ok();
+        if (o.multi ? s.length === k.length && s.every(i => k.includes(i)) : k.includes(s[0])) return true;
+        if (!o.multi) ch.mark(s[0], 'bad');
+        return o.fb(o.multi ? s : s[0], k, P);
+      },
+      win: () => o.win(P),
+      won() { const s = ch.sel(); ch.lock(); s.forEach(i => ch.mark(i, 'good')); },
+      solve() { if (!shown) reveal(false); const k = ok(); ch.set(o.multi ? k : [k[0]]); },
+      again: () => ch.again()
+    };
+  } };
+}
+const whose = P => P.own ? 'my' : P.lab;
+const SIM100 = {
+  prompt: P => (P.own ? 'Now the computer rolls for you. Press Roll 100. Is the new fraction closer to ' + SIXTH + ' than your 30 rolls?'
+    : 'Here are ' + P.lab + ' 100 computer rolls. Is that fraction closer to ' + SIXTH + ' than ' + P.lab + ' 30 rolls?'),
+  lanes: P => [lane30(P), laneN(P, 100)],
+  items: P => ['Yes: the 100 rolls are closer', 'No: ' + whose(P) + ' 30 rolls are closer', 'They are the same distance away'], cls: 'dx-row3',
+  ok(P) { const a = gap(P.sim(100).s, 100), b = gap(P.n, 30); return a < b ? 0 : a > b ? 1 : 2; },
+  fb: s => s === 2 ? 'Read the two gap labels beside the graph. Are they exactly the same size?' : 'Closer means a smaller gap from the dashed line. Read the two gap labels beside the graph again.',
+  win(P) {
+    const a = gap(P.sim(100).s, 100), b = gap(P.n, 30);
+    return a < b ? 'Yes. The 100 rolls have a gap of ' + gtxt(a) + ' and the 30 rolls a gap of ' + gtxt(b) + '. More rolls usually land closer.'
+      : a > b ? 'Not this time: the 30 rolls were closer (gap ' + gtxt(b) + ' against ' + gtxt(a) + '). 100 rolls is still a small sample, so that can happen.'
+      : 'Both gaps are ' + gtxt(a) + ': the same distance. 100 rolls is still a small sample.';
+  },
+  whyT: P => ['The dashed line is ' + SIXTH + '. The gap is how far a fraction of sixes sits from that line.', '30 rolls: gap ' + gtxt(gap(P.n, 30)) + '. 100 rolls: gap ' + gtxt(gap(P.sim(100).s, 100)) + '. The smaller gap is closer.']
+};
+const SIM1000 = {
+  prompt: P => (P.own ? 'Press Roll 1,000. Then tap every sentence that is true for your rolls.' : 'Here are ' + P.lab + ' 1,000 computer rolls. Tap every sentence that is true.'),
+  lanes: P => [lane30(P), laneN(P, 1000)],
+  items: P => ['The line jumps around most in the first 100 rolls.', 'After 1,000 rolls, the fraction is closer to ' + SIXTH + ' than ' + whose(P) + ' 30 rolls.',
+    'The line sits on the dashed line the whole time.', 'After 1,000 rolls, the fraction of sixes is above 0.5.'],
+  multi: true,
+  ok(P) {
+    const sim = P.sim(1000), t = [];
+    if (sim.jump) t.push(0);
+    if (gap(sim.s, 1000) < gap(P.n, 30)) t.push(1);
+    if (sim.pts.every(p => Math.abs(p[1] - 1 / 6) < 0.002)) t.push(2);
+    if (sim.s / 1000 > 0.5) t.push(3);
+    return t;
+  },
+  fb(s, k) {
+    if (s.includes(2) && !k.includes(2)) return 'Look at the left end of the graph. Is the line on the dashed line there?';
+    if (s.includes(3) && !k.includes(3)) return 'Find 0.5 on the left axis. Is the right-hand end of the line above it?';
+    if (s.includes(0) !== k.includes(0)) return 'Compare the left end of the line with the right end. Where does it move up and down more?';
+    return 'Compare the two gaps beside the graph. Which is smaller: the 30 rolls or the 1,000 rolls?';
+  },
+  win(P) { const sim = P.sim(1000); return 'The line is bumpy for the first 100 rolls, then flattens out near the dashed line. After 1,000 rolls: ' + sim.s + ' sixes, a gap of ' + gtxt(gap(sim.s, 1000)) + '.'; },
+  whyT: P => ['Early on, each new roll moves the fraction a lot, so the line jumps. Later, one more roll hardly moves it.', 'After 1,000 rolls the gap is ' + gtxt(gap(P.sim(1000).s, 1000)) + '. The 30 rolls had a gap of ' + gtxt(gap(P.n, 30)) + '.']
+};
+const SIZES = [30, 100, 1000, 10000];
+const gapsOf = P => SIZES.map(N => N === 30 ? gap(P.n, 30) : gap(P.sim(N).s, N));
+const SIM10K = {
+  prompt: P => (P.own ? 'Press Roll 10,000. Which of your experiments ended closest to ' + SIXTH + '?' : 'Here are ' + P.lab + ' 10,000 computer rolls. Which of ' + P.lab + ' experiments ended closest to ' + SIXTH + '?'),
+  lanes: P => [lane30(P), laneN(P, 100), laneN(P, 1000), laneN(P, 10000)],
+  items: () => ['30 rolls', '100 rolls', '1,000 rolls', '10,000 rolls'], cls: 'dx-row4',
+  ok(P) { const g = gapsOf(P), m = Math.min(...g); return g.map((x, i) => x === m ? i : -1).filter(i => i >= 0); },
+  fb: () => 'Read the gap label for that experiment. Is there a smaller gap in the chart?',
+  win(P) {
+    const g = gapsOf(P), m = Math.min(...g), best = g.map((x, i) => x === m ? nf(SIZES[i]) + ' rolls' : '').filter(Boolean);
+    return 'Closest: the ' + andList(best) + ', with a gap of ' + gtxt(m) + '.' + (g[3] === m ? ' The biggest sample settled nearest the dashed line.' : ' Chance can do that, but the biggest sample is still the safest bet.');
+  },
+  whyT: P => ['The closest experiment is the one with the smallest gap from the dashed line.', 'Gaps: ' + gapsOf(P).map((x, i) => nf(SIZES[i]) + ' rolls ' + gtxt(x)).join(', ') + '.']
+};
+
+/* ---------- card 23: build a sentence ---------- */
+// segs: a string is fixed text; an array is a gap with its tap pieces.
+function makeSentence(host, segs, ctx) {
+  const slots = segs.filter(s => Array.isArray(s)), pick = slots.map(() => null);
+  let locked = false, k = 0;
+  const box = h('<div class="dx-sen"><p class="dx-sen-live dx-say">' + segs.map(s => Array.isArray(s) ? '<span class="dx-slot" data-k="' + (k++) + '"></span>' : s).join(' ') + '</p></div>');
+  const gaps = [...box.querySelectorAll('.dx-slot')];
+  const rows = slots.map((opts, i) => {
+    const row = h('<div class="dx-sen-row" role="group" aria-label="Pieces for gap ' + (i + 1) + '"><span class="dx-sen-n">' + (i + 1) + '</span></div>');
+    const btns = opts.map((t, j) => {
+      const b = h('<button type="button" class="dx-piece dx-say" aria-pressed="false">' + t + '</button>');
+      b.onclick = () => { if (locked) return; pick[i] = j; paint(); ctx.touch(pick.every(p => p !== null)); };
+      return b;
+    });
+    shuffled(btns).forEach(b => row.append(b));
+    box.append(row);
+    return { row, btns };
+  });
+  function paint() {
+    gaps.forEach((g, i) => {
+      g.classList.remove('bad', 'good');
+      g.classList.toggle('full', pick[i] !== null);
+      if (pick[i] === null) { g.textContent = i + 1; g.setAttribute('data-say', 'gap ' + (i + 1)); } else { g.innerHTML = slots[i][pick[i]]; g.removeAttribute('data-say'); }
+      rows[i].btns.forEach((b, j) => b.setAttribute('aria-pressed', pick[i] === j));
+    });
+  }
+  paint();
+  host.append(box);
+  return {
+    sel: () => pick.slice(),
+    set(a) { a.forEach((v, i) => { pick[i] = v; }); paint(); },
+    mark(i, c) { gaps[i].classList.add(c); },
+    lock() { locked = true; rows.forEach(r => { r.row.hidden = true; }); },
+    again() { pick.fill(null); paint(); rows.forEach(r => shuffled(r.btns).forEach(b => r.row.append(b))); }
+  };
+}
+function senV(P) {
+  const calc = () => {
+    const n = P.n, big = P.sim(10000).s, a = gap(n, 30), b = gap(big, 10000);
+    const t = a > b ? 0 : a < b ? 1 : 2;
+    return { n, big, a, b, t, c: t === 0 ? 0 : 3 };
+  };
+  return { prompt: P.own ? 'Build a true sentence about your rolls. Tap one piece for each gap.' : 'Build a true sentence about ' + P.lab + ' rolls. Tap one piece for each gap.',
+    why: () => { const d = calc(); return wy(lanes([lane30(P), laneN(P, 10000)]), [
+      'The 30 rolls gave ' + fr(d.n, 30) + ', a gap of ' + gtxt(d.a) + '. The 10,000 rolls have a gap of ' + gtxt(d.b) + '.',
+      d.t === 0 ? 'Small samples jump around more, so 30 rolls often land further from ' + SIXTH + ' than 10,000 rolls do.' : 'Small samples jump around, and sometimes a jump lands right beside ' + SIXTH + '. That is luck, not a better experiment.'
+    ]); },
+    build(stage, ctl, ctx) {
+      const d = calc();
+      stage.append(h('<div class="dx-picbox">' + lanes([lane30(P), laneN(P, 10000)]) + '</div>'));
+      const wrong = [fr(d.n, 6), d.n > 0 ? fr(30, d.n) : fr(6, 30), fr(d.n, 100)].slice(0, 2);
+      const sn = makeSentence(ctl, [P.lab + ' 30 rolls gave', [fr(d.n, 30)].concat(wrong), ', which is',
+        ['further from', 'closer to', 'the same distance from'], SIXTH + ' than ' + whose(P) + ' 10,000 rolls, because',
+        ['small samples jump around more', 'a 6 was overdue', 'the die remembers its rolls', 'a small sample can land close by luck'], '.'], ctx);
+      return {
+        check() {
+          const s = sn.sel();
+          if (s[0] === 0 && s[1] === d.t && s[2] === d.c) return true;
+          if (s[0] !== 0) { sn.mark(0, 'bad'); return 'Check gap 1. A fraction of sixes is the number of sixes over the number of rolls.'; }
+          if (s[1] !== d.t) { sn.mark(1, 'bad'); return 'Check gap 2. Compare the two gap labels in the chart: which sample sits further from the dashed line?'; }
+          sn.mark(2, 'bad');
+          if (s[2] === 1) return 'Check gap 3. “Overdue” would mean the die keeps count of its rolls. Can a die do that?';
+          if (s[2] === 2) return 'Check gap 3. A die is a plastic cube. Can it remember anything?';
+          return d.t === 0 ? 'Check gap 3. These 30 rolls did not land close. Why are 30 rolls often far from the dashed line?'
+            : 'Check gap 3. These 30 rolls landed close. Was that because 30 rolls is a better experiment, or was it luck?';
+        },
+        win: () => d.t === 0 ? 'Thirty rolls is a small sample, so it jumps around more and often lands further from ' + SIXTH + ' than 10,000 rolls.'
+          : 'This time the 30 rolls landed close. Small samples jump around, and sometimes a jump lands right beside ' + SIXTH + '.',
+        won() { [0, 1, 2].forEach(i => sn.mark(i, 'good')); sn.lock(); },
+        solve() { sn.set([0, d.t, d.c]); },
+        again: () => sn.again()
+      };
+    } };
+}
+
+/* ---------- card 24: agree or disagree ---------- */
+function claimsV(prompt, claims, win, whyPic, whyT) {
+  return { prompt, why: () => wy(val(whyPic), whyT), build(stage, ctl, ctx) {
+    stage.hidden = true;
+    const pick = claims.map(() => null);
+    let locked = false;
+    const list = h('<div class="claims dx-claims"></div>');
+    const rows = claims.map((c, i) => {
+      const row = h('<div class="claim"><span class="av" aria-hidden="true">' + c.who[0] + '</span><p class="dx-say"><span class="who">' + c.who + ':</span> ' + c.say + '</p><div class="yn" role="group" aria-label="' + c.who + '">' +
+        '<button type="button" aria-pressed="false">Agree</button><button type="button" aria-pressed="false">Disagree</button></div></div>');
+      const btns = row.querySelectorAll('.yn button');
+      btns.forEach((b, k) => { b.onclick = () => { if (locked) return; pick[i] = k === 0; paint(i); ctx.touch(pick.every(p => p !== null)); }; });
+      return { row, btns };
+    });
+    const mix = () => shuffled(rows).forEach(r => list.append(r.row));
+    function paint(i) {
+      const r = rows[i];
+      r.btns[0].setAttribute('aria-pressed', pick[i] === true);
+      r.btns[1].setAttribute('aria-pressed', pick[i] === false);
+      r.row.classList.remove('bad', 'good');
+    }
+    mix();
+    ctl.append(list);
+    return {
+      check() {
+        const wrong = claims.map((c, i) => pick[i] !== c.agree ? i : -1).filter(i => i >= 0);
+        if (!wrong.length) return true;
+        return 'Look again at what ' + andList(wrong.map(i => claims[i].who)) + ' said. ' + claims[wrong[0]].hint;
+      },
+      win: () => win,
+      won() { locked = true; rows.forEach((r, i) => { r.row.classList.add('good'); r.row.append(h('<p class="why">' + claims[i].why + '</p>')); r.btns.forEach(b => { b.disabled = true; }); }); },
+      solve() { claims.forEach((c, i) => { pick[i] = c.agree; paint(i); }); },
+      again() { pick.fill(null); rows.forEach((_, i) => paint(i)); mix(); }
+    };
+  } };
+}
+
+/* ---------- challenge: which spinner made the results? ---------- */
+// o: { prompt, res, spins: [colour strings], ok, fb: [...], win, whyT }
+function spinV(o) {
+  return { prompt: o.prompt, why: () => wy(spinSvg(o.spins[o.ok].split(''), o.spins[o.ok].length <= 5), o.whyT), build(stage, ctl, ctx) {
+    stage.replaceChildren(); stage.hidden = false;
+    stage.append(h(resRow(o.res)));
+    const ch = makeChoices(ctl, o.spins.map(s => ({ html: spinSvg(s.split(''), s.length <= 5), say: spinSay(s.split('')) })), ctx, false, 'dx-spins');
+    return {
+      check() { const s = ch.sel()[0]; if (s === o.ok) return true; ch.mark(s, 'bad'); return o.fb[s]; },
+      win: () => o.win,
+      won() { ch.lock(); ch.mark(o.ok, 'good'); },
+      solve() { ch.set([o.ok]); },
+      again: () => ch.again()
+    };
+  } };
+}
+const QUARTERS = ['rrbg', 'rbg', 'rbbg', 'rrbb', 'bbrg', 'ggrb'];
+const TENS = [sectors(6, 3, 1), sectors(5, 3, 2), sectors(6, 2, 2), sectors(4, 4, 2)];
+
+/* ---------- cards ---------- */
+const EXACT = (prompt, k, n, share) => tierV({
+  prompt,
+  a: ['Yes, it will be exactly ' + k, 'Not for sure: near ' + k + ', maybe more or fewer', 'No: any number from 0 to ' + n + ' is just as likely'],
+  r: [share + ' of ' + n + ' is ' + k + ', so it must come out as ' + k, 'Each try is chance, so the count lands near ' + k + ', not always on it', 'It is random, so a prediction tells you nothing'],
+  ok: [1, 1],
+  fa: ['A prediction is a best guess, not a promise. Could the real count come out one or two away from ' + k + '?', '', 'Is getting ' + n + ' out of ' + n + ' as likely as getting ' + k + '? Some counts are much more likely than others.'],
+  fr: ['Nothing forces the count to reach ' + k + '. Each try is chance.', '', 'The prediction does tell you something: where the count is likely to land. Near which number?'],
+  win: 'Not for sure. ' + share + ' of ' + n + ' is ' + k + ', so ' + k + ' is the best guess. Real results land near ' + k + ': sometimes on it, often a little over or under.',
+  why: () => wy(bigPic(mx(n + ' ÷ ' + (n / k) + ' = ' + k)), [share + ' of ' + n + ' is ' + k + '. That is the most likely count, so it is the best prediction.', 'Chance still decides each try, so real counts spread out around ' + k + '.'])
+});
+const DUE = (prompt, pic, thing, it, p, who) => tierV({
+  prompt, pic,
+  a: ['Yes, ' + thing + ' is more likely now', 'No, the chance is the same as always', 'No, ' + thing + ' is less likely now'],
+  r: [thing[0].toUpperCase() + thing.slice(1) + ' is overdue, so it has to come soon', 'The ' + it + ' has no memory: every try starts fresh', who + ' is on an unlucky run, and runs keep going'],
+  ok: [1, 1],
+  fa: ['It feels like ' + thing + ' is due. But look at the ' + it + ': has anything about it changed?', '', 'A run of bad luck does not change the ' + it + '. Has anything about it changed?'],
+  fr: ['“Overdue” would mean the ' + it + ' keeps count of what has happened. Can it do that?', '', 'A run is only what has already happened. Does the ' + it + ' know about it?'],
+  win: 'The chance is still ' + p + '. The ' + it + ' has no memory, so what happened before changes nothing.',
+  why: () => wy(pic, ['The ' + it + ' is the same object as before, so the chance is the same as before: ' + p + '.', 'It cannot remember earlier results, so nothing is ever “due”.'])
+});
+const NTH = (prompt, yes, no, r0, many, r2, p, fa0, whyPic) => tierV({
+  prompt, a: [yes, no], r: [r0, many, r2], ok: [1, 1],
+  fa: [fa0, ''],
+  fr: ['Check that against real results: do they come in such a neat pattern?', '', 'Check that against real results: do they come in such a neat pattern?'],
+  win: 'No. ' + p + ' does not tell you what one try will be. It tells you about many tries.',
+  why: () => wy(whyPic, ['A probability does not say what happens on any one try.', many + '.'])
+});
+const HALF = (prompt, a, r, p, count, whyPic) => tierV({
+  prompt, a, r, ok: [1, 1],
+  fa: ['“It happens or it doesn’t” are two outcomes, but are they equally likely? ' + count, '', count],
+  fr: ['Two outcomes only share the chance evenly when they are equally likely. ' + count, '', 'More tries make the fraction settle. Which fraction does it settle near? ' + count],
+  win: 'About ' + p + ', not one half. The outcomes are not equally likely, so they do not share the chance evenly.',
+  why: () => wy(val(whyPic), ['Two outcomes are only 50-50 when they are equally likely.', 'Count the equally likely outcomes instead. The fraction settles near ' + p + '.'])
+});
+const BIGGER = (prompt, small, big, p, thing) => tierV({
+  prompt,
+  q1: 'Which usually lands closer to the probability?', q2: 'Why?',
+  a: ['A small sample, like ' + small, 'A large sample, like ' + big, 'Neither: size makes no difference'],
+  r: ['With more ' + thing + ', lucky and unlucky runs even out', 'With fewer ' + thing + ', there is less that can go wrong', 'Every sample is random, so none is better than another'],
+  ok: [1, 0],
+  fa: ['Think about the graph: was the line near the dashed line after a few ' + thing + ', or after many?', '', 'Think about the graph: did the line behave the same after a few ' + thing + ' as after many?'],
+  fr: ['', 'Fewer ' + thing + ' means one lucky run changes the fraction a lot. Is that safer or riskier?', 'Every sample is random, but do small and large samples jump around by the same amount?'],
+  win: 'Large samples usually land closer to ' + p + '. With more ' + thing + ', the lucky and unlucky runs even out.',
+  why: () => wy(simStill(JO, 10000), ['In a small sample, one lucky run moves the fraction a long way.', 'In a large sample, lucky and unlucky runs even out, so the fraction settles near the probability.'])
+});
+const JUMPY = (prompt, sizes, thing) => choiceV({
+  prompt, items: sizes.concat('They all jump around the same amount'), ok: 0,
+  fb: ['', 'Think about the graph. Was the line bumpy at the start, with few ' + thing + ', or at the end, with many?', 'Think about the graph. Was the line bumpy at the start, with few ' + thing + ', or at the end, with many?',
+    'Compare the two ends of the graph. Does the line move the same amount at the start as at the end?'],
+  win: sizes[0] + '. The smaller the sample, the more its fraction jumps around from one experiment to the next.',
+  why: () => wy(simStill(JO, 1000), ['At the left of the graph there are only a few ' + thing + ', and the line jumps up and down.', 'At the right there are many ' + thing + ', and the line hardly moves. Small samples jump around the most.'])
+});
+const PCT = (frac, dec, ans, lo, digit, times) => numV({
+  prompt: 'Write ' + frac + ' as a percent, to the nearest whole number.', sub: dec,
+  parts: [frac + ' is about', null, '%'],
+  ok: v => v === ans, sol: ans,
+  fb: v => v === lo ? 'Look at the digit after ' + lo + '. It is ' + digit + ', so which way do you round?' :
+    v > 100 ? 'A fraction less than one whole is less than 100%. Multiplying by 100 moves the digits two places.' :
+    v < 10 ? 'Percent means out of 100. Multiply the decimal by 100.' : 'Multiply the decimal by 100, then round to the nearest whole number.',
+  win: mx(times) + ', which rounds to ' + ans + '%.',
+  why: () => wy(bigPic(frac + ' ≈ ' + ans + '%'), ['Percent means out of 100, so multiply the decimal by 100.', dec + ' Times 100, then rounded to the nearest whole number, gives ' + ans + '%.'])
+});
+const REDFRAC = (cols, col, trap, trapFb) => {
+  const n = cols.length, k = cols.filter(c => SC[c][1] === col).length, g = [5, 4, 3, 2].find(d => k % d === 0 && n % d === 0) || 1;
+  const same = fr(k, n) + (g > 1 ? ' = ' + fr(k / g, n / g) : '');
+  return fracV({
+    prompt: 'This spinner is spun 1,000 times. About what fraction of the spins land on ' + col + '?', pic: spinPic(cols, true), label: 'Fraction that land on ' + col + ' ≈',
+    ok: (x, y) => x * n === k * y, sol: [k, n],
+    fb(x, y) {
+      if (Math.abs(x / y - trap) < 0.011) return trapFb;
+      if (x * n === y) return 'That is the share for one sector. How many sectors are ' + col + '?';
+      if (y === 1000) return 'About what share of the spinner is ' + col + '? The spins land on ' + col + ' in that same share.';
+      return 'Count the equal sectors for the bottom number. Count the ' + col + ' sectors for the top number.';
+    },
+    win: col[0].toUpperCase() + col.slice(1) + ' covers ' + k + ' of the ' + n + ' equal sectors, so about ' + same + ' of the spins land on ' + col + '. The colours do not get equal shares.',
+    why: () => wy(spinSvg(cols, true), ['The sectors are equally likely, not the colours. Count sectors: ' + k + ' of the ' + n + ' are ' + col + '.', 'So the chance of ' + col + ' is ' + same + ', and about that share of 1,000 spins land on ' + col + '.'])
+  });
+};
+const PRED = (prompt, parts, ans, n, k, half, faces) => numV({
+  prompt, parts, ok: v => v === ans, sol: ans,
+  fb: v => v === half ? 'That is half of them. “It happens or it doesn’t” are not equal chances. ' + faces :
+    v === n ? 'That would be every single one. ' + faces :
+    v === k ? k + ' is the number of equal outcomes. Share the ' + n + ' tries into ' + k + ' equal groups.' :
+    v === 1 ? 'One is how many you expect in ' + k + ' tries. There are ' + n + ' tries here.' : 'One out of every ' + k + ' is expected. Share ' + n + ' into ' + k + ' equal groups.',
+  win: 'About ' + ans + ': ' + mx(n + ' ÷ ' + k + ' = ' + ans) + '. One out of every ' + k + ' is expected.',
+  why: () => wy(bigPic(mx(n + ' ÷ ' + k + ' = ' + ans)), ['The chance is 1 out of ' + k + ', so expect about one in every ' + k + ' tries.', 'Share the ' + n + ' tries into ' + k + ' equal groups: ' + ans + ' in each.'])
+});
+const POOLV = f => fracV({
+  prompt: 'A class pooled their rolls: 700 altogether. What fraction of the class rolls were ' + FACE[f] + '?',
+  pic: () => poolSvg(f), label: 'Fraction of ' + FACE[f] + ' =',
+  ok: (a, b) => a * 700 === POOL[f] * b, sol: [POOL[f], 700],
+  fb(a, b) {
+    if (a === 700 && b === POOL[f]) return 'Your numbers are upside down. The top number counts the ' + FACE[f] + '. The bottom number counts all the rolls.';
+    if (b === 30) return '30 was your own experiment. How many rolls did the class make altogether?';
+    if (b === 6) return 'The 6 on the bottom is the number of faces on the die. Use the number of rolls instead.';
+    if (a !== POOL[f] && POOL.includes(a)) return 'That count belongs to a different bar. Find the bar above the die face with ' + DOTS[f] + '.';
+    if (a === POOL[f]) return 'The top number is right. The bottom number is how many rolls the class made altogether.';
+    return 'Fraction of ' + FACE[f] + ' = number of ' + FACE[f] + ' over number of rolls.';
+  },
+  win: fr(POOL[f], 700) + ': ' + POOL[f] + ' ' + FACE[f] + ' out of 700 rolls. That is about ' + (POOL[f] / 700).toFixed(3) + ', or ' + (POOL[f] / 7).toFixed(1) + '%.',
+  why: () => wy(poolSvg(f), ['The top number counts the ' + FACE[f] + ': ' + POOL[f] + '. The bottom number counts every roll: 700.', mx(POOL[f] + ' ÷ 700 ≈ ' + (POOL[f] / 700).toFixed(3)) + ', which is ' + (POOL[f] / 7).toFixed(1) + '%.'])
+});
+const CLOSEST = P => choiceV({
+  prompt: P.own ? 'Your 30 rolls or the class pool of 700: which fraction of sixes is closest to ' + SIXTH + '?' : P.lab + ' 30 rolls or the class pool of 700: which fraction of sixes is closest to ' + SIXTH + '?',
+  pic: () => lanes([lane30(P), { name: 'Class pool', a: 118, b: 700 }]),
+  items: () => [whose(P)[0].toUpperCase() + whose(P).slice(1) + ' 30 rolls: ' + fr(P.n, 30), 'The class pool: ' + fr(118, 700), 'They are equally close'], cls: 'dx-row3',
+  ok: () => { const a = gap(P.n, 30), b = gap(118, 700); return a < b ? 0 : a > b ? 1 : 2; },
+  fb: ['Read the gap label for the 30 rolls. Is the class pool’s gap bigger or smaller?', 'Read both gap labels. Is one of them 0.0%?', 'Read the two gap labels. Are they exactly the same size?'],
+  win: () => P.n === 5 ? fr(5, 30) + ' is exactly ' + SIXTH + ', because 5 × 6 = 30. So the 30 rolls are closest this time: a lucky landing.'
+    : 'The class pool: ' + fr(118, 700) + ' is only ' + gtxt(gap(118, 700)) + ' from ' + SIXTH + '. The 30 rolls are ' + gtxt(gap(P.n, 30)) + ' away.',
+  why: () => wy(lanes([lane30(P), { name: 'Class pool', a: 118, b: 700 }]), ['The closest fraction has the smallest gap from the dashed line at ' + SIXTH + '.',
+    '30 rolls: gap ' + gtxt(gap(P.n, 30)) + '. Class pool of 700: gap ' + gtxt(gap(118, 700)) + '.'])
+});
+const PCTRED = (res, i, lo, hi) => {
+  const col = SC[res[i][0]][1], n = res[i][1];
+  return { prompt: 'Challenge: a hidden spinner was spun 1,000 times. Estimate the chance of ' + col + ' as a percent.',
+    why: () => wy(resRow(res), [n + ' out of 1,000 is the same as ' + (n / 10) + ' out of 100.', 'So the chance of ' + col + ' is about ' + Math.round(n / 10) + '%. An estimate from ' + lo + ' to ' + hi + ' is fine.']),
+    build(stage, ctl, ctx) {
+      stage.append(h(resRow(res)));
+      const ans = makeAnswer(ctl, ['The chance of ' + col + ' is about', null, '%'], ctx);
+      return {
+        check() {
+          const v = ans.value();
+          if (v >= lo && v <= hi) return true;
+          ans.mark('bad');
+          if (isNaN(v)) return DIGITS;
+          if (v === n) return 'That is the count. Percent means out of 100: ' + n + ' out of 1,000 is how many out of 100?';
+          if (v === Math.round(n / 100)) return 'That is out of 10. Percent means out of 100.';
+          if (v === (res.length === 3 ? 33 : 50)) return 'The colours did not come up equally often. Use the count for ' + col + '.';
+          return 'Use the count for ' + col + ' out of the 1,000 spins, then write it out of 100.';
+        },
+        win: () => n + ' out of 1,000 is about ' + Math.round(n / 10) + ' out of 100, so the chance of ' + col + ' is about ' + Math.round(n / 10) + '%.',
+        won() { ans.mark('good'); ans.lock(); },
+        solve() { ans.set(Math.round(n / 10)); },
+        again: () => ans.again(),
+        recap: () => 'The chance of ' + col + ' is about ' + Math.round(n / 10) + '%.'
+      };
+    } };
+};
+const R1 = [['r', 503], ['b', 248], ['g', 249]], R2 = [['r', 248], ['b', 502], ['g', 250]], R3 = [['r', 251], ['b', 252], ['g', 497]];
+const eightDice = [3, 1, 5, 2, 4, 4, 1, 3];
+const coinRow = (t, q) => '<div class="dx-dice">' + t.split('').map(c => '<span class="dx-coin">' + c + '</span>').join('') + (q ? '<span class="dx-qd">?</span>' : '') + '</div>';
+
+const cards = [
+
+/* 1 */ card([
+  lineV({ prompt: 'A die has 6 faces. Tap the mark that shows the chance of rolling a 6.', sub: 'Games run on chance. Know the chances and you play smarter.',
+    n: 6, pic: diceRow([1, 2, 3, 4, 5, 6]), it: 'rolling a 6', unit: 'face', count: 'How many of the 6 faces show a 6?',
+    win: 'One face out of 6 equal faces shows a 6, so the chance is ' + SIXTH + ': one step along from 0. Unlikely, but not impossible.',
+    whyT: ['The 6 faces are equally likely, and one of them is a 6. So the chance is 1 out of 6.', '“6 or not 6” is not 50-50: there is one way to roll a 6 and five ways not to.'] }),
+  lineV({ prompt: 'A spinner has 8 equal sectors. One is red. Tap the mark that shows the chance of landing on red.',
+    n: 8, pic: spinPic('rnnnnnnn'.split('')), it: 'landing on red', unit: 'sector', count: 'How many of the 8 sectors are red?',
+    win: 'One sector out of 8 equal sectors is red, so the chance is ' + fr(1, 8) + ': one step along from 0.',
+    whyT: ['The 8 sectors are equally likely, and one of them is red. So the chance is 1 out of 8.', '“Red or not red” is not 50-50: one sector is red and seven are not.'] }),
+  lineV({ prompt: 'A bag holds 10 counters. One is red. Tap the mark that shows the chance of pulling out the red one.',
+    n: 10, pic: '<div class="dx-dice dx-say" data-say="10 counters: 1 red and 9 grey"><span class="dx-ctr r"></span>' + '<span class="dx-ctr"></span>'.repeat(9) + '</div>', it: 'pulling out the red counter', unit: 'counter', count: 'How many of the 10 counters are red?',
+    win: 'One counter out of 10 is red, so the chance is ' + fr(1, 10) + ': one step along from 0.',
+    whyT: ['The 10 counters are equally likely, and one of them is red. So the chance is 1 out of 10.', '“Red or not red” is not 50-50: one counter is red and nine are not.'] })
+]),
+
+/* 2 */ card([
+  PRED('You are about to roll a die 30 times. About how many sixes do you predict?', ['I predict about', null, 'sixes'], 5, 30, 6, 15, 'How many of the 6 faces show a 6?'),
+  PRED('Kai will roll a die 60 times. About how many fours should Kai predict?', ['Kai should predict about', null, 'fours'], 10, 60, 6, 30, 'How many of the 6 faces show a 4?'),
+  PRED('A spinner has 5 equal sectors and one is red. About how many reds in 40 spins?', ['About', null, 'reds'], 8, 40, 5, 20, 'How many of the 5 sectors are red?')
+]),
+
+/* 3 */ card([
+  EXACT('You predicted 5 sixes in 30 rolls. Will you get exactly 5?', 5, 30, 'One sixth'),
+  EXACT('Kai predicts 10 fours in 60 rolls. Will Kai get exactly 10?', 10, 60, 'One sixth'),
+  EXACT('Zoe predicts 10 heads in 20 coin flips. Will Zoe get exactly 10?', 10, 20, 'One half')
+]),
+
+/* 4 */ card([rollOwn, rowV(JO, 3), rowV(ALI, 1)]),
+
+/* 5 */ card([countV(ME, 5), countV(JO, 3), countV(ALI, 5)]),
+
+/* 6 */ card([fracOfV(ME, 5), fracOfV(JO, 5), fracOfV(ALI, 5)]),
+
+/* 7 */ card([moreV(ME), moreV(JO), moreV(ALI)]),
+
+/* 8 */ card([
+  DUE('Jo has rolled no 6 in her last 8 rolls. Is a 6 more likely on her next roll?', diceRow(eightDice, true), 'a 6', 'die', SIXTH, 'Jo'),
+  DUE('Tai flips a coin and gets tails 5 times in a row. Is heads more likely on the next flip?', coinRow('TTTTT', true), 'heads', 'coin', fr(1, 2), 'Tai'),
+  DUE('A spinner has 4 equal colours. Lin has not landed on red for 10 spins. Is red more likely on the next spin?', spinPic('rbgy'.split(''), true), 'red', 'spinner', fr(1, 4), 'Lin')
+]),
+
+/* 9 */ card([
+  NTH('The chance of a 6 is ' + SIXTH + '. Does that mean your 6th roll will be a 6?', 'Yes, the 6th roll will be a 6', 'No, the 6th roll could be any face',
+    'One sixth means one 6 in every six rolls, so it comes by roll 6', 'One sixth is about many rolls: about one sixth of them are sixes', 'A die shows each face once before any face repeats',
+    SIXTH, 'Think about your own 30 rolls. Did a 6 turn up exactly once in every six rolls?', diceRow([2, 5, 2, 1, 4], true)),
+  NTH('The chance of heads is ' + fr(1, 2) + '. Kai’s first flip is tails. Does that mean the 2nd flip will be heads?', 'Yes, the 2nd flip will be heads', 'No, the 2nd flip could be heads or tails',
+    'One half means one head in every two flips', 'One half is about many flips: about half of them are heads', 'A coin always swaps sides from one flip to the next',
+    fr(1, 2), 'Can a coin land tails twice in a row?', coinRow('T', true)),
+  NTH('A spinner lands on red with a chance of ' + fr(1, 4) + '. Does that mean every 4th spin is red?', 'Yes, every 4th spin is red', 'No, any spin could be red or not',
+    'One quarter means one red in every four spins', 'One quarter is about many spins: about a quarter of them are red', 'A spinner visits each colour in turn',
+    fr(1, 4), 'Could a spinner land on red twice in a row, or miss red for 6 spins?', spinSvg('rbgy'.split(''), true))
+], null),
+
+/* 10 */ card([rollTwo, count2V(JO), count2V(ALI)], [sameV(ME), sameV(JO), sameV(ALI)]),
+
+/* 11 (bridge) */ {
+  bridge: true,
+  prompt: 'Small experiments <b>jump around</b>. The same die gives a different number of sixes each time.',
+  sub: 'The chance of a 6 did not change. Chance did the rest.',
+  show(stage) {
+    bridgeInit();
+    stage.append(h('<div class="dx-picbox">' + tallyHtml([
+      { lab: 'My first 30', n: ME.n, num: true }, { lab: 'My second 30', n: ME.n2, num: true },
+      { lab: 'Jo’s first 30', n: JO.n, num: true }, { lab: 'Jo’s second 30', n: JO.n2, num: true },
+      { lab: 'Ali’s first 30', n: ALI.n, num: true }, { lab: 'Ali’s second 30', n: ALI.n2, num: true }], { wide: true }) + '</div>'));
+  }
+},
+
+/* 12 (bridge): movement break */ {
+  bridge: true,
+  prompt: 'Movement break: <b>stand up</b> and move for 5 minutes.',
+  sub: 'Continue unlocks when the timer reaches 0:00.',
+  show(stage) {
+    bridgeInit();
+    const at = S.i;
+    if (!D.brk) { D.brk = Date.now() + 300000; saveD(); }
+    const box = h('<div class="dx-brk"><div class="dx-timer" role="timer" aria-label="Time left in the break"></div><ol class="dx-steps">' +
+      '<li class="dx-say">Stand up and push your chair in.</li><li class="dx-say">Reach up tall, then touch your toes. Do it 5 times.</li><li class="dx-say">Walk one slow lap of the room, then sit back down.</li></ol><p class="dx-brk-n" aria-live="polite"></p></div>');
+    stage.append(box);
+    const tm = $('.dx-timer', box), note = $('.dx-brk-n', box);
+    const left = () => Math.max(0, Math.ceil((D.brk - Date.now()) / 1000));
+    const paint = () => { const s = left(); tm.textContent = Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); };
+    const over = () => { note.textContent = 'Break over. Sit down and press Continue.'; };
+    paint();
+    if (left() === 0) return over();
+    // The frame ticks a bridge off as soon as it opens. Take that back until the countdown ends.
+    setTimeout(() => { if (S.i !== at || !box.isConnected || left() === 0) return; S.done[at] = false; S.first[at] = false; primary.disabled = true; drawProgress(); save(); }, 0);
+    const iv = setInterval(() => {
+      if (!box.isConnected) return clearInterval(iv);
+      paint();
+      if (left() > 0) return;
+      clearInterval(iv); over();
+      S.done[at] = true; S.first[at] = true; primary.disabled = false; drawProgress(); save();
+    }, 250);
+  }
+},
+
+/* 13 */ card([simV(100, ME, SIM100), simV(100, JO, SIM100), simV(100, RIA, SIM100)]),
+
+/* 14 */ card([simV(1000, ME, SIM1000), simV(1000, JO, SIM1000), simV(1000, RIA, SIM1000)]),
+
+/* 15 */ card([simV(10000, ME, SIM10K), simV(10000, JO, SIM10K), simV(10000, RIA, SIM10K)]),
+
+/* 16 */ card([POOLV(5), POOLV(0), POOLV(3)]),
+
+/* 17 */ card([
+  JUMPY('You repeat each experiment many times. Which one’s fraction of sixes jumps around the most?', ['30 rolls', '700 rolls', '10,000 rolls'], 'rolls'),
+  JUMPY('You repeat each coin experiment many times. Which one’s fraction of heads jumps around the most?', ['10 flips', '200 flips', '5,000 flips'], 'flips'),
+  JUMPY('You repeat each spinner experiment many times. Which one’s fraction of reds jumps around the most?', ['20 spins', '400 spins', '8,000 spins'], 'spins')
+]),
+
+/* 18 */ card([
+  tierV({ prompt: 'You roll 10,000 times again. Will you get exactly 1,667 sixes?', sub: '10,000 ÷ 6 is about 1,667.',
+    a: ['Yes, exactly 1,667', 'No, but close to 1,667', 'No: it could be anywhere from 0 to 10,000'],
+    r: ['The chance is one sixth, so the count has to match it', 'Chance makes every run a little different, so it lands near, not on', 'Dice are random, so every count is equally likely'],
+    ok: [1, 1],
+    fa: ['10,000 ÷ 6 does not even come out as a whole number. And does chance ever promise an exact count?', '', 'Look at your graph: after 10,000 rolls, was the line far from the dashed line, or near it?'],
+    fr: ['Did your 30 rolls have to match one sixth exactly? Chance does not force a count.', '', 'Is 10,000 sixes in a row as likely as about 1,667? Look at where your graph ended.'],
+    win: () => 'No, but close. 10,000 ÷ 6 = 1,666.7, so the count lands near 1,667, not on it. Your own 10,000 rolls gave ' + nf(simN(10000).s) + ' sixes.',
+    why: () => wy(simStill(ME, 10000), ['10,000 ÷ 6 = 1,666.7, which is not a whole number, so no run can hit one sixth exactly.', 'Your 10,000 rolls gave ' + nf(simN(10000).s) + ' sixes: near 1,667. Another run would land near it again, on a different number.']) }),
+  tierV({ prompt: 'Mia rolls a die 600 times. Will Mia get exactly 100 sixes?', sub: '600 ÷ 6 = 100.',
+    a: ['Yes, exactly 100', 'Not for sure, but close to 100', 'No: it could be anywhere from 0 to 600'],
+    r: ['The chance is one sixth, so the count has to match it', 'Chance makes every run a little different, so it lands near 100', 'Dice are random, so every count is equally likely'],
+    ok: [1, 1],
+    fa: ['Did your own 30 rolls give exactly 5 sixes every time? Chance does not promise an exact count.', '', 'Is 600 sixes in a row as likely as about 100?'],
+    fr: ['Chance does not force a count. Did your 30 rolls have to match one sixth exactly?', '', 'Is 600 sixes in a row as likely as about 100?'],
+    win: 'Not for sure, but close. 600 ÷ 6 = 100 is the best guess, and real counts land near it: 96 or 105 would be no surprise.',
+    why: () => wy(bigPic(mx('600 ÷ 6 = 100')), ['One sixth of 600 is 100, so 100 is the best prediction.', 'Chance decides every roll, so real counts land near 100, not always on it.']) }),
+  tierV({ prompt: 'Noah flips a coin 1,000 times. Will Noah get exactly 500 heads?', sub: '1,000 ÷ 2 = 500.',
+    a: ['Yes, exactly 500', 'Not for sure, but close to 500', 'No: it could be anywhere from 0 to 1,000'],
+    r: ['The chance is one half, so the count has to match it', 'Chance makes every run a little different, so it lands near 500', 'Coins are random, so every count is equally likely'],
+    ok: [1, 1],
+    fa: ['Chance does not promise an exact count. Could 1,000 flips give 497 heads?', '', 'Is 1,000 heads in a row as likely as about 500?'],
+    fr: ['Chance does not force a count. Could 1,000 flips give 497 heads?', '', 'Is 1,000 heads in a row as likely as about 500?'],
+    win: 'Not for sure, but close. 1,000 ÷ 2 = 500 is the best guess, and real counts land near it: 489 or 512 would be no surprise.',
+    why: () => wy(bigPic(mx('1,000 ÷ 2 = 500')), ['One half of 1,000 is 500, so 500 is the best prediction.', 'Chance decides every flip, so real counts land near 500, not always on it.']) })
+]),
+
+/* 19 */ card([
+  HALF('Kim says, “It is a 6 or not a 6, so after 10,000 rolls about half are sixes.” Is Kim right?',
+    ['Yes: about one half are sixes', 'No: about one sixth are sixes', 'No: about one third are sixes'],
+    ['There are two outcomes: a 6 or not a 6', 'There are 6 equally likely faces, and one is a 6', 'With that many rolls, everything evens out to a half'],
+    SIXTH, 'How many faces show a 6, and how many do not?', () => simStill(ME, 10000)),
+  HALF('A spinner has 5 equal sectors and one is red. Ben says, “Red or not red, so after 5,000 spins about half are red.” Is Ben right?',
+    ['Yes: about one half are red', 'No: about one fifth are red', 'No: about one quarter are red'],
+    ['There are two outcomes: red or not red', 'There are 5 equally likely sectors, and one is red', 'With that many spins, everything evens out to a half'],
+    fr(1, 5), 'How many sectors are red, and how many are not?', spinSvg('rnnnn'.split(''))),
+  HALF('A bag holds 1 red counter and 9 grey ones. Counters are pulled out and put back 2,000 times. Eve says, “Red or not red, so about half are red.” Is Eve right?',
+    ['Yes: about one half are red', 'No: about one tenth are red', 'No: about one ninth are red'],
+    ['There are two outcomes: red or not red', 'There are 10 equally likely counters, and one is red', 'With that many pulls, everything evens out to a half'],
+    fr(1, 10), 'How many counters are red, and how many are not?', '<div class="dx-dice"><span class="dx-ctr r"></span>' + '<span class="dx-ctr"></span>'.repeat(9) + '</div>')
+]),
+
+/* 20 */ card([
+  REDFRAC('rrbg'.split(''), 'red', 1 / 3,
+    'There are 3 colours, but they do not get equal shares of the spinner. Count the equal sectors, then count the red ones.'),
+  REDFRAC('bbbr'.split(''), 'blue', 1 / 2,
+    'There are 2 colours, but they do not get equal shares of the spinner. Count the equal sectors, then count the blue ones.'),
+  REDFRAC('gggrb'.split(''), 'green', 1 / 3,
+    'There are 3 colours, but they do not get equal shares of the spinner. Count the equal sectors, then count the green ones.')
+]),
+
+/* 21 */ card([
+  PCT(SIXTH, '1 ÷ 6 = 0.1666…', 17, 16, 6, '0.1666… × 100 = 16.66…'),
+  PCT(fr(1, 3), '1 ÷ 3 = 0.3333…', 33, 33, 3, '0.3333… × 100 = 33.33…'),
+  PCT(fr(2, 3), '2 ÷ 3 = 0.6666…', 67, 66, 6, '0.6666… × 100 = 66.66…')
+]),
+
+/* 22 (bridge) */ {
+  bridge: true,
+  prompt: 'The more rolls, the closer the fraction of sixes <b>settles</b> to the probability, ' + SIXTH + '.',
+  sub: 'Small samples jump around. Big samples settle.',
+  show(stage) {
+    bridgeInit();
+    stage.append(h('<div class="dx-picbox dx-brg">' + simStill(ME, 10000) + '</div>'));
+  }
+},
+
+/* 23 */ card([senV(ME), senV(JO), senV(RIA)]),
+
+/* 24 */ card([
+  claimsV('Three students talk about rolling a die. Agree or disagree with each one.', [
+    { who: 'Leo', say: '“I have rolled no 6 for ages, so the die is due a 6.”', agree: false, hint: 'Can a die keep track of what it has rolled?', why: 'The die has no memory. The chance stays the same.' },
+    { who: 'Mia', say: '“A chance of ' + SIXTH + ' means one 6 in every six rolls.”', agree: false, hint: 'Did your own sixes turn up exactly once in every six rolls?', why: 'The chance describes many rolls, not each set of six.' },
+    { who: 'Tan', say: '“More rolls bring the fraction of sixes closer to ' + SIXTH + '.”', agree: true, hint: 'Think about the right-hand end of your 10,000-roll graph.', why: 'More rolls settle closer to the probability.' }
+  ], 'Only Tan is right. The die has no memory, and one sixth describes many rolls, not each set of six.', () => simStill(ME, 10000),
+    ['Nothing is ever “due”, and a chance of ' + SIXTH + ' does not promise one 6 in each set of six rolls.', 'What it does promise: over more and more rolls, the fraction of sixes settles near ' + SIXTH + '.']),
+  claimsV('Three students talk about flipping a coin. Agree or disagree with each one.', [
+    { who: 'Ava', say: '“After 1,000 flips the fraction of heads is usually nearer ' + fr(1, 2) + ' than after 10 flips.”', agree: true, hint: 'What did more rolls do to your fraction of sixes?', why: 'More flips settle closer to the probability.' },
+    { who: 'Ben', say: '“Four tails in a row means heads is due next.”', agree: false, hint: 'Can a coin remember its last four flips?', why: 'The coin has no memory. Heads is still one half.' },
+    { who: 'Cal', say: '“A chance of ' + fr(1, 2) + ' means exactly 5 heads in every 10 flips.”', agree: false, hint: 'Would 10 real flips always give exactly 5 heads?', why: 'One half describes many flips. Ten flips jump around.' }
+  ], 'Only Ava is right. The coin has no memory, and one half describes many flips, not every set of 10.', coinRow('TTTT', true),
+    ['Nothing is ever “due”, and a chance of ' + fr(1, 2) + ' does not promise 5 heads in each set of 10 flips.', 'Over more and more flips, the fraction of heads settles near ' + fr(1, 2) + '.']),
+  claimsV('A spinner has 4 equal sectors: red, blue, green and yellow. Agree or disagree with each student.', [
+    { who: 'Dee', say: '“Red or not red: two outcomes, so the chance of red is ' + fr(1, 2) + '.”', agree: false, hint: 'How many of the 4 equal sectors are red?', why: 'One of 4 equal sectors is red: one quarter.' },
+    { who: 'Eli', say: '“No red for 6 spins, but the chance of red next spin is still ' + fr(1, 4) + '.”', agree: true, hint: 'Does the spinner remember its last 6 spins?', why: 'The spinner has no memory.' },
+    { who: 'Fay', say: '“In 400 spins I expect about 100 reds, but not exactly 100.”', agree: true, hint: 'What is one quarter of 400? Would real spins always land exactly on it?', why: 'One quarter of 400 is 100, and results land near it.' }
+  ], 'Eli and Fay are right. Red is 1 of 4 equal sectors, the spinner has no memory, and results land near the prediction.', spinSvg('rbgy'.split(''), true),
+    ['Red is 1 of 4 equally likely sectors, so its chance is ' + fr(1, 4) + ', not ' + fr(1, 2) + '.', 'The spinner has no memory, and 400 spins land near 100 reds, not always on it.'])
+]),
+
+/* 25 */ card([
+  tierV({ prompt: 'Why did your 30 rolls and your 10,000 rolls give different fractions of sixes?',
+    q1: 'Why are the two fractions different?', q2: 'What happens to the fraction as you roll more?',
+    a: ['The die changed between experiments', 'Chance: every set of rolls comes out a little different', 'A counting mistake: they should be equal'],
+    r: ['It settles closer to ' + SIXTH, 'It drifts further from ' + SIXTH, 'Nothing: more rolls make no difference'],
+    ok: [1, 0],
+    fa: ['It was the same die every time, with the same 6 faces. What else decides each roll?', '', 'Your two sets of 30 rolls were counted for you. Did they have to match?'],
+    fr: ['', 'Look at the right-hand end of your graph. Is the line moving away from the dashed line, or staying near it?', 'Compare the left and right ends of your graph. Does the line behave the same at both ends?'],
+    win: 'Chance makes every set of rolls come out a little different. The more rolls, the closer the fraction settles to ' + SIXTH + '.',
+    why: () => wy(simStill(ME, 10000), ['The die never changes. Chance makes each set of rolls a little different.', 'Small sets jump around a lot. As the rolls pile up, the fraction settles near ' + SIXTH + '.']) }),
+  tierV({ prompt: 'Why do 20 coin flips and 5,000 coin flips give different fractions of heads?',
+    q1: 'Why are the two fractions different?', q2: 'What happens to the fraction as you flip more?',
+    a: ['The coin changed between experiments', 'Chance: every set of flips comes out a little different', 'A counting mistake: they should be equal'],
+    r: ['It settles closer to ' + fr(1, 2), 'It drifts further from ' + fr(1, 2), 'Nothing: more flips make no difference'],
+    ok: [1, 0],
+    fa: ['It is the same coin, with the same two sides. What else decides each flip?', '', 'Would two sets of 20 flips have to give the same number of heads?'],
+    fr: ['', 'Think about your dice graph. Did the line move away from the dashed line as the rolls piled up?', 'Think about your dice graph. Did the line behave the same at both ends?'],
+    win: 'Chance makes every set of flips come out a little different. The more flips, the closer the fraction settles to ' + fr(1, 2) + '.',
+    why: () => wy(simStill(JO, 10000), ['The coin never changes. Chance makes each set of flips a little different.', 'It works like the dice graph: small sets jump around, and big sets settle near the probability.']) }),
+  tierV({ prompt: 'Why do 40 spins and 4,000 spins of the same spinner give different fractions of reds?',
+    q1: 'Why are the two fractions different?', q2: 'What happens to the fraction as you spin more?',
+    a: ['The spinner changed between experiments', 'Chance: every set of spins comes out a little different', 'A counting mistake: they should be equal'],
+    r: ['It settles closer to the probability of red', 'It drifts further from the probability of red', 'Nothing: more spins make no difference'],
+    ok: [1, 0],
+    fa: ['It is the same spinner, with the same sectors. What else decides each spin?', '', 'Would two sets of 40 spins have to give the same number of reds?'],
+    fr: ['', 'Think about your dice graph. Did the line move away from the dashed line as the rolls piled up?', 'Think about your dice graph. Did the line behave the same at both ends?'],
+    win: 'Chance makes every set of spins come out a little different. The more spins, the closer the fraction settles to the probability.',
+    why: () => wy(simStill(JO, 10000), ['The spinner never changes. Chance makes each set of spins a little different.', 'It works like the dice graph: small sets jump around, and big sets settle near the probability.']) })
+]),
+
+/* 26 */ card([CLOSEST(ME), CLOSEST(JO), CLOSEST(RIA)]),
+
+/* 27 */ card([
+  BIGGER('Why is a big pool of rolls usually closer to ' + SIXTH + ' than one student’s 30 rolls?', '30 rolls', '700 rolls', 'the probability', 'rolls'),
+  BIGGER('Why are 2,000 coin flips usually closer to ' + fr(1, 2) + ' heads than 20 flips?', '20 flips', '2,000 flips', 'the probability', 'flips'),
+  BIGGER('Why are 4,000 spins usually closer to the probability of red than 40 spins?', '40 spins', '4,000 spins', 'the probability', 'spins')
+]),
+
+/* 28: challenge */ card([PCTRED(R1, 0, 48, 52), PCTRED([['r', 748], ['b', 252]], 0, 73, 77), PCTRED([['r', 199], ['b', 801]], 1, 78, 82)], [
+  spinV({ prompt: 'Which spinner made these results?', res: R1, spins: QUARTERS.slice(0, 4), ok: 0,
+    fb: ['', 'Equal thirds would give about 333 of each colour. Which colour came up about half the time?', 'On this spinner blue has 2 of the 4 sectors, so blue would come up most. Which colour came up most?', 'This spinner has no green, but green came up 249 times.'],
+    win: 'Red came up about half the time, so 2 of the 4 sectors are red. Blue and green came up about a quarter each: 1 sector each.',
+    whyT: ['503 out of 1,000 is about one half, so red needs half the spinner: 2 of 4 sectors.', '248 and 249 are each about one quarter, so blue and green get 1 sector each.'] }),
+  spinV({ prompt: 'A new hidden spinner. Which spinner made these results?', res: R2, spins: ['bbrg', 'rbg', 'rrbg', 'rrbb'], ok: 0,
+    fb: ['', 'Equal thirds would give about 333 of each colour. Which colour came up about half the time?', 'On this spinner red has 2 of the 4 sectors, so red would come up most. Which colour came up most?', 'This spinner has no green, but green came up 250 times.'],
+    win: 'Blue came up about half the time, so 2 of the 4 sectors are blue. Red and green came up about a quarter each: 1 sector each.',
+    whyT: ['502 out of 1,000 is about one half, so blue needs half the spinner: 2 of 4 sectors.', '248 and 250 are each about one quarter, so red and green get 1 sector each.'] }),
+  spinV({ prompt: 'A new hidden spinner. Which spinner made these results?', res: R3, spins: ['ggrb', 'rbg', 'rrbg', 'ggbb'], ok: 0,
+    fb: ['', 'Equal thirds would give about 333 of each colour. Which colour came up about half the time?', 'On this spinner red has 2 of the 4 sectors, so red would come up most. Which colour came up most?', 'This spinner has no red, but red came up 251 times.'],
+    win: 'Green came up about half the time, so 2 of the 4 sectors are green. Red and blue came up about a quarter each: 1 sector each.',
+    whyT: ['497 out of 1,000 is about one half, so green needs half the spinner: 2 of 4 sectors.', '251 and 252 are each about one quarter, so red and blue get 1 sector each.'] })
+]),
+
+/* 29: challenge */ card([
+  spinV({ prompt: 'Challenge: 1,000 spins of a hidden spinner with 10 equal sectors. Which spinner made these results?', res: [['r', 603], ['b', 296], ['g', 101]], spins: TENS, ok: 0,
+    fb: ['', 'With 5 of 10 sectors red you would expect about 500 reds. How many reds were there?', 'Here blue and green have 2 sectors each, so they would come up about equally often. Did they?', 'Here red and blue have 4 sectors each, so they would come up about equally often. Did they?'],
+    win: 'About 600 red, 300 blue and 100 green in 1,000 spins means 6 red, 3 blue and 1 green sector out of 10.',
+    whyT: ['Each of the 10 sectors should come up about 100 times in 1,000 spins.', '603 is about 6 lots of 100, 296 about 3 lots and 101 about 1 lot: 6 red, 3 blue, 1 green.'] }),
+  spinV({ prompt: 'A new hidden spinner with 10 equal sectors. Which spinner made these results?', res: [['r', 398], ['b', 403], ['g', 199]], spins: TENS, ok: 3,
+    fb: ['With 6 of 10 sectors red you would expect about 600 reds. How many reds were there?', 'With 5 of 10 sectors red you would expect about 500 reds. How many reds were there?', 'Here blue and green have 2 sectors each, so they would come up about equally often. Did they?', ''],
+    win: 'About 400 red, 400 blue and 200 green in 1,000 spins means 4 red, 4 blue and 2 green sectors out of 10.',
+    whyT: ['Each of the 10 sectors should come up about 100 times in 1,000 spins.', '398 and 403 are each about 4 lots of 100, and 199 is about 2 lots: 4 red, 4 blue, 2 green.'] }),
+  spinV({ prompt: 'A new hidden spinner with 10 equal sectors. Which spinner made these results?', res: [['r', 502], ['b', 297], ['g', 201]], spins: TENS, ok: 1,
+    fb: ['With 6 of 10 sectors red you would expect about 600 reds. How many reds were there?', '', 'Here blue and green have 2 sectors each, so they would come up about equally often. Did they?', 'Here red and blue have 4 sectors each, so they would come up about equally often. Did they?'],
+    win: 'About 500 red, 300 blue and 200 green in 1,000 spins means 5 red, 3 blue and 2 green sectors out of 10.',
+    whyT: ['Each of the 10 sectors should come up about 100 times in 1,000 spins.', '502 is about 5 lots of 100, 297 about 3 lots and 201 about 2 lots: 5 red, 3 blue, 2 green.'] })
+])
+];
+
+const SECTIONS = [[0, 'Predict'], [3, 'My experiment'], [11, 'Movement break'], [12, 'More rolls'], [22, 'Explain it'], [25, 'Exit'], [27, 'Challenge']];
+
+// Finish screen: sets the prompt, sub-line and recap for this lesson.
+function drawFinish() {
+  freeHold(); stopSpeak(); LIVE = null;
+  const ks = scored(), firsts = ks.filter(k => S.first[k]).length;
+  promptEl.innerHTML = 'Well done. Now open the <b>Blooket 7.3</b> link on Daymap.';
+  subEl.hidden = false; subEl.innerHTML = 'Right on the first try: <b>' + firsts + ' out of ' + ks.length + '</b>. Four ideas to keep:';
+  ctl.replaceChildren(); stage.hidden = false;
+  const art = inner => '<svg viewBox="0 0 40 40" aria-hidden="true">' + inner + '</svg>';
+  const ax = '<path d="M4 2V36H38" fill="none" stroke="#2B2D2F" stroke-width="2.5"/><path d="M4 22H38" fill="none" stroke="#2B2D2F" stroke-width="1.5" stroke-dasharray="2.5 2.5"/>';
+  const ln = d => '<path d="' + d + '" fill="none" stroke="#2F6FED" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>';
+  stage.replaceChildren(h('<ul class="recap">' +
+    '<li><span class="art">' + art(dieG(4, 4, 32, 6)) + '</span><span class="dx-say">A probability tells you about many rolls, not about one roll.</span></li>' +
+    '<li><span class="art">' + art(ax + ln('M6 8L10 30L14 12L18 28L22 16L26 26')) + '</span><span class="dx-say">Small samples jump around: 30 rolls can give 3 sixes one time and 8 the next.</span></li>' +
+    '<li><span class="art">' + art(ax + ln('M6 8L9 30L12 14L16 26L20 20L26 23L36 22')) + '</span><span class="dx-say">More trials settle near the probability: 10,000 rolls land close to one sixth.</span></li>' +
+    '<li><span class="art">' + art(dieG(4, 4, 32, 0) + '<text x="20" y="27" text-anchor="middle" font-size="20" font-weight="700" fill="#2B2D2F">?</text>') + '</span><span class="dx-say">The die has no memory. A 6 is never “due”.</span></li></ul>'));
+  addSpeak();
+}
+
+
+/* ===================== shared card engine ===================== */
+// A card is { prompt, sub, build(stage, ctl, ctx) } and build returns { check(attempt), win(), won(), solve() }.
+// Optional on a card: why (string or function: the Why? panel), reset: false (hide Start over),
+// bridge: true (a screen between groups of cards that names the idea just met; no check, not scored; optional
+// show(stage) draws a still diagram under the text),
+// then: { prompt, sub, why, reset, build(stage, ctl, ctx, part1) } (a second question on the same card, shown once
+// part 1 is right: part 1's prompt shrinks to a recap line, the stage stays, and build gets part 1's controller;
+// part 1's controller may add recap() returning HTML for that line), from: '<lesson slug>' (Level Checks: the lesson
+// the question comes from, for the review list at the end).
+// LESSON.kind === 'check' makes a Level Check: no Show me; a second wrong answer shows the answer and moves on.
+const sectionOf = i => SECTIONS.filter(s => s[0] <= i).pop() || [0, ''];
+const KEY = 'card-lesson:' + LESSON.slug + ':v' + LESSON.version;
+const DONE_KEY = 'card-lesson:' + LESSON.slug + ':done';
+const fresh = () => ({ i: 0, done: [], first: [], unlocked: false });
+let S = fresh();
+try { const saved = JSON.parse(localStorage.getItem(KEY)); if (saved && typeof saved.i === 'number' && Array.isArray(saved.done)) S = Object.assign(fresh(), saved); } catch (_) {}
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (_) {} };
+
+const part1El = $('#part1'), cardEl = $('#card'), promptEl = $('#prompt'), subEl = $('#sub'), stage = $('#stage'), ctl = $('#ctl'), dock = $('#dock'), fb = $('#fb');
+const primary = $('#primary'), showMe = $('#showMe'), skip = $('#skip'), back = $('#back'), progress = $('#progress'), count = $('#count');
+const tools = $('#startOver'), startOver = $('#startOver'), whyBtn = $('#whyBtn'), whyWrap = $('#why'), whyBody = $('#whyBody'), whyOk = $('#whyOk'), againBtn = $('#again');
+const menu = $('#menu'), menuBtn = $('#menuBtn');
+$('#close').href = LESSON.map;
+const ICON = {
+  good: '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4.5 10.5l3.5 3.5 7.5-8" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+  bad: '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M15.5 10a5.5 5.5 0 1 1-1.7-4" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><path d="M14.6 2.6v3.8h-3.8" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+  info: '<svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="5" r="1.6" fill="currentColor"/><path d="M10 9v7" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"/></svg>'
+};
+const VERDICT = { good: 'Correct!', bad: 'Not yet.', info: 'Here’s how it works.' };
+let ctrl = null, attempts = 0, mode = 'check', fbKind = null, part = 0, partFirst = true;
+const IS_CHECK = LESSON.kind === 'check';
+const partSpec = () => { const c = cards[S.i]; return part ? c.then : c; };
+const scored = () => cards.map((_, k) => k).filter(k => !cards[k].bridge);
+
+function setFb(kind, html, verdict) {
+  fbKind = kind;
+  dock.className = 'dock' + (kind ? ' ' + kind : '');
+  fb.className = 'fb' + (kind ? ' in' : '');
+  fb.innerHTML = kind ? '<span class="ic">' + ICON[kind] + '</span><div><span class="verdict">' + (verdict || VERDICT[kind]) + '</span>' + html + '</div>' : '';
+}
+// After the sheet opens, move focus to the main button, late enough that the key which opened it can't press it.
+function focusPrimary() { setTimeout(() => { if (!primary.disabled && whyWrap.hidden) primary.focus({ preventScroll: true }); }, 200); }
+function focusCard() { const el = cardEl.querySelector('input:not([disabled]), [tabindex="0"]'); if (el) el.focus({ preventScroll: true }); }
+const ctx = {
+  // A card calls touch() whenever its state changes. ready = there is something to check.
+  touch(ready) {
+    if (mode === 'retry') { mode = 'check'; setFb(null); primary.textContent = 'Check'; }
+    if (mode !== 'check') return;
+    primary.disabled = !ready;
+    if (fbKind === 'bad') setFb(null);
+  },
+  submit() { if (!primary.disabled && mode === 'check') primary.click(); }
+};
+const cardWhy = () => { const c = cards[S.i] && partSpec(); if (!c || !c.why) return ''; return typeof c.why === 'function' ? c.why() : c.why; };
+
+function drawProgress() {
+  const firstOpen = cards.findIndex((_, k) => !S.done[k]);
+  const reach = firstOpen < 0 ? cards.length : firstOpen;
+  [...progress.children].forEach((b, k) => {
+    b.className = 'seg' + (k && SECTIONS.some(s => s[0] === k) ? ' sec' : '') + (S.done[k] ? ' done' : '') + (k === S.i ? ' now' : '');
+    b.disabled = !(S.unlocked || k <= reach);
+    if (k === S.i) b.setAttribute('aria-current', 'step'); else b.removeAttribute('aria-current');
+  });
+  count.textContent = S.i < cards.length ? (S.i + 1) + ' / ' + cards.length : 'Finished';
+  back.disabled = S.i === 0;
+}
+
+function render() {
+  if (S.i >= cards.length) return renderFinish();
+  const c = cards[S.i];
+  attempts = 0; mode = 'check'; part = 0; partFirst = true;
+  part1El.hidden = true; part1El.replaceChildren(); cardEl.classList.remove('part2');
+  cardEl.classList.toggle('bridge', !!c.bridge);
+  promptEl.innerHTML = c.prompt;
+  subEl.innerHTML = c.sub || ''; subEl.hidden = !c.sub;
+  stage.hidden = false; stage.replaceChildren(); ctl.replaceChildren();
+  setFb(null);
+  primary.textContent = 'Check'; primary.disabled = true;
+  showMe.hidden = true; whyBtn.hidden = true; againBtn.hidden = true;
+  skip.hidden = !(S.done[S.i] || S.unlocked);
+  if (c.bridge) {
+    ctrl = null; mode = 'done'; tools.hidden = true;
+    stage.hidden = !c.show; if (c.show) c.show(stage);
+    cardEl.classList.toggle('shows', !!c.show);
+    S.done[S.i] = true; S.first[S.i] = true;
+    primary.textContent = S.i === cards.length - 1 ? 'Finish' : 'Continue'; primary.disabled = false; skip.hidden = true;
+  } else {
+    tools.hidden = c.reset === false;
+    ctrl = c.build(stage, ctl, ctx);
+  }
+  drawProgress(); save();
+  $('#main').scrollTop = 0;
+}
+
+function finishCard(kind, first, verdict) {
+  mode = 'done';
+  const c = cards[S.i], more = !!c.then && part === 0;
+  if (more) partFirst = first;
+  else if (!S.done[S.i]) { S.done[S.i] = true; S.first[S.i] = !!(first && partFirst); }
+  if (ctrl.won) ctrl.won();
+  setFb(kind, ctrl.win(), verdict);
+  primary.textContent = more || S.i < cards.length - 1 ? 'Continue' : 'Finish';
+  primary.disabled = false;
+  showMe.hidden = true; skip.hidden = true; tools.hidden = true;
+  whyBtn.hidden = !cardWhy();
+  if (!whyBtn.hidden) { const v = fb.querySelector('.verdict'); if (v) v.append(whyBtn); }
+  drawProgress(); save();
+  focusPrimary();
+}
+
+// Part 2 of a two-part card: part 1 shrinks to a recap line, the stage stays, new controls replace the old.
+function toPart2() {
+  const c = cards[S.i], p1 = ctrl;
+  part = 1; attempts = 0; mode = 'check';
+  part1El.innerHTML = ICON.good + '<span>' + (p1 && p1.recap ? p1.recap() : c.prompt) + '</span>';
+  part1El.hidden = false; cardEl.classList.add('part2');
+  promptEl.innerHTML = c.then.prompt;
+  subEl.innerHTML = c.then.sub || ''; subEl.hidden = !c.then.sub;
+  ctl.replaceChildren(); setFb(null);
+  primary.textContent = 'Check'; primary.disabled = true;
+  showMe.hidden = true; whyBtn.hidden = true; skip.hidden = true;
+  tools.hidden = c.then.reset === false;
+  ctrl = c.then.build(stage, ctl, ctx, p1);
+  save();
+  $('#main').scrollTop = 0;
+  focusCard();
+}
+
+function renderFinish() {
+  ctrl = null; mode = 'finish';
+  cardEl.classList.remove('bridge'); tools.hidden = true; whyBtn.hidden = true;
+  const ks = scored();
+  const done = ks.filter(k => S.done[k]).length, firsts = ks.filter(k => S.first[k]).length;
+  if (IS_CHECK) {
+    checkFinish(ks, firsts);
+    setFb('good', done === ks.length ? 'Your result shows on the course map with a tick.' : 'Answer every question to get the tick on the course map.', 'Level Check finished.');
+  } else {
+    drawFinish();
+    setFb('good', 'You completed ' + done + ' of ' + ks.length + ' cards and got ' + firsts + ' right on the first try.', 'Lesson finished.');
+  }
+  if (done === ks.length) {
+    try { localStorage.setItem(DONE_KEY, JSON.stringify({ date: new Date().toISOString().slice(0, 10), first: firsts, total: ks.length, version: LESSON.version })); } catch (_) {}
+  }
+  primary.textContent = LESSON.next ? 'Next lesson: ' + LESSON.next.title : 'Back to the course map';
+  primary.disabled = false;
+  showMe.hidden = true; skip.hidden = true; againBtn.hidden = false;
+  drawProgress(); save();
+  $('#main').scrollTop = 0;
+}
+
+// Level Check finish: score, then each lesson the questions came from, with the ones to revisit highlighted.
+function checkFinish(ks, firsts) {
+  promptEl.innerHTML = 'You got ' + firsts + ' of ' + ks.length + ' right first time.';
+  subEl.innerHTML = 'Questions you missed point back to the lesson they came from.'; subEl.hidden = false;
+  stage.hidden = false; stage.replaceChildren(); ctl.replaceChildren();
+  const by = {};
+  ks.forEach(k => { const f = cards[k].from || ''; (by[f] = by[f] || { n: 0, ok: 0 }).n++; if (S.first[k]) by[f].ok++; });
+  const titles = LESSON.review || {};
+  const rows = Object.keys(by).filter(f => f).map(f => {
+    const r = by[f], miss = r.ok < r.n, t = titles[f] || f;
+    return '<li class="' + (miss ? 'miss' : '') + '">' + (miss ? '<a href="' + f + '.html">' + t + '</a>' : '<span>' + t + '</span>') +
+      '<small>' + r.ok + ' of ' + r.n + (miss ? ' · revisit' : '') + '</small></li>';
+  }).join('');
+  stage.append(h('<div class="lc-score" aria-hidden="true">' + firsts + ' / ' + ks.length + '</div>'));
+  if (rows) stage.append(h('<ul class="lc-list">' + rows + '</ul>'));
+}
+
+function go(i) { S.i = Math.max(0, Math.min(cards.length, i)); render(); }
+function restart() { S = fresh(); render(); }
+
+primary.addEventListener('click', () => {
+  if (mode === 'finish') { location.href = LESSON.next ? LESSON.next.href : LESSON.map; return; }
+  if (mode === 'done') { if (cards[S.i] && cards[S.i].then && part === 0) return toPart2(); return go(S.i + 1); }
+  if (mode === 'retry') { mode = 'check'; setFb(null); primary.textContent = 'Check'; primary.disabled = true; focusCard(); return; }
+  attempts++;
+  const r = ctrl.check(attempts);
+  if (r === true) return finishCard('good', attempts === 1);
+  if (IS_CHECK && attempts >= 2) { ctrl.solve(); return finishCard('info', false, 'Here’s the answer.'); }
+  setFb('bad', r);
+  mode = 'retry'; primary.textContent = 'Try again'; primary.disabled = false;
+  if (attempts >= 2 && !IS_CHECK) showMe.hidden = false;
+  focusPrimary();
+});
+showMe.addEventListener('click', () => { ctrl.solve(); finishCard('info', false); });
+skip.addEventListener('click', () => go(S.i + 1));
+back.addEventListener('click', () => { closeMenu(); go(S.i - 1); });
+againBtn.addEventListener('click', () => restart());
+// Start over redraws the card. Tries already used still count, so it can't reset "Show me" or the first-try score.
+startOver.addEventListener('click', () => {
+  if (mode !== 'check' && mode !== 'retry') return;
+  const used = attempts, inPart2 = part === 1, pf = partFirst;
+  render();
+  if (inPart2) { ctrl.solve(); if (ctrl.won) ctrl.won(); toPart2(); partFirst = pf; }
+  attempts = used; showMe.hidden = !(used >= 2) || IS_CHECK;
+});
+whyBtn.addEventListener('click', () => { whyBody.innerHTML = cardWhy(); whyWrap.hidden = false; whyOk.focus(); });
+whyOk.addEventListener('click', () => { whyWrap.hidden = true; primary.focus({ preventScroll: true }); });
+
+cards.forEach((_, k) => {
+  const b = h('<button type="button" class="seg" aria-label="Card ' + (k + 1) + ' of ' + cards.length + ', ' + sectionOf(k)[1] + '"></button>');
+  b.addEventListener('click', () => go(k));
+  progress.append(b);
+});
+
+const closeMenu = () => { menu.hidden = true; menuBtn.setAttribute('aria-expanded', 'false'); };
+menuBtn.addEventListener('click', e => {
+  e.stopPropagation();
+  menu.hidden = !menu.hidden;
+  menuBtn.setAttribute('aria-expanded', String(!menu.hidden));
+  $('#unlock').textContent = S.unlocked ? 'Lock cards again' : 'Unlock all cards (teacher)';
+});
+document.addEventListener('click', e => { if (!menu.hidden && !e.target.closest('#menu')) closeMenu(); });
+$('#restart').addEventListener('click', () => { closeMenu(); restart(); });
+$('#unlock').addEventListener('click', () => { S.unlocked = !S.unlocked; closeMenu(); render(); });
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') { closeMenu(); if (!whyWrap.hidden) whyOk.click(); }
+  if (e.key === 'Enter' && !e.target.closest('button, input, a, textarea, select') && !primary.disabled && whyWrap.hidden) primary.click();
+});
+
+// Test hook for cards/check_cards.py: only when the page is opened with ?test.
+if (/[?&]test\b/.test(location.search)) window.__T = { get cards() { return cards; }, go, get ctrl() { return ctrl; }, finishCard, get mode() { return mode; }, nextPart: toPart2, get part() { return part; }, kind: LESSON.kind || 'lesson' };
+
+render();
+})();
+</script>
+<script id="fonts">
+/* Embedded type: TeX Gyre Schola (a Century Schoolbook revival), subset. GUST Font License. Falls back to Georgia if it cannot load. */
+(() => {
+  const F = [["400","normal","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"],
+["700","normal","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"],
+["400","italic","d09GRk9UVE8AABWsAAsAAAAAHKQAAgFHAAAAAAAAAAAAAAAAAAAAAAAAAABDRkYgAAACRAAAEMYAABadRJtLWEdQT1MAABMMAAABVQAAAhyZpKGuR1NVQgAAFGQAAADFAAABSDazUvBPUy8yAAABbAAAAE8AAABgaN1n7GNtYXAAAAH8AAAALQAAADQADADNaGVhZAAAAQgAAAA2AAAANhAF5tRoaGVhAAABQAAAACQAAAAkCDMFZmhtdHgAABUsAAAAgAAAAIhJ0f3WbWF4cAAAAWQAAAAGAAAABgAiUABuYW1lAAABvAAAAD8AAABEA5UMQHBvc3QAAAIsAAAAFwAAACD/owAqAAEAAAACAUeRsfXHXw889QADA+gAAAAAxxIJAgAAAADnIJmU/1r/NgNfAuEAAgADAAIAAAAAAAAAAQAABGr+wAAAA4j/Wv93A18D6AEM/50AAAAAAAAAAAAAACIAAFAAACIAAHicY2BmkmecwMDKwMPUxRTx/w2DN4hmiGOMY9BilGJgYGBgZYADRgYkEOod7sfAyJDIUMUs99+M4QRLFqMDTA3jNaZLDAwMCgwsAGv1DI8AeJwtxiEKgDAAAMDbtAi+YMHviFmDdYyBwkAQi7+3eOkQTTqhHwSJ/9Eo2VS72etWrYrDpckWj6w5lQ+j4wfeAHicHcdBDcAwDAQwtwmEASi10RiaMr1JeVnGRuFR1tgOWs+/BG+SO/cDVuAG1gAAAHicY2BmYPj/kYHh/3oGLQYsAABg3wPMAHictVgJVFPXuk7AE6PStHJMK+f0nROttvW2OLRWr9pbvVpQQSyTgIrMgQRCEjIQIAkkEAIShjAGZAhDGMM8g4BBVEBtbeuttWqt2Nnadr3n8u7D3a513wpq29fXrvt627ey1sla2cne///93/fv/wudtsiBRqfT2f7coL3JEq5fJE8kCHfdLwsX8CPtC67Uahr1HJ1a40CtdaRWLlI5Oax1chxwWgS3w5D5e/NyhHrhyalnn+Y6U+uX05Y50Oi0RbQlNBZtOW0F7RkaRiPpTPqz9HXRodHRodGhfPtDsPAu4IfGRofGvbJ+48bX9ojEyRJ+DE/GeWXjxi0v25/bONEiCcefG8Sxx8XhJsm4QilfJJRyIpI5u9dzPMIj40QKaRyfEy6M4nis91rPOShShEfG8TkvioScCC4vXBDNEUUvbCGXciVSToxEJBdL163n+PP4Uo5CJInj8KUcCVfADZdyozhyYRRXwpHxuJy9h/z8Oe4ioYxzgB/JFUq5HFdXDkfK5XJ4Mpl4+4YNMnnMepEkZkO0SCiTbhA8/JJ0g/13ru5vHfR3PbB/j9tBP7f1siTZQh5RXFk4XyBd/0sw/4/PaDQ6bbcLPYtBW/0QywL6EnqcA9NB7PDtIvqivEX/QKSM5xnJizct7mU+wWxYsnpJ8tInloqX/n0Zz+k/nD59Qsna8uSKpzYs//PyL51z0ZgVGTCVNa2aCDpNLTvtnPsFCPsQTaLMYBVbUIXs5PLCE3CNtqyitKCmyEJ+Dz5DNjPEm5BZ3eFBD/ygb9xbwWTQ/vitO7B15zw+m+2zXB4nslQ5Oi0WZUnoGuppGOskzM1VzaYmJkxVsdFuL0GM6DB+OL575tPee7ZJsr6u2dSKj7bw/X0VOwQHSNaAqod6egYIBosVztZbwPId6k2pgI39Xz7vvOITJtnvR9wH/4D+KgS9mxWDNDD6K9NlGdmpmXISOj14EUkX6EUKbPMFv+8+OtdgO01cPN/1yRfYi0a2p8Kd70sc4IYLA/FDcV0zMw3XOs+S0z1DbeP4RGuUB8lyU50ERcCT2+Ns/BJ4AyY6TDGAA1tYh3gcDuAfxb35Q1fer7/WO0WOd3Y1DOFWqzIlU6/XZJHiNG2aFEOvCusUbV1N1sFpn5N7IAc6wzVwM3S49Oa9KxcHbtoI1l2VjXpm+GFu+XdBwmW0hJoBHHZ8NeLqI0mIxZXppVUVxvrSThK4U3fh0UdZttmzlGuz1ZkKcj+UZjRklmpMLnWJ/AoeDtdADK6H29dd2PfVpfGWC0NkToZBm4Uda5AMnZ8auz9FwEAQwA6QbIw7SHjGhscexQNiBi+eqf2bdYp8u2eofQwf6+IG2NMfpVb30TO/AuJPHME/P2NLm5CD3qGyQPyt6L4LRbkVueUkWNJsLhw2M692DE6cxWaODLjB5+FKuA5uhbSLHoB29WLHe5OEH+hm+0cF74kjhKkper80JsDrZ+Y+wNvrZHySBfcnUn8fBQR4jtfpTNHuo1ep2HmMfSq4x/OAP88jihAGK8MlG5ibGanByGeMCLibB18Igi95QcIFOFTXz54FfvVfuswCAwKcGRWjCGQzGu4Yq82jzHMNTU3deHmZTpuVk5WpJXWa4xnpGPqipF7R0lZf30qw6mHIALjSBMTf7O5xfv1GxgepX4A3rwZ/9grYifprqOci2b1J7bHVRFxVXNHegleNGbnqfKa0MNVUhdVbqjrLK3KOVxCZ/YU5FnxqqKK5k+xta5wYxkYU3VHNREVlidGElxbrNcUkytklryzMqsTrqmsszaIGHk+cGhFIor60iji5MQ6HDi+/vuFoTeygjDyWmaiTKZjoIppCmSqWYvzKxN4kIjxdmZmYykSv0+KTk+JiMVGFqC6FEPWNaG7i350xWcfIwWbL4CgWTD3LDlYGSQREYrIoVYAf4ndMfT52/jKJZmtOtQuOkPEPtrG9PeMg46VjllOTNuvnw5e12noCpdMsWlOKBGPdVU1QS6cfspJymUOvUqeAC1tYi7weFBElwLUZxWVl+WWVw+QoIJDK4eLeZmwqdMDXyyfCdS8BllHPL/D0qx94mp6tzkwk4f4HALnN6Adk421TS9cpl3dGxrtG8cbqFGmKXq4VkAFwI5IaqZcnYmGtcX2zb9vuTBIs9TjlrgCO3zo3zaHvgk7AsXehNw6Hhopxra7EVFpQXdxM3gfz0F/1WP3y9AX1+8BAJPlAllKO8VrFvYP99SN9RLW5sq55kIly0qhYdpO8TiyWy8XiOnlTU11dE8GCR2FIx3z8t85w+z20FlipWDYMte/b+bCrHE/TycidsFSv1kZrI1wgXRRzKBTXaEtKCvKM+UayqDy3oBRrVtSIYmUS3pE+waxtwjLcS7R2F5sHwVomugtsorp/4eAB1RSFPEYcu4FepTQAYwvMyKu+MokUV2eV9GWT+vc0jXGNTLB04OLZd7CJsD5/97eOrd5LgKeoLT9DXJudZu9/DxHvAU+b3+m5bu13mRo61dWDN5rlwghh3F4+qZGn6nW4QZebmUfk69LyMnCFRpuSVqo1kYYiQ1EuUZ2XZzBgZcb0ZDJ6cc4RZF9D7Pjp8eF7swRLNTFP2MOtvI52g9rHdQkJFeEaXYmpzJBbPkgCr3lkIbJ3f9azIPrgr4h0R7ZSgIVZxH3nL9j+c5pgUcsWiEenODdA4C3H+Y/AM2xBLfJ6QEy0/c4xlZfkl5W0kOdBAFJUZ7TWYraonkNvega7+hAFNXlVJswW3ud/4BjvBTeiBeDQQ5VtZ0RfZbosPVupTybXwrsLBFyFANfhLwDzCt5YqZYoMsLTuOQO2IDcZgyCtZablinroMtY10RHD26pUMvUenm6iDwGVyPiv+RkirBwq2ik3Vpp7SDM5oqqgRnmI73QKXLOkToH8AWlHA6LeKwUU+XQD0ppwWxhQwHe3mEb9i3EuP/nrH0co10kzV02lwuDtt5BvL4qWfYTkUTpZXIsvDXODtzdKYKlVvVQrj104+eg/I4jFQA62Pd23PqTh0e83yHC31e4588YZLy7G9AvzzZPniRs09brH2BwNXyV7c6Pjg/AfQTdl252gEX9p8muZmt1D37aeuyNQMUOsT/JmoYhXeClcWrFBJ3a+LUjlQ+m2WPadlkLYU2INEfhQQHx/iHkiVvQ48dMtNmqzCQSrnjgrtiTk7M32yUrBgE6RkEXksY4qiw0FxdUFVnIMbAVcW9qTHobf2+2bfYkOXGh5ebHGFwFt7J38SL5AfgRXq/tbNs3PWfJ8faB5j58uJUX4J+yN96LZA3Yo3r5JLWql26440hhMIRd0IVkPNzdWFtYS4Lt1BkkinHQHRmODWsIxOEq+DTcCP9yrDKkUUImWIZTevGJgdqTw2QYXKvYnZPzxvGFMF8HgL2TFxQWgB+LG5idrPmwaYJ8v3u8/yQ+2h7ld0SxTRpIstxqEynXGTq4ft+RcqM47MHYtmN+ofxtAUQ9YD6uaV91epJOL/+Bd6PgFQQs774JnEdwU2GGSmbILsgk1cWVGTV4h6Wp237h9nDBPsAB27g9zjmAHvIBWHNlF3BEVwAKkOze5M64OkJeoTX6m5ke9SmVvdjIUMfZniaNMuu4PltPqBXH9SoMbRTXJbV21Fu6ZrwGX1u903NzuCV6SEZUZtRq+5XMM7IKFR8LCOG5B8VUmI35RQX5BOpRbc43VmPN8jphrEQU5XY+7Huw+Nr5LwgW3KKyUYzRYMB3Rm2gxz6bmBFXL6EoFlenl1UV5xblFZN3wGUE0BeuXjoD5YyB7chmBmo7Arcjrgx1MPI1Yxc0IurDC7S18vtGp9pGO4mKmtLKxgEm6656KiaRcrc3k4E54HkbraJsALfPQHuOREYocG16WXlZQU1xC/kduIVsZgTDzQgkIzZAxpu4NKmmwZRfXdxEfgtuwEMqBG1fEH3/iceij4Q4InjBYBBg/r3RU++d6f/yHKHlHVcnYegubpOoe2asDzi8T7CMShvlpnAevgWi/u5zFvWmfCicPSTu5EkUMrGyMPVECoF+1SAuyJBj/GSvhABie5Tf4UA8WtgxZC20Vk+Tl4ASetlbThWjtzpdoctKzEwm+XAxkhahCxdgfz3te/m92aG5SWL8RjdY+hHGAlUqG/WaolPhbJ0D/GvAF9C8z6Fr5oMeHZygkItSjJrKZAK9Zj84EeMmeSYcJraGBIcG4/zEpqGuop7KKfIiECCbGYfhjuSDQu9If5egGL6UjwtltU11hjzzOyTKuQ1GEPQa9LITs+oRNsl6JRkI3ZC0KH2CAvMe4F4cHKjuaCcslhPVXZPMHGWOWoPtHwh/+5Kt64aNmPykHzz5McZSq2YOAieQDxa/cdUZNVLBYDlbUKVVZutViS5RwhRVMi7T1n2cTCbdGbqBDDfU1lXjxcas9AIS5ShKivTVeFtNbXuntDFWHK+WJZIKeY6Bf0AYuFJzGplLkbdH4HJ5qkhCKpPVihCPlsSVqPFvExUnqvCiUl1GAVmiNBjML5p8VobsQIJEEpES12UWlR8n0V1N+lSTBI9PlPKjGyV9J0f7PhwkWydP7EN2VTWKxvDuatPUCFldm29sHGGy1DBkIBysoCJvOL/+Lfj6a3SYOkJtYbcl14rFcplYn5uZm0kU8g3ZKuxwlKvHGiIUxCCALhONhOGhIf6QFkG2qZHr3WWVVXhFeWJYGdkGGdVb66BzbKBOmyJnHomMEonxNF1haZvBkF1MokE1uhRTEi6USeMj+mJPnZ3s+OAcOTp9Day8Ap5nngEOprZ2jBWk+nAnYALTOcmHzrGTqIZaCUg2z4R4iRPsgpMUlopI1Lv2YFq+CE9NO66TkvUtNRXXRq4O9VvHppijNuvpRqxcW6rWZGSk6AmUk5iZqVfjKZLiE/Ek+lRdSEqhHPcMCHE9SranIKfbGi0WvLQhM6ORRFuSThfltOIVprxCCylJ0Gi5UvjCRlmyrxfzWFBCcDymKkk/UVNW1VKZm1tsMhgEFwn5yS5tJ37p/PTXbSQL7Pr5HA8876NB84ZfGuVhyL+Y0L96PKH/Wy4g5DeZBHTFrwSx5kebQGFwfyLwHqeYjxLkdyykuHSuE9BRrmb+k4eubdfR4OCHk2lZvqmknbwPKESzKTzbE9/EaPi0zFrbxzzX2t88hdeX6zSkRqmRYuhGjaRe0WptsFgngjp3b/WI3XeE4Afr1DHQiQmDf4hyKe1XwrxH+11gBduXI+HWQ/DVQ5CxsDwzDY7W3noM1kBFZkq6wZAWRh6CB5DEvce1ciymVdxz/uLk9+ceQ/PWxA/QLACz+DoqnP/IPhY+BGVhLCwzGXLLh+xjoSOk6xCjTJmXgG86GO8WRMYc1adFwyeY0PdfMKP/dyXr+zDZLQFwkz9c8r+SXcUoH0Xgc4yG26Z2cx8T9TjX1t80i7dU6DWkVpmgwVTF6hMZBHzqwRZE9kZWYvxPx9e7P1LE0EEHs3ZqOD628/8GMX6dFT9m+jvqdvfHsuV00sG71x2pi7+9Xj8N5f+I6m/BFOAwpAOsf2QC6eBPc5P3HKl1f4wN/EUTCO5Azh/r+n7F84FPFwowRTmOhkyDJ+3KyVUsaMfnBuqrmc/7jQ5wQxqCNtKKlEkFCnxBF+Qf/r9JkL1TtZSU5BUUEdDtwTf/b+ZSYaaOmkGsudzMILZFnv2n05LRpXPLOvLyCnILCgpyC/I7nZwu5+UVFObm21/FTk+AuRVUGfu/AZQ8tAoAAHicVZAxTtxAFIa/Z3tYywvZXXbYxW0qhCgpOABKRUHBBSBKFYQiFEUK4ghRDhJxAETBEWhIQbMUbty4yDRuXPzIg4uNRqN5evrmvU8/BhTsc0R6/OnkDP/55/Ul/vL8+xWeDECip+zrl+sr8r6KNyOJb45xGMkdTrngGzf84g/3PPKXV/5ZYrv20Q7sh93ag/22O3sgIcNIAUdOyhjPiAUlMzIKPbNQw1INpVakLFSzVE2pjoRcNWM1ZHiFNbJjhCngFNhgwiZ7TNQwV4vHk2KqcKrY1Aqj1DMO6/+pY6KWuTp2VJOwUEWpJzKmqtd2vPzXCbHj1jwCu2opcST4wSohVR3nbmNqSdWSRc+WDRwjBXKtKBQYR7uKLXV8GKym6pgpMFfAU1BSYHFnFu2duphJz/YJNKRqYgqjYdp7ClWfAC6eWb93YGucmoFdMVHds2/TzrAHAAAAeJxNjbsKwkAURM9uYogxhYiIaNRVRMQyZRBBfDQGkZDKQhAFEYKF2Pgz/qqSa4o0c9iZO7MowOPKB2u9jVOal/czo5mdXw/aTIARleVxY4hWSWqI9vHaMDvEO0OYJjtDBN8v+c6fuqBVUGFn99uZjuhIdCoaQn4tXennHXShYFPB58SCEy9suXJRjIUWLnVa9LBw8OmicRig8eVXp9RoFLQxaDzJq6V8Lm6IIii5E3ED2fXpo6kyRFOTpUDeStLuD6EKIBIAAAB4nCXDsQnCUBgE4Lt7BNFCLQ02IZ2QDYRs8ApbK+FN4Qa6gI07COn/0t4RskQqLU7QDz5uAPWgOjQMVCpIDL+ZHao9qADM2HLvozp/mLFOZ6xUsOSESr3v6gAG5gybJ9Qq2GmGNi3QcPLIyQNfHvVwpMu/ip+/V9zSwfEFo1csxA=="]];
+  if (!window.FontFace || !document.fonts) return;
+  F.forEach(f => { try { new FontFace('Schola', 'url(data:font/woff;base64,' + f[2] + ')', { weight: f[0], style: f[1] }).load().then(x => document.fonts.add(x)).catch(() => {}); } catch (_) {} });
+})();
+</script>
+</body>
+</html>
