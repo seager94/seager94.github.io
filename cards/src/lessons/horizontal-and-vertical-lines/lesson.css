@@ -1,0 +1,81 @@
+:root{--yv:var(--var2);--yv-deep:var(--var2-deep)}
+i.v.y{color:var(--yv)}
+
+/* the Cartesian plane (the four-quadrant grid from plotting-points) */
+.pp-wrap{display:flex;flex-direction:column;align-items:center;gap:.1rem;min-width:0;max-width:100%}
+.pp-grid{--pp-h:min(21rem,45vh);display:block;width:calc(var(--pp-h) * var(--pp-ar));max-width:100%;height:auto;touch-action:none;cursor:crosshair;border-radius:.4rem}
+.pp-grid.locked{cursor:default}
+.pp-bg{fill:#fff}
+.pp-l{stroke:#DCE1EE;stroke-width:1}
+.pp-ax{fill:none;stroke:var(--ink);stroke-width:2;stroke-linecap:round}
+.pp-n{font:500 13px var(--body);fill:var(--ink-2);paint-order:stroke;stroke:#fff;stroke-width:3px;stroke-linejoin:round}
+.pp-v{font:italic 16px var(--maths)}
+.pp-vx{fill:var(--var)}
+.pp-vy{fill:var(--yv)}
+.pp-p{fill:var(--ink);stroke:#fff;stroke-width:2}
+.pp-p.fx{fill:var(--ink-2)}
+.pp-p.ok{fill:var(--go)}
+.pp-lb{font:400 14px var(--maths);fill:var(--ink);paint-order:stroke;stroke:#fff;stroke-width:3.5px;stroke-linejoin:round}
+.pp-gd{fill:none;stroke:var(--ink);stroke-width:2;stroke-dasharray:3 4}
+.pp-cur{fill:none;stroke:var(--var);stroke-width:2.5}
+.pp-read{min-height:1.4rem;font-size:.92rem;line-height:1.4rem;color:var(--ink-2);text-align:center}
+
+/* whole lines, their equations and shaded regions */
+.hv-ln{fill:none;stroke:var(--var);stroke-width:3;stroke-linecap:round}
+.hv-ln.v{stroke:var(--yv)}
+.hv-ln.k{stroke:var(--ink);stroke-width:2.5}
+.hv-ln.und{stroke:var(--ink-2);stroke-width:2}
+.hv-ln.dash{stroke-dasharray:8 6;stroke-linecap:butt}
+.hv-eq{font:400 15px var(--maths);fill:var(--ink);paint-order:stroke;stroke:#fff;stroke-width:3.5px;stroke-linejoin:round;pointer-events:none}
+.hv-tx{fill:var(--var);font-style:italic}
+.hv-ty{fill:var(--yv);font-style:italic}
+.hv-sh{fill:var(--var);fill-opacity:.2;stroke:none}
+.hv-half{fill:transparent;cursor:pointer}
+.pp-grid.hv-done .hv-half{cursor:default}
+
+/* lines to choose from */
+.hv-pick{cursor:pointer;outline:none}
+.hv-hit{stroke:transparent;stroke-width:20;fill:none}
+.hv-pick:focus-visible .hv-ln{stroke-width:5}
+.hv-pick:focus-visible .hv-hit{stroke:rgba(47,111,237,.18)}
+.hv-pick.sel .hv-ln{stroke:var(--var);stroke-width:4.5}
+.hv-pick.bad .hv-ln{stroke:var(--no);stroke-width:4.5}
+.hv-pick.good .hv-ln{stroke:var(--var);stroke-width:4.5}
+.pp-grid.hv-done .hv-pick{cursor:default}
+
+/* option rows */
+.hv-opts{display:flex;flex-wrap:wrap;justify-content:center;gap:.5rem 1.2rem}
+.hv-seg{display:inline-flex;border-radius:.8rem;box-shadow:inset 0 0 0 2px var(--line);background:var(--paper);overflow:hidden}
+.hv-seg button{border:0;background:none;padding:.5rem .85rem;cursor:pointer;font-size:.95rem;display:inline-flex;align-items:center;gap:.45rem;line-height:1.2}
+.hv-seg button[aria-pressed=true]{background:var(--var-soft);box-shadow:inset 0 0 0 3px var(--var)}
+.hv-seg button:first-child{border-radius:.8rem 0 0 .8rem}
+.hv-seg button:last-child{border-radius:0 .8rem .8rem 0}
+.hv-seg button:disabled{cursor:default;color:var(--ink)}
+.hv-seg.bad{box-shadow:inset 0 0 0 2px var(--no);background:var(--no-soft)}
+.hv-seg.good button[aria-pressed=true]{background:var(--go-soft);box-shadow:inset 0 0 0 3px var(--go)}
+.hv-sw{width:1.9rem;height:.5rem;flex:none}
+.hv-sw line{stroke:var(--var);stroke-width:3}
+.hv-xy button{padding:.3rem 1rem;font-size:1.5rem}
+.hv-eqn .m{font-size:1.6rem}
+.answer.hv-eqn input{width:4.2rem;font-size:1.4rem;padding:.2rem .3rem}
+
+/* answers */
+.pp-blanks .m{font-size:1.6rem}
+.answer.pp-blanks input{width:3.6rem;margin:0 .15rem;padding:.15rem .3rem;font-size:1.4rem}
+@media (min-width:34.01rem){.choices.hv-three{grid-template-columns:repeat(3,1fr)}.choices.hv-four{grid-template-columns:repeat(4,1fr)}}
+.hv-four .choice{text-align:center}
+.hv-bins .bin{min-height:6.6rem}
+.hv-bins .bin-h .m{font-size:1.25rem}
+
+/* Why? panels and bridge pictures */
+.wy{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:.5rem 2rem}
+.wy-pic{flex:0 1 auto;min-width:0;max-width:100%;display:flex;justify-content:center}
+.wy-pic .pp-grid{width:100%}
+.wy-t{flex:1 1 17rem;min-width:0}
+.wy-t p{margin:.3rem 0}
+.br-pic{display:flex;justify-content:center;width:100%}
+.card.bridge .pp-grid{--pp-h:min(14rem,33vh)}
+.hv-two{display:flex;justify-content:center;gap:.8rem 1.4rem;width:100%}
+.hv-fig{margin:0;flex:1 1 0;min-width:0;max-width:17rem;display:flex;flex-direction:column;align-items:center;gap:.2rem}
+.hv-fig .pp-grid{width:100%}
+.hv-fig figcaption{font-size:.95rem;line-height:1.3;text-align:center}
