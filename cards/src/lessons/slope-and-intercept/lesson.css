@@ -1,0 +1,61 @@
+:root{--yv:var(--var2);--yv-deep:var(--var2-deep)}
+i.v.y{color:var(--yv)}
+
+/* the Cartesian plane (from plotting-points) */
+.pp-wrap{display:flex;flex-direction:column;align-items:center;gap:.1rem;min-width:0;max-width:100%}
+.pp-grid{--pp-h:min(21rem,45vh);display:block;width:calc(var(--pp-h) * var(--pp-ar));max-width:100%;height:auto;touch-action:none;cursor:crosshair;border-radius:.4rem}
+.pp-grid.locked{cursor:default}
+.pp-bg{fill:#fff}
+.pp-l{stroke:#DCE1EE;stroke-width:1}
+.pp-ax{fill:none;stroke:var(--ink);stroke-width:2;stroke-linecap:round}
+.pp-n{font:500 13px var(--body);fill:var(--ink-2);paint-order:stroke;stroke:#fff;stroke-width:3px;stroke-linejoin:round}
+.pp-v{font:italic 16px var(--maths)}
+.pp-vx{fill:var(--var)}
+.pp-vy{fill:var(--yv)}
+.pp-grid.plain .pp-v{fill:var(--ink)}
+.pp-p{fill:var(--ink);stroke:#fff;stroke-width:2}
+.pp-p.fx{fill:var(--ink-2)}
+.pp-p.ok{fill:var(--go)}
+.pp-lb{font:400 14px var(--maths);fill:var(--ink);paint-order:stroke;stroke:#fff;stroke-width:3.5px;stroke-linejoin:round}
+.pp-st{font:600 13px var(--body);fill:var(--ink);paint-order:stroke;stroke:#fff;stroke-width:3.5px;stroke-linejoin:round}
+.pp-gd{fill:none;stroke:var(--ink);stroke-width:2;stroke-dasharray:3 4}
+.pp-cur{fill:none;stroke:var(--var);stroke-width:2.5}
+.pp-read{min-height:1.4rem;font-size:.92rem;line-height:1.4rem;color:var(--ink-2);text-align:center}
+
+/* lines: blue is the line being studied, purple a second graph, grey dashes where a line used to be */
+.si-ln{fill:none;stroke:var(--var);stroke-width:3;stroke-linecap:round}
+.si-ln.v{stroke:var(--yv)}
+.si-ln.gh{stroke:var(--ink-2);stroke-width:2;stroke-dasharray:6 5}
+.si-lb{font:400 16px var(--maths);fill:var(--var-deep);paint-order:stroke;stroke:#fff;stroke-width:3.5px;stroke-linejoin:round}
+.si-lb.v{fill:var(--yv)}
+.si-it{font-style:italic}
+
+/* the line lab: graph, rule and sliders */
+.si-duo{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:.6rem 1.6rem;width:100%}
+.si-side{flex:1 1 15rem;min-width:0;max-width:24rem;display:flex;flex-direction:column;gap:.55rem}
+.si-eq{text-align:center;font-size:1.6rem;line-height:1.2;min-height:3.2rem}
+.si-eq small{display:block;font:400 .85rem/1.4 var(--body);color:var(--ink-2)}
+.si-side .slider{gap:.6rem;padding:.25rem .8rem}
+.si-side .slider label{font-size:1.25rem;min-width:4.5rem}
+.si-side .slider input:disabled{cursor:default;opacity:.7}
+.si-pic{display:flex;justify-content:center;width:100%}
+
+/* matching card */
+.bins.si-three{grid-template-columns:repeat(3,minmax(0,1fr))}
+.si-three .bin{min-height:0;align-items:center;gap:.25rem;padding:.4rem}
+.si-three .bin-c{min-height:3.1rem;align-items:center}
+.si-bt{font-weight:600;font-size:.95rem;text-align:center}
+@media (max-width:34rem){.bins.si-three{grid-template-columns:1fr}}
+
+/* Why? panels and bridge pictures */
+.wy{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:.5rem 2rem}
+.wy-pic{flex:0 1 auto;min-width:0;max-width:100%;display:flex;justify-content:center}
+.wy-pic .pp-grid{width:100%}
+.wy-t{flex:1 1 17rem;min-width:0}
+.wy-t p{margin:.3rem 0}
+.si-trio{display:flex;flex-wrap:wrap;justify-content:center;gap:.5rem 1.4rem;margin-bottom:.4rem}
+.si-trio figure{margin:0;display:flex;flex-direction:column;align-items:center;gap:.15rem}
+.si-trio b{font-size:.92rem}
+.si-trio figcaption{font-size:.9rem;text-align:center;line-height:1.35}
+.br-pic{display:flex;justify-content:center;width:100%}
+.card.bridge .pp-grid{--pp-h:min(17rem,40vh)}

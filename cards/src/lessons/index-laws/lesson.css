@@ -1,0 +1,69 @@
+:root{--ix:2.2rem}
+.m sup{font-size:.7em;line-height:0;vertical-align:baseline;position:relative;top:-.5em}
+.choices.four{grid-template-columns:repeat(4,1fr)}
+.choices.four .choice{text-align:center}
+.choices.ix-one{grid-template-columns:1fr}
+.choices.ix-one .choice .m{font-size:1.1em}
+.blanks .m{font-size:1.5rem}
+.answer.blanks input{width:3.4rem;margin:0 .2rem;padding:.15rem .3rem;font-size:1.4rem;vertical-align:middle}
+.blanks .m sup.ix-bx{font-size:1em;top:-.8rem}
+.answer.blanks sup input{width:2.7rem;margin:0 .1rem;padding:.05rem .2rem;font-size:1.1rem}
+
+/* factor strip */
+.ix-strip{display:flex;flex-wrap:wrap;justify-content:center;align-items:flex-start;gap:.5rem .6rem;max-width:100%}
+.ix-g{display:inline-flex;flex-direction:column;min-width:0;max-width:100%}
+.ix-row{display:flex;flex-wrap:wrap;gap:2px;justify-content:center;align-items:center}
+.ix-t{flex:none;width:var(--ix);height:var(--ix);border:0;padding:0;border-radius:.45rem;background:var(--num);box-shadow:inset 0 -.18rem 0 var(--num-deep);color:var(--ink);display:grid;place-items:center;font:400 1.2rem/1 var(--maths);font-variant-numeric:lining-nums;position:relative}
+button.ix-t{cursor:pointer}
+button.ix-t:disabled{cursor:default}
+.ix-t.off{background:var(--num-soft);box-shadow:inset 0 0 0 1px var(--num-deep);color:var(--ink-2)}
+.ix-t.off::after{content:"";position:absolute;inset:.15rem;background:linear-gradient(to top right,transparent 47%,var(--ink-2) 47%,var(--ink-2) 53%,transparent 53%)}
+.ix-dots{font:400 1.3rem/1 var(--maths);padding:0 .25rem}
+.ix-br{height:.4rem;margin-top:.25rem;border:2px solid var(--ink-2);border-top:0;border-radius:0 0 .35rem .35rem}
+.ix-lab{text-align:center;font-size:1.05rem;line-height:1.4;min-height:1.5rem}
+.ix-lab small{color:var(--ink-2);font-size:.85rem}
+.ix-op{font:400 1.5rem/1 var(--maths);height:var(--ix);display:grid;place-items:center}
+.ix-frac{display:inline-flex;flex-direction:column;align-items:flex-start;gap:.25rem}
+.ix-frac .ix-row{justify-content:flex-start;flex-wrap:nowrap}
+.ix-bar{align-self:stretch;height:3px;border-radius:2px;background:var(--ink)}
+.ix-divl{align-self:center;font-size:1.3rem}
+.ix-zone{flex:0 1 auto;min-width:8.5rem;max-width:100%;border:2px dashed var(--line);border-radius:1rem;padding:.45rem .5rem .1rem;background:rgba(255,255,255,.8);cursor:pointer}
+.ix-zone .ix-row{min-height:var(--ix)}
+.ix-zone.sel{border-color:var(--ink-2)}
+.ix-zone.drop-hot{border-color:var(--var);background:var(--var-soft)}
+.ix-add{flex:none;width:var(--ix);height:var(--ix);border:2px dashed var(--ink-2);border-radius:.45rem;background:none;color:var(--ink-2);font-size:1.2rem;line-height:1;cursor:pointer;padding:0}
+.ix-btn{border:0;background:var(--paper);border-radius:.9rem;padding:.4rem .9rem .45rem;box-shadow:0 .22rem 0 var(--line),inset 0 0 0 2px var(--line);cursor:pointer;margin-bottom:.22rem}
+.ix-btn:disabled{opacity:.45;cursor:default}
+.ix-big{font-size:1.9rem}
+.ix-two{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:.8rem 2.5rem;width:100%}
+.ix-treebox{width:min(100%,26rem)}
+.ix-tree{display:block;width:100%;height:auto}
+.ix-tree text{font:400 13px var(--body);fill:var(--ink)}
+.ix-tree line{stroke:var(--ink-2);stroke-width:1.5}
+.ix-tree circle{fill:var(--charcoal)}
+
+/* pick one option per row */
+.ix-pr{display:grid;gap:.45rem}
+.ix-prow{background:var(--paper);border:2px solid var(--line);border-radius:1rem;padding:.45rem .8rem;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.4rem .8rem}
+.ix-prow p{margin:0}
+.ix-prow.bad{border-color:var(--no);background:var(--no-soft)}
+.ix-prow.good{border-color:var(--go);background:var(--go-soft)}
+.ix-prow .yn button{padding:.5rem .65rem}
+
+/* Why? panels */
+.why-body{--ix:1.9rem}
+.why-body .ix-wy{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:.6rem 1.6rem}
+.why-body .ix-wy-pic{flex:0 1 auto;min-width:0;max-width:100%}
+.why-body .ix-wy-txt{flex:1 1 15rem;min-width:0}
+.why-body p{margin:0 0 .45rem}
+.why-body p:last-child{margin-bottom:0}
+
+@media (max-width:34rem){
+  :root{--ix:1.85rem}
+  .why-body{--ix:1.6rem}
+  .choices.four{grid-template-columns:1fr 1fr}
+  .blanks .m{font-size:1.3rem}
+  .ix-zone{min-width:7rem;flex:1 1 7rem}
+  .ix-prow .yn{display:grid;grid-template-columns:1fr 1fr;width:100%}
+  .ix-big{font-size:1.5rem}
+}
