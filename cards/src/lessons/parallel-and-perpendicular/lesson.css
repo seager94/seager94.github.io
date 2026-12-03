@@ -1,0 +1,88 @@
+:root{--yv:var(--var2);--yv-deep:var(--var2-deep)}
+i.v.y{color:var(--yv)}
+
+/* the Cartesian plane (from plotting-points and gradient) */
+.pp-wrap{display:flex;flex-direction:column;align-items:center;gap:.1rem;min-width:0;max-width:100%}
+.pp-grid{--pp-h:min(18rem,40vh);display:block;width:calc(var(--pp-h) * var(--pp-ar));max-width:100%;height:auto;border-radius:.4rem}
+.pp-bg{fill:#fff}
+.pp-l{stroke:#DCE1EE;stroke-width:1}
+.pp-ax{fill:none;stroke:var(--ink);stroke-width:2;stroke-linecap:round}
+.pp-n{font:500 13px var(--body);fill:var(--ink-2);paint-order:stroke;stroke:#fff;stroke-width:3px;stroke-linejoin:round}
+.pp-v{font:italic 16px var(--maths)}
+.pp-vx{fill:var(--var)}
+.pp-vy{fill:var(--yv)}
+.pp-p{fill:var(--ink);stroke:#fff;stroke-width:2}
+.pp-p.fx{fill:var(--ink-2)}
+.pp-p.b{fill:var(--var)}
+.pp-p.v{fill:var(--yv)}
+.pp-p.ok{fill:var(--go)}
+.pp-lb{font:400 14px var(--maths);fill:var(--ink);paint-order:stroke;stroke:#fff;stroke-width:3.5px;stroke-linejoin:round}
+.pp-st{font:600 13px var(--body);fill:var(--ink);paint-order:stroke;stroke:#fff;stroke-width:3.5px;stroke-linejoin:round}
+.pp-gd{fill:none;stroke:var(--ink);stroke-width:2;stroke-dasharray:3 4}
+
+/* lines: the one being studied is blue, a second line is purple, other sides are grey */
+.gr-ln{fill:none;stroke:var(--var);stroke-width:2.6;stroke-linecap:round}
+.gr-ln.v{stroke:var(--yv)}
+.gr-ln.pq-n{stroke:#9AA1AC}
+.pq-leg{fill:none;stroke:var(--ink);stroke-width:3.4;stroke-linejoin:round;stroke-linecap:round}
+.pq-ra{fill:none;stroke:var(--ink);stroke-width:1.8;stroke-linejoin:miter}
+.pq-meet{fill:none;stroke:var(--ink);stroke-width:2.2}
+
+/* the line that turns */
+.pq-live{touch-action:none;cursor:pointer}
+.pq-hd{fill:var(--yv);stroke:#fff;stroke-width:2.5;cursor:grab}
+.pq-hd:focus{outline:none}
+.pq-hd:focus-visible{stroke:var(--ink);stroke-width:3}
+.pq-halo{fill:var(--yv);opacity:.2}
+.pq-locked{cursor:default}
+.pq-locked .pq-halo{display:none}
+.pq-locked .pq-hd{cursor:default}
+
+/* stacked fractions in text */
+.gr-fr{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;font-family:var(--maths);font-weight:400;font-size:.9em;line-height:1.1;margin:0 .14em;font-variant-numeric:lining-nums;white-space:nowrap}
+.gr-fr span{padding:0 .22em}
+.gr-fr span+span{border-top:.09em solid currentColor}
+.gr-nw{white-space:nowrap}
+
+/* answers: fraction boxes */
+.gr-blanks{gap:.4rem .6rem}
+.gr-blanks .m{font-size:1.3rem}
+.answer.gr-blanks input{width:4.4rem;padding:.08rem .3rem;font-size:1.3rem}
+.gr-fbx{display:inline-flex;flex-direction:column;align-items:center;gap:.2rem}
+.gr-fbx i{display:block;width:100%;height:.16rem;background:var(--ink);border-radius:.1rem}
+.pq-grp{display:inline-flex;align-items:center;gap:.6rem;margin:0 .5rem}
+.choice .gr-fr{font-size:1.05em}
+.choices.gr-tight .choice{min-height:2.5rem;padding:.4rem .8rem;line-height:1.25}
+.choices.gr-four .choice{text-align:center}
+@media (min-width:34.01rem){.choices.gr-four{grid-template-columns:repeat(4,1fr)}}
+@media (max-width:34rem){.choices.gr-four{grid-template-columns:1fr 1fr}}
+.claim .gr-fr{font-size:.85em}
+
+/* the sorter */
+.bins.pq-three{grid-template-columns:repeat(3,minmax(0,1fr))}
+.bins.pq-three .bin{min-height:6.4rem;gap:.3rem}
+.bins.pq-three .bin-c{min-height:3.4rem;align-items:center}
+.pq-chip{padding:.3rem .8rem .35rem}
+.pq-chip .m{font-size:1.2rem;line-height:1.5}
+.pq-chip .gr-fr{font-size:.8em}
+@media (max-width:34rem){.bins.pq-three{grid-template-columns:1fr}.bins.pq-three .bin{min-height:0}}
+
+/* small pictures of two lines */
+.pq-mini{display:block;width:min(100%,4.6rem);height:auto}
+.pq-four{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.5rem;width:100%}
+.pq-four figure{margin:0;display:flex;flex-direction:column;align-items:center;gap:.25rem}
+.pq-four figcaption{font-size:.85rem;line-height:1.25;text-align:center;color:var(--ink-2)}
+.pq-four figcaption .m{display:block;font-size:.95rem;white-space:normal}
+.pq-four figcaption b{display:block;color:var(--ink)}
+.recap .art .pq-mini{width:auto}
+.recap .art .gr-fr{font-size:.95rem}
+
+/* Why? panels and bridge pictures */
+.wy{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:.5rem 2rem}
+.wy-pic{flex:0 1 auto;min-width:0;max-width:100%;display:flex;justify-content:center}
+.wy-pic .pp-grid{width:100%}
+.wy-t{flex:1 1 17rem;min-width:0}
+.wy-t p{margin:.3rem 0}
+.br-pic{display:flex;justify-content:center;width:100%}
+.br-pic.pq-sm .pp-grid{--pp-h:min(13rem,29vh)}
+.card.bridge .pp-grid{--pp-h:min(17rem,38vh)}

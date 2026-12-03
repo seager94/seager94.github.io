@@ -1,0 +1,106 @@
+:root{--yv:var(--var2);--yv-deep:var(--var2-deep)}
+i.v.y{color:var(--yv)}
+i.v.p{color:var(--ink)}
+.m sup{font-size:.68em;line-height:0}
+
+/* tables for the Why? panels (from graphing-quadratics) */
+.tbl{border-collapse:collapse;background:var(--paper);font:400 1.15rem var(--maths);font-variant-numeric:lining-nums;align-self:center}
+.tbl th,.tbl td{border:1px solid var(--line);padding:.2rem .5rem;text-align:center;min-width:2.5rem}
+.tbl th{font:600 .88rem var(--body);color:var(--ink-2);text-align:left;white-space:nowrap}
+.tbl th .m{font-size:1.15rem;font-weight:400}
+.tbl.v th{text-align:center}
+.gq-w{font-size:1.05rem}
+.gq-w th,.gq-w td{padding:.12rem .6rem}
+.gq-w td.ok{background:var(--go-soft)}
+.gq-w td .m{font-size:1em}
+
+/* the Cartesian plane (from plotting-points) */
+.pp-wrap{display:flex;flex-direction:column;align-items:center;gap:.1rem;min-width:0;max-width:100%}
+.pp-grid{--pp-h:min(21rem,45vh);display:block;width:calc(var(--pp-h) * var(--pp-ar));max-width:100%;height:auto;touch-action:none;cursor:crosshair;border-radius:.4rem}
+.pp-grid.locked{cursor:default}
+.pp-bg{fill:#fff}
+.pp-l{stroke:#DCE1EE;stroke-width:1}
+.pp-ax{fill:none;stroke:var(--ink);stroke-width:2;stroke-linecap:round}
+.pp-n{font:500 13px var(--body);fill:var(--ink-2);paint-order:stroke;stroke:#fff;stroke-width:3px;stroke-linejoin:round}
+.pp-v{font:italic 16px var(--maths);fill:var(--ink)}
+.pp-p{fill:var(--ink);stroke:#fff;stroke-width:2}
+.pp-p.fx{fill:var(--ink-2)}
+.pp-p.b{fill:var(--var)}
+.pp-p.v{fill:var(--yv)}
+.pp-p.ok{fill:var(--go)}
+.pp-lb{font:400 14px var(--maths);fill:var(--ink);paint-order:stroke;stroke:#fff;stroke-width:3.5px;stroke-linejoin:round}
+.pp-st{font:600 13px var(--body);fill:var(--ink);paint-order:stroke;stroke:#fff;stroke-width:3.5px;stroke-linejoin:round}
+.pp-gd{fill:none;stroke:var(--ink);stroke-width:2;stroke-dasharray:3 4}
+.pp-cur{fill:none;stroke:var(--var);stroke-width:2.5}
+.pp-read{min-height:1.4rem;font-size:.92rem;line-height:1.4rem;color:var(--ink-2);text-align:center}
+
+/* curves (from graphing-quadratics): blue is the parabola being studied, purple a second one */
+.gq-cv{fill:none;stroke:var(--var);stroke-width:3;stroke-linecap:round}
+.gq-cv.v{stroke:var(--yv)}
+
+/* answers */
+.pp-blanks .m{font-size:1.6rem}
+.answer.pp-blanks input{width:3.6rem;margin:0 .15rem;padding:.15rem .3rem;font-size:1.4rem}
+.choices.gq-pics .choice{display:flex;flex-direction:column;align-items:center;gap:.35rem;text-align:center;padding:.5rem .7rem .6rem}
+.gq-pics .pp-grid{--pp-h:min(11rem,25vh);flex:none;cursor:pointer}
+.gq-pics .choice .m{font-size:1.1em}
+@media (min-width:34.01rem){
+  .choices.gq-three{grid-template-columns:repeat(3,1fr)}
+  .choices.gq-four{grid-template-columns:repeat(4,1fr)}
+  .choices.gq-four .choice{text-align:center}
+}
+@media (max-width:34rem){
+  .choices.gq-pics .choice{flex-direction:row;text-align:left;gap:.7rem}
+  .gq-pics .pp-grid{--pp-h:6.5rem}
+}
+
+/* a rule with sign buttons and number boxes */
+.answer.tp-rule{flex-wrap:nowrap;gap:.3rem}
+.tp-rule .m{font-size:1.6rem}
+.answer.tp-rule input{width:3.2rem;padding:.15rem .2rem;font-size:1.4rem}
+.tp-sg{flex:none;width:2.7rem;height:2.7rem;border:2px solid var(--line);border-radius:.8rem;background:var(--paper);font:400 1.5rem var(--maths);line-height:1;cursor:pointer;box-shadow:0 .16rem 0 var(--line)}
+.tp-sg.bad{border-color:var(--no);background:var(--no-soft)}
+.tp-sg.good{border-color:var(--go);background:var(--go-soft)}
+.tp-sg:disabled{cursor:default;color:var(--ink)}
+@media (max-width:34rem){
+  .tp-rule .m{font-size:1.35rem}
+  .answer.tp-rule input{width:2.7rem}
+  .tp-sg{width:2.4rem;height:2.4rem}
+}
+
+/* card 1: the graph beside its three sliders */
+.tp-duo{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:.6rem 1.8rem;width:100%}
+.tp-side{flex:1 1 17rem;max-width:24rem;min-width:0;display:flex;flex-direction:column;gap:.5rem}
+.tp-side .readout{font-size:1.25rem;min-height:2rem}
+
+/* matching rules to graphs */
+.tp-pics{display:flex;flex-wrap:wrap;justify-content:center;gap:.4rem .5rem;width:100%}
+.tp-pic{display:flex;align-items:flex-start;gap:.2rem;min-width:0}
+.tp-pic .av{width:1.7rem;height:1.7rem;font-size:.95rem;flex:none}
+.tp-pic .pp-grid{--pp-h:min(8.5rem,19vh)}
+.tp-pic .pp-lb{font-size:17px}
+.tp-match{display:grid;gap:.4rem}
+.tp-row{display:grid;grid-template-columns:1fr auto;gap:.3rem .8rem;align-items:center;background:var(--paper);border:2px solid var(--line);border-radius:1rem;padding:.3rem .9rem}
+.tp-rl .m{font-size:1.3rem}
+.tp-row .yn button{min-width:2.6rem}
+.tp-row.bad{border-color:var(--no);background:var(--no-soft)}
+.tp-row.good{border-color:var(--go);background:var(--go-soft)}
+.tp-hint{grid-column:1 / -1;margin:0;font-size:.93rem;line-height:1.35}
+@media (min-width:34.01rem){
+  .tp-match{grid-template-columns:1fr 1fr}
+}
+@media (max-width:34rem){
+  .tp-pic{flex:0 1 46%}
+  .tp-pic .pp-grid{--pp-h:6.2rem}
+}
+
+/* Why? panels and bridge pictures */
+.wy{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:.5rem 2rem}
+.wy-pic{flex:0 1 auto;min-width:0;max-width:100%;display:flex;justify-content:center}
+.wy-pic .pp-grid{width:100%}
+.wy-t{flex:1 1 17rem;min-width:0}
+.wy-t p{margin:.3rem 0}
+.br-pic{display:flex;justify-content:center;width:100%}
+.card.bridge .pp-grid{--pp-h:min(14rem,33vh)}
+.recap .art .m{font-size:1.15rem}
+.recap .art .gq-cv{stroke-width:3.5}

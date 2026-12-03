@@ -45,9 +45,12 @@ def main():
     lessons = manifest['lessons']
     # A unit's Level Check ("check": slug) goes live once its source folder exists; until then the map says Coming soon.
     checks = {u['id']: u['check'] for u in manifest['units'] if u.get('check') and has_source(u['check'])}
-    order = []          # every page in course order: each unit's lessons, then its Level Check
+    # A lesson listed in a unit also goes live only once its source folder exists; until then it is left off
+    # the map, so a course with lessons still to be written can be built and published.
+    live = {u['id']: [s for s in u['lessons'] if has_source(s)] for u in manifest['units']}
+    order = []          # every live page in course order: each unit's lessons, then its Level Check
     for u in manifest['units']:
-        order += u['lessons'] + ([checks[u['id']]] if u['id'] in checks else [])
+        order += live[u['id']] + ([checks[u['id']]] if u['id'] in checks else [])
     missing = [s for s in order if s not in lessons]
     if missing:
         raise SystemExit('In units but not in lessons: ' + ', '.join(missing))
@@ -56,7 +59,7 @@ def main():
 
     published = {'title': manifest['title'], 'intro': manifest.get('intro', ''), 'units': [], 'lessons': {}}
     for u in manifest['units']:
-        published['units'].append({'id': u['id'], 'title': u['title'], 'year': u['year'], 'lessons': u['lessons'],
+        published['units'].append({'id': u['id'], 'title': u['title'], 'year': u['year'], 'lessons': live[u['id']],
                                    'check': checks.get(u['id'])})
 
     for i, slug in enumerate(order):
@@ -98,8 +101,11 @@ def main():
           .replace('{{INTRO}}', html.escape(manifest.get('intro', '')))
           .replace('{{MAP_JSON}}', json.dumps(published, ensure_ascii=False)))
     write(os.path.join(HERE, 'index.html'), mp)
+    waiting = [s for u in manifest['units'] for s in u['lessons'] if s not in live[u['id']]]
     print('built index.html and lessons.json:', len(order) - len(checks), 'lessons and', len(checks),
           'Level Checks in', len(manifest['units']), 'units')
+    if waiting:
+        print('not on the map yet (no source):', ', '.join(waiting))
 
 
 if __name__ == '__main__':

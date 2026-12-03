@@ -1,0 +1,84 @@
+.mini .v{fill:var(--var-soft)}
+.mini .n{fill:var(--num-soft)}
+.mini .c{fill:none;stroke:var(--var-deep);stroke-width:1.4}
+.mini .o{fill:none;stroke:var(--ink);stroke-width:1.6}
+.m sup{font-size:.62em;line-height:0;vertical-align:.55em;margin-left:.04em}
+/* algebra tiles: one square, strips and unit tiles on a board with rulers along the top and the side */
+.fq-tb{--fq-u:min(var(--fq-cap),calc((100cqw - 3rem) / var(--fq-w)));display:grid;grid-template-columns:2.2rem calc(var(--fq-u) * var(--fq-w));grid-template-rows:1.7rem calc(var(--fq-u) * var(--fq-h)) auto;column-gap:.4rem}
+.fq-top{grid-area:1/2;position:relative}
+.fq-side{grid-area:2/1;position:relative}
+.fq-board{grid-area:2/2;position:relative}
+.fq-spare{grid-area:3/1/4/3;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:.25rem;min-height:calc(var(--fq-u) * .8 + .5rem);padding-top:.4rem;font-size:.92rem;color:var(--ink-2)}
+.fq-spare span:last-child{margin-left:.35rem}
+.fq-sp{width:calc(var(--fq-u) * .8);height:calc(var(--fq-u) * .8);border-radius:.2rem;background:var(--num);box-shadow:inset 0 0 0 1.5px var(--num-deep)}
+.fq-still .fq-spare{display:none}
+.fq-len{position:absolute;display:flex;font:400 1.1rem/1 var(--maths);white-space:nowrap;pointer-events:none}
+.fq-len .m{font-size:1em}
+.fq-top .fq-len{top:0;bottom:.15rem;align-items:flex-end;justify-content:center;padding-bottom:.3rem;border-bottom:2px solid var(--ink-2);border-left:2px solid transparent;border-right:2px solid transparent;background-clip:padding-box}
+.fq-side .fq-len{left:0;right:.2rem;align-items:center;justify-content:flex-end;padding-right:.45rem;border-right:2px solid var(--ink-2);border-top:2px solid transparent;border-bottom:2px solid transparent}
+.fq-t{position:absolute;margin:0;padding:0;border:0;border-radius:.2rem}
+.fq-sq,.fq-st,.fq-ghost{background:var(--var);box-shadow:inset 0 0 0 1.5px var(--var-deep),inset 0 0 0 2.5px rgba(255,255,255,.35)}
+.fq-un{background:var(--num);box-shadow:inset 0 0 0 1.5px var(--num-deep)}
+.fq-ghost{border-radius:.2rem}
+button.fq-st{cursor:pointer;touch-action:none}
+button.fq-st:hover{filter:brightness(1.12)}
+button.fq-st:focus-visible{outline:3px solid var(--ink);outline-offset:1px;z-index:1}
+.fq-zone{position:absolute;border:2px dashed var(--line);border-radius:.4rem}
+.fq-zone.drop-hot{border-color:var(--var);background:var(--var-soft)}
+.fq-gap{position:absolute;border:1.5px dashed var(--num-deep);border-radius:.2rem}
+/* still pictures (Why? panels and bridge screens) size themselves from their own width */
+.fq-pic{container-type:inline-size;min-width:0;max-width:100%}
+.fq-hold{width:100%;min-height:11.4rem;display:flex;justify-content:center;align-items:flex-start}
+.fq-two{display:flex;flex-wrap:wrap;justify-content:center;gap:.6rem 2rem;width:100%}
+.fq-fig{display:flex;flex-direction:column;align-items:center;gap:.3rem;min-width:0;max-width:100%}
+/* a student's working, shown as a note */
+.fq-work{background:var(--paper);border:2px solid var(--line);border-radius:1rem;padding:.55rem 1.1rem;max-width:100%;-webkit-user-select:text;user-select:text}
+.fq-work p{margin:0;line-height:1.4}
+.fq-cap{font-size:.9rem;color:var(--ink-2)}
+.fq-rows{display:grid;grid-template-columns:auto auto;gap:.1rem 1.6rem;justify-content:start;margin:.3rem 0 .3rem .6rem;font-size:1.05rem}
+/* area model (shared with Expanding binomials) */
+.am{--u:min(calc((100cqw - 4.6rem) / var(--ml)),calc(var(--ah) / var(--ma)));display:grid;grid-template-columns:2.8rem calc(var(--u) * var(--ml));grid-template-rows:1.9rem calc(var(--u) * var(--ma)) auto;column-gap:.5rem}
+.am-top,.am-side,.am-bot{position:relative}
+.am-top{grid-area:1/2}
+.am-side{grid-area:2/1}
+.am-bot{grid-area:3/2;height:1.9rem}
+.am-bot:empty{display:none}
+.am-rect{grid-area:2/2;align-self:start;position:relative;background:var(--paper);box-shadow:0 0 0 2px var(--ink)}
+.am-parts{position:absolute;inset:0}
+.am-part{position:absolute;top:0;bottom:0;display:grid;place-items:center;background-size:var(--u) var(--u);background-position:-1px -1px}
+.am-part.var{background-color:var(--var-soft);background-image:linear-gradient(rgba(53,84,209,.2) 1px,transparent 1px),linear-gradient(90deg,rgba(53,84,209,.2) 1px,transparent 1px)}
+.am-part.var.plain{background-image:none}
+.am-part.num{background-color:var(--num-soft);background-image:linear-gradient(rgba(194,135,0,.3) 1px,transparent 1px),linear-gradient(90deg,rgba(194,135,0,.3) 1px,transparent 1px)}
+/* two-by-two model: each part draws its own dividing lines */
+.am-part.eb-2d{box-shadow:none}
+.am-part.eb-2d.eb-l{box-shadow:inset 2px 0 0 var(--ink)}
+.am-part.eb-2d.eb-t{box-shadow:inset 0 2px 0 var(--ink)}
+.am-part.eb-2d.eb-l.eb-t{box-shadow:inset 2px 0 0 var(--ink),inset 0 2px 0 var(--ink)}
+.am-part.eb-plain{background-image:none}
+.am-part.eb-s .am-lab{font-size:1rem;line-height:1;padding:0 .2rem}
+.am-lab{position:relative;z-index:1;font:400 1.2rem/1.15 var(--maths);text-align:center;white-space:nowrap;background:rgba(255,255,255,.88);border-radius:.4rem;padding:.1rem .35rem;pointer-events:none}
+.am-lab:empty{display:none}
+.am-lab .m{font-size:1em}
+.am-lab small{display:block;font:400 .85rem/1.2 var(--body);color:var(--ink-2)}
+.am-len{position:absolute;top:0;bottom:.15rem;display:flex;align-items:flex-end;justify-content:center;padding-bottom:.3rem;font:400 1.15rem/1 var(--maths);white-space:nowrap;box-shadow:inset 0 -2px 0 var(--ink-2);pointer-events:none}
+.am-len::before,.am-len::after{content:"";position:absolute;bottom:0;width:2px;height:.6rem;background:var(--ink-2)}
+.am-len::before{left:0}
+.am-len::after{right:0}
+.am-len .m{font-size:1em}
+.am-side .am-len{left:0;right:.25rem;bottom:auto;align-items:center;justify-content:flex-end;padding:0 .55rem 0 0;box-shadow:inset -2px 0 0 var(--ink-2)}
+.am-side .am-len::before,.am-side .am-len::after{left:auto;right:0;width:.6rem;height:2px}
+.am-side .am-len::before{top:0;bottom:auto}
+.am-side .am-len::after{top:auto;bottom:0}
+.blanks .m{font-size:1.5rem}
+.answer.blanks input{width:3.4rem;margin:0 .2rem;padding:.15rem .3rem;font-size:1.4rem;vertical-align:middle}
+.eb-b{white-space:nowrap}
+/* Why? panels: the card's diagram, small and still, beside one or two lines of working */
+.why-body .wy{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:.6rem 1.6rem}
+.why-body .wy-pic{flex:0 1 auto;min-width:0;max-width:100%;display:flex;flex-wrap:wrap;justify-content:center;align-items:flex-end;gap:.4rem 1.2rem}
+.why-body .wy-txt{flex:1 1 15rem;min-width:0}
+.why-body p{margin:0 0 .45rem}
+.why-body p:last-child{margin-bottom:0}
+.why-body .am,.why-body .fq-tb{margin:0 auto;width:max-content;max-width:100%}
+.why-body .am-lab{padding:.1rem .2rem}
+/* the last card's notes need a little room once the Why? button narrows the feedback */
+.claim{padding-top:.5rem;padding-bottom:.5rem}

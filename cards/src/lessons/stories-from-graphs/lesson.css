@@ -1,0 +1,74 @@
+/* line graph (sg-): axes and gridlines neutral, the line being studied blue, a second line purple */
+.sg-wrap{display:flex;flex-direction:column;align-items:center;gap:.15rem;width:100%}
+.sg{display:block;width:min(100%,28rem,66vh);height:auto;overflow:visible}
+.sg.s{width:min(100%,25rem,56vh)}
+.sg-bg{fill:#fff}
+.sg-l{stroke:#DCE1EE;stroke-width:1}
+.sg-ax{fill:none;stroke:var(--ink);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.sg-n{font:14.5px var(--body);fill:var(--ink-2)}
+.sg-t{font:600 14.5px var(--body);fill:var(--ink)}
+.sg-line{fill:none;stroke:var(--var);stroke-width:3.5;stroke-linecap:round;stroke-linejoin:round;pointer-events:none}
+.sg-line.two{stroke:var(--var2)}
+.sg-dot{fill:var(--var);stroke:#fff;stroke-width:1.5;pointer-events:none}
+.sg-dot.two{fill:var(--var2)}
+.sg-name{font:600 15px var(--body);fill:var(--var-deep)}
+.sg-name.two{fill:var(--var2-deep)}
+.sg-halo{stroke:var(--var);stroke-width:18;stroke-linecap:round;opacity:0;pointer-events:none}
+.sg-hit{stroke:transparent;stroke-width:30;pointer-events:none}
+.sg-sec.tap{cursor:pointer}
+.sg-sec.tap .sg-hit{pointer-events:stroke}
+.sg-sec.tap:hover .sg-halo{opacity:.12}
+.sg-sec:focus{outline:none}
+.sg-sec:focus-visible .sg-halo{stroke:var(--ink);opacity:.22}
+.sg-sec.on .sg-halo{stroke:var(--var);opacity:.3}
+.sg-sec.bad .sg-halo{stroke:var(--no);opacity:.5}
+.sg-sec.good .sg-halo{stroke:var(--go);opacity:.42}
+.sg-read{font-size:1rem;min-height:1.5rem}
+.sg-gd{fill:none;stroke:var(--ink);stroke-width:1.8;stroke-dasharray:4 4}
+.sg-ring{fill:none;stroke:var(--ink);stroke-width:2}
+.sg-tag rect{fill:#fff;stroke:var(--line);stroke-width:1}
+.sg-tag.k rect{fill:var(--num-soft);stroke:var(--num-deep)}
+.sg-tag text{font:600 13.5px var(--body);fill:var(--ink)}
+
+/* small sketch graphs */
+.sg-mini{display:block;width:100%;max-width:12rem;height:auto}
+.sg-mini .sg-line{stroke-width:3}
+.sg-mt{font:11px var(--body);fill:var(--ink-2)}
+.sg-mk{font:600 11px var(--body);fill:var(--ink)}
+.choices.sg-three{grid-template-columns:repeat(3,minmax(0,1fr))}
+.sg-three .choice{display:flex;flex-direction:column;align-items:center;gap:.15rem;padding:.5rem .6rem;text-align:center}
+.sg-duo{display:flex;flex-wrap:wrap;justify-content:center;gap:.6rem 2.2rem;width:100%}
+.sg-duo figure{margin:0;display:flex;flex-direction:column;align-items:center;gap:.2rem;width:15rem;max-width:100%}
+.sg-duo .sg-mini{max-width:15rem}
+.sg-duo figcaption{font-size:.98rem;font-weight:600;text-align:center;line-height:1.3}
+
+/* ordering boxes */
+.bins.three{grid-template-columns:repeat(3,minmax(0,1fr));gap:.5rem}
+.bin-t{font-weight:600;font-size:.95rem;text-align:center}
+.bins.three .bin{min-height:0;align-items:center;padding:.35rem .4rem;gap:.25rem}
+.bins.three .bin-c{min-height:3.1rem;align-items:center}
+.sg-chips{min-height:3.4rem}
+.sg-chips .chip,.bins.three .chip{font-size:.95rem;max-width:100%}
+.sg-side{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:.5rem 1.2rem}
+.sg-side-g{flex:0 1 15rem;min-width:0}
+.sg-side .sg{width:100%}
+.sg-side .claims{flex:1 1 21rem;min-width:0}
+.sg-claims{gap:.4rem}
+.sg-claims .claim{padding:.35rem .8rem;gap:.3rem .7rem}
+.sg-claims .claim p{font-size:.95rem}
+.sg-claims .yn button{padding:.45rem .7rem}
+.sg-claims .claim p{line-height:1.32}
+@media (max-width:34rem){
+  .choices.sg-three{grid-template-columns:1fr}
+  .sg-three .sg-mini{max-width:10rem}
+  .bins.three{grid-template-columns:1fr}
+  .bins.three .bin-c{min-height:2.6rem}
+}
+
+/* Why? panels */
+.wy{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:.5rem 2rem}
+.wy-pic{flex:0 1 auto;min-width:0;max-width:100%;display:flex;justify-content:center}
+.wy-t{flex:1 1 17rem;min-width:0}
+.wy-t p{margin:.3rem 0}
+.wy-pic .sg{width:min(100%,23rem,56vh)}
+.wy-pic .sg-mini{width:13rem;max-width:100%}
