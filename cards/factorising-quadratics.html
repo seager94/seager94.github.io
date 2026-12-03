@@ -860,7 +860,7 @@ const cards = [
     const live = h('<div class="live"></div>');
     const side = k => mx(k ? 'x + ' + k : 'x');
     const show = r => { live.innerHTML = '<span class="lab">Sides</span>' + side(r) + ' by ' + side(5 - r); };
-    const tb = makeTiles(stage, { n: 5, units: 6, onChange(r) { show(r); ctx.touch(true); } });
+    const tb = makeTiles(stage, { n: 5, units: 6, cap: 1.35, onChange(r) { show(r); ctx.touch(true); } });
     stage.append(live);
     show(0);
     return {

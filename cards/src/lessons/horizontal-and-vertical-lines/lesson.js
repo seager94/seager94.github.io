@@ -762,7 +762,7 @@ const cards = [
     const bins = h('<div class="bins hv-bins"><div class="bin" data-drop="yes"><button type="button" class="bin-h">In the region ' + mx('x > 1') + '</button><div class="bin-c"></div></div>' +
       '<div class="bin" data-drop="no"><button type="button" class="bin-h">Not in the region</button><div class="bin-c"></div></div></div>');
     const tray = h('<div class="chips" data-drop="tray"></div>');
-    const pl = makePlane(stage, Object.assign({ still: true, h: 'min(14rem,31vh)' }, SORT_O));
+    const pl = makePlane(stage, Object.assign({ still: true, h: 'min(11.5rem,25vh)' }, SORT_O));
     pl.under(shadeS(pl, X1, true) + lineS(pl, X1, 'dash')); pl.over(lineLab(pl, X1));
     stage.append(bins); ctl.append(tray);
     const hostOf = w => w === 'tray' ? tray : $('.bin[data-drop=' + w + '] .bin-c', bins);

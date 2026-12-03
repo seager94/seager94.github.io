@@ -366,7 +366,7 @@ const cards = [
     fr(8, 4) + ' = 2 and ' + fr(4, 2) + ' = 2. A straight line climbs at the same rate everywhere, so any two points on it give the same number.'
   ]),
   build(stage, ctl, ctx) {
-    const pl = makePlane(stage, Object.assign({ h: 'min(18rem,39vh)', fixed: AB1('fx').concat([dot(C1, 'C', { dx: 9, dy: 18 }), dot(D1, 'D')]) }, P1));
+    const pl = makePlane(stage, Object.assign({ h: 'min(16rem,35vh)', fixed: AB1('fx').concat([dot(C1, 'C', { dx: 9, dy: 18 }), dot(D1, 'D')]) }, P1));
     pl.under(fullLine(pl, A1, B1) + tri(pl, A1, B1, ['2', '4']));
     const bl = makeFrac(ctl, fr('up', 'across', true) + ' <span class="m">=</span>', ctx, ['Distance up, the top number', 'Distance across, the bottom number']);
     return {

@@ -644,7 +644,7 @@ const cards = [
     'Input 2 gives output 4 in both tables (' + mx('2 × 2 = 4') + ' and ' + mx('2 + 2 = 4') + '), so both lines pass through ' + pt([2, 4]) + '.'
   ]),
   build(stage, ctl, ctx) {
-    const pl = makePlane(stage, { x: [0, 5], y: [0, 8], plain: true, still: true, fixed: P_DBL.map(p => ({ p, c: 'b' })).concat(P_ADD.map(p => ({ p, c: 'v' }))) });
+    const pl = makePlane(stage, { x: [0, 5], y: [0, 8], plain: true, still: true, h: 'min(17rem,37vh)', fixed: P_DBL.map(p => ({ p, c: 'b' })).concat(P_ADD.map(p => ({ p, c: 'v' }))) });
     pl.over(pl.circle([2, 4], 'b', 6) + pl.circle([2, 4], 'v in', 3));          // the shared point: blue with a purple centre
     const tab = (name, rule, f) => '<span class="pp-ch"><b>Table ' + name + '</b> ' + mx(rule) + '</span>' + rowTable(IN, IN.map(f));
     const ch = makeChoices(ctl, [tab('A', 'output = 2 × input', DBL), tab('B', 'output = input + 2', ADD2)], ctx);
