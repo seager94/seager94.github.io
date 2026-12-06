@@ -59,8 +59,9 @@ def main():
 
     published = {'title': manifest['title'], 'intro': manifest.get('intro', ''), 'units': [], 'lessons': {}}
     for u in manifest['units']:
+        # soon: the unit has a Level Check planned that is not built yet (the map shows Coming soon).
         published['units'].append({'id': u['id'], 'title': u['title'], 'year': u['year'], 'lessons': live[u['id']],
-                                   'check': checks.get(u['id'])})
+                                   'check': checks.get(u['id']), 'soon': bool(u.get('check')) and u['id'] not in checks})
 
     for i, slug in enumerate(order):
         L = lessons[slug]
@@ -96,10 +97,14 @@ def main():
         return
 
     write(os.path.join(HERE, 'lessons.json'), json.dumps(published, indent=1, ensure_ascii=False) + '\n')
+    # The map uses the lessons' embedded maths font (the frame's fonts block) for its headings.
+    start = frame.index('<script id="fonts">')
+    fonts = frame[start:frame.index('</script>', start) + len('</script>')]
     mp = (read(SRC, 'map_template.html')
           .replace('{{TITLE}}', html.escape(manifest['title']))
           .replace('{{INTRO}}', html.escape(manifest.get('intro', '')))
-          .replace('{{MAP_JSON}}', json.dumps(published, ensure_ascii=False)))
+          .replace('{{MAP_JSON}}', json.dumps(published, ensure_ascii=False))
+          .replace('{{FONTS}}', fonts))
     write(os.path.join(HERE, 'index.html'), mp)
     waiting = [s for u in manifest['units'] for s in u['lessons'] if s not in live[u['id']]]
     print('built index.html and lessons.json:', len(order) - len(checks), 'lessons and', len(checks),
