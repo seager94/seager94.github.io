@@ -8,7 +8,7 @@ i.v.y{color:var(--var2)}
 .smb svg{width:1.9rem;height:1.9rem;display:block}
 .big{font-size:1.9rem}
 .choices.four{grid-template-columns:repeat(4,1fr)}
-.choice small{display:block;color:var(--ink-2);font-size:.85rem}
+.four .choice{text-align:center;padding:.6rem .3rem}
 .answer input.wide{width:14rem}
 .am{--u:min(calc((100cqw - 4.6rem) / var(--ml)),calc(var(--ah) / var(--ma)));display:grid;grid-template-columns:2.8rem calc(var(--u) * var(--ml));grid-template-rows:1.9rem calc(var(--u) * var(--ma)) auto;column-gap:.5rem}
 .am-top,.am-side,.am-bot{position:relative}
@@ -22,8 +22,8 @@ i.v.y{color:var(--var2)}
 .am-part{position:absolute;top:0;bottom:0;display:grid;place-items:center;background-size:var(--u) var(--u);background-position:-1px -1px}
 .am-part+.am-part{box-shadow:inset 2px 0 0 var(--ink)}
 .am-part.var{background-color:var(--var-soft);background-image:linear-gradient(rgba(53,84,209,.2) 1px,transparent 1px),linear-gradient(90deg,rgba(53,84,209,.2) 1px,transparent 1px)}
-.am-part.var.plain{background-image:none}
 .am-part.num{background-color:var(--num-soft);background-image:linear-gradient(rgba(194,135,0,.3) 1px,transparent 1px),linear-gradient(90deg,rgba(194,135,0,.3) 1px,transparent 1px)}
+.am-part.var.plain,.am-part.num.plain{background-image:none}
 .am-part.cut{background:repeating-linear-gradient(135deg,var(--num-soft) 0 .3rem,var(--paper) .3rem .6rem);box-shadow:none;border-left:2px dashed var(--ink)}
 .am-lab{position:relative;z-index:1;font:400 1.2rem/1.15 var(--maths);text-align:center;white-space:nowrap;background:rgba(255,255,255,.88);border-radius:.4rem;padding:.1rem .35rem;pointer-events:none}
 .am-lab:empty{display:none}
@@ -58,9 +58,26 @@ i.v.y{color:var(--var2)}
 .am.locked .track{cursor:default}
 .blanks .m{font-size:1.5rem}
 .answer.blanks input{width:3.4rem;margin:0 .2rem;padding:.15rem .3rem;font-size:1.4rem;vertical-align:middle}
-.mbag svg{width:4.2rem;height:4.6rem;display:block}
-.mat.tall{min-height:5.8rem}
-@media (max-width:34rem){.choices.four{grid-template-columns:1fr 1fr}}
+/* bx-: the multiplication grid (box method). Sizes are in em so a whole row scales with its font-size. */
+.bx-hold{max-width:100%}
+.bx-row{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:center;gap:.5em 1.1em;font-size:1rem;max-width:100%}
+.bx{display:grid;grid-template-columns:2.9em repeat(2,5em);grid-template-rows:1.9em 3.2em;gap:.25em}
+.bx .m,.bx-txt .m{font-size:1.25em}
+.bx-x,.bx-ch,.bx-rh,.bx-c,.bx-txt{display:grid;place-items:center;border-radius:.5em;line-height:1}
+.bx-x{color:var(--ink-2);font:400 1.1em/1 var(--maths)}
+.bx-ch.var{background:var(--var-soft)}
+.bx-ch.num,.bx-rh,.bx-txt.num{background:var(--num-soft)}
+.bx-ch.var2{background:var(--var2-soft)}
+.bx-c{background:var(--paper);box-shadow:inset 0 0 0 2px var(--ink)}
+.bx-c input{width:84%;font:400 1.3em var(--maths);text-align:center;padding:.15em 0;border:2px solid var(--line);border-radius:.45em;background:var(--paper);-webkit-user-select:text;user-select:text}
+.bx-c input:focus{outline:3px solid var(--var);outline-offset:1px;border-color:var(--var)}
+.bx-c input.bad{border-color:var(--no);background:var(--no-soft)}
+.bx-c input.good{border-color:var(--go);background:var(--go-soft)}
+.bx-txt{height:3.2em}
+.bx-txt.num{padding:0 .8em}
+.bx-dots{color:var(--ink-2)}
+.why-body .bx-row{font-size:.9rem}
+@media (max-width:34rem){.choices.four{grid-template-columns:1fr 1fr}.bx-row,.why-body .bx-row{font-size:.8rem}}
 /* Why? panel diagrams */
 .wsvg{display:block;width:100%;height:auto;margin:0 auto}
 .wsvg.bags{max-height:110px}
@@ -76,7 +93,6 @@ i.v.y{color:var(--var2)}
 .wa-b{fill:none;stroke:var(--ink-2);stroke-width:1.4}
 .w-off{opacity:.3}
 .w-x{fill:none;stroke:var(--ink-2);stroke-width:2.2;stroke-linecap:round}
-.w2{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
 .wl{margin:.45rem 0 0;line-height:1.45}
 .wt{display:grid;gap:.45rem;justify-content:center;margin:.2rem 0 .3rem}
 .wt-row{display:flex;flex-wrap:wrap;align-items:center;gap:.45rem;font-size:1.1rem}
@@ -86,4 +102,3 @@ i.v.y{color:var(--var2)}
 .wt-c.y{background:var(--var2-soft);border-color:var(--var2)}
 .wt-c.n{background:var(--num-soft);border-color:var(--num-deep)}
 .wt-eq{font-size:.92rem;color:var(--ink-2)}
-@media (max-width:34rem){.w2{grid-template-columns:1fr}.w2 .wsvg.area{max-height:105px}}
