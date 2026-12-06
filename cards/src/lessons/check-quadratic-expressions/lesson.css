@@ -1,0 +1,50 @@
+.m sup{font-size:.62em;line-height:0;vertical-align:.55em;margin-left:.04em}
+.choices.four{grid-template-columns:repeat(4,1fr)}
+.four .choice{text-align:center;padding:.6rem .3rem}
+.four .choice .m{font-size:1.2rem;white-space:nowrap}
+@media (max-width:52rem){.choices.four{grid-template-columns:1fr 1fr}}
+/* area model (shared with the unit's lessons) */
+.am{--u:min(calc((100cqw - 4.6rem) / var(--ml)),calc(var(--ah) / var(--ma)));display:grid;grid-template-columns:2.8rem calc(var(--u) * var(--ml));grid-template-rows:1.9rem calc(var(--u) * var(--ma)) auto;column-gap:.5rem}
+.am-top,.am-side,.am-bot{position:relative}
+.am-top{grid-area:1/2}
+.am-side{grid-area:2/1}
+.am-bot{grid-area:3/2;height:1.9rem}
+.am-bot:empty{display:none}
+.am-rect{grid-area:2/2;align-self:start;position:relative;background:var(--paper);box-shadow:0 0 0 2px var(--ink)}
+.am-parts{position:absolute;inset:0}
+.am-part{position:absolute;top:0;bottom:0;display:grid;place-items:center;background-size:var(--u) var(--u);background-position:-1px -1px}
+.am-part.var{background-color:var(--var-soft);background-image:linear-gradient(rgba(53,84,209,.2) 1px,transparent 1px),linear-gradient(90deg,rgba(53,84,209,.2) 1px,transparent 1px)}
+.am-part.var.plain{background-image:none}
+.am-part.num{background-color:var(--num-soft);background-image:linear-gradient(rgba(194,135,0,.3) 1px,transparent 1px),linear-gradient(90deg,rgba(194,135,0,.3) 1px,transparent 1px)}
+/* two-by-two model: each part draws its own dividing lines */
+.am-part.eb-2d{box-shadow:none}
+.am-part.eb-2d.eb-l{box-shadow:inset 2px 0 0 var(--ink)}
+.am-part.eb-2d.eb-t{box-shadow:inset 0 2px 0 var(--ink)}
+.am-part.eb-2d.eb-l.eb-t{box-shadow:inset 2px 0 0 var(--ink),inset 0 2px 0 var(--ink)}
+.am-part.eb-plain{background-image:none}
+.am-part.eb-s .am-lab{font-size:1rem;line-height:1;padding:0 .2rem}
+/* a part someone counted (outlined) */
+.am-part.eb-hl::after{content:"";position:absolute;inset:4px;border:3px solid var(--ink);border-radius:.2rem}
+.am-lab{position:relative;z-index:1;font:400 1.2rem/1.15 var(--maths);text-align:center;white-space:nowrap;background:rgba(255,255,255,.88);border-radius:.4rem;padding:.1rem .35rem;pointer-events:none}
+.am-lab:empty{display:none}
+.am-lab .m{font-size:1em}
+.am-len{position:absolute;top:0;bottom:.15rem;display:flex;align-items:flex-end;justify-content:center;padding-bottom:.3rem;font:400 1.15rem/1 var(--maths);white-space:nowrap;box-shadow:inset 0 -2px 0 var(--ink-2);pointer-events:none}
+.am-len::before,.am-len::after{content:"";position:absolute;bottom:0;width:2px;height:.6rem;background:var(--ink-2)}
+.am-len::before{left:0}
+.am-len::after{right:0}
+.am-len .m{font-size:1em}
+.am-side .am-len{left:0;right:.25rem;bottom:auto;align-items:center;justify-content:flex-end;padding:0 .55rem 0 0;box-shadow:inset -2px 0 0 var(--ink-2)}
+.am-side .am-len::before,.am-side .am-len::after{left:auto;right:0;width:.6rem;height:2px}
+.am-side .am-len::before{top:0;bottom:auto}
+.am-side .am-len::after{top:auto;bottom:0}
+.blanks .m{font-size:1.5rem}
+.answer.blanks input{width:3.4rem;margin:0 .2rem;padding:.15rem .3rem;font-size:1.4rem;vertical-align:middle}
+/* Why? panels: the card's diagram, small and still, beside one or two lines of working */
+.why-body .wy{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:.6rem 1.6rem}
+.why-body .wy-pic{flex:0 1 auto;min-width:0;max-width:100%;display:flex;flex-wrap:wrap;justify-content:center;align-items:flex-end;gap:.4rem 1.2rem}
+.why-body .wy-am{container-type:inline-size;min-width:0;max-width:100%}
+.why-body .wy-txt{flex:1 1 15rem;min-width:0}
+.why-body p{margin:0 0 .45rem}
+.why-body p:last-child{margin-bottom:0}
+.why-body .am{margin:0 auto;width:max-content;max-width:100%}
+.why-body .am-lab{padding:.1rem .2rem}
