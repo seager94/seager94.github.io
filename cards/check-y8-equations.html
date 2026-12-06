@@ -1,0 +1,1477 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>Level Check: Equations and inequalities</title>
+<meta name="description" content="Level Check. Mixed questions from the Year 8 Equations and inequalities lessons.">
+<meta name="lesson-id" content="check-y8-equations">
+<meta name="lesson-format" content="card-check">
+<meta name="lesson-version" content="1">
+<meta name="ac9-descriptor" content="AC9M8A02">
+<meta name="sa-year" content="8">
+<meta name="sa-strand" content="Algebra">
+<style>
+
+:root{
+  /* Shared card frame. Approved style 17 Nov 2026: white page, sans-serif text, maths font for maths only,
+     full-width Check in a bottom bar, feedback that slides up (green right, amber not yet).
+     Colour carries meaning: blue is always the variable; yellow is always a known number;
+     purple is a second variable in the same problem and means nothing else. */
+  --ink:#1C1E21; --ink-2:#5F6670; --desk:#F3F4F6; --paper:#FFFFFF; --grid:#E6E9EE; --line:#D8DCE3;
+  --charcoal:#2B2D2F; --charcoal-deep:#121314;
+  --var:#2F6FED; --var-deep:#1F55C8; --var-soft:#E6EEFF;
+  --var2:#8A2BB8; --var2-deep:#6B1F91; --var2-soft:#F2E3FA;
+  --num:#FFCB3D; --num-deep:#D9A300; --num-soft:#FFF4D1;
+  --go:#2EAD5B; --go-deep:#1F8A45; --go-soft:#E7F7EC;
+  --no:#E0A100; --no-soft:#FFF4D6; --no-ink:#6B4E00;
+  --body:"Segoe UI Variable Text","Segoe UI",system-ui,-apple-system,Roboto,"Helvetica Neue",Arial,sans-serif;
+  --display:var(--body);
+  --maths:"Schola","Century Schoolbook","Cambria","Georgia",serif;
+  color-scheme:light;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{height:100%;font-size:clamp(15px,min(1.2vw + 6px,2.4vh + 1px),40px);-webkit-text-size-adjust:100%}
+body{height:100%;margin:0;background:var(--desk);color:var(--ink);font:400 1rem/1.5 var(--body);overflow:hidden}
+button,input{font:inherit;color:inherit}
+[hidden]{display:none !important}
+:focus-visible{outline:3px solid var(--var);outline-offset:3px}
+.app{height:100%;display:grid;grid-template-rows:auto minmax(0,1fr) auto}
+.wrap{width:100%;max-width:47rem;margin:0 auto;padding:0 1rem}
+
+/* top bar */
+.top{padding:.45rem 0 .2rem}
+.top .wrap{position:relative}
+.top-row{display:flex;align-items:center;gap:.4rem}
+.title{flex:1;margin:0;font:700 1rem/1.2 var(--display);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.count{font-size:.85rem;color:var(--ink-2);font-variant-numeric:tabular-nums;white-space:nowrap}
+.icon-btn{width:2.1rem;height:2.1rem;flex:none;border:0;border-radius:.65rem;background:transparent;display:grid;place-items:center;cursor:pointer}
+.icon-btn svg{width:1.15rem;height:1.15rem}
+.icon-btn:hover{background:#DCE1EE}
+.icon-btn:disabled{opacity:.3;cursor:default;background:transparent}
+.progress{display:flex;gap:3px;margin-top:.1rem}
+.seg{flex:1;height:1.2rem;padding:0;border:0;background:none;cursor:pointer;position:relative;min-width:0}
+.seg::after{content:"";position:absolute;left:0;right:0;top:50%;height:.45rem;margin-top:-.225rem;border-radius:.25rem;background:#D2D8E7;transition:background .25s}
+.seg.sec{margin-left:.5rem}
+.seg.done::after{background:var(--ink)}
+.seg.now::after{background:var(--var);height:.7rem;margin-top:-.35rem;border-radius:.35rem}
+.seg:disabled{cursor:default}
+.menu{position:absolute;right:1rem;top:2.6rem;z-index:20;background:var(--paper);border:1px solid var(--line);border-radius:1rem;padding:.4rem;box-shadow:0 12px 30px rgba(28,35,64,.18);display:grid;min-width:15rem}
+.menu button{border:0;background:none;text-align:left;padding:.65rem .8rem;border-radius:.7rem;cursor:pointer}
+.menu button:hover{background:var(--desk)}
+
+/* card */
+main{overflow:auto;overscroll-behavior:contain}
+.card{display:flex;flex-direction:column;gap:.65rem;padding-top:.45rem;padding-bottom:1rem}
+.prompt{margin:0;font:700 1.42rem/1.24 var(--display);text-wrap:balance}
+.sub{margin:0;color:var(--ink-2);max-width:62ch;line-height:1.4}
+.stage{position:relative;container-type:inline-size;background-color:var(--paper);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:1.5rem 1.5rem;background-position:-1px -1px;border:1px solid var(--line);border-radius:1.4rem;padding:.8rem .9rem;display:flex;flex-direction:column;align-items:center;gap:.5rem;-webkit-user-select:none;user-select:none}
+.ctl{display:flex;flex-direction:column;gap:.65rem;-webkit-user-select:none;user-select:none}
+
+/* maths */
+.m{font-family:var(--maths);white-space:nowrap;font-size:1.1em;font-variant-numeric:lining-nums}
+i.v{font-style:italic;font-weight:400;color:var(--var);font-family:var(--maths)}
+.prompt .m{font-size:1em;font-weight:400}
+
+/* drawn objects */
+.mb-b{fill:var(--num);stroke:var(--num-deep);stroke-width:1.5}
+.mb-h{fill:#fff;opacity:.8}
+.mb.rm{cursor:pointer}
+.bag-body,.bag-neck{fill:var(--var);stroke:var(--var-deep);stroke-width:2;stroke-linejoin:round}
+.bag-tie{fill:var(--var-deep)}
+.bag.xray .bag-body{fill:var(--var-soft)}
+.bag-txt{font:700 26px var(--maths);fill:#fff}
+.bag-tag rect{fill:#fff;stroke:var(--var-deep);stroke-width:1.5}
+.bag-tag line{stroke:var(--var-deep);stroke-width:1.5}
+.bag-tag text{font:italic 400 15px var(--maths);fill:var(--var)}
+
+/* balance */
+.scale-wrap{width:min(100%,36rem,calc(34vh * 2.42))}
+.scale{display:block;width:100%;height:auto;overflow:visible}
+.sc-ink{fill:var(--ink)}
+.sc-plate{fill:#8B95B4}
+.sc-beam{transform-origin:280px 214.5px;transition:transform .6s cubic-bezier(.3,1.35,.5,1)}
+.sc-pan{transition:transform .6s cubic-bezier(.3,1.35,.5,1)}
+.sc-hit{fill:transparent}
+.sc-hit.drop-hot{fill:var(--var-soft);stroke:var(--var);stroke-width:2;stroke-dasharray:6 5}
+.sc-pivot{fill:var(--paper);stroke:var(--ink);stroke-width:4;transition:fill .3s}
+.scale.level .sc-pivot{fill:var(--go)}
+.eqbar{display:grid;grid-template-columns:35.6% 28.8% 35.6%;text-align:center;align-items:start;font-size:1.2rem;line-height:1.25;margin-top:.2rem}
+.eqbar small{display:block;font-size:.85rem;color:var(--ink-2);font-family:var(--body)}
+.eq-m{font-family:var(--maths);font-size:1.5rem;color:var(--ink-2)}
+.eq-m.ok{color:var(--go);font-weight:700}
+.eq-m.word{font-family:var(--body);font-size:.95rem;padding-top:.2rem}
+
+/* slider */
+.slider{display:flex;align-items:center;gap:.8rem;background:var(--paper);border:1px solid var(--line);border-radius:1rem;padding:.35rem 1rem}
+.slider label{font-size:1.35rem;min-width:4.6rem;white-space:nowrap}
+.slider .end{font-size:.85rem;color:var(--ink-2)}
+.slider input{flex:1;min-width:0}
+input[type=range]{-webkit-appearance:none;appearance:none;height:2.2rem;background:transparent;margin:0;cursor:pointer}
+input[type=range]::-webkit-slider-runnable-track{height:.55rem;border-radius:.3rem;background:linear-gradient(90deg,var(--var) var(--fill,0%),#D2D8E7 var(--fill,0%))}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:1.8rem;height:1.8rem;border-radius:50%;background:var(--var);border:.22rem solid #fff;box-shadow:0 2px 6px rgba(28,35,64,.4);margin-top:-.63rem}
+input[type=range]::-moz-range-track{height:.55rem;border-radius:.3rem;background:#D2D8E7}
+input[type=range]::-moz-range-progress{height:.55rem;border-radius:.3rem;background:var(--var)}
+input[type=range]::-moz-range-thumb{width:1.4rem;height:1.4rem;border-radius:50%;background:var(--var);border:.22rem solid #fff;box-shadow:0 2px 6px rgba(28,35,64,.4)}
+
+/* sources and mat */
+.tray{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:.6rem 1rem}
+.src{display:flex;align-items:center;gap:.6rem;text-align:left;background:var(--paper);border:0;border-radius:1rem;padding:.4rem 1rem .4rem .6rem;cursor:grab;touch-action:none;box-shadow:0 .22rem 0 var(--line),inset 0 0 0 2px var(--line);line-height:1.25}
+.src:active{cursor:grabbing}
+.src svg{width:2.5rem;height:2.5rem;flex:none}
+.src small{display:block;color:var(--ink-2);font-size:.8rem}
+.linkbtn{border:0;background:none;color:var(--ink-2);text-decoration:underline;cursor:pointer;padding:.5rem}
+.mat{width:100%;display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:center;gap:.5rem .7rem;padding:.6rem;border-radius:1rem;border:2px dashed transparent}
+.mat.droppable{border-color:var(--line);min-height:9.6rem}
+.mat.drop-hot{border-color:var(--var);background:rgba(227,233,255,.65)}
+.it{border:0;background:none;padding:0;display:block;line-height:0}
+button.it{cursor:pointer}
+.bagit svg{width:5.4rem;height:5.9rem;display:block}
+.mbit svg{width:2.3rem;height:2.3rem;display:block}
+.mbs{display:flex;flex-wrap:wrap-reverse;gap:.25rem;max-width:8rem;justify-content:center}
+.mat-empty{align-self:center;color:var(--ink-2)}
+.live{font-size:1.2rem;text-align:center;min-height:1.9rem;line-height:1.3}
+.live .lab{font-size:.9rem;color:var(--ink-2);margin-right:.5rem}
+.live small{display:block;font-size:.95rem;color:var(--ink-2)}
+.note{background:var(--var-soft);border-radius:2rem;padding:.15rem .9rem;font-size:1.15rem}
+.pic{height:8.5rem;display:block}
+
+/* tiles */
+.tile{min-width:3rem;height:3.1rem;padding:0 .6rem;border:0;border-radius:.75rem;display:inline-grid;place-items:center;font:400 1.5rem/1 var(--maths);cursor:grab;touch-action:none;margin-bottom:.22rem}
+.tile.var{background:var(--var);color:#fff;font-style:italic;box-shadow:0 .22rem 0 var(--var-deep)}
+.tile.num{background:var(--num);color:var(--ink);box-shadow:0 .22rem 0 var(--num-deep)}
+.tile.op{background:var(--paper);color:var(--ink);box-shadow:0 .22rem 0 var(--line),inset 0 0 0 2px var(--line)}
+.tile.still{cursor:default}
+.strip{width:100%;min-height:4.3rem;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:.4rem;padding:.5rem .7rem .3rem;border:2px dashed var(--line);border-radius:1rem;background:rgba(255,255,255,.8)}
+.strip .tile{cursor:pointer}
+.strip.drop-hot{border-color:var(--var);background:var(--var-soft)}
+.strip .ph{color:var(--ink-2);font-size:.95rem;padding-bottom:.2rem}
+.tiles{display:flex;flex-wrap:wrap;justify-content:center;gap:.5rem}
+
+/* tile pattern */
+.pat{display:flex;gap:.25rem;justify-content:center;align-items:flex-start;padding:.9rem 0 0;--pt:min(3rem,calc((100cqw - 5.5rem) / 14))}
+.pt{flex:none;width:var(--pt);height:var(--pt);border-radius:.4rem}
+.pt.e{background:var(--num);box-shadow:inset 0 -.2rem 0 var(--num-deep)}
+.pt.n{background:var(--var);box-shadow:inset 0 -.2rem 0 var(--var-deep)}
+.pat-mid{display:flex;flex-direction:column;align-items:stretch}
+.pat-row{display:flex;gap:.25rem}
+.brace{height:.5rem;margin-top:.35rem;border:2px solid var(--var);border-top:0;border-radius:0 0 .4rem .4rem}
+.brace-l{text-align:center;font-size:1.15rem;white-space:nowrap;line-height:1.5}
+.readout{font-size:1.1rem;text-align:center}
+
+/* sorter */
+.bins{display:grid;grid-template-columns:1fr 1fr;gap:.7rem;width:100%}
+.bin{min-height:8.2rem;border:2px dashed var(--line);border-radius:1rem;padding:.5rem;display:flex;flex-direction:column;gap:.5rem;background:rgba(255,255,255,.8);cursor:pointer}
+.bin.drop-hot{border-color:var(--var);background:var(--var-soft)}
+.bin-h{border:0;background:none;font-weight:600;font-size:.95rem;padding:.2rem;cursor:pointer}
+.bin-c{display:flex;flex-wrap:wrap;gap:.5rem;justify-content:center}
+.chips{display:flex;flex-wrap:wrap;gap:.6rem;justify-content:center;min-height:4rem;border-radius:1rem;padding:.2rem}
+.chips.drop-hot{background:var(--var-soft)}
+.chip{border:0;background:var(--paper);border-radius:.9rem;padding:.4rem .8rem .45rem;box-shadow:0 .22rem 0 var(--line),inset 0 0 0 2px var(--line);cursor:grab;touch-action:none;text-align:center;line-height:1.25;margin-bottom:.22rem}
+.chip .m{display:block;font-size:1.3rem}
+.chip small{color:var(--ink-2);font-size:.78rem}
+.chip.sel{box-shadow:0 .22rem 0 var(--var-deep),inset 0 0 0 3px var(--var);background:var(--var-soft)}
+.chip.bad{box-shadow:0 .22rem 0 var(--no),inset 0 0 0 3px var(--no);background:var(--no-soft);animation:shake .4s}
+.chip.good{box-shadow:0 .22rem 0 var(--go),inset 0 0 0 3px var(--go);background:var(--go-soft)}
+
+/* machine */
+.mach{display:flex;align-items:center;justify-content:center;row-gap:2rem;width:100%;padding-top:1.6rem}
+.m-slot{width:4.8rem;height:4.8rem;flex:none;border-radius:1rem;border:2px dashed var(--line);display:grid;place-items:center;background:rgba(255,255,255,.85);position:relative}
+.m-slot .tile,.m-wide .tile{margin-bottom:0}
+.cap{position:absolute;top:-1.5rem;left:0;right:0;text-align:center;font-size:.82rem;color:var(--ink-2)}
+.m-in.drop-hot{border-color:var(--var);background:var(--var-soft)}
+.m-pipe{flex:0 1 2.6rem;min-width:.8rem;height:.7rem;background:var(--ink)}
+.m-body{width:8.6rem;height:6.4rem;flex:none;border-radius:1.4rem;background:var(--ink);display:grid;place-items:center}
+.m-body svg{width:3.3rem;height:3.3rem}
+.m-body.run svg{animation:spin .6s cubic-bezier(.4,0,.2,1)}
+.m-wide{flex:1 1 12rem;min-width:11rem;position:relative}
+.mach.wide{flex-wrap:wrap}
+.m-log{display:flex;flex-wrap:wrap;gap:.4rem .5rem;justify-content:center;min-height:2.2rem}
+.pair{font-family:var(--maths);font-size:1.1rem;background:var(--paper);border:1px solid var(--line);border-radius:.6rem;padding:.1rem .6rem;white-space:nowrap}
+.pop{animation:pop .22s cubic-bezier(.3,1.5,.5,1)}
+
+/* answers */
+.choices{display:grid;grid-template-columns:1fr 1fr;gap:.6rem}
+.choice{border:0;background:var(--paper);border-radius:1rem;padding:.7rem 1rem;text-align:left;cursor:pointer;box-shadow:0 .22rem 0 var(--line),inset 0 0 0 2px var(--line);min-height:3.3rem;margin-bottom:.22rem;line-height:1.3}
+.choice .m{font-size:1.35rem}
+.choice[aria-pressed=true]{box-shadow:0 .22rem 0 var(--var-deep),inset 0 0 0 3px var(--var);background:var(--var-soft)}
+.choice.bad{box-shadow:0 .22rem 0 var(--no),inset 0 0 0 3px var(--no);background:var(--no-soft)}
+.choice.good{box-shadow:0 .22rem 0 var(--go-deep),inset 0 0 0 3px var(--go);background:var(--go-soft)}
+.choice:disabled{cursor:default;color:var(--ink)}
+.answer{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:.5rem .8rem;font-size:1.05rem}
+.answer input{width:6rem;font:400 1.5rem var(--maths);text-align:center;padding:.3rem .5rem;border:2px solid var(--line);border-radius:.8rem;background:var(--paper);-webkit-user-select:text;user-select:text}
+.answer input:focus{outline:3px solid var(--var);outline-offset:2px;border-color:var(--var)}
+.answer input.bad{border-color:var(--no);background:var(--no-soft)}
+.answer input.good{border-color:var(--go);background:var(--go-soft)}
+.claims{display:grid;gap:.45rem}
+.claim{background:var(--paper);border:2px solid var(--line);border-radius:1rem;padding:.5rem .9rem;display:grid;grid-template-columns:auto 1fr auto;gap:.5rem .9rem;align-items:center}
+.av{width:2.2rem;height:2.2rem;border-radius:50%;background:#DCE1EE;display:grid;place-items:center;font:700 1.05rem var(--display)}
+.claim p{margin:0;line-height:1.4}
+.claim .who{font-weight:600}
+.claim.bad{border-color:var(--no);background:var(--no-soft)}
+.claim.good{border-color:var(--go);background:var(--go-soft)}
+.claim .why{grid-column:2 / -1;font-size:.93rem;line-height:1.35}
+.yn{display:inline-flex;border-radius:.8rem;box-shadow:inset 0 0 0 2px var(--line);background:var(--paper);overflow:hidden}
+.yn button{border:0;background:none;padding:.5rem .85rem;cursor:pointer;font-size:.93rem}
+.yn button[aria-pressed=true]{background:var(--ink);color:#fff}
+.yn button:disabled{cursor:default}
+
+/* dock */
+.dock{background:var(--paper);border-top:1px solid var(--line);transition:background .25s}
+.dock .wrap{display:flex;align-items:center;gap:1rem;min-height:4.5rem;padding-top:.65rem;padding-bottom:.8rem}
+.dock.good{background:var(--go-soft)}
+.dock.bad{background:var(--no-soft)}
+.dock.info{background:var(--var-soft)}
+.fb{flex:1;min-width:0;display:flex;gap:.7rem;align-items:flex-start;font-size:.96rem;line-height:1.4}
+.fb.in{animation:rise .22s ease-out}
+.fb .ic{flex:none;width:1.6rem;height:1.6rem;border-radius:50%;display:grid;place-items:center;color:#fff;margin-top:.1rem}
+.fb .ic svg{width:1rem;height:1rem}
+.good .ic{background:var(--go)} .bad .ic{background:var(--no)} .info .ic{background:var(--var)}
+.verdict{display:block;font-weight:700}
+.good .verdict{color:var(--go-deep)} .bad .verdict{color:var(--no)} .info .verdict{color:var(--var-deep)}
+.acts{display:flex;gap:.6rem;flex:none;align-items:center;justify-content:flex-end}
+.btn{font-weight:600;font-size:1.05rem;border:0;border-radius:.9rem;padding:.7rem 1.5rem;cursor:pointer;white-space:nowrap}
+.primary{background:var(--ink);color:#fff;box-shadow:0 .25rem 0 #080C20;margin-bottom:.25rem}
+.primary:active:not(:disabled){transform:translateY(.18rem);box-shadow:0 .07rem 0 #080C20}
+.primary:disabled{background:#C3C9DA;box-shadow:0 .25rem 0 #AAB1C6;color:#F3F5FA;cursor:not-allowed}
+.dock.good .primary{background:var(--go);box-shadow:0 .25rem 0 var(--go-deep)}
+.ghost{background:transparent;box-shadow:inset 0 0 0 2px var(--line);margin-bottom:.25rem}
+.ghost:hover{background:rgba(255,255,255,.6)}
+
+/* recap */
+.recap{display:grid;gap:.6rem;width:100%;margin:0;padding:0;list-style:none}
+.recap li{display:grid;grid-template-columns:4.6rem 1fr;gap:.9rem;align-items:center;background:rgba(255,255,255,.9);border:1px solid var(--line);border-radius:.9rem;padding:.55rem .8rem;line-height:1.4}
+.recap .art{display:flex;justify-content:center;align-items:flex-end;gap:.15rem}
+.recap .art svg{height:2.7rem;display:block}
+.recap .art .pt{width:.85rem;height:.85rem;border-radius:.2rem;box-shadow:none}
+.recap .art .tile{min-width:1.35rem;height:1.6rem;padding:0 .2rem;font-size:1rem;border-radius:.4rem;box-shadow:none;margin:0;cursor:default}
+
+.drag-ghost{position:fixed;left:0;top:0;z-index:60;pointer-events:none;margin:0 !important;animation:none !important;transform:translate(-50%,-50%) scale(1.08) !important;filter:drop-shadow(0 8px 10px rgba(28,35,64,.28))}
+.drag-ghost svg{width:2.6rem;height:2.6rem;display:block}
+.dragging{opacity:.45}
+
+@keyframes pop{from{transform:scale(.5);opacity:0}}
+@keyframes shake{20%{transform:translateX(-5px)}40%{transform:translateX(5px)}60%{transform:translateX(-3px)}80%{transform:translateX(3px)}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes rise{from{transform:translateY(.5rem);opacity:0}}
+@media (max-width:34rem){
+  .choices{grid-template-columns:1fr}
+  .dock .wrap{flex-direction:column;align-items:stretch;gap:.5rem}
+  .claim{grid-template-columns:auto 1fr}
+  .claim .yn{grid-column:2;justify-self:start}
+  .mach.wide .p2{display:none}
+  .prompt{font-size:1.25rem}
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms !important;transition-duration:.01ms !important}}
+
+
+/* ===================== approved style (17 Nov 2026) ===================== */
+body{background:#fff}
+.top{padding:.6rem 0 .3rem}
+.top-row{gap:.7rem}
+.top-row .progress{flex:1;margin:0}
+a.icon-btn{color:var(--ink-2);text-decoration:none}
+.icon-btn:hover{background:var(--desk)}
+.seg{height:1.4rem}
+.seg::after{height:.62rem;margin-top:-.31rem;border-radius:.31rem;background:#E6E9EE}
+.seg.sec{margin-left:.35rem}
+.seg.done::after{background:var(--go)}
+.seg.now::after{background:#9EDDB5;height:.62rem;margin-top:-.31rem;border-radius:.31rem;box-shadow:0 0 0 2px var(--go)}
+.count{min-width:3.2rem;text-align:right}
+.menu{top:2.9rem}
+.card{gap:.6rem;padding-top:.55rem}
+.prompt{font:650 1.42rem/1.24 var(--body);letter-spacing:-.005em}
+.prompt .m{font-size:1.12em}
+.stage{background:transparent;background-image:none;border:0;border-radius:0;padding:.3rem 0}
+.card{padding-bottom:.6rem}
+.dock .wrap{padding-top:.6rem;padding-bottom:.8rem}
+.tools{display:flex;justify-content:flex-end;margin-top:-.4rem}
+.again{border:0;background:none;color:var(--ink-2);font-size:.95rem;cursor:pointer;padding:.3rem .5rem;border-radius:.6rem;display:inline-flex;align-items:center;gap:.35rem}
+.again:hover{background:var(--desk);color:var(--ink)}
+.again svg{width:1rem;height:1rem}
+.m-body,.m-pipe{background:var(--charcoal)}
+.m-body{box-shadow:inset 0 -.3rem 0 var(--charcoal-deep),0 .5rem 1.1rem rgba(0,0,0,.12)}
+.tile.num{box-shadow:0 .22rem 0 var(--num-deep)}
+i.v2{font-style:italic;font-weight:400;color:var(--var2);font-family:var(--maths)}
+.tile.var2{background:var(--var2);color:#fff;font-style:italic;box-shadow:0 .22rem 0 var(--var2-deep)}
+
+/* bottom bar and feedback sheet */
+.dock{background:#fff;border-top:0;position:relative;z-index:5}
+.dock .wrap{flex-direction:column;align-items:stretch;gap:.65rem;min-height:0;padding-top:.75rem;padding-bottom:1rem}
+.dock.good,.dock.bad,.dock.info{border-radius:1.2rem 1.2rem 0 0;box-shadow:0 -.4rem 1.2rem rgba(0,0,0,.06);animation:sheet .25s ease-out}
+.dock.good{background:var(--go-soft)} .dock.bad{background:var(--no-soft)} .dock.info{background:var(--var-soft)}
+.fb:empty{display:none}
+.fb{font-size:1rem}
+.verdict{font-size:1.15rem;margin-bottom:.1rem}
+.bad .verdict{color:var(--no-ink)}
+.bad .ic{background:var(--no)}
+.acts{width:100%;justify-content:stretch}
+.acts .primary{flex:1}
+.btn{border-radius:999px;padding:.78rem 1.4rem}
+.primary{background:var(--charcoal);box-shadow:0 .25rem 0 var(--charcoal-deep);font-size:1.1rem}
+.primary:active:not(:disabled){box-shadow:0 .07rem 0 var(--charcoal-deep)}
+.primary:disabled{background:#E9ECEF;box-shadow:none;color:#A9B0B9}
+.dock.good .primary{background:var(--go);box-shadow:0 .25rem 0 var(--go-deep)}
+.dock.bad .primary{background:#F2B01E;color:#3A2A00;box-shadow:0 .25rem 0 #C98F00}
+.dock.info .primary{background:var(--var);box-shadow:0 .25rem 0 var(--var-deep)}
+.ghost{background:rgba(0,0,0,.06);box-shadow:none}
+.again-btn{display:inline-flex;align-items:center;gap:.4rem;color:var(--ink-2);background:none;padding-left:.6rem;padding-right:.9rem}
+.again-btn svg{width:1.05rem;height:1.05rem}
+.again-btn:hover{background:var(--desk);color:var(--ink)}
+/* With feedback showing on a wide screen, message left and buttons right, so the card keeps its height. */
+@media (min-width:34.01rem){
+  .dock.good .wrap,.dock.bad .wrap,.dock.info .wrap{flex-direction:row;align-items:center;gap:1.2rem}
+  .dock.good .acts,.dock.bad .acts,.dock.info .acts{width:auto;flex:none}
+  .dock.good .acts .primary,.dock.bad .acts .primary,.dock.info .acts .primary{flex:none;min-width:11rem}
+}
+/* Why? sits beside the verdict ("Correct!  Why?"), so the sheet's text keeps the full width. */
+.why-chip{margin-left:.6rem;font:600 .85rem/1 var(--body);padding:.34rem .8rem;border:0;border-radius:999px;background:rgba(0,0,0,.08);color:var(--ink);cursor:pointer;vertical-align:.12rem}
+.why-chip:hover{background:rgba(0,0,0,.14)}
+.why-chip:focus-visible{outline:3px solid var(--var);outline-offset:2px}
+
+/* Phones: Start over, Show me and Try again must fit side by side in 390px. */
+@media (max-width:34rem){
+  .acts{gap:.45rem}
+  .acts .btn{padding-left:1rem;padding-right:1rem}
+  .acts .again-btn{padding-left:.25rem;padding-right:.45rem}
+}
+/* Short laptop screens: keep the answered sheet to two lines where possible, so nothing scrolls. */
+@media (min-width:34.01rem) and (max-height:760px){
+  .dock.good .wrap,.dock.bad .wrap,.dock.info .wrap{gap:1rem;padding-top:.55rem;padding-bottom:.7rem}
+  .dock.good .acts .primary,.dock.bad .acts .primary,.dock.info .acts .primary{min-width:9rem}
+  .fb{font-size:.93rem;line-height:1.36}
+}
+.ghost:hover{background:rgba(0,0,0,.1)}
+
+/* Why? panel */
+/* the overlay is .whysheet, not .why: lesson claim cards use <p class="why"> for their notes */
+.whysheet{position:fixed;inset:0;z-index:70;background:rgba(28,30,33,.35);display:flex;align-items:flex-end}
+.why-panel{width:100%;max-height:85%;overflow:auto;background:#fff;border-radius:1.3rem 1.3rem 0 0;padding:1.1rem 0 1.2rem;animation:sheet .25s ease-out}
+.why-panel h2{margin:0 0 .6rem;font:700 1.2rem/1.3 var(--body)}
+.why-body{line-height:1.5}
+.why-panel .primary{width:100%;margin-top:1rem}
+
+/* two-part cards: part 1, answered, shrinks to one line above part 2 */
+.part1{display:flex;gap:.45rem;align-items:flex-start;margin:0 0 .3rem;color:var(--ink-2);font-size:.92rem;line-height:1.35}
+.part1 svg{width:1.05rem;height:1.05rem;color:var(--go);flex:none;margin-top:.1rem}
+.part1[hidden]{display:none}
+.card.part2 .prompt{animation:rise .22s ease-out}
+
+/* Level Check finish */
+.lc-score{font:700 2.6rem/1 var(--body);color:var(--ink);margin:.4rem 0 .2rem}
+.lc-list{list-style:none;margin:.6rem 0 0;padding:0;display:grid;gap:.45rem;width:100%;max-width:30rem}
+.lc-list li{display:flex;justify-content:space-between;gap:1rem;align-items:center;border:2px solid var(--line);border-radius:.9rem;padding:.55rem .9rem;background:#fff}
+.lc-list li.miss{border-color:var(--no);background:var(--no-soft)}
+.lc-list a{color:var(--var-deep);font-weight:600}
+.lc-list small{color:var(--ink-2);white-space:nowrap}
+
+/* bridge cards: text only */
+.card.bridge .prompt{font-size:1.3rem;font-weight:600;margin-top:12vh}
+.card.bridge.shows .prompt{margin-top:1.5rem}
+.card.bridge .prompt b,.card.bridge .prompt strong{font-weight:800}
+
+@keyframes sheet{from{transform:translateY(1rem);opacity:0}}
+@media (max-width:34rem){.prompt{font-size:1.25rem}}
+
+
+/* ===================== this lesson ===================== */
+/* en-: number line with hops (equations with negatives) */
+.en-hold{width:100%;display:flex;justify-content:center}
+.en-line{display:block;width:100%;height:auto}
+.en-pick{width:min(100%,34rem,calc(34vh * 3.2));cursor:pointer;touch-action:none;border-radius:.8rem}
+.en-axis{stroke:var(--ink);stroke-width:3;stroke-linecap:round}
+.en-tick{stroke:var(--ink);stroke-width:2}
+.en-tick.z{stroke-width:3.5}
+.en-num{font:400 16px var(--maths);fill:var(--ink-2)}
+.en-num.z{fill:var(--ink);font-weight:700}
+.en-t{fill:var(--num);stroke:var(--num-deep);stroke-width:2}
+.en-x{fill:var(--var);stroke:var(--var-deep);stroke-width:2}
+.en-arc{fill:none;stroke:var(--ink);stroke-width:2.5}
+.en-head{fill:var(--ink)}
+.en-hl{font:400 18px var(--maths);fill:var(--ink)}
+.en-lab{font:400 17px var(--maths);fill:var(--ink)}
+.en-v{font-style:italic;fill:var(--var)}
+/* lines of working */
+.work{display:grid;grid-template-columns:auto auto auto;justify-content:center;column-gap:.6rem;row-gap:.25rem;align-items:baseline;font:400 1.5rem/1.3 var(--maths)}
+.work .l{text-align:right}
+.work .r{text-align:left}
+.work .s{text-align:center}
+.work .m{font-size:1em}
+.work .fin{color:var(--go-deep);font-weight:700}
+.blank{display:inline-block;min-width:1.4rem;border-bottom:2px solid var(--ink-2);color:var(--ink-2);text-align:center;font-family:var(--body);font-size:1rem}
+.eqbig{font:400 2.2rem/1.2 var(--maths);padding:.6rem 0}
+/* answer boxes */
+.answer input{width:5rem}
+.blanks .m{font-size:1.5rem}
+.answer.blanks input{width:3.6rem;margin:0 .2rem;padding:.15rem .3rem;font-size:1.4rem;vertical-align:middle}
+/* iq-: number line with a boundary circle and a shaded ray (inequalities) */
+.iq-line{display:block;width:min(100%,34rem);height:auto;overflow:visible}
+.iq-live{touch-action:pan-y;cursor:pointer}
+.iq-axis{stroke:var(--ink);stroke-width:2.5}
+.iq-end{fill:var(--ink)}
+.iq-tick{stroke:var(--ink);stroke-width:2}
+.iq-num{font:400 17px var(--maths);fill:var(--ink-2)}
+.iq-ray{stroke:var(--var);stroke-width:8}
+.iq-head{fill:var(--var)}
+.iq-pt{fill:#fff;stroke:var(--var);stroke-width:4}
+.iq-pt.closed{fill:var(--var)}
+.iq-grab{fill:transparent;cursor:grab;outline:none}
+.iq-grab:focus-visible{stroke:var(--var);stroke-width:2.5;stroke-dasharray:5 4}
+.iq-mk{fill:var(--num);stroke:var(--num-deep);stroke-width:2}
+.iq-mkt{font:400 16px var(--maths);fill:var(--ink)}
+.iq-opts{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:.5rem 1.4rem}
+.iq-opt{display:flex;align-items:center;gap:.5rem;font-size:.95rem}
+.iq-opt > span{color:var(--ink-2)}
+.iq-opt .yn button{display:inline-flex;align-items:center;gap:.35rem}
+.iq-ic{width:1rem;height:1rem;flex:none}
+.iq-ic circle{fill:none;stroke:currentColor;stroke-width:2.5}
+.iq-ic.closed circle{fill:currentColor}
+.iq-signs button{font:400 1.3rem var(--maths);padding:.3rem .75rem}
+.iq-pm{border:0;border-radius:.7rem;background:var(--paper);box-shadow:inset 0 0 0 2px var(--line);padding:.4rem .6rem;font:400 1.05rem var(--maths);cursor:pointer;white-space:nowrap}
+.iq-pm:disabled{cursor:default;opacity:.5}
+.fig{display:block;width:100%;height:auto}
+.fig.iq-line{width:100%;max-width:34rem}
+/* balance scale (unknowns on both sides) */
+.scale-wrap{width:min(100%,32rem,calc(19vh * 2.42))}
+.still-scale{width:min(100%,21rem)}
+.still-scale .scale-wrap{width:100%}
+.still-scale .eqbar{font-size:1.05rem}
+.sc-n{font:400 21px var(--maths);fill:var(--ink)}
+/* ub-: each side of an equation as a row of value tiles */
+.ub-sides{display:grid;gap:.45rem;width:100%;max-width:31rem}
+.ub-row{display:grid;grid-template-columns:5.4rem minmax(0,1fr) auto;gap:.6rem;align-items:center}
+.ub-lab{text-align:right;white-space:nowrap}
+.ub-tiles{display:flex;flex-wrap:wrap;gap:.2rem;align-items:center}
+.ub-t{min-width:1.9rem;height:1.9rem;padding:0 .3rem;border-radius:.45rem;display:inline-grid;place-items:center;font:400 1.05rem/1 var(--maths)}
+.ub-t.v{background:var(--var);color:#fff}
+.ub-t.n{background:var(--num);color:var(--ink)}
+.ub-op{font:400 1.1rem/1 var(--maths);padding:0 .15rem}
+.ub-op .m{font-size:1em}
+.ub-tot{font:400 1.15rem/1 var(--maths);white-space:nowrap;min-width:3.2rem}
+.ub-cap{text-align:center;font-size:1.05rem}
+/* Why? panels */
+.why-body .why-fig{display:flex;justify-content:center;margin:.1rem 0 .5rem}
+.why-body .ce-fig{max-width:100%}
+.why-body .why-ln{margin:.25rem 0 0}
+.why-body .work{font-size:1.35rem}
+
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="top"><div class="wrap">
+    <div class="top-row">
+      <a class="icon-btn" id="close" href="index.html" aria-label="Back to the course map"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 5l10 10M15 5L5 15" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></a>
+      <div class="progress" id="progress"></div>
+      <span class="count" id="count"></span>
+      <button type="button" class="icon-btn" id="menuBtn" aria-label="Lesson menu" aria-expanded="false"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="4" cy="10" r="1.8" fill="currentColor"/><circle cx="10" cy="10" r="1.8" fill="currentColor"/><circle cx="16" cy="10" r="1.8" fill="currentColor"/></svg></button>
+    </div>
+    <div class="menu" id="menu" hidden>
+      <button type="button" id="back">Previous card</button>
+      <button type="button" id="restart">Restart the lesson</button>
+      <button type="button" id="unlock">Unlock all cards (teacher)</button>
+    </div>
+  </div></header>
+  <main id="main"><div class="wrap card" id="card">
+    <p class="part1" id="part1" hidden></p>
+    <h1 class="prompt" id="prompt"></h1>
+    <p class="sub" id="sub"></p>
+    <div class="stage" id="stage"></div>
+    <div class="ctl" id="ctl"></div>
+  </div></main>
+  <footer class="dock" id="dock"><div class="wrap">
+    <div class="fb" id="fb" role="status" aria-live="polite"></div>
+    <div class="acts">
+      <button type="button" class="btn ghost again-btn" id="startOver"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4.5 10a5.5 5.5 0 1 0 1.7-4" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><path d="M5.4 2.6v3.8h3.8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Start over</span></button>
+      <button type="button" class="why-chip" id="whyBtn" hidden>Why?</button>
+      <button type="button" class="btn ghost" id="showMe" hidden>Show me</button>
+      <button type="button" class="btn ghost" id="skip" hidden>Next</button>
+      <button type="button" class="btn ghost" id="again" hidden>Start again</button>
+      <button type="button" class="btn primary" id="primary" disabled>Check</button>
+    </div>
+  </div></footer>
+  <div class="whysheet" id="why" hidden role="dialog" aria-modal="true" aria-labelledby="whyTitle">
+    <div class="why-panel"><div class="wrap">
+      <h2 id="whyTitle">Why</h2>
+      <div class="why-body" id="whyBody"></div>
+      <button type="button" class="btn primary" id="whyOk">Got it</button>
+    </div></div>
+  </div>
+</div>
+
+<script>
+(() => {
+'use strict';
+
+/* ---------- lesson settings (written by build_cards.py) ---------- */
+const LESSON = {"slug": "check-y8-equations", "title": "Level Check: Equations and inequalities", "version": 1, "map": "index.html", "next": {"title": "Linear relationships", "href": "linear-tables-and-graphs.html"}, "kind": "check", "review": {"equations-with-negatives": "Equations with negatives", "inequalities": "Inequalities", "unknowns-on-both-sides": "Unknowns on both sides"}};
+
+/* ===================== this lesson: helpers, components, cards ===================== */
+/* ---------- helpers ---------- */
+const $ = (s, r = document) => r.querySelector(s);
+const h = html => { const t = document.createElement('template'); t.innerHTML = html.trim(); return t.content.firstElementChild; };
+const plural = (n, w) => n + ' ' + w + (n === 1 ? '' : 's');
+// −4 with a true minus sign, and (−4) for a negative that follows an operation.
+const neg = n => n < 0 ? '−' + (-n) : String(n);
+const br = n => n < 0 ? '(−' + (-n) + ')' : String(n);
+const sm = t => '<small>' + t + '</small>';
+
+// "−3x + 5 = 17" -> maths markup. A lower-case letter, with or without a coefficient or minus sign, becomes a variable.
+function mx(s) {
+  return '<span class="m">' + String(s).split(' ').map(t => /^[−(]*\d*[a-z]\)?$/.test(t) ? t.replace(/[a-z]/, c => '<i class="v">' + c + '</i>') : t).join(' ') + '</span>';
+}
+
+/* ---------- equations with negatives: number line with hops ---------- */
+// Number line from o.min to o.max with a tick every o.step (default 1). Zero is drawn heavier.
+// o.dots: [{ v, kind: 't' (known number, yellow) | 'x' (the variable, blue), lab, row }] with the label under the dot.
+// o.hops: [{ a, b, lab }] arrows above the line from a to b. o.rows fixes the number of label rows.
+function lineSVG(o) {
+  const step = o.step || 1, u = 500 / ((o.max - o.min) / step);
+  const X = v => 30 + (v - o.min) / step * u;
+  const dots = o.dots || [], hops = o.hops || [];
+  const rows = o.rows != null ? o.rows : dots.reduce((m, d) => d.lab ? Math.max(m, (d.row || 0) + 1) : m, 0);
+  let g = '<line class="en-axis" x1="14" y1="94" x2="546" y2="94"/>';
+  for (let v = o.min; v <= o.max; v += step) {
+    const z = v === 0;
+    g += '<line class="en-tick' + (z ? ' z' : '') + '" x1="' + X(v) + '" y1="' + (z ? 82 : 88) + '" x2="' + X(v) + '" y2="' + (z ? 106 : 100) + '"/>' +
+      '<text class="en-num' + (z ? ' z' : '') + '" x="' + X(v) + '" y="125" text-anchor="middle">' + neg(v) + '</text>';
+  }
+  hops.forEach(p => {
+    const a = X(p.a), b = X(p.b), m = (a + b) / 2, c = Math.max(12, 80 - Math.abs(b - a) * 0.55);
+    const len = Math.hypot(b - m, 82 - c), dx = (b - m) / len, dy = (82 - c) / len;
+    const bx = b - dx * 11, by = 82 - dy * 11;
+    g += '<path class="en-arc" d="M' + a + ' 80 Q' + m + ' ' + c + ' ' + (b - dx * 7).toFixed(1) + ' ' + (82 - dy * 7).toFixed(1) + '"/>' +
+      '<path class="en-head" d="M' + b + ' 82 L' + (bx - dy * 5.5).toFixed(1) + ' ' + (by + dx * 5.5).toFixed(1) + ' L' + (bx + dy * 5.5).toFixed(1) + ' ' + (by - dx * 5.5).toFixed(1) + ' Z"/>' +
+      '<text class="en-hl" x="' + m + '" y="' + ((80 + c) / 2 - 9).toFixed(1) + '" text-anchor="middle">' + p.lab + '</text>';
+  });
+  dots.forEach(d => {
+    g += '<circle class="en-' + d.kind + '" cx="' + X(d.v) + '" cy="94" r="' + (d.kind === 'x' ? 10 : 9) + '"/>';
+    if (d.lab) g += '<text class="en-lab" x="' + Math.max(40, Math.min(520, X(d.v))) + '" y="' + (147 + (d.row || 0) * 21) + '" text-anchor="middle">' + d.lab + '</text>';
+  });
+  return '<svg class="en-line" viewBox="0 0 560 ' + (132 + rows * 22) + '" role="img" aria-label="' + (o.label || 'Number line') + '">' + g + '</svg>';
+}
+const xLab = v => '<tspan class="en-v">x</tspan> = ' + neg(v);
+
+// Number line the student marks: tap or drag along it, or use the arrow keys. The hop from the mark is only
+// drawn by show(true), after Check, so placing the mark never gives the answer away.
+function makePick(host, o, ctx) {
+  let x = null, hop = false, locked = false, down = false;
+  const box = h('<div class="en-pick" tabindex="0" role="slider" aria-label="' + o.name + '" aria-valuemin="' + o.min + '" aria-valuemax="' + o.max + '"></div>');
+  host.append(box);
+  function draw() {
+    const dots = [{ v: o.target, kind: 't', lab: o.tLab, row: 0 }];
+    if (x != null) dots.push({ v: x, kind: 'x', lab: locked ? xLab(x) : o.xLab, row: 1 });
+    const hops = hop && x != null && x + o.hop <= o.max ? [{ a: x, b: x + o.hop, lab: '+ ' + o.hop }] : [];
+    box.innerHTML = lineSVG({ min: o.min, max: o.max, dots, hops, rows: 2, label: o.name + (x == null ? ': not marked yet.' : ': ' + neg(x) + '.') });
+    if (x != null) { box.setAttribute('aria-valuenow', x); box.setAttribute('aria-valuetext', neg(x)); }
+  }
+  const put = v => { if (locked || (v === x && !hop)) return; x = v; hop = false; draw(); ctx.touch(true); };
+  const at = e => {
+    const r = box.firstElementChild.getBoundingClientRect();
+    const v = Math.round(o.min + ((e.clientX - r.left) / r.width * 560 - 30) / (500 / (o.max - o.min)));
+    return Math.max(o.min, Math.min(o.max, v));
+  };
+  box.addEventListener('pointerdown', e => {
+    if (locked || (e.pointerType === 'mouse' && e.button !== 0)) return;
+    down = true;
+    try { box.setPointerCapture(e.pointerId); } catch (_) {}
+    put(at(e));
+  });
+  box.addEventListener('pointermove', e => { if (down) put(at(e)); });
+  const up = () => { down = false; };
+  box.addEventListener('pointerup', up);
+  box.addEventListener('pointercancel', up);
+  box.addEventListener('keydown', e => {
+    const d = e.key === 'ArrowLeft' || e.key === 'ArrowDown' ? -1 : e.key === 'ArrowRight' || e.key === 'ArrowUp' ? 1 : 0;
+    if (!d) return;
+    e.preventDefault();
+    put(Math.max(o.min, Math.min(o.max, (x == null ? 0 : x) + d)));
+  });
+  draw();
+  return {
+    value: () => x,
+    set(v) { x = v; hop = false; draw(); },
+    show(on) { hop = on; draw(); },
+    lock() { locked = true; hop = true; draw(); box.removeAttribute('tabindex'); }
+  };
+}
+
+// Answer boxes inside an expression: mx('x =') + '{}'. Each box takes a whole number, negatives allowed.
+function makeBlanks(host, html, ctx) {
+  const row = h('<div class="answer blanks">' + html.replace(/\{\}/g, '<input type="text" autocomplete="off" spellcheck="false" maxlength="4">') + '</div>');
+  const inps = [...row.querySelectorAll('input')];
+  inps.forEach((inp, i) => {
+    inp.setAttribute('aria-label', 'Box ' + (i + 1) + ' of ' + inps.length);
+    inp.addEventListener('input', () => { inps.forEach(n => n.classList.remove('bad', 'good')); ctx.touch(inps.every(n => n.value.trim() !== '')); });
+    inp.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); ctx.submit(); } });
+  });
+  host.append(row);
+  const num = s => { s = s.trim().replace(/^[−–]/, '-'); return /^-?\d+$/.test(s) ? +s : NaN; };
+  return {
+    vals: () => inps.map(n => num(n.value)),
+    mark: c => inps.forEach(n => n.classList.add(c)),
+    set(a) { a.forEach((v, i) => { inps[i].value = v; }); },
+    lock: () => inps.forEach(n => { n.disabled = true; })
+  };
+}
+const WHOLE = 'Type a whole number. Use the minus key for a negative.';
+
+// Lines of working, lined up on the equals sign. A third entry of true makes a line the green final line.
+const eqLines = rows => '<div class="work">' + rows.map(r => '<span class="l' + (r[2] ? ' fin' : '') + '">' + r[0] + '</span><span' + (r[2] ? ' class="fin"' : '') + '>=</span><span class="r' + (r[2] ? ' fin' : '') + '">' + r[1] + '</span>').join('') + '</div>';
+// Working on the stage that a card adds lines to.
+function workStage(stage, rows) {
+  const hold = h('<div class="en-hold"></div>');
+  stage.append(hold);
+  const show = r => { hold.innerHTML = eqLines(r); };
+  show(rows);
+  return show;
+}
+
+/* ---------- inequalities: number line with a boundary circle and a shaded ray ---------- */
+// A line is { min, max, step } plus an optional boundary: p (number), closed (bool), dir ('L', 'R' or null).
+// Blue is the variable: the shaded ray and the boundary circle show the values x can take.
+const LX0 = 40, LX1 = 520, LY = 62;
+const lineX = o => v => LX0 + (v - o.min) * (LX1 - LX0) / (o.max - o.min);
+function lineBase(o) {
+  const X = lineX(o), step = o.step || 1, n = Math.round((o.max - o.min) / step);
+  let s = '<line class="iq-axis" x1="14" y1="' + LY + '" x2="546" y2="' + LY + '"/>' +
+    '<path class="iq-end" d="M8 ' + LY + ' l10 -6 v12 Z"/><path class="iq-end" d="M552 ' + LY + ' l-10 -6 v12 Z"/>';
+  for (let i = 0; i <= n; i++) {
+    const v = o.min + i * step;
+    s += '<line class="iq-tick" x1="' + X(v) + '" y1="' + (LY - 7) + '" x2="' + X(v) + '" y2="' + (LY + 7) + '"/>' +
+      '<text class="iq-num" x="' + X(v) + '" y="' + (LY + 30) + '" text-anchor="middle">' + neg(v) + '</text>';
+  }
+  return s;
+}
+function lineRay(o) {
+  if (o.p == null) return '';
+  const a = lineX(o)(o.p);
+  let s = '';
+  if (o.dir) {
+    const tip = o.dir === 'R' ? 554 : 6, back = o.dir === 'R' ? -15 : 15;
+    s += '<line class="iq-ray" x1="' + a + '" y1="' + LY + '" x2="' + (tip + back) + '" y2="' + LY + '"/>' +
+      '<path class="iq-head" d="M' + tip + ' ' + LY + ' l' + back + ' -9 v18 Z"/>';
+  }
+  return s + '<circle class="iq-pt' + (o.closed ? ' closed' : '') + '" cx="' + a + '" cy="' + LY + '" r="10"/>';
+}
+// marks: [{ v, t (label above) }]. Yellow dots are known numbers.
+function lineMarks(o, marks) {
+  const X = lineX(o);
+  return (marks || []).map(m => '<circle class="iq-mk" cx="' + X(m.v) + '" cy="' + LY + '" r="6"/>' +
+    '<text class="iq-mkt" x="' + X(m.v) + '" y="' + (LY - 20) + '" text-anchor="middle">' + (m.t == null ? neg(m.v) : m.t) + '</text>').join('');
+}
+const lineSays = o => 'Number line from ' + neg(o.min) + ' to ' + neg(o.max) + '.' +
+  (o.p == null ? '' : ' ' + (o.closed ? 'Closed' : 'Open') + ' circle at ' + neg(o.p) + (o.dir ? ', shaded to the ' + (o.dir === 'R' ? 'right' : 'left') : '') + '.') +
+  ((o.marks || []).length ? ' Marked: ' + o.marks.map(m => neg(m.v)).join(', ') + '.' : '');
+// A still number line. The boundary circle is drawn over the marks.
+function stillLine(o) {
+  return '<svg class="fig iq-line"' + (o.w ? ' style="max-width:' + o.w + '"' : '') + ' viewBox="0 20 560 82" role="img" aria-label="' + lineSays(o) + '">' +
+    lineBase(o) + (o.dir && o.p != null ? lineRay(o).replace(/<circle[^>]*>$/, '') : '') + lineMarks(o, o.marks) +
+    (o.p != null ? lineRay(Object.assign({}, o, { dir: null })) : '') + '</svg>';
+}
+const UNIT = { min: -6, max: 6 }, TEN = { min: 0, max: 10 };
+const lineOf = (base, extra) => Object.assign({}, base, extra);
+
+// Number line with a boundary point to drag (or tap a number, or use the arrow keys), an open or closed
+// circle toggle and a shading direction. The readout under it describes the drawing in words only.
+function makeLine(host, o, ctx) {
+  const X = lineX(o);
+  let p = o.start == null ? 0 : o.start, closed = false, dir = null, locked = false, drag = false;
+  const svg = h('<svg class="iq-line iq-live" viewBox="0 20 560 82" role="group" aria-label="Number line you can draw on">' + lineBase(o) +
+    '<g class="iq-dyn"></g><circle class="iq-grab" cy="' + LY + '" r="22" tabindex="0" role="slider" aria-label="Boundary point" aria-valuemin="' + o.min + '" aria-valuemax="' + o.max + '"/></svg>');
+  const dyn = $('.iq-dyn', svg), grab = $('.iq-grab', svg), live = h('<div class="live"></div>');
+  const ctlEl = h('<div class="iq-opts"><div class="iq-opt"><span>Circle</span><div class="yn" role="group" aria-label="Circle">' +
+    '<button type="button"><svg class="iq-ic" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="5.5"/></svg>Open</button>' +
+    '<button type="button"><svg class="iq-ic closed" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="5.5"/></svg>Closed</button></div></div>' +
+    '<div class="iq-opt"><span>Shade</span><div class="yn" role="group" aria-label="Shading">' +
+    '<button type="button">← Left</button><button type="button">Right →</button></div></div></div>');
+  const [bOpen, bClosed, bL, bR] = ctlEl.querySelectorAll('button');
+  function draw() {
+    dyn.innerHTML = lineRay({ min: o.min, max: o.max, p, closed, dir });
+    grab.setAttribute('cx', X(p));
+    grab.setAttribute('aria-valuenow', p);
+    const words = 'Circle at ' + neg(p) + ', ' + (closed ? 'closed' : 'open') + ', ' + (dir ? 'shaded to the ' + (dir === 'R' ? 'right' : 'left') : 'no shading yet');
+    grab.setAttribute('aria-valuetext', words);
+    live.innerHTML = '<small>' + words + '</small>';
+    bOpen.setAttribute('aria-pressed', !closed); bClosed.setAttribute('aria-pressed', closed);
+    bL.setAttribute('aria-pressed', dir === 'L'); bR.setAttribute('aria-pressed', dir === 'R');
+  }
+  const changed = () => { draw(); ctx.touch(dir != null); };
+  const toV = e => {
+    const r = svg.getBoundingClientRect(), x = (e.clientX - r.left) / r.width * 560;
+    return Math.max(o.min, Math.min(o.max, Math.round(o.min + (x - LX0) / (LX1 - LX0) * (o.max - o.min))));
+  };
+  const moveTo = v => { if (v !== p) { p = v; changed(); } };
+  svg.addEventListener('pointerdown', e => {
+    if (locked || (e.pointerType === 'mouse' && e.button !== 0)) return;
+    drag = true;
+    try { svg.setPointerCapture(e.pointerId); } catch (_) {}
+    moveTo(toV(e));
+  });
+  svg.addEventListener('pointermove', e => { if (drag && !locked) moveTo(toV(e)); });
+  const stop = () => { drag = false; };
+  svg.addEventListener('pointerup', stop);
+  svg.addEventListener('pointercancel', stop);
+  grab.addEventListener('keydown', e => {
+    if (locked) return;
+    const d = e.key === 'ArrowLeft' || e.key === 'ArrowDown' ? -1 : e.key === 'ArrowRight' || e.key === 'ArrowUp' ? 1 : 0;
+    if (!d) return;
+    e.preventDefault();
+    moveTo(Math.max(o.min, Math.min(o.max, p + d)));
+  });
+  bOpen.onclick = () => { closed = false; changed(); };
+  bClosed.onclick = () => { closed = true; changed(); };
+  bL.onclick = () => { dir = 'L'; changed(); };
+  bR.onclick = () => { dir = 'R'; changed(); };
+  host.append(svg, live);
+  draw();
+  return {
+    ctlEl,
+    state: () => ({ p, closed, dir }),
+    set(np, nc, nd) { p = np; closed = nc; dir = nd; draw(); },
+    lock() { locked = true; [bOpen, bClosed, bL, bR].forEach(b => { b.disabled = true; }); grab.setAttribute('tabindex', '-1'); svg.classList.remove('iq-live'); }
+  };
+}
+
+// Lines of working with a sign column. The last line is the student's answer, shown live.
+const blank = '<span class="blank">?</span>';
+const sg = s => (s === '<' ? '&lt;' : s === '>' ? '&gt;' : s);
+const wline = (l, s, r, cls) => { const c = cls ? ' ' + cls : ''; return '<span class="l' + c + '">' + l + '</span><span class="s' + c + '">' + s + '</span><span class="r' + c + '">' + r + '</span>'; };
+function makeWork(host, rows, v) {
+  const el = h('<div class="work"></div>');
+  host.append(el);
+  let all = rows;
+  function draw(sign, num, fin) {
+    el.innerHTML = all.map(r => wline(mx(r[0]), r[1], mx(r[2]))).join('') +
+      wline(mx(v), sign ? sg(sign) : blank, num == null || num === '' ? blank : '<span class="m">' + num + '</span>', fin ? 'fin' : '');
+  }
+  draw();
+  return { draw, rows(r) { all = r; } };
+}
+
+// Answer row for an inequality: the letter, a sign and a whole number (negatives allowed).
+function makeIneq(host, v, ctx, onChange) {
+  const SIGNS = ['<', '≤', '=', '≥', '>'];
+  const NAMES = { '<': 'less than', '≤': 'less than or equal to', '=': 'equals', '≥': 'greater than or equal to', '>': 'greater than' };
+  let sign = null, locked = false;
+  const row = h('<div class="answer"><span>' + mx(v) + '</span><div class="yn iq-signs" role="group" aria-label="Sign"></div>' +
+    '<input type="text" inputmode="numeric" autocomplete="off" maxlength="5" aria-label="Number">' +
+    '<button type="button" class="iq-pm" aria-label="Make the number negative or positive">+/−</button></div>');
+  const yn = $('.yn', row), inp = $('input', row), pm = $('.iq-pm', row);
+  const btns = SIGNS.map(s => {
+    const b = h('<button type="button" aria-pressed="false" aria-label="' + NAMES[s] + '">' + sg(s) + '</button>');
+    b.onclick = () => { if (!locked) { sign = s; paint(); } };
+    yn.append(b);
+    return b;
+  });
+  const raw = () => inp.value.trim().replace(/−/g, '-').replace(',', '.');
+  function paint() {
+    btns.forEach((b, i) => b.setAttribute('aria-pressed', SIGNS[i] === sign));
+    inp.classList.remove('bad', 'good');
+    if (onChange) onChange(sign, raw().replace('-', '−'));
+    ctx.touch(sign != null && raw() !== '' && raw() !== '-');
+  }
+  inp.addEventListener('input', paint);
+  inp.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); ctx.submit(); } });
+  pm.onclick = () => { if (locked) return; const r = raw(); inp.value = r.charAt(0) === '-' ? r.slice(1) : '−' + r; paint(); inp.focus({ preventScroll: true }); };
+  host.append(row);
+  return {
+    sign: () => sign,
+    value: () => (/^-?\d+$/.test(raw()) ? +raw() : NaN),
+    float: () => parseFloat(raw()),
+    mark: c => inp.classList.add(c),
+    set(s, n) { sign = s; inp.value = neg(n); paint(); },
+    lock() { locked = true; inp.disabled = true; pm.disabled = true; btns.forEach(b => { b.disabled = true; }); }
+  };
+}
+// Marks an inequality answer. q: { sign, n, rhs, ev, show, special: { value: feedback }, floats: [[value, feedback]],
+// eq, incl, side } where eq, incl and side are the feedback for "=", the wrong circle and the wrong side.
+function judgeIneq(ans, q) {
+  const s = ans.sign(), v = ans.value(), f = ans.float();
+  if (v !== q.n) {
+    ans.mark('bad');
+    const hit = (q.floats || []).find(x => Math.abs(x[0] - f) < 0.05);
+    if (isNaN(v)) return hit ? hit[1] : 'Type a whole number, using digits only.';
+    if (q.special && q.special[v]) return q.special[v];
+    return 'Check your number: ' + q.show(v) + ' = ' + neg(q.ev(v)) + '. The boundary number should make the two sides equal, giving exactly ' + neg(q.rhs) + '.';
+  }
+  if (s === q.sign) return true;
+  if (s === '=') return q.eq;
+  const left = x => x === '<' || x === '≤';
+  return left(s) === left(q.sign) ? q.incl : q.side;
+}
+
+/* ---------- unknowns on both sides: balance scale and value tiles ---------- */
+function marbleG(cx, cy, r) {
+  return '<g class="mb"><circle class="mb-b" cx="' + cx + '" cy="' + cy + '" r="' + r + '"/>' +
+    '<ellipse class="mb-h" cx="' + (cx - r * 0.32) + '" cy="' + (cy - r * 0.36) + '" rx="' + (r * 0.28) + '" ry="' + (r * 0.18) + '"/></g>';
+}
+// A 62 x 70 bag with its top-left corner at (x, y). o.inside = n draws a see-through bag holding n marbles.
+function bagG(x, y, o) {
+  o = o || {};
+  const xray = o.inside != null;
+  let g = '<g class="bag' + (xray ? ' xray' : '') + '" transform="translate(' + x + ',' + y + ')">' +
+    '<path class="bag-neck" d="M20 16 L15 4 Q23 9 31 4 Q39 9 47 4 L42 16 Z"/>' +
+    '<path class="bag-body" d="M19 15 C8 25 3 40 5 52 C7 64 18 69 31 69 C44 69 55 64 57 52 C59 40 54 25 43 15 Z"/>' +
+    '<rect class="bag-tie" x="17" y="12" width="28" height="6.5" rx="3.2"/>';
+  if (xray) {
+    for (let k = 0; k < o.inside; k++) {
+      const row = Math.floor(k / 4), inRow = Math.min(4, o.inside - row * 4), col = k % 4;
+      g += marbleG(31 + (col - (inRow - 1) / 2) * 11, 59 - row * 11, 5);
+    }
+  }
+  return g + '</g>';
+}
+function makeScale(host) {
+  const wrap = h('<div class="scale-wrap"><svg class="scale" viewBox="16 66 528 218" role="img" aria-label="Balance scale">' +
+    '<rect class="sc-ink" x="205" y="262" width="150" height="14" rx="7"/><path class="sc-ink" d="M280 212 L310 264 L250 264 Z"/>' +
+    '<g class="sc-beam"><rect class="sc-ink" x="102" y="208" width="356" height="13" rx="6.5"/></g>' +
+    '<g class="sc-pan"><rect class="sc-ink" x="104" y="184" width="12" height="30" rx="3"/><rect class="sc-hit" x="20" y="62" width="180" height="140" rx="16"/><rect class="sc-plate" x="25" y="178" width="170" height="11" rx="5.5"/><g class="sc-load"></g></g>' +
+    '<g class="sc-pan"><rect class="sc-ink" x="444" y="184" width="12" height="30" rx="3"/><rect class="sc-hit" x="360" y="62" width="180" height="140" rx="16"/><rect class="sc-plate" x="365" y="178" width="170" height="11" rx="5.5"/><g class="sc-load"></g></g>' +
+    '<circle class="sc-pivot" cx="280" cy="214.5" r="9"/></svg>' +
+    '<div class="eqbar"><div class="eq-l"></div><div class="eq-m"></div><div class="eq-r"></div></div></div>');
+  const svg = $('svg', wrap), beam = $('.sc-beam', wrap), pans = wrap.querySelectorAll('.sc-pan');
+  host.append(wrap);
+  return {
+    // lw and rw are the weights on each side; they set the tilt.
+    tilt(lw, rw) {
+      const diff = rw - lw;
+      const a = 10 * Math.tanh(diff / 3) * Math.PI / 180;      // positive: right side goes down
+      const dy = 170 * Math.sin(a), dx = 170 * (1 - Math.cos(a));
+      beam.style.transform = 'rotate(' + a + 'rad)';
+      pans[0].style.transform = 'translate(' + dx + 'px,' + (-dy) + 'px)';
+      pans[1].style.transform = 'translate(' + (-dx) + 'px,' + dy + 'px)';
+      svg.classList.toggle('level', diff === 0);
+      svg.setAttribute('aria-label', 'Balance scale. ' + (diff === 0 ? 'It is balanced.' : diff > 0 ? 'The right side is heavier.' : 'The left side is heavier.'));
+    },
+    load(l, r) { $('.sc-load', pans[0]).innerHTML = l; $('.sc-load', pans[1]).innerHTML = r; },
+    bar(l, m, r, ok, word) {
+      $('.eq-l', wrap).innerHTML = l;
+      const mid = $('.eq-m', wrap);
+      mid.innerHTML = m; mid.classList.toggle('ok', !!ok); mid.classList.toggle('word', !!word);
+      $('.eq-r', wrap).innerHTML = r;
+    }
+  };
+}
+// One pan's load: nb bags (in rows of 3 or 4) and some loose marbles beside them, shrunk to fit the pan.
+// o.inside = n draws see-through bags holding n; o.nums = n writes n above each bag.
+const MS = 21, MR = 9.6, BW = 44, BROW = 52;
+function panLoad(cx, nb, loose, o) {
+  o = o || {};
+  const per = nb > 6 ? 4 : 3, rows = Math.ceil(nb / per), inRow = Math.min(nb, per);
+  const pitch = BROW + (o.nums != null ? 18 : 0);
+  const bw = inRow ? inRow * BW + (inRow - 1) * 4 : 0;
+  const H = !loose ? 1 : nb ? (loose > 8 ? 5 : Math.min(loose, 4)) : (loose <= 7 ? 1 : loose <= 14 ? 2 : 3);
+  const lw = Math.ceil(loose / H) * MS, gap = bw && lw ? 6 : 0;
+  const w = bw + gap + lw, ht = Math.max(rows * pitch, loose ? H * MS : 0);
+  if (!w) return '';
+  const s = Math.min(1, 172 / w, 110 / ht);
+  let out = '<g transform="translate(' + cx + ',177) scale(' + s + ')">';
+  for (let i = 0; i < nb; i++) {
+    const row = Math.floor(i / per), n = Math.min(per, nb - row * per), col = i % per;
+    const x = -w / 2 + (bw - (n * BW + (n - 1) * 4)) / 2 + col * (BW + 4), y = -48.5 - row * pitch;
+    out += '<g transform="translate(' + x + ',' + y + ') scale(0.7)">' + bagG(0, 0, o.inside != null ? { inside: o.inside } : {}) + '</g>';
+    if (o.nums != null) out += '<text class="sc-n" x="' + (x + 21.7) + '" y="' + (y - 2) + '" text-anchor="middle">' + o.nums + '</text>';
+  }
+  const x0 = -w / 2 + bw + gap;
+  for (let k = 0; k < loose; k++) out += marbleG(x0 + Math.floor(k / H) * MS + MS / 2, -MR - 0.4 - (k % H) * MS, MR);
+  return out + '</g>';
+}
+// A still balance: see-through bags holding `val` (written above each bag) and loose marbles on each pan.
+function stillScale(L, R, val, l, r) {
+  const d = document.createElement('div'), sc = makeScale(d);
+  sc.tilt(0, 0);
+  sc.load(panLoad(110, L[0], L[1], { inside: val, nums: val }), panLoad(450, R[0], R[1], { inside: val, nums: val }));
+  sc.bar(l, '=', r, true);
+  return '<div class="still-scale">' + d.innerHTML + '</div>';
+}
+// Each side of an equation as a row of tiles: blue tiles carry the value of the unknown, yellow tiles the known numbers.
+// rows: [label, tokens, total]; a token is ['v', value], ['n', number] or a plain string (an operation sign).
+const lots = (k, val) => Array.from({ length: k }, () => ['v', val]);
+function sidesFig(cap, rows) {
+  return '<div class="ub-sides">' + rows.map(r => '<div class="ub-row"><span class="ub-lab">' + r[0] + '</span><span class="ub-tiles">' +
+    r[1].map(t => Array.isArray(t) ? '<span class="ub-t ' + t[0] + '">' + t[1] + '</span>' : '<span class="ub-op">' + t + '</span>').join('') +
+    '</span><span class="ub-tot">' + (r[2] == null ? '' : '= ' + r[2]) + '</span></div>').join('') +
+    (cap ? '<div class="ub-cap">' + cap + '</div>' : '') + '</div>';
+}
+// Two savers after n weeks: the starting amount and one tile per week. totals adds what each has saved.
+function saveFig(n, totals) {
+  const each = p => Array.from({ length: n }, () => ['n', '$' + p]);
+  return sidesFig(mx('w = ' + n) + ' weeks', [
+    ['Ali', [['n', '$30'], '+'].concat(each(5)), totals ? '$' + (30 + 5 * n) : null],
+    ['Bo', [['n', '$6'], '+'].concat(each(9)), totals ? '$' + (6 + 9 * n) : null]]);
+}
+
+/* ---------- shared components ---------- */
+function makeChoices(host, items, ctx, multi) {
+  const wrap = h('<div class="choices" role="group"></div>');
+  const btns = items.map(html => {
+    const b = h('<button type="button" class="choice" aria-pressed="false">' + html + '</button>');
+    b.onclick = () => {
+      if (multi) b.setAttribute('aria-pressed', b.getAttribute('aria-pressed') !== 'true');
+      else btns.forEach(x => x.setAttribute('aria-pressed', x === b));
+      btns.forEach(x => x.classList.remove('bad', 'good'));
+      ctx.touch(sel().length > 0);
+    };
+    wrap.append(b);
+    return b;
+  });
+  const sel = () => btns.map((b, i) => b.getAttribute('aria-pressed') === 'true' ? i : -1).filter(i => i >= 0);
+  host.append(wrap);
+  return {
+    sel,
+    mark: (i, c) => btns[i].classList.add(c),
+    set: arr => btns.forEach((b, i) => b.setAttribute('aria-pressed', arr.includes(i))),
+    lock: () => btns.forEach(b => { b.disabled = true; })
+  };
+}
+function makeAnswer(host, label, ctx) {
+  const row = h('<div class="answer"><label for="ans">' + label + '</label><input id="ans" type="text" inputmode="numeric" autocomplete="off" maxlength="5"></div>');
+  const inp = $('input', row);
+  inp.addEventListener('input', () => { inp.classList.remove('bad', 'good'); ctx.touch(inp.value.trim() !== ''); });
+  inp.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); ctx.submit(); } });
+  host.append(row);
+  return {
+    value: () => { const v = inp.value.trim(); return /^\d+$/.test(v) ? +v : NaN; },
+    mark: c => inp.classList.add(c),
+    set: v => { inp.value = v; },
+    lock: () => { inp.disabled = true; }
+  };
+}
+// A typed whole-number card. wrong(x) returns the feedback for the wrong value x (NaN when it isn't a whole number).
+function typedCard(ctl, ctx, label, ans, wrong, win) {
+  const a = makeAnswer(ctl, label, ctx);
+  return {
+    check() { const x = a.value(); if (x === ans) return true; a.mark('bad'); return wrong(x); },
+    win,
+    won() { a.mark('good'); a.lock(); },
+    solve() { a.set(ans); }
+  };
+}
+
+// Why? panel: the card's picture (width in rem; 0 leaves it at its own width) above two short lines of working.
+const whyBox = (pic, width, lines) => '<div class="why-fig">' + (width ? '<div class="ce-fig" style="width:' + width + 'rem">' + pic + '</div>' : pic) + '</div>' +
+  lines.map(l => '<p class="why-ln">' + l + '</p>').join('');
+
+const EN = 'equations-with-negatives', IQ = 'inequalities', UB = 'unknowns-on-both-sides';
+
+/* ---------- cards ---------- */
+
+const cards = [
+
+/* 1 */ {
+  bridge: true,
+  prompt: 'Level Check: Equations and inequalities',
+  sub: 'There are 9 questions, mixed from Equations with negatives, Inequalities and Unknowns on both sides. After two tries, the check shows the answer and moves on.'
+},
+
+/* 2: undo a hop and land below zero */ {
+  from: EN,
+  prompt: mx('x + 8 = 3') + '. A hop of 8 to the right lands on the yellow 3. Mark where the hop started.',
+  sub: 'Tap or drag on the number line.',
+  why: () => whyBox(lineSVG({ min: -10, max: 10, dots: [{ v: 3, kind: 't', lab: '3' }, { v: -5, kind: 'x', lab: xLab(-5) }], hops: [{ a: 3, b: -5, lab: '− 8' }], label: 'Number line. A hop of 8 to the left from 3 lands on −5.' }), 30, [
+    'The hop of 8 to the right ended at 3. Undo it by hopping 8 to the left from 3: you pass zero and land on −5.',
+    mx('x = 3 − 8 = −5') + '. Check: −5 + 8 = 3.']),
+  build(stage, ctl, ctx) {
+    const pk = makePick(stage, { min: -10, max: 10, target: 3, hop: 8, tLab: 'lands on 3', xLab: 'start', name: 'Start of the hop' }, ctx);
+    return {
+      check() {
+        const x = pk.value();
+        if (x === -5) return true;
+        pk.show(true);
+        if (x === 3) return '3 is where the hop lands. It started 8 to the left of that.';
+        if (x === 5) return 'From 5, a hop of 8 to the right lands on 13, not 3. To land on only 3 after hopping 8, the start has to be below zero.';
+        if (x === 8) return '8 is the length of the hop, not where it starts. From 8, a hop of 8 lands on 16.';
+        const land = x + 8, far = land > 3;
+        return 'From ' + neg(x) + ', a hop of 8 to the right lands on ' + neg(land) + ', not 3. That is too far ' + (far ? 'right' : 'left') + ', so start further ' + (far ? 'left' : 'right') + '.';
+      },
+      win: () => mx('x = −5') + '. Subtracting 8 undoes the + 8: 3 − 8 = −5. Check: −5 + 8 = 3. The solution of an equation can be negative.',
+      won() { pk.lock(); },
+      solve() { pk.set(-5); }
+    };
+  }
+},
+
+/* 3: open circle and shading side (target: the boundary circle) */ {
+  from: IQ,
+  prompt: 'Draw ' + mx('x > −3') + ' on the number line.',
+  sub: 'Drag the point or tap a number. Then choose the circle and the side to shade.',
+  why: () => whyBox(stillLine(lineOf(UNIT, { p: -3, closed: false, dir: 'R', marks: [{ v: 0 }, { v: 2 }], w: '30rem' })), 0, [
+    '−3 &gt; −3 is false, so −3 is not a solution and its circle is open.',
+    'Numbers to the right of −3, like 0 and 2, are greater than −3, so the shading goes right.']),
+  build(stage, ctl, ctx) {
+    const line = makeLine(stage, UNIT, ctx);
+    ctl.append(line.ctlEl);
+    return {
+      check() {
+        const s = line.state();
+        if (s.p === 3) return 'Your circle is at 3. Check the sign of the number in the inequality: negative numbers are to the left of 0.';
+        if (s.p !== -3) return 'The circle goes on the number in the inequality. Yours is at ' + neg(s.p) + '.';
+        if (s.dir !== 'R') return 'You shaded the numbers less than −3. Test one of them: is −5 &gt; −3? Shade the side where the numbers are greater.';
+        if (s.closed) return '&gt; means “greater than”, with no “or equal to”. Is −3 &gt; −3 true? Choose the circle that shows it.';
+        return true;
+      },
+      win: () => 'Open circle at −3, because −3 is not greater than −3, and shading to the right, where the numbers are greater than −3.',
+      won() { line.lock(); },
+      solve() { line.set(-3, false, 'R'); }
+    };
+  }
+},
+
+/* 4: bags on both pans */ {
+  from: UB,
+  prompt: 'The scale is balanced. How many marbles are in each bag?',
+  sub: 'It shows ' + mx('4x + 2 = x + 11') + ', where ' + mx('x') + ' is the number of marbles in each bag.',
+  why: () => whyBox(stillScale([4, 2], [1, 11], 3, mx('4 × 3 + 2') + sm('14 marbles'), mx('3 + 11') + sm('14 marbles')), 0, [
+    'Take one bag off each side: 3 bags and 2 marbles balance 11 marbles, so the 3 bags hold 9.',
+    'Each bag holds 9 ÷ 3 = 3. Check: 4 × 3 + 2 = 14 and 3 + 11 = 14.']),
+  build(stage, ctl, ctx) {
+    const sc = makeScale(stage);
+    // n = null: the puzzle as given. Otherwise the scale with n marbles in every bag.
+    function show(n) {
+      if (n == null) {
+        sc.tilt(0, 0);
+        sc.load(panLoad(110, 4, 2), panLoad(450, 1, 11));
+        sc.bar('4 bags + 2' + sm('2 loose marbles'), 'balanced', '1 bag + 11' + sm('11 loose marbles'), true, true);
+        return;
+      }
+      const L = 4 * n + 2, R = n + 11, o = { nums: n, inside: n <= 12 ? n : null };
+      sc.tilt(L, R);
+      sc.load(panLoad(110, 4, 2, o), panLoad(450, 1, 11, o));
+      sc.bar(mx('4 × ' + n + ' + 2') + sm(plural(L, 'marble')), L === R ? '=' : '≠', mx(n + ' + 11') + sm(plural(R, 'marble')), L === R);
+    }
+    show(null);
+    const card = typedCard(ctl, ctx, 'Marbles in each bag', 3, n => {
+      if (isNaN(n)) return 'Type a whole number, using digits only.';
+      show(n);
+      const L = 4 * n + 2, R = n + 11;
+      const test = 'With ' + n + ' in each bag the left side has 4 × ' + n + ' + 2 = ' + L + ' but the right side has ' + n + ' + 11 = ' + R + '. ';
+      if (n === 9) return test + '9 is how many more loose marbles the right side has. They make up for the extra bags on the left, and there is more than one extra bag.';
+      return test + 'The ' + (L > R ? 'left' : 'right') + ' side is heavier, so try a ' + (L > R ? 'smaller' : 'larger') + ' number. Or take one bag off each side first.';
+    }, () => '3 in each bag. One bag off each side leaves ' + mx('3x + 2 = 11') + ', then ' + mx('3x = 9') + '. Check: 4 × 3 + 2 = 14 and 3 + 11 = 14.');
+    $('input', ctl).addEventListener('input', () => show(null));
+    const won = card.won;
+    card.won = () => { won(); show(3); };
+    return card;
+  }
+},
+
+/* 5: dividing by a negative (target: the negative sign drops off) */ {
+  from: EN,
+  prompt: 'Solve ' + mx('−2x = 14') + '.',
+  sub: mx('−2x') + ' means −2 × ' + mx('x') + '.',
+  why: () => whyBox(lineSVG({ min: -14, max: 14, step: 7, dots: [{ v: 14, kind: 't', lab: '−2<tspan class="en-v">x</tspan> = 14' }, { v: -14, kind: 't', lab: '2<tspan class="en-v">x</tspan> = −14' }],
+    hops: [{ a: 0, b: -7, lab: '−7' }, { a: -7, b: -14, lab: '−7' }], label: 'Number line. −2x is at 14, so 2x is at −14: two hops of −7 from 0.' }), 30, [
+    mx('−2x') + ' is the opposite of ' + mx('2x') + '. If ' + mx('−2x') + ' is 14, then ' + mx('2x') + ' is −14: two hops of −7 from 0.',
+    mx('x = 14 ÷ (−2) = −7') + '. Check: −2 × (−7) = 14.']),
+  build(stage, ctl, ctx) {
+    const show = workStage(stage, [[mx('−2x'), '14']]);
+    const ans = makeBlanks(ctl, mx('x =') + '{}', ctx);
+    return {
+      check() {
+        const v = ans.vals()[0];
+        if (v === -7) return true;
+        ans.mark('bad');
+        if (isNaN(v)) return WHOLE;
+        if (v === 7) return 'Check: −2 × 7 = −14, not 14. The number multiplying ' + mx('x') + ' is −2, sign included. What sign does a positive divided by a negative have?';
+        if (v === -28) return '−28 is 14 × (−2), which multiplies by −2 again. Check: −2 × (−28) = 56, not 14. What undoes multiplying by −2?';
+        if (v === 28) return '28 is 14 × 2. Check: −2 × 28 = −56, not 14. What undoes multiplying by −2?';
+        if (v === 16) return '16 is 14 + 2. But ' + mx('−2x') + ' means −2 × ' + mx('x') + ', and adding does not undo multiplying.';
+        if (v === 12) return '12 is 14 − 2. But ' + mx('−2x') + ' means −2 × ' + mx('x') + ', and subtracting does not undo multiplying.';
+        return 'Check: −2 × ' + br(v) + ' = ' + neg(-2 * v) + ', not 14. Divide both sides by −2, and watch the sign.';
+      },
+      win: () => mx('x = −7') + '. Divide both sides by −2: a positive divided by a negative is negative, so 14 ÷ (−2) = −7. Check: −2 × (−7) = 14.',
+      won() { show([[mx('−2x'), '14'], [mx('−2x') + ' ÷ (−2)', '14 ÷ (−2)'], [mx('x'), '−7', true]]); ans.mark('good'); ans.lock(); },
+      solve() { ans.set([-7]); }
+    };
+  }
+},
+
+/* 6: solve a two-step inequality and keep the sign (target: an inequality has one answer) */ {
+  from: IQ,
+  prompt: 'Solve ' + mx('3x + 4 < 22') + '.',
+  sub: 'Choose a sign and type a number.',
+  why: () => whyBox(stillLine(lineOf(TEN, { p: 6, closed: false, dir: 'L', w: '30rem' })), 0, [
+    mx('3x + 4 − 4 < 22 − 4') + ', so ' + mx('3x < 18') + '. Divide both sides by 3: ' + mx('x < 6') + '.',
+    'Check: 5 gives 3 × 5 + 4 = 19, and 19 &lt; 22 is true. The boundary 6 gives exactly 22, which is not less than 22.']),
+  build(stage, ctl, ctx) {
+    const work = makeWork(stage, [['3x + 4', '&lt;', '22']], 'x');
+    const ans = makeIneq(ctl, 'x', ctx, (s, n) => work.draw(s, n));
+    const q = {
+      sign: '<', n: 6, rhs: 22, ev: v => 3 * v + 4, show: v => '3 × ' + br(v) + ' + 4',
+      special: {
+        18: '18 is 22 − 4, which gives ' + mx('3x < 18') + '. There are still 3 lots of ' + mx('x') + ', so there is one more step.'
+      },
+      floats: [[26 / 3, 'That looks like (22 + 4) ÷ 3. The + 4 is undone by subtracting 4 from both sides.'], [22 / 3, 'That is 22 ÷ 3, which skips a step. Undo the + 4 first, then divide by 3.']],
+      eq: 'Test ' + mx('x = 6') + ': 3 × 6 + 4 = 22, and 22 &lt; 22 is false. 6 is only the boundary, and an inequality has many solutions. Which sign describes the numbers that do work?',
+      incl: 'Test the boundary: 3 × 6 + 4 = 22. Is 22 &lt; 22 true? Check whether your sign includes 6.',
+      side: 'The boundary is right. Now test a number on your side, like 10: 3 × 10 + 4 = 34. Is 34 &lt; 22? Subtracting 4 and dividing by 3 don’t turn the sign around.'
+    };
+    return {
+      check: () => judgeIneq(ans, q),
+      win: () => mx('3x < 18') + ', then ' + mx('x < 6') + '. Subtract 4 from both sides, then divide both sides by 3. The sign stays the same all the way.',
+      won() {
+        ans.mark('good'); ans.lock();
+        work.rows([['3x + 4', '&lt;', '22'], ['3x', '&lt;', '18']]); work.draw('&lt;', '6', true);
+        stage.append(h(stillLine(lineOf(TEN, { p: 6, closed: false, dir: 'L', w: '27rem' }))));
+      },
+      solve() { ans.set('<', 6); }
+    };
+  }
+},
+
+/* 7: first step with unknowns on both sides (target: adding unknowns from opposite sides) */ {
+  from: UB,
+  prompt: 'Which line is a correct first step for solving ' + mx('5x − 2 = 3x + 8') + '?',
+  why: () => whyBox(sidesFig(mx('x = 5'), [
+    [mx('5x − 2'), lots(5, 5).concat(['−', ['n', 2]]), 23],
+    [mx('3x + 8'), lots(3, 5).concat(['+', ['n', 8]]), 23]]), 0, [
+    'Subtracting ' + mx('3x') + ' from both sides takes three blue tiles off each row: ' + mx('2x − 2 = 8') + '. Both rows drop by 15, so they still match.',
+    mx('8x − 2 = 8') + ' adds the unknowns from opposite sides. With 5 in each tile that is 8 × 5 − 2 = 38 against 8.']),
+  build(stage, ctl, ctx) {
+    stage.append(h('<div class="eqbig">' + mx('5x − 2 = 3x + 8') + '</div>'));
+    const ch = makeChoices(ctl, [mx('8x − 2 = 8'), mx('2x − 2 = 3x + 8'), mx('5x = 3x + 6'), mx('2x − 2 = 8')], ctx);
+    const why = [
+      mx('5x') + ' and ' + mx('3x') + ' are like terms, but they are on opposite sides of the equals sign, so they don’t add. This line gives the left side ' + mx('3x') + ' more and the right side ' + mx('3x') + ' less.',
+      'The ' + mx('3x') + ' came off the left side only. The right side still has its ' + mx('3x') + ', so the two sides are no longer equal.',
+      'The − 2 has gone from the left, so 2 was added there. But the right side went down by 2. The same thing has to happen to both sides.',
+      ''
+    ];
+    return {
+      check() { const s = ch.sel()[0]; if (s === 3) return true; ch.mark(s, 'bad'); return why[s]; },
+      win: () => 'Subtract ' + mx('3x') + ' from both sides: ' + mx('5x − 3x') + ' leaves ' + mx('2x') + ' on the left and nothing but 8 on the right. Then ' + mx('2x = 10') + ', so ' + mx('x = 5') + '.',
+      won() {
+        ch.mark(3, 'good'); ch.lock();
+        stage.replaceChildren(h(eqLines([[mx('5x − 2'), mx('3x + 8')], [mx('5x − 2 − 3x'), mx('3x + 8 − 3x')], [mx('2x − 2'), '8', true]])));
+      },
+      solve() { ch.set([3]); }
+    };
+  }
+},
+
+/* 8: two steps with a negative coefficient */ {
+  from: EN,
+  prompt: 'Solve ' + mx('−4x + 2 = 22') + '.',
+  sub: 'Work it out on paper, one line for each step, then type the solution.',
+  why: () => whyBox(eqLines([[mx('−4x + 2'), '22'], [mx('−4x'), '20'], [mx('x'), '−5', true]]), 0, [
+    'Undo the + 2 first: 22 − 2 = 20, so ' + mx('−4x = 20') + '.',
+    'Then divide both sides by −4. A positive divided by a negative is negative: 20 ÷ (−4) = −5. Check: −4 × (−5) + 2 = 22.']),
+  build(stage, ctl, ctx) {
+    const show = workStage(stage, [[mx('−4x + 2'), '22']]);
+    const ans = makeBlanks(ctl, mx('x =') + '{}', ctx);
+    return {
+      check() {
+        const v = ans.vals()[0];
+        if (v === -5) return true;
+        ans.mark('bad');
+        if (isNaN(v)) return WHOLE;
+        if (v === 5) return 'Check: −4 × 5 + 2 = −18, not 22. Once the 2 is gone, the left side is ' + mx('−4x') + ', not ' + mx('4x') + '. Watch the sign when you divide.';
+        if (v === -6) return '−6 comes from 22 + 2 = 24. The + 2 is already on the left, so adding 2 again does not undo it.';
+        if (v === 6) return 'Check: −4 × 6 + 2 = −22, not 22. Undo the + 2 by subtracting 2 from both sides, then divide by −4, sign included.';
+        if (v === 20) return '20 is 22 − 2, and that is ' + mx('−4x') + ', not ' + mx('x') + '. One more step: undo the × (−4).';
+        if (v === -80 || v === 80) return 'That multiplies 20 by 4. To undo × (−4), divide by −4.';
+        return 'Check: −4 × ' + br(v) + ' + 2 = ' + neg(-4 * v + 2) + ', not 22. Subtract 2 from both sides, then divide by −4.';
+      },
+      win: () => mx('x = −5') + '. Subtract 2 from both sides: ' + mx('−4x = 20') + '. Then 20 ÷ (−4) = −5. Check: −4 × (−5) + 2 = 20 + 2 = 22.',
+      won() { show([[mx('−4x + 2'), '22'], [mx('−4x'), '20'], [mx('x'), '−5', true]]); ans.mark('good'); ans.lock(); },
+      solve() { ans.set([-5]); }
+    };
+  }
+},
+
+/* 9: every solution, boundary included (target: an inequality has one answer) */ {
+  from: IQ,
+  prompt: 'Tap every number that is a solution of ' + mx('2x − 1 ≥ 5') + '.',
+  why: () => whyBox(stillLine(lineOf(TEN, { p: 3, closed: true, dir: 'R', marks: [{ v: 2 }, { v: 3.5 }, { v: 10 }], w: '30rem' })), 0, [
+    mx('2x − 1 + 1 ≥ 5 + 1') + ', so ' + mx('2x ≥ 6') + ' and ' + mx('x ≥ 3') + ': a closed circle at 3 and every number to its right.',
+    '3 gives exactly 5, and 5 ≥ 5 is true. 3.5 gives 6 and 10 gives 19. But 2 gives 3, which is less than 5.']),
+  build(stage, ctl, ctx) {
+    const marks = [{ v: 2 }, { v: 3 }, { v: 3.5 }, { v: 10 }];
+    const show = extra => stage.replaceChildren(h(stillLine(lineOf(TEN, Object.assign({ marks }, extra)))));
+    show();
+    const ch = makeChoices(ctl, ['2', '3', '3.5', '10'].map(t => '<span class="m">' + t + '</span>'), ctx, true);
+    return {
+      check() {
+        const s = ch.sel(), has = i => s.includes(i);
+        if (s.length === 3 && !has(0)) return true;
+        if (has(0)) { ch.mark(0, 'bad'); return 'Test 2: 2 × 2 − 1 = 3. Is 3 ≥ 5?'; }
+        if (s.length === 1) return 'That number works, but an inequality has more than one solution. Test each of the others in ' + mx('2x − 1') + ' as well.';
+        if (!has(1)) return 'Test 3: 2 × 3 − 1 = 5. Is 5 ≥ 5 true? Think about what “or equal to” allows.';
+        if (!has(2)) return 'Solutions don’t have to be whole numbers. Test 3.5: 2 × 3.5 − 1 = 6. Is 6 ≥ 5?';
+        return 'Test 10: 2 × 10 − 1 = 19. Is 19 ≥ 5? Solutions keep going past the numbers near the boundary.';
+      },
+      win: () => '3, 3.5 and 10 all make ' + mx('2x − 1 ≥ 5') + ' true. Solving gives ' + mx('x ≥ 3') + ': the boundary 3 is included, and so is every number greater than 3.',
+      won() { [1, 2, 3].forEach(i => ch.mark(i, 'good')); ch.lock(); show({ p: 3, closed: true, dir: 'R' }); },
+      solve() { ch.set([1, 2, 3]); }
+    };
+  }
+},
+
+/* 10: a story with the unknown on both sides */ {
+  from: UB,
+  prompt: 'Ali has $30 and saves $5 a week. Bo has $6 and saves $9 a week. After how many weeks do they have the same amount?',
+  sub: 'If ' + mx('w') + ' is the number of weeks, then ' + mx('30 + 5w = 6 + 9w') + '.',
+  why: () => whyBox(saveFig(6, true), 0, [
+    'Subtract ' + mx('5w') + ' from both sides: ' + mx('30 = 6 + 4w') + '. Subtract 6 from both sides: ' + mx('24 = 4w') + ', so ' + mx('w = 6') + '.',
+    'Bo starts $24 behind and gains $4 a week, so it takes 24 ÷ 4 = 6 weeks. Both then have $60.']),
+  build(stage, ctl, ctx) {
+    stage.append(h(sidesFig('', [
+      ['Ali', [['n', '$30'], '+', ['n', '$5'], '× ' + mx('w') + ' weeks'], null],
+      ['Bo', [['n', '$6'], '+', ['n', '$9'], '× ' + mx('w') + ' weeks'], null]])));
+    const card = typedCard(ctl, ctx, 'Number of weeks, ' + mx('w ='), 6, x => {
+      if (isNaN(x)) return 'Type a whole number of weeks, using digits only. If you got a decimal, check whether you added ' + mx('5w') + ' and ' + mx('9w') + ': they are on opposite sides.';
+      if (x === 60) return '$60 is what each of them has when the amounts match. The question asks for the number of weeks.';
+      if (x === 24) return mx('24 = 4w') + ' is right so far, but 24 is all 4 lots of ' + mx('w') + ' together. Divide both sides by 4.';
+      if (x === 4) return '4 is how many dollars more Bo saves each week. Bo starts behind: how many weeks of $4 does it take to close that gap?';
+      if (x === 9) return '9 comes from 30 + 6 = 36. The 6 is added on Bo’s side, so subtract 6 from both sides.';
+      const A = 30 + 5 * x, B = 6 + 9 * x;
+      return 'After ' + plural(x, 'week') + ' Ali has 30 + 5 × ' + x + ' = $' + A + ' and Bo has 6 + 9 × ' + x + ' = $' + B + '. ' + (A > B ? 'Bo is still catching up.' : 'Bo has gone past Ali.');
+    }, () => 'Subtract ' + mx('5w') + ' from both sides: ' + mx('30 = 6 + 4w') + '. Subtract 6: ' + mx('24 = 4w') + ', so ' + mx('w = 6') + '. Check: 30 + 5 × 6 = 60 and 6 + 9 × 6 = 60.');
+    const won = card.won;
+    card.won = () => { won(); stage.replaceChildren(h(saveFig(6, true))); };
+    return card;
+  }
+}
+];
+
+const SECTIONS = [[0, 'Level Check']];
+
+
+/* ===================== shared card engine ===================== */
+// A card is { prompt, sub, build(stage, ctl, ctx) } and build returns { check(attempt), win(), won(), solve() }.
+// Optional on a card: why (string or function: the Why? panel), reset: false (hide Start over),
+// bridge: true (a screen between groups of cards that names the idea just met; no check, not scored; optional
+// show(stage) draws a still diagram under the text),
+// then: { prompt, sub, why, reset, build(stage, ctl, ctx, part1) } (a second question on the same card, shown once
+// part 1 is right: part 1's prompt shrinks to a recap line, the stage stays, and build gets part 1's controller;
+// part 1's controller may add recap() returning HTML for that line), from: '<lesson slug>' (Level Checks: the lesson
+// the question comes from, for the review list at the end).
+// LESSON.kind === 'check' makes a Level Check: no Show me; a second wrong answer shows the answer and moves on.
+const sectionOf = i => SECTIONS.filter(s => s[0] <= i).pop() || [0, ''];
+const KEY = 'card-lesson:' + LESSON.slug + ':v' + LESSON.version;
+const DONE_KEY = 'card-lesson:' + LESSON.slug + ':done';
+const fresh = () => ({ i: 0, done: [], first: [], unlocked: false });
+let S = fresh();
+try { const saved = JSON.parse(localStorage.getItem(KEY)); if (saved && typeof saved.i === 'number' && Array.isArray(saved.done)) S = Object.assign(fresh(), saved); } catch (_) {}
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (_) {} };
+
+const part1El = $('#part1'), cardEl = $('#card'), promptEl = $('#prompt'), subEl = $('#sub'), stage = $('#stage'), ctl = $('#ctl'), dock = $('#dock'), fb = $('#fb');
+const primary = $('#primary'), showMe = $('#showMe'), skip = $('#skip'), back = $('#back'), progress = $('#progress'), count = $('#count');
+const tools = $('#startOver'), startOver = $('#startOver'), whyBtn = $('#whyBtn'), whyWrap = $('#why'), whyBody = $('#whyBody'), whyOk = $('#whyOk'), againBtn = $('#again');
+const menu = $('#menu'), menuBtn = $('#menuBtn');
+$('#close').href = LESSON.map;
+const ICON = {
+  good: '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4.5 10.5l3.5 3.5 7.5-8" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+  bad: '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M15.5 10a5.5 5.5 0 1 1-1.7-4" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><path d="M14.6 2.6v3.8h-3.8" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+  info: '<svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="5" r="1.6" fill="currentColor"/><path d="M10 9v7" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"/></svg>'
+};
+const VERDICT = { good: 'Correct!', bad: 'Not yet.', info: 'Here’s how it works.' };
+let ctrl = null, attempts = 0, mode = 'check', fbKind = null, part = 0, partFirst = true;
+const IS_CHECK = LESSON.kind === 'check';
+const partSpec = () => { const c = cards[S.i]; return part ? c.then : c; };
+const scored = () => cards.map((_, k) => k).filter(k => !cards[k].bridge);
+
+function setFb(kind, html, verdict) {
+  fbKind = kind;
+  dock.className = 'dock' + (kind ? ' ' + kind : '');
+  fb.className = 'fb' + (kind ? ' in' : '');
+  fb.innerHTML = kind ? '<span class="ic">' + ICON[kind] + '</span><div><span class="verdict">' + (verdict || VERDICT[kind]) + '</span>' + html + '</div>' : '';
+}
+// After the sheet opens, move focus to the main button, late enough that the key which opened it can't press it.
+function focusPrimary() { setTimeout(() => { if (!primary.disabled && whyWrap.hidden) primary.focus({ preventScroll: true }); }, 200); }
+function focusCard() { const el = cardEl.querySelector('input:not([disabled]), [tabindex="0"]'); if (el) el.focus({ preventScroll: true }); }
+const ctx = {
+  // A card calls touch() whenever its state changes. ready = there is something to check.
+  touch(ready) {
+    if (mode === 'retry') { mode = 'check'; setFb(null); primary.textContent = 'Check'; }
+    if (mode !== 'check') return;
+    primary.disabled = !ready;
+    if (fbKind === 'bad') setFb(null);
+  },
+  submit() { if (!primary.disabled && mode === 'check') primary.click(); }
+};
+const cardWhy = () => { const c = cards[S.i] && partSpec(); if (!c || !c.why) return ''; return typeof c.why === 'function' ? c.why() : c.why; };
+
+function drawProgress() {
+  const firstOpen = cards.findIndex((_, k) => !S.done[k]);
+  const reach = firstOpen < 0 ? cards.length : firstOpen;
+  [...progress.children].forEach((b, k) => {
+    b.className = 'seg' + (k && SECTIONS.some(s => s[0] === k) ? ' sec' : '') + (S.done[k] ? ' done' : '') + (k === S.i ? ' now' : '');
+    b.disabled = !(S.unlocked || k <= reach);
+    if (k === S.i) b.setAttribute('aria-current', 'step'); else b.removeAttribute('aria-current');
+  });
+  count.textContent = S.i < cards.length ? (S.i + 1) + ' / ' + cards.length : 'Finished';
+  back.disabled = S.i === 0;
+}
+
+function render() {
+  if (S.i >= cards.length) return renderFinish();
+  const c = cards[S.i];
+  attempts = 0; mode = 'check'; part = 0; partFirst = true;
+  part1El.hidden = true; part1El.replaceChildren(); cardEl.classList.remove('part2');
+  cardEl.classList.toggle('bridge', !!c.bridge);
+  promptEl.innerHTML = c.prompt;
+  subEl.innerHTML = c.sub || ''; subEl.hidden = !c.sub;
+  stage.hidden = false; stage.replaceChildren(); ctl.replaceChildren();
+  setFb(null);
+  primary.textContent = 'Check'; primary.disabled = true;
+  showMe.hidden = true; whyBtn.hidden = true; againBtn.hidden = true;
+  skip.hidden = !(S.done[S.i] || S.unlocked);
+  if (c.bridge) {
+    ctrl = null; mode = 'done'; tools.hidden = true;
+    stage.hidden = !c.show; if (c.show) c.show(stage);
+    cardEl.classList.toggle('shows', !!c.show);
+    S.done[S.i] = true; S.first[S.i] = true;
+    primary.textContent = S.i === cards.length - 1 ? 'Finish' : 'Continue'; primary.disabled = false; skip.hidden = true;
+  } else {
+    tools.hidden = c.reset === false;
+    ctrl = c.build(stage, ctl, ctx);
+  }
+  drawProgress(); save();
+  $('#main').scrollTop = 0;
+}
+
+function finishCard(kind, first, verdict) {
+  mode = 'done';
+  const c = cards[S.i], more = !!c.then && part === 0;
+  if (more) partFirst = first;
+  else if (!S.done[S.i]) { S.done[S.i] = true; S.first[S.i] = !!(first && partFirst); }
+  if (ctrl.won) ctrl.won();
+  setFb(kind, ctrl.win(), verdict);
+  primary.textContent = more || S.i < cards.length - 1 ? 'Continue' : 'Finish';
+  primary.disabled = false;
+  showMe.hidden = true; skip.hidden = true; tools.hidden = true;
+  whyBtn.hidden = !cardWhy();
+  if (!whyBtn.hidden) { const v = fb.querySelector('.verdict'); if (v) v.append(whyBtn); }
+  drawProgress(); save();
+  focusPrimary();
+}
+
+// Part 2 of a two-part card: part 1 shrinks to a recap line, the stage stays, new controls replace the old.
+function toPart2() {
+  const c = cards[S.i], p1 = ctrl;
+  part = 1; attempts = 0; mode = 'check';
+  part1El.innerHTML = ICON.good + '<span>' + (p1 && p1.recap ? p1.recap() : c.prompt) + '</span>';
+  part1El.hidden = false; cardEl.classList.add('part2');
+  promptEl.innerHTML = c.then.prompt;
+  subEl.innerHTML = c.then.sub || ''; subEl.hidden = !c.then.sub;
+  ctl.replaceChildren(); setFb(null);
+  primary.textContent = 'Check'; primary.disabled = true;
+  showMe.hidden = true; whyBtn.hidden = true; skip.hidden = true;
+  tools.hidden = c.then.reset === false;
+  ctrl = c.then.build(stage, ctl, ctx, p1);
+  save();
+  $('#main').scrollTop = 0;
+  focusCard();
+}
+
+function renderFinish() {
+  ctrl = null; mode = 'finish';
+  cardEl.classList.remove('bridge'); tools.hidden = true; whyBtn.hidden = true;
+  const ks = scored();
+  const done = ks.filter(k => S.done[k]).length, firsts = ks.filter(k => S.first[k]).length;
+  if (IS_CHECK) {
+    checkFinish(ks, firsts);
+    setFb('good', done === ks.length ? 'Your result shows on the course map with a tick.' : 'Answer every question to get the tick on the course map.', 'Level Check finished.');
+  } else {
+    drawFinish();
+    setFb('good', 'You completed ' + done + ' of ' + ks.length + ' cards and got ' + firsts + ' right on the first try.', 'Lesson finished.');
+  }
+  if (done === ks.length) {
+    try { localStorage.setItem(DONE_KEY, JSON.stringify({ date: new Date().toISOString().slice(0, 10), first: firsts, total: ks.length, version: LESSON.version })); } catch (_) {}
+  }
+  primary.textContent = LESSON.next ? 'Next lesson: ' + LESSON.next.title : 'Back to the course map';
+  primary.disabled = false;
+  showMe.hidden = true; skip.hidden = true; againBtn.hidden = false;
+  drawProgress(); save();
+  $('#main').scrollTop = 0;
+}
+
+// Level Check finish: score, then each lesson the questions came from, with the ones to revisit highlighted.
+function checkFinish(ks, firsts) {
+  promptEl.innerHTML = 'You got ' + firsts + ' of ' + ks.length + ' right first time.';
+  subEl.innerHTML = 'Questions you missed point back to the lesson they came from.'; subEl.hidden = false;
+  stage.hidden = false; stage.replaceChildren(); ctl.replaceChildren();
+  const by = {};
+  ks.forEach(k => { const f = cards[k].from || ''; (by[f] = by[f] || { n: 0, ok: 0 }).n++; if (S.first[k]) by[f].ok++; });
+  const titles = LESSON.review || {};
+  const rows = Object.keys(by).filter(f => f).map(f => {
+    const r = by[f], miss = r.ok < r.n, t = titles[f] || f;
+    return '<li class="' + (miss ? 'miss' : '') + '">' + (miss ? '<a href="' + f + '.html">' + t + '</a>' : '<span>' + t + '</span>') +
+      '<small>' + r.ok + ' of ' + r.n + (miss ? ' · revisit' : '') + '</small></li>';
+  }).join('');
+  stage.append(h('<div class="lc-score" aria-hidden="true">' + firsts + ' / ' + ks.length + '</div>'));
+  if (rows) stage.append(h('<ul class="lc-list">' + rows + '</ul>'));
+}
+
+function go(i) { S.i = Math.max(0, Math.min(cards.length, i)); render(); }
+function restart() { S = fresh(); render(); }
+
+primary.addEventListener('click', () => {
+  if (mode === 'finish') { location.href = LESSON.next ? LESSON.next.href : LESSON.map; return; }
+  if (mode === 'done') { if (cards[S.i] && cards[S.i].then && part === 0) return toPart2(); return go(S.i + 1); }
+  if (mode === 'retry') { mode = 'check'; setFb(null); primary.textContent = 'Check'; primary.disabled = true; focusCard(); return; }
+  attempts++;
+  const r = ctrl.check(attempts);
+  if (r === true) return finishCard('good', attempts === 1);
+  if (IS_CHECK && attempts >= 2) { ctrl.solve(); return finishCard('info', false, 'Here’s the answer.'); }
+  setFb('bad', r);
+  mode = 'retry'; primary.textContent = 'Try again'; primary.disabled = false;
+  if (attempts >= 2 && !IS_CHECK) showMe.hidden = false;
+  focusPrimary();
+});
+showMe.addEventListener('click', () => { ctrl.solve(); finishCard('info', false); });
+skip.addEventListener('click', () => go(S.i + 1));
+back.addEventListener('click', () => { closeMenu(); go(S.i - 1); });
+againBtn.addEventListener('click', () => restart());
+// Start over redraws the card. Tries already used still count, so it can't reset "Show me" or the first-try score.
+startOver.addEventListener('click', () => {
+  if (mode !== 'check' && mode !== 'retry') return;
+  const used = attempts, inPart2 = part === 1, pf = partFirst;
+  render();
+  if (inPart2) { ctrl.solve(); if (ctrl.won) ctrl.won(); toPart2(); partFirst = pf; }
+  attempts = used; showMe.hidden = !(used >= 2) || IS_CHECK;
+});
+whyBtn.addEventListener('click', () => { whyBody.innerHTML = cardWhy(); whyWrap.hidden = false; whyOk.focus(); });
+whyOk.addEventListener('click', () => { whyWrap.hidden = true; primary.focus({ preventScroll: true }); });
+
+cards.forEach((_, k) => {
+  const b = h('<button type="button" class="seg" aria-label="Card ' + (k + 1) + ' of ' + cards.length + ', ' + sectionOf(k)[1] + '"></button>');
+  b.addEventListener('click', () => go(k));
+  progress.append(b);
+});
+
+const closeMenu = () => { menu.hidden = true; menuBtn.setAttribute('aria-expanded', 'false'); };
+menuBtn.addEventListener('click', e => {
+  e.stopPropagation();
+  menu.hidden = !menu.hidden;
+  menuBtn.setAttribute('aria-expanded', String(!menu.hidden));
+  $('#unlock').textContent = S.unlocked ? 'Lock cards again' : 'Unlock all cards (teacher)';
+});
+document.addEventListener('click', e => { if (!menu.hidden && !e.target.closest('#menu')) closeMenu(); });
+$('#restart').addEventListener('click', () => { closeMenu(); restart(); });
+$('#unlock').addEventListener('click', () => { S.unlocked = !S.unlocked; closeMenu(); render(); });
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') { closeMenu(); if (!whyWrap.hidden) whyOk.click(); }
+  if (e.key === 'Enter' && !e.target.closest('button, input, a, textarea, select') && !primary.disabled && whyWrap.hidden) primary.click();
+});
+
+// Test hook for cards/check_cards.py: only when the page is opened with ?test.
+if (/[?&]test\b/.test(location.search)) window.__T = { get cards() { return cards; }, go, get ctrl() { return ctrl; }, finishCard, get mode() { return mode; }, nextPart: toPart2, get part() { return part; }, kind: LESSON.kind || 'lesson' };
+
+render();
+})();
+</script>
+<script id="fonts">
+/* Embedded type: TeX Gyre Schola (a Century Schoolbook revival), subset. GUST Font License. Falls back to Georgia if it cannot load. */
+(() => {
+  const F = [["400","normal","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"],
+["700","normal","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"],
+["400","italic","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"]];
+  if (!window.FontFace || !document.fonts) return;
+  F.forEach(f => { try { new FontFace('Schola', 'url(data:font/woff;base64,' + f[2] + ')', { weight: f[0], style: f[1] }).load().then(x => document.fonts.add(x)).catch(() => {}); } catch (_) {} });
+})();
+</script>
+</body>
+</html>
