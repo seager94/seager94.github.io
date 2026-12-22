@@ -1,0 +1,48 @@
+/* percent bar: yellow is a known amount, a blue ? is the amount to find */
+.pc-barbox{width:min(100%,37rem);display:flex;justify-content:center}
+.pc-bar{display:block;width:100%;height:auto;overflow:visible}
+.pc-bg{fill:#fff}
+.pc-on{fill:var(--num)}
+.pc-o{fill:none;stroke:var(--ink);stroke-width:2}
+.pc-t{stroke:#9AA1AC;stroke-width:1}
+.pc-pb{stroke:var(--num-deep);stroke-width:1.6}
+.pc-in{font:600 12.5px var(--body);fill:var(--ink)}
+.pc-in.off{fill:var(--ink-2);font-weight:500}
+.pc-mk{stroke:var(--ink);stroke-width:3}
+.pc-tk{stroke:var(--ink);stroke-width:1.6}
+.pc-pl{font:500 13px var(--body);fill:var(--ink-2)}
+.pc-pl.b{font-weight:700;fill:var(--ink)}
+.pc-al{font:400 16px var(--maths);fill:var(--ink);font-variant-numeric:lining-nums}
+.pc-al.g{fill:var(--ink-2)}
+.pc-al.q{font:700 19px var(--body);fill:var(--var)}
+.pc-br{fill:none;stroke:var(--ink-2);stroke-width:1.3}
+.pc-zl{fill:none;stroke:var(--ink-2);stroke-width:1.2;stroke-dasharray:4 4}
+.pc-barbox.bad .pc-o{stroke:var(--no);stroke-width:3}
+.pc-barbox.good .pc-o{stroke:var(--go-deep);stroke-width:2.6}
+
+/* the bar a student builds */
+.pc-build{width:100%;display:flex;flex-direction:column;align-items:center;gap:.45rem}
+.pc-build.bad .pc-o{stroke:var(--no);stroke-width:3}
+.pc-build.good .pc-o{stroke:var(--go-deep);stroke-width:2.6}
+.pc-btns{display:flex;flex-wrap:wrap;justify-content:center;gap:.5rem}
+.pc-add{border:0;border-radius:.75rem;padding:.4rem .9rem;font:600 1.05rem var(--body);background:var(--num);color:var(--ink);box-shadow:0 .2rem 0 var(--num-deep);margin-bottom:.2rem;cursor:pointer}
+.pc-add:active:not(:disabled){transform:translateY(.12rem);box-shadow:0 .08rem 0 var(--num-deep)}
+.pc-add:disabled{background:#E9ECEF;box-shadow:none;color:#A9B0B9;cursor:default}
+.pc-undo{border:0;border-radius:.75rem;padding:.4rem .9rem;font:500 1rem var(--body);background:rgba(0,0,0,.06);color:var(--ink);cursor:pointer;margin-bottom:.2rem}
+.pc-undo:disabled{color:#A9B0B9;cursor:default}
+
+/* answers */
+.pc-box{display:inline-flex;align-items:center;gap:.3rem}
+.pc-box .m{font-size:1.5rem}
+.choices.pc-four .choice{text-align:center}
+@media (min-width:34.01rem){.choices.pc-four{grid-template-columns:repeat(4,1fr)}}
+@media (max-width:34rem){.choices.pc-four{grid-template-columns:1fr 1fr}}
+
+/* Why? panels and bridge pictures */
+.wy{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:.5rem 2rem}
+.wy-pic{flex:0 1 auto;min-width:0;max-width:100%;display:flex;justify-content:center}
+.wy-pic .pc-barbox{width:100%}
+.wy-t{flex:1 1 17rem;min-width:0}
+.wy-t p{margin:.3rem 0}
+.card.bridge .pc-barbox{margin-top:.4rem}
+.recap .art .m{font-size:1.15rem;white-space:nowrap}

@@ -289,7 +289,7 @@ function render() {
 
   // units and their stations
   $('units').innerHTML = shown.map(u => {
-    const its = items(u), dlu = u.lessons.filter(done).length, complete = its.every(it => done(it.slug));
+    const its = items(u), dlu = u.lessons.filter(done).length, complete = its.length > 0 && its.every(it => done(it.slug));   // a unit with nothing built yet is not complete
     const stations = its.map(it => {
       const L = MAP.lessons[it.slug], d = done(it.slug), isNext = it.slug === nextSlug;
       const cls = d ? 'done' : isNext ? 'next' : '';
@@ -305,7 +305,7 @@ function render() {
     return '<section class="unit" id="u-' + esc(u.id) + '" aria-labelledby="h-' + esc(u.id) + '">' +
       '<div class="u-head"><span class="emblem">' + emblem(u, u.n - 1) + (complete ? '<span class="badge">' + TICK + '</span>' : '') + '</span>' +
       '<div class="u-title"><h2 id="h-' + esc(u.id) + '" tabindex="-1">' + esc(u.title) + '</h2><p class="u-meta">Unit ' + u.n + ', Year ' + u.year + '</p></div>' +
-      (complete ? '<p class="u-count complete">Unit complete</p>' : '<p class="u-count"><b>' + dlu + '</b> of ' + u.lessons.length + (u.lessons.length === 1 ? ' lesson' : ' lessons') + ' done</p>') + '</div>' +
+      (complete ? '<p class="u-count complete">Unit complete</p>' : !u.lessons.length ? '<p class="u-count">Coming soon</p>' : '<p class="u-count"><b>' + dlu + '</b> of ' + u.lessons.length + (u.lessons.length === 1 ? ' lesson' : ' lessons') + ' done</p>') + '</div>' +
       '<ol class="track" style="--n:' + stations.length + '">' + stations.join('') + '</ol></section>';
   }).join('');
   firstPaint = false;

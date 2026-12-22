@@ -2,9 +2,15 @@
 
     py cards/check_cards.py              # all lessons and Level Checks
     py cards/check_cards.py substitution # one page
+    py cards/check_cards.py --github-font substitution
 
 Needs Playwright for Python (py -m pip install playwright). On Windows it drives the
-installed Microsoft Edge; elsewhere it uses Playwright's Chromium.
+installed Microsoft Edge; elsewhere it uses Playwright's Chromium, or an installed
+Chrome or Chromium if Playwright's own browser is missing.
+
+--github-font lays the text out in DejaVu Sans, the font the GitHub check uses (it is
+wider than the font on most laptops, so a card that fits here can still fail there).
+It needs DejaVu Sans installed; if it is not, the checker says so and carries on.
 
 For every card it checks that:
   - Check starts switched off (nothing to check yet)
@@ -31,13 +37,53 @@ PHONE = {'width': 390, 'height': 844}
 SLACK = 2  # px of rounding allowed
 
 
+GITHUB_FONT = 'DejaVu Sans'
+SYSTEM_BROWSERS = ('/usr/bin/google-chrome', '/usr/bin/google-chrome-stable', '/usr/bin/chromium', '/usr/bin/chromium-browser')
+OPTS = {'github_font': False}
+
+HAS_FONT = """(name) => {
+  const s = document.createElement('span');
+  s.textContent = 'mmmmmmmmmmlliiWW0123456789';
+  s.style.cssText = 'position:absolute;visibility:hidden;font-size:72px;white-space:nowrap';
+  document.body.appendChild(s);
+  const w = f => { s.style.fontFamily = f; return s.getBoundingClientRect().width; };
+  const yes = w('"' + name + '",monospace') !== w('monospace') || w('"' + name + '",serif') !== w('serif');
+  s.remove();
+  return yes;
+}"""
+
+
 def launch(p):
     if os.name == 'nt':
         try:
             return p.chromium.launch(channel='msedge', headless=True)
         except Exception:
             pass
-    return p.chromium.launch(headless=True)
+    try:
+        return p.chromium.launch(headless=True)
+    except Exception:
+        # Playwright's own Chromium is not installed (common in cloud sessions): use an installed browser.
+        for path in SYSTEM_BROWSERS:
+            if os.path.exists(path):
+                return p.chromium.launch(executable_path=path, headless=True, args=['--no-sandbox'])
+        raise
+
+
+def new_context(browser, vp):
+    ctx = browser.new_context(viewport=vp)
+    if OPTS['github_font']:
+        ctx.add_init_script("document.addEventListener('DOMContentLoaded', () => "
+                            "document.documentElement.style.setProperty('--body', '\"%s\"'))" % GITHUB_FONT)
+    return ctx
+
+
+def font_installed(browser):
+    ctx = browser.new_context(viewport=LAPTOP)
+    page = ctx.new_page()
+    page.goto((HERE / 'index.html').as_uri())
+    ok = page.evaluate(HAS_FONT, GITHUB_FONT)
+    ctx.close()
+    return ok
 
 
 CARD_PROBE = """async (k) => {
@@ -89,7 +135,7 @@ def check_lesson(browser, slug):
     problems, n = [], 0
     url = (HERE / (slug + '.html')).as_uri() + '?test'
     for vp in (LAPTOP, PHONE):
-        ctx = browser.new_context(viewport=vp)
+        ctx = new_context(browser, vp)
         page = ctx.new_page()
         errors = []
         page.on('pageerror', lambda e: errors.append(str(e)))
@@ -177,7 +223,7 @@ FLOW = """async () => {
 
 
 def check_flow(browser, slug):
-    ctx = browser.new_context(viewport=LAPTOP)
+    ctx = new_context(browser, LAPTOP)
     page = ctx.new_page()
     page.goto((HERE / (slug + '.html')).as_uri() + '?test')
     page.wait_for_timeout(300)
@@ -219,10 +265,18 @@ def check_map(browser):
 
 def main():
     published = json.loads((HERE / 'lessons.json').read_text(encoding='utf-8'))
-    slugs = sys.argv[1:] or [s for u in published['units'] for s in u['lessons'] + ([u['check']] if u.get('check') else [])]
+    OPTS['github_font'] = '--github-font' in sys.argv[1:]
+    named = [a for a in sys.argv[1:] if not a.startswith('--')]
+    slugs = named or [s for u in published['units'] for s in u['lessons'] + ([u['check']] if u.get('check') else [])]
     failed = 0
     with sync_playwright() as p:
         browser = launch(p)
+        if OPTS['github_font']:
+            if font_installed(browser):
+                print('text laid out in %s (the GitHub check font)' % GITHUB_FONT)
+            else:
+                OPTS['github_font'] = False
+                print('NOTE: %s is not installed here, so --github-font has no effect on this run' % GITHUB_FONT)
         for slug in slugs:
             n, problems = check_lesson(browser, slug)
             problems += check_flow(browser, slug)
@@ -230,7 +284,7 @@ def main():
             print('%-26s %2d cards  %s' % (slug, n, 'ok' if not problems else '%d problem(s)' % len(problems)))
             for pr in problems:
                 print('    - ' + pr)
-        if not sys.argv[1:]:
+        if not named:
             mp = check_map(browser)
             failed += bool(mp)
             print('%-26s %s' % ('course map', 'ok' if not mp else ''))

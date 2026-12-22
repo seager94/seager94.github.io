@@ -15,6 +15,8 @@ mistake. Published at `seager94.github.io/cards/`, with the course map at `cards
 | `build_cards.py` | Builds `<slug>.html`, `lessons.json` and `index.html` from the files above. |
 | `check_cards.py` | Click-tests every card in a headless browser. Also runs on pull requests into `lesson-gen`. |
 | `<slug>.html`, `index.html`, `lessons.json` | Built output. Don't edit these by hand. |
+| `BUILD-RULES.md` | The rules a build session follows for one lesson. |
+| `batch-3/` | Years 7 and 8 Number: one brief per lesson, the build queue and the build log. See `batch-3/README.md`. |
 
 ## Everyday commands (from the repo folder)
 
@@ -25,6 +27,9 @@ py cards/check_cards.py substitution
 ```
 
 `check_cards.py` needs Playwright for Python (`py -m pip install playwright`). On Windows it uses the installed Microsoft Edge.
+
+The check on GitHub lays text out in a wider font (DejaVu Sans) than most laptops use, so a card that fits here can
+still fail there. `py cards/check_cards.py --github-font <slug>` checks in that font when it is installed.
 
 ## Updating a lesson
 
