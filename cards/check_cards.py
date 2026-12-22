@@ -3,6 +3,7 @@
     py cards/check_cards.py              # all lessons and Level Checks
     py cards/check_cards.py substitution # one page
     py cards/check_cards.py --github-font substitution
+    py cards/check_cards.py --jobs 1     # one page at a time
 
 Needs Playwright for Python (py -m pip install playwright). On Windows it drives the
 installed Microsoft Edge; elsewhere it uses Playwright's Chromium, or an installed
@@ -11,6 +12,10 @@ Chrome or Chromium if Playwright's own browser is missing.
 --github-font lays the text out in DejaVu Sans, the font the GitHub check uses (it is
 wider than the font on most laptops, so a card that fits here can still fail there).
 It needs DejaVu Sans installed; if it is not, the checker says so and carries on.
+
+When more than three pages are checked they are shared between up to three browser processes
+(--jobs N to change it), so a full run stays well inside the pull-request check's time limit
+as the course grows. The report is printed in course order either way.
 
 For every card it checks that:
   - Check starts switched off (nothing to check yet)
@@ -27,6 +32,7 @@ Exit code 1 if anything fails.
 import json
 import os
 import pathlib
+import subprocess
 import sys
 
 from playwright.sync_api import sync_playwright
@@ -263,11 +269,50 @@ def check_map(browser):
     return out
 
 
+def run_jobs(slugs, jobs):
+    """Check the pages in several browser processes at once. Prints the report in the order given
+    and returns the number of pages with a problem."""
+    flags = ['--github-font'] if OPTS['github_font'] else []
+    chunks = [c for c in (slugs[i::jobs] for i in range(jobs)) if c]
+    procs = [subprocess.Popen([sys.executable, os.path.abspath(__file__), '--jobs', '1'] + flags + c,
+                              stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, encoding='utf-8', errors='replace')
+             for c in chunks]
+    report = {}
+    for proc, chunk in zip(procs, chunks):
+        out = proc.communicate()[0]
+        cur, stray = None, []
+        for line in out.splitlines():
+            head = line.split(' ')[0]
+            if head in chunk and head not in report:
+                cur = head
+                report[cur] = [line]
+            elif cur and line.startswith('    '):
+                report[cur].append(line)
+            elif not line.startswith(('text laid out', 'NOTE:')):
+                stray.append(line)
+        for slug in chunk:                # a page with no report means that process stopped early
+            if slug not in report:
+                report[slug] = ['%-26s    not checked: the checker stopped early' % slug] + ['    - ' + x for x in stray[-6:]]
+    failed = 0
+    for slug in slugs:
+        failed += not report[slug][0].rstrip().endswith(' ok')
+        print('\n'.join(report[slug]))
+    return failed
+
+
 def main():
     published = json.loads((HERE / 'lessons.json').read_text(encoding='utf-8'))
-    OPTS['github_font'] = '--github-font' in sys.argv[1:]
-    named = [a for a in sys.argv[1:] if not a.startswith('--')]
+    args = sys.argv[1:]
+    jobs = None
+    if '--jobs' in args:
+        i = args.index('--jobs')
+        jobs = max(1, int(args[i + 1]))
+        del args[i:i + 2]
+    OPTS['github_font'] = '--github-font' in args
+    named = [a for a in args if not a.startswith('--')]
     slugs = named or [s for u in published['units'] for s in u['lessons'] + ([u['check']] if u.get('check') else [])]
+    if jobs is None:
+        jobs = min(3, os.cpu_count() or 1) if len(slugs) > 3 else 1
     failed = 0
     with sync_playwright() as p:
         browser = launch(p)
@@ -277,13 +322,18 @@ def main():
             else:
                 OPTS['github_font'] = False
                 print('NOTE: %s is not installed here, so --github-font has no effect on this run' % GITHUB_FONT)
-        for slug in slugs:
-            n, problems = check_lesson(browser, slug)
-            problems += check_flow(browser, slug)
-            failed += bool(problems)
-            print('%-26s %2d cards  %s' % (slug, n, 'ok' if not problems else '%d problem(s)' % len(problems)))
-            for pr in problems:
-                print('    - ' + pr)
+        sys.stdout.flush()
+        if jobs > 1 and len(slugs) > 1:
+            failed += run_jobs(slugs, jobs)
+        else:
+            for slug in slugs:
+                n, problems = check_lesson(browser, slug)
+                problems += check_flow(browser, slug)
+                failed += bool(problems)
+                print('%-26s %2d cards  %s' % (slug, n, 'ok' if not problems else '%d problem(s)' % len(problems)))
+                for pr in problems:
+                    print('    - ' + pr)
+                sys.stdout.flush()
         if not named:
             mp = check_map(browser)
             failed += bool(mp)
