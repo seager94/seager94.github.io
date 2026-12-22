@@ -1,9 +1,13 @@
-# Card lesson build rules (batch 2, Nov 2026)
+# Card lesson build rules (batch 2, Nov 2026; Number lessons added for batch 3, Dec 2026)
 
 You are building ONE card lesson (or ONE Level Check) for Sam, Maths Coordinator at Aberfoyle Park
 High School, South Australia. Your working directory is the root of the `seager94.github.io` repo.
 Your task line gives the slug, the lesson to copy from, the year, the AC9 code and a card brief.
 Australian spelling throughout.
+
+Batch 3 (Years 7 and 8 Number): the task is a brief file, `cards/batch-3/briefs/<slug>.md`, in place of a
+task line. Read `cards/batch-3/README.md` as well: it explains how a brief is laid out, the conventions
+for Number lessons and where each shared component lives.
 
 ## 1. Scope
 
@@ -45,6 +49,13 @@ Australian spelling throughout.
    - `makeGrid` (tables-to-rules, growing-patterns): first quadrant only. Write a new component for
      negative coordinates.
    If a card needs a decimal answer, extend the component explicitly with a stated tolerance, or use choices.
+   Added in batch 3 (see `cards/batch-3/README.md` for the full table):
+   - `makeFrac` with `gradeFrac` (equivalent-fractions): two-box fraction, any equivalent form or one
+     exact form, and only the wrong box is marked.
+   - `makeMoney` (percentage-of-an-amount): dollars and cents, kept as cents. 4.5, 4.50 and $4.50 are
+     all accepted.
+   - `makeDecimal` (fractions-decimals-percentages): compared as a number, or digit for digit when the
+     prompt states the number of decimal places.
 6. CSS: give every new class a short prefix for this lesson (for example `gr-` for gradient).
    Never reuse a class name the frame already styles (check the frame's `<style>` block). A clash
    (`.why`) once dimmed the whole screen after every answer.
@@ -71,6 +82,9 @@ Australian spelling throughout.
 5. Colour carries one meaning: blue = the variable (x), yellow = a known number, purple = a second
    variable (y) and nothing else. On graphs, the line or curve being studied is blue; a second graph
    in the same picture is purple; axes and gridlines stay neutral.
+   In a Number lesson with no variable: yellow is a known amount, blue is the number still to find
+   (the `?`, the student's own mark, the box being filled), and purple is a second known quantity
+   shown beside the first (the other group in a ratio).
 6. Every anticipated wrong answer gets feedback aimed at that error; generic "try again" is not
    enough (Van der Kleij, Feskens and Eggen 2015: elaborated feedback 0.49 vs 0.05).
 7. Concrete, then see-through, then symbols (Fyfe et al. 2014). Scaffolds (answer frames, worked
@@ -104,6 +118,23 @@ Australian spelling throughout.
   explored, not derived. Not in Year 9 (Year 10): non-monic factorising, completing the square,
   the quadratic formula, simultaneous equations, solving exponential equations.
 - Typed answers are integers (or fractions as two boxes). Exact surds go in choices, not typed boxes.
+  Batch 3 adds typed decimals and money (section 3.5).
+- Year 7 Number: perfect squares to 20 squared, and two-digit squares by the area model; square roots of
+  perfect squares only, other roots only placed between two consecutive whole numbers. Prime
+  factorisation in index notation. The four operations with POSITIVE fractions, decimals and
+  percentages only. Integers: compare, order, add and subtract; no multiplying or dividing integers.
+  Negative fractions are placed on a number line, not calculated with. Ratios: represent, part-part
+  and part-whole, share a quantity; a rate may be shown as another way to write a proportional
+  relationship, with no rate problem solving. Percentages: of an amount, one amount as a percentage
+  of another, profit and loss, and finding a percentage then adding or subtracting it; no single
+  multiplier (x 1.10).
+- Year 8 Number: irrational numbers recognised and placed approximately; no surd arithmetic; no
+  Pythagoras' theorem in Number lessons. Index laws with numerical bases, positive integer indices
+  and zero; no negative indices or letter bases (Year 9). Terminating or recurring predicted from the
+  prime factors of the denominator; converting a recurring decimal to a fraction is not required.
+  The four operations with integers and all rational numbers. Percentage increase and decrease, GST,
+  repeated change by repeated multiplication; no compound interest formula (Year 10). Income tax
+  from a table.
 
 ## 8. Level Checks (when the task says "Level Check")
 
@@ -121,6 +152,16 @@ Australian spelling throughout.
 py cards/build_cards.py --only <slug>
 py cards/check_cards.py <slug>
 ```
+
+Then run the checker once more in the font the GitHub check uses, which is wider than the font on
+most laptops:
+
+```
+py cards/check_cards.py --github-font <slug>
+```
+
+It needs the DejaVu Sans font; if that is not installed the checker says so and the run tells you
+nothing new. On Linux and macOS use `python3` wherever this file says `py`.
 
 Fix every problem the checker lists and run both again until it prints `ok`. If `node` is available,
 also copy lesson.js to a temporary file and run `node --check` on it, then delete the temporary file.

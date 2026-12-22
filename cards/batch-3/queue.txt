@@ -1,0 +1,77 @@
+# Card lessons batch 3: build queue. One task per line, in build order.
+#
+#   slug | kind | needs
+#
+# kind  : lesson or check (a Level Check).
+# needs : slugs that must already be built (their cards/src/lessons/<slug>/lesson.js exists),
+#         because this task copies from them. A Level Check needs every lesson in its unit.
+#         The two pilots (equivalent-fractions, percentage-of-an-amount) are already built.
+#
+# A task is DONE when cards/src/lessons/<slug>/lesson.js exists on the branch.
+# The next task is the first line that is not done, whose needs are all done, and that has
+# fewer than two "failed" lines in log.md. Lines starting with # are ignored.
+#
+# Build order is not course order: each shared component is built once, early, in the lesson
+# that others copy from. Course order is in cards/src/lessons.json.
+
+# Year 7: Fractions, decimals and percentages
+fractions-on-the-number-line | lesson | equivalent-fractions
+fractions-decimals-percentages | lesson | equivalent-fractions
+rounding | lesson | fractions-on-the-number-line, fractions-decimals-percentages
+check-equivalent-forms | check | equivalent-fractions, fractions-decimals-percentages, fractions-on-the-number-line, rounding
+
+# Year 7: Calculating with fractions and decimals
+adding-fractions | lesson | equivalent-fractions
+multiplying-fractions | lesson | adding-fractions
+dividing-fractions | lesson | multiplying-fractions, fractions-on-the-number-line
+multiplying-and-dividing-decimals | lesson | fractions-decimals-percentages, multiplying-fractions
+check-fraction-operations | check | adding-fractions, multiplying-fractions, dividing-fractions, multiplying-and-dividing-decimals
+
+# Year 7: Integers
+comparing-integers | lesson | fractions-on-the-number-line
+adding-integers | lesson | comparing-integers
+subtracting-integers | lesson | adding-integers
+check-integers | check | comparing-integers, adding-integers, subtracting-integers
+
+# Year 7: Ratios
+ratios | lesson | equivalent-fractions
+sharing-in-a-ratio | lesson | ratios
+check-ratios | check | ratios, sharing-in-a-ratio
+
+# Year 7: Percentages and money
+choosing-the-form | lesson | percentage-of-an-amount
+one-amount-as-a-percentage | lesson | percentage-of-an-amount
+profit-and-loss | lesson | one-amount-as-a-percentage, adding-integers
+check-percentages | check | percentage-of-an-amount, choosing-the-form, one-amount-as-a-percentage, profit-and-loss
+
+# Year 7: Squares, primes and powers
+square-numbers | lesson | equivalent-fractions
+squaring-with-area | lesson | square-numbers
+prime-factors | lesson | square-numbers
+hcf-and-lcm | lesson | prime-factors
+powers-of-ten | lesson | prime-factors
+check-squares-primes | check | square-numbers, squaring-with-area, prime-factors, hcf-and-lcm, powers-of-ten
+
+# Year 8: Calculating with negatives
+multiplying-integers | lesson | adding-integers
+adding-negative-fractions | lesson | adding-integers, fractions-on-the-number-line
+multiplying-negative-fractions | lesson | adding-negative-fractions, multiplying-integers
+negatives-in-context | lesson | adding-negative-fractions
+check-y8-negatives | check | multiplying-integers, adding-negative-fractions, multiplying-negative-fractions, negatives-in-context
+
+# Year 8: Real numbers
+terminating-and-recurring | lesson | fractions-decimals-percentages, prime-factors
+irrational-numbers | lesson | terminating-and-recurring, fractions-on-the-number-line
+irrationals-in-measurement | lesson | irrational-numbers
+check-real-numbers | check | terminating-and-recurring, irrational-numbers, irrationals-in-measurement
+
+# Year 8: Index laws with numbers
+multiplying-and-dividing-powers | lesson | prime-factors
+powers-of-powers-and-zero | lesson | multiplying-and-dividing-powers
+check-y8-powers | check | multiplying-and-dividing-powers, powers-of-powers-and-zero
+
+# Year 8: Percentage change and tax
+percentage-change | lesson | choosing-the-form
+repeated-percentage-change | lesson | percentage-change
+income-tax | lesson | percentage-change
+check-y8-percentages | check | percentage-change, repeated-percentage-change, income-tax
