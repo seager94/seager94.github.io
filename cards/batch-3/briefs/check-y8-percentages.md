@@ -7,6 +7,7 @@
 | Curriculum | AC9M8N05 |
 | Unit | Percentage change and tax. Lessons: `percentage-change`, `repeated-percentage-change`, `income-tax`. |
 | Copy from | `check-year8` for the Level Check shape (BUILD-RULES section 8); take helpers and components from the three lessons above. Use the tax table from the `income-tax` brief, unchanged. |
+| Terms | None. A Level Check has no tappable definitions (no `TERMS` line). |
 
 Nine new questions, interleaved (Rohrer and Taylor 2007). Questions 4, 5 and 6 surface the target misconceptions.
 

@@ -69,6 +69,14 @@ for Number lessons and where each shared component lives.
   diagram with the values on the objects and two short lines of working.
 - 2 or 3 two-part cards (`then`), where part 2 extends what the student just built.
 - `SECTIONS` labels for the progress bar, and `drawFinish()` restating 3 or 4 ideas.
+- Maths words a student can tap for a definition (added in batch 3). Near the top of `lesson.js`, on
+  one line, list the words: `const TERMS = ['numerator', 'denominator'];`. Each must be a key in
+  `cards/src/glossary.json` (the build stops if one is not). The frame underlines the first use of
+  each word in a card's `prompt` or `sub` and shows the definition on a tap; you write no other code.
+  Bridge screens and bold text are skipped, so a word still needs its bridge. List only words that
+  a prompt uses and a student may have forgotten; the checker reports a listed word that no card
+  shows. Do not list a word used in another sense ("power bill", "tax rate"). A Level Check has no
+  `TERMS` line: recalling the vocabulary is part of the check. Do not edit the glossary.
 - No retrieval warm-up, exit ticket or tiered practice.
 
 ## 5. Design rules (Sam's evidence base: keep them)

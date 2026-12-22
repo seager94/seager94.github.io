@@ -10,6 +10,7 @@
 | Also read | `makeMatch` in `factorised-form` |
 | New components | `makePV`: a place value chart. Columns are headed by the place name and its power of 10; a number's digits sit in the columns; one column can be highlighted. Built in the DOM as a small table. A still version for Why? panels. |
 | Target misconception | Reading the index as a multiplier (10³ = 30) and confusing the number of zeros with the number of digits (10⁵ "has 5 digits"). No source claimed. |
+| Terms | `power`, `index`, `expanded notation`, `place value` |
 | Model | Repeated-factor tiles of 10, then the place value chart. |
 | Not in this lesson | 10⁰ and negative powers (Year 8 and Year 9): the ones place is written × 1. Scientific notation (Year 9). Decimals. |
 

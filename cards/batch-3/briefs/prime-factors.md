@@ -10,6 +10,7 @@
 | Also read | the repeated-factor tiles (`ftile`, `tiles`) and `treeSvg` in `index-laws`; `makeBlanks` with an index box in `index-laws` |
 | New components | `makeTree`: a factor tree. The student taps a number that is not prime and picks one of its factor pairs from a short list; prime leaves turn yellow and cannot be split. Options: the starting number, a forced first split, and a finished state. A still version for Why? panels. Prime tiles: the row of prime factors as tiles in order, grouped by prime. `hcf-and-lcm` copies both. |
 | Target misconception | That the prime factors depend on how the tree is started (Zazkis and Campbell 1996). Also stopping at a factor that is not prime (36 = 4 × 9), counting 1 as a prime, and reading an index as a multiplier (2⁵ = 10). |
+| Terms | `prime number`, `prime factors`, `factor`, `factor tree`, `index`, `index notation` |
 | Model | Factor tree, then prime tiles, then index notation. |
 | Not in this lesson | HCF and LCM (next lesson). Index laws (Year 8). Divisibility tests beyond 2, 3 and 5. |
 

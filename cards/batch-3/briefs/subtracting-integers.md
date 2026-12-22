@@ -10,6 +10,7 @@
 | Also read | `makeMatch` in `factorised-form`; `makePick` in `index-laws`; `makeTable` in `tables-to-rules` (a pattern table) |
 | New components | A "difference" view of `makeHop`: two fixed points and one arrow from the second number to the first, labelled with its length and direction. |
 | Target misconception | The minus sign read only one way. Students do not separate "subtract" from "negative", so 5 − (−3) becomes 2 and −1 − 4 becomes 3 (Vlassis 2004). |
+| Terms | `difference`, `opposite`, `balance` |
 | Model | Subtraction as the difference between two points, with direction. Then the inverse link named in the SA conceptual understanding: a − b = ? means ? + b = a. Then "subtracting a number is adding its opposite", reached from a pattern, not stated as a rule first. |
 | Not in this lesson | Multiplying or dividing integers (Year 8). Negative fractions and decimals. |
 

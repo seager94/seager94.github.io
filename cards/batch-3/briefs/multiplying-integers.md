@@ -10,6 +10,7 @@
 | Also read | `makeTable` in `tables-to-rules` (a pattern table); `makePick` in `index-laws`; `subtracting-integers` card 5 for the pattern-table layout |
 | New components | A pattern table for products: rows such as 3 × (−4), 2 × (−4), 1 × (−4), 0 × (−4), (−1) × (−4), with the step between answers shown at the side. Build it from `makeTable`. |
 | Target misconception | A negative times a negative is negative ("negatives stay negative"). The reverse error also appears: "two negatives make a positive" carried back into addition, so −3 + (−4) = 7. No source claimed for either. |
+| Terms | `product`, `sign`, `integer` |
 | Model | Repeated jumps on the number line for positive × negative. Patterns for negative × negative (the curriculum's own approach). Division as the inverse of multiplication. |
 | Not in this lesson | Negative fractions and decimals (next two lessons). Order of operations (lesson 3). Letters. |
 

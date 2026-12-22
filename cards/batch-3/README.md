@@ -17,7 +17,7 @@ except that a Level Check reads the `lesson.js` of each lesson in its unit (BUIL
 ## How a brief is laid out
 
 - A header table: curriculum codes, the unit, the lesson to copy from, new components, the target
-  misconception and what is out of scope.
+  misconception, the maths words to make tappable (Terms) and what is out of scope.
 - **Cards**: every screen in order. `[B]` is a bridge (not scored). `[2P]` is a two-part card (`then`).
   Each scored card gives the prompt idea, the component, the answer and the wrong answers to plan
   feedback for. Wording is yours; numbers and answers are fixed.
@@ -67,7 +67,14 @@ These add to `cards/BUILD-RULES.md`. Where they differ, BUILD-RULES wins.
    use across the batch: Ava, Ben, Cam, Dee, Leo, Mia, Zoe. No cultural content is invented
    (BUILD-RULES 6.6). Real-world figures in a brief (a mountain height, a tax table) are given with
    their source and date; do not swap in others.
-7. **Layout check.** Run the checker a second time with `--github-font` (see BUILD-RULES section 9).
+7. **Maths words.** Put the brief's Terms in a `TERMS` line at the top of `lesson.js` (BUILD-RULES
+   section 4). The frame then gives the first use of each word on a card a dotted underline, and a tap
+   shows its definition from `cards/src/glossary.json`. The definition is optional help for a student
+   who has forgotten the word (shown to everyone it would be clutter for those who know it: Kalyuga
+   et al. 2003). It does not replace the bridge that introduces the word, because students who most
+   need on-demand help use it least (Aleven et al. 2003). Do not edit the glossary: if a word you
+   need is missing, leave it out of `TERMS` and say so in the log note.
+8. **Layout check.** Run the checker a second time with `--github-font` (see BUILD-RULES section 9).
    The GitHub check lays text out in DejaVu Sans, which is wider than the font on most laptops. A card
    that fits in the plain run can still fail there.
 
@@ -107,11 +114,13 @@ A component in the lower half of the table exists only once the lesson that intr
 
 ## Sources cited in the briefs
 
+- Aleven, V., Stahl, E., Schworm, S., Fischer, F., and Wallace, R. (2003). Help seeking and help design in interactive learning environments. *Review of Educational Research*, 73(3), 277–320.
 - Bofferding, L. (2014). Negative integer understanding: Characterizing first graders' mental models. *Journal for Research in Mathematics Education*, 45(2), 194–245.
 - Bright, G. W., Behr, M. J., Post, T. R., and Wachsmuth, I. (1988). Identifying fractions on number lines. *Journal for Research in Mathematics Education*, 19(3), 215–232.
 - Fischbein, E., Deri, M., Nello, M. S., and Marino, M. S. (1985). The role of implicit models in solving verbal problems in multiplication and division. *Journal for Research in Mathematics Education*, 16(1), 3–17.
 - Hart, K. M. (1984). *Ratio: Children's strategies and errors*. NFER-Nelson.
 - Hiebert, J., and Wearne, D. (1985). A model of students' decimal computation procedures. *Cognition and Instruction*, 2(3–4), 175–205.
+- Kalyuga, S., Ayres, P., Chandler, P., and Sweller, J. (2003). The expertise reversal effect. *Educational Psychologist*, 38(1), 23–31.
 - Lamon, S. J. (2007). Rational numbers and proportional reasoning. In F. K. Lester (Ed.), *Second handbook of research on mathematics teaching and learning* (pp. 629–667). Information Age.
 - Moss, J., and Case, R. (1999). Developing children's understanding of the rational numbers: A new model and an experimental curriculum. *Journal for Research in Mathematics Education*, 30(2), 122–147.
 - Ni, Y., and Zhou, Y.-D. (2005). Teaching and learning fraction and rational numbers: The origins and implications of whole number bias. *Educational Psychologist*, 40(1), 27–52.

@@ -352,6 +352,20 @@ i.v2{font-style:italic;font-weight:400;color:var(--var2);font-family:var(--maths
 .why-body{line-height:1.5}
 .why-panel .primary{width:100%;margin-top:1rem}
 
+/* Maths words: a dotted underline on a word that has a definition; tapping it opens .termpop.
+   Lessons opt in with const TERMS = [...]; the definitions come from cards/src/glossary.json. */
+.term{all:unset;display:inline;cursor:help;text-decoration:underline dotted rgba(28,30,33,.5);text-decoration-thickness:.09em;text-underline-offset:.2em;padding:.25em 0;margin:-.25em 0;-webkit-tap-highlight-color:transparent}
+.term:hover,.term[aria-expanded="true"]{text-decoration-color:var(--var)}
+.term:focus-visible{outline:3px solid var(--var);outline-offset:2px;border-radius:.25rem}
+.termpop{position:fixed;z-index:60;left:0;top:0;width:max-content;max-width:min(22rem,calc(100vw - 1rem));background:var(--paper);color:var(--ink);border:1px solid var(--line);border-radius:.9rem;padding:.6rem .85rem .7rem;box-shadow:0 12px 30px rgba(28,35,64,.18);font:400 .98rem/1.45 var(--body);text-align:left}
+.termpop[hidden]{display:none}
+.termpop p{margin:0}
+.termpop .tp-word{font-weight:700}
+.termpop .tp-eg{margin-top:.3rem;color:var(--ink-2);font-size:.92rem}
+.gfr{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;line-height:1.05;font-size:.86em;margin:0 .12em}
+.gfr span:first-child{border-bottom:.09em solid currentColor;padding:0 .2em .04em}
+.gfr span:last-child{padding:.04em .2em 0}
+
 /* two-part cards: part 1, answered, shrinks to one line above part 2 */
 .part1{display:flex;gap:.45rem;align-items:flex-start;margin:0 0 .3rem;color:var(--ink-2);font-size:.92rem;line-height:1.35}
 .part1 svg{width:1.05rem;height:1.05rem;color:var(--go);flex:none;margin-top:.1rem}
@@ -513,6 +527,7 @@ i.v.p{color:var(--ink)}
       <button type="button" class="btn primary" id="whyOk">Got it</button>
     </div></div>
   </div>
+  <div class="termpop" id="termPop" hidden role="note" aria-live="polite"></div>
 </div>
 
 <script>
@@ -1334,6 +1349,74 @@ function drawProgress() {
   back.disabled = S.i === 0;
 }
 
+// ---- Maths words ----
+// A lesson lists the words it wants defined: const TERMS = ['numerator', 'denominator']. The build puts their
+// definitions (from cards/src/glossary.json) in LESSON.terms. On each card the first use of each word in the
+// prompt or the line under it becomes a button with a dotted underline; tapping it opens the definition.
+// Bridge screens are skipped.
+// Words in bold are left alone (a bridge is already defining them), and so is anything inside a button or a picture.
+const TERM_DEFS = LESSON.terms || {};
+const TERM_FORMS = Object.keys(TERM_DEFS).flatMap(k => (TERM_DEFS[k].forms || [k]).map(f => [f, k])).sort((a, b) => b[0].length - a[0].length)
+  .map(([f, k]) => [new RegExp('(^|[^A-Za-z])(' + f.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + ')(?![A-Za-z])', 'i'), k]);
+const termPop = $('#termPop');
+let termBtn = null;
+const termText = t => String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;')
+  .replace(/\{(-?\d+)\/(\d+)\}/g, '<span class="gfr"><span>$1</span><span>$2</span></span>').replace(/\^(\d+)/g, '<sup>$1</sup>');
+function closeTerm() {
+  if (termBtn) termBtn.setAttribute('aria-expanded', 'false');
+  termBtn = null; termPop.hidden = true;
+}
+function openTerm(btn) {
+  const d = TERM_DEFS[btn.dataset.term];
+  if (!d) return;
+  closeTerm();
+  termPop.innerHTML = '<p class="tp-word">' + termText(btn.dataset.term) + '</p><p>' + termText(d.def) + '</p>' + (d.eg ? '<p class="tp-eg">' + termText(d.eg) + '</p>' : '');
+  termPop.hidden = false; termBtn = btn; btn.setAttribute('aria-expanded', 'true');
+  // under the word if there is room above the bottom bar, otherwise over it; never off the side of the window
+  const r = btn.getBoundingClientRect(), w = termPop.offsetWidth, ht = termPop.offsetHeight;
+  const floor = Math.min(window.innerHeight, dock.getBoundingClientRect().top) - 6;
+  const top = r.bottom + 6 + ht <= floor || r.top - 6 - ht < 6 ? r.bottom + 6 : r.top - 6 - ht;
+  termPop.style.left = Math.max(6, Math.min(r.left, window.innerWidth - w - 6)) + 'px';
+  termPop.style.top = Math.max(6, Math.min(top, window.innerHeight - ht - 6)) + 'px';
+}
+function gloss(...els) {
+  closeTerm();
+  if (!TERM_FORMS.length) return;
+  const used = new Set();
+  els.forEach(el => {
+    const walk = document.createTreeWalker(el, NodeFilter.SHOW_TEXT, { acceptNode: n => n.parentElement.closest('b, strong, button, a, svg, input, .term') ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT });
+    const nodes = [];
+    while (walk.nextNode()) nodes.push(walk.currentNode);
+    nodes.forEach(node => {
+      const text = node.nodeValue;
+      let pos = 0, frag = null;
+      for (;;) {
+        let best = null;                                   // the earliest word not yet used on this card
+        for (const [re, k] of TERM_FORMS) {
+          if (used.has(k)) continue;
+          const m = re.exec(text.slice(pos));
+          if (m && (!best || pos + m.index + m[1].length < best.at)) best = { at: pos + m.index + m[1].length, len: m[2].length, k };
+        }
+        if (!best) break;
+        frag = frag || document.createDocumentFragment();
+        const b = document.createElement('button');
+        b.type = 'button'; b.className = 'term'; b.dataset.term = best.k; b.setAttribute('aria-expanded', 'false');
+        b.textContent = text.slice(best.at, best.at + best.len);
+        frag.append(text.slice(pos, best.at), b);
+        used.add(best.k); pos = best.at + best.len;
+      }
+      if (frag) { frag.append(text.slice(pos)); node.replaceWith(frag); }
+    });
+  });
+}
+document.addEventListener('click', e => {
+  const b = e.target.closest('.term');
+  if (b) { if (b === termBtn) closeTerm(); else openTerm(b); }
+  else if (!termPop.hidden && !e.target.closest('#termPop')) closeTerm();
+});
+$('#main').addEventListener('scroll', closeTerm, { passive: true });
+window.addEventListener('resize', closeTerm);
+
 function render() {
   if (S.i >= cards.length) return renderFinish();
   const c = cards[S.i];
@@ -1342,6 +1425,7 @@ function render() {
   cardEl.classList.toggle('bridge', !!c.bridge);
   promptEl.innerHTML = c.prompt;
   subEl.innerHTML = c.sub || ''; subEl.hidden = !c.sub;
+  if (c.bridge) closeTerm(); else gloss(promptEl, subEl);   // a bridge is itself defining words, so none are underlined there
   stage.hidden = false; stage.replaceChildren(); ctl.replaceChildren();
   setFb(null);
   primary.textContent = 'Check'; primary.disabled = true;
@@ -1385,6 +1469,7 @@ function toPart2() {
   part1El.hidden = false; cardEl.classList.add('part2');
   promptEl.innerHTML = c.then.prompt;
   subEl.innerHTML = c.then.sub || ''; subEl.hidden = !c.then.sub;
+  gloss(promptEl, subEl);
   ctl.replaceChildren(); setFb(null);
   primary.textContent = 'Check'; primary.disabled = true;
   showMe.hidden = true; whyBtn.hidden = true; skip.hidden = true;
@@ -1482,12 +1567,12 @@ document.addEventListener('click', e => { if (!menu.hidden && !e.target.closest(
 $('#restart').addEventListener('click', () => { closeMenu(); restart(); });
 $('#unlock').addEventListener('click', () => { S.unlocked = !S.unlocked; closeMenu(); render(); });
 document.addEventListener('keydown', e => {
-  if (e.key === 'Escape') { closeMenu(); if (!whyWrap.hidden) whyOk.click(); }
+  if (e.key === 'Escape') { closeMenu(); closeTerm(); if (!whyWrap.hidden) whyOk.click(); }
   if (e.key === 'Enter' && !e.target.closest('button, input, a, textarea, select') && !primary.disabled && whyWrap.hidden) primary.click();
 });
 
 // Test hook for cards/check_cards.py: only when the page is opened with ?test.
-if (/[?&]test\b/.test(location.search)) window.__T = { get cards() { return cards; }, go, get ctrl() { return ctrl; }, finishCard, get mode() { return mode; }, nextPart: toPart2, get part() { return part; }, kind: LESSON.kind || 'lesson' };
+if (/[?&]test\b/.test(location.search)) window.__T = { get cards() { return cards; }, go, get ctrl() { return ctrl; }, finishCard, get mode() { return mode; }, nextPart: toPart2, get part() { return part; }, kind: LESSON.kind || 'lesson', terms: TERM_DEFS };
 
 render();
 })();

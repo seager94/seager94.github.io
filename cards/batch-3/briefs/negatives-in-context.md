@@ -10,6 +10,7 @@
 | Also read | `makeTable` in `tables-to-rules` (a table of readings); `makeMoney` in `percentage-of-an-amount` |
 | New components | A vertical setting for `makeHop` and `makeRL`, used as a thermometer and as a depth scale. If a vertical line does not fit at 1366 x 650, keep the line horizontal and label the ends "colder / warmer" or "deeper / higher". |
 | Target misconception | Dropping the signs when finding a total or a mean (the mean of −4, 2 and −1 worked out from 4, 2 and 1), and giving the end value when asked for the change. No source claimed. |
+| Terms | `mean`, `difference` |
 | Model | Change = end − start, on the number line. A mean change is a total change shared equally. |
 | Not in this lesson | Statistics beyond the mean of a short list. Rates as a topic (Year 8 Measurement). Percentages (unit 4 of Year 8 Number). |
 

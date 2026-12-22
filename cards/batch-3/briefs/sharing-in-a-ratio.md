@@ -10,6 +10,7 @@
 | Also read | `makeMoney` in `percentage-of-an-amount` |
 | New components | None. `makeParts` is used with a total over the bar and an amount on each part. |
 | Target misconception | Using the ratio numbers as the amounts ($20 in 2 : 3 gives $2 and $3) or sharing equally whatever the ratio. Students do not treat the parts as equal units of an unknown size (Hart 1984). |
+| Terms | `ratio` |
 | Model | Part bar: count the parts, find one part, multiply. |
 | Not in this lesson | Rates. Ratios with fractions or decimals as parts. Scale drawings. |
 

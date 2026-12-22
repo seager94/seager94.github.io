@@ -10,6 +10,7 @@
 | Also read | `makeRL` with its zoom strip in `fractions-on-the-number-line` and `rounding`; `makePick` in `index-laws`; `makeOrder` in `backtracking` |
 | New components | A repeated zoom for `makeRL`: each tap of "zoom in" replaces the line with the tenth that holds the number (1 to 2, then 1.4 to 1.5, then 1.41 to 1.42), with the squares of the two ends shown under them. |
 | Target misconception | That π equals 3.14 or 22/7, and that any decimal that "goes on forever" is irrational, so 0.3 recurring is irrational (Sirotic and Zazkis 2007). |
+| Terms | `irrational number`, `rational number`, `square root`, `π`, `circumference`, `diameter` |
 | Model | Trapping a number between closer and closer rational numbers on the number line. |
 | Not in this lesson | Surd arithmetic or simplifying surds (Year 10). Pythagoras' theorem (Year 8 Measurement). A proof that √2 is irrational: state it. |
 

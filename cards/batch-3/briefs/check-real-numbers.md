@@ -7,6 +7,7 @@
 | Curriculum | AC9M8N01, AC9M8N03 |
 | Unit | Real numbers. Lessons: `terminating-and-recurring`, `irrational-numbers`, `irrationals-in-measurement`. |
 | Copy from | `check-year8` for the Level Check shape (BUILD-RULES section 8); take helpers and components from the three lessons above. |
+| Terms | None. A Level Check has no tappable definitions (no `TERMS` line). |
 
 Nine new questions, interleaved (Rohrer and Taylor 2007). Questions 4, 5 and 7 surface the target misconceptions.
 

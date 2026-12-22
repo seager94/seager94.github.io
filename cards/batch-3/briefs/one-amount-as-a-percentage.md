@@ -10,6 +10,7 @@
 | Also read | `makeFrac`, `missFr` and `gradeFrac` in `equivalent-fractions` |
 | New components | None. `makeBar` is used the other way round: the amounts are known and the percentage is the `?`. |
 | Target misconception | Comparing counts instead of proportions (40 out of 50 "beats" 18 out of 20), and choosing the wrong whole (Parker and Leinhardt 1995). |
+| Terms | `percentage`, `simplest form` |
 | Model | Part over whole as a fraction, then out of 100, on the percent bar. |
 | Not in this lesson | Percentage change (Year 8). Elaboration 4 (traditional grain belt) is left to the standard lesson; do not add cultural content. |
 

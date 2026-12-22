@@ -10,6 +10,7 @@
 | Also read | `makeWall` in `equivalent-fractions` (a strip of 12 in groups) |
 | New components | An overlap mode for `makeRect`: columns shaded for one fraction, rows for the other, and the cells in both counted. |
 | Target misconception | "Multiplication makes bigger" (Fischbein et al. 1985). Card 9 asks for a prediction before any calculation, and the claims card returns to it. |
+| Terms | `numerator`, `denominator`, `simplest form` |
 | Model | Area: a fraction of a fraction is the overlap in a rectangle (Siegler et al. 2010, recommendation 3). |
 | Not in this lesson | Decimals (lesson 4). Dividing (next lesson). Negative fractions (Year 8). |
 

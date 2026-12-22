@@ -105,9 +105,25 @@ CARD_PROBE = """async (k) => {
     document.getElementById('whyOk').click(); await wait(60);
     return r;
   };
+  // Maths words (buttons with class "term"): each opens a definition that sits inside the window,
+  // and Escape closes it.
+  const termProbe = async () => {
+    const res = [], pop = document.getElementById('termPop');
+    for (const b of document.querySelectorAll('#card .term')) {
+      b.click(); await wait(30);
+      const open = !!pop && !pop.hidden, r = open ? pop.getBoundingClientRect() : null;
+      const one = { key: b.dataset.term, open, empty: open && pop.textContent.trim().length < 12,
+        off: open ? Math.round(Math.max(0, -r.left, -r.top, r.right - innerWidth, r.bottom - innerHeight)) : 0 };
+      document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true })); await wait(20);
+      one.stuck = !!pop && !pop.hidden;
+      res.push(one);
+    }
+    return res;
+  };
   T.go(k); await wait(80);
   const out = { startOff: document.getElementById('primary').disabled, bridge: !!T.cards[k].bridge };
   out.startOver = m.scrollHeight - m.clientHeight;
+  out.terms = await termProbe();
   if (!out.bridge) {
     try { T.ctrl.solve(); await wait(80); out.solveOk = T.ctrl.check(1) === true; } catch (e) { out.err = String(e); }
     try { T.finishCard('good', true); } catch (e) { out.err = out.err || String(e); }
@@ -124,6 +140,7 @@ CARD_PROBE = """async (k) => {
     primary.click(); await wait(120);                      // Continue after part 1 should open part 2
     out.p2 = { opened: T.part === 1, startOff: primary.disabled, startOver: m.scrollHeight - m.clientHeight };
     if (out.p2.opened) {
+      out.p2.terms = await termProbe();
       try { T.ctrl.solve(); await wait(80); out.p2.solveOk = T.ctrl.check(1) === true; } catch (e) { out.p2.err = String(e); }
       try { T.finishCard('good', true); } catch (e) { out.p2.err = out.p2.err || String(e); }
       await wait(150);
@@ -149,9 +166,22 @@ def check_lesson(browser, slug):
         page.goto(url)
         page.wait_for_timeout(300)
         n = page.evaluate('window.__T.cards.length')
+        seen = set()
         for k in range(n):
             r = page.evaluate(CARD_PROBE, k)
             tag = 'card %d' % (k + 1)
+            for ttag, terms in ((tag, r.get('terms')), (tag + ' part 2', (r.get('p2') or {}).get('terms'))):
+                for t in terms or []:
+                    seen.add(t['key'])
+                    word = '%s: the definition of "%s"' % (ttag, t['key'])
+                    if not t['open']:
+                        problems.append(word + ' did not open')
+                    elif t['empty']:
+                        problems.append(word + ' is empty')
+                    elif t['off'] > SLACK:
+                        problems.append('%s is %dpx off the screen at %d wide' % (word, t['off'], vp['width']))
+                    if t['stuck']:
+                        problems.append(word + ' did not close on Escape')
             if vp is LAPTOP:
                 if not r['bridge'] and not r['startOff']:
                     problems.append(tag + ': Check is on before any answer')
@@ -188,6 +218,11 @@ def check_lesson(browser, slug):
                 for wtag, w in ((tag, r.get('why')), (tag + ' part 2', (r.get('p2') or {}).get('why'))):
                     if w and w['side'] > SLACK:
                         problems.append('%s: the Why? panel is %dpx wider than a 390px phone' % (wtag, w['side']))
+        if vp is LAPTOP:
+            # every word a lesson lists in TERMS should be tappable on at least one card
+            for word in page.evaluate('Object.keys(window.__T.terms || {})'):
+                if word not in seen:
+                    problems.append('TERMS lists "%s" but no prompt uses it outside a bridge or bold text' % word)
         page.evaluate('window.__T.go(window.__T.cards.length)')
         page.wait_for_timeout(150)
         if vp is LAPTOP:

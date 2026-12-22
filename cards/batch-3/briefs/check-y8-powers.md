@@ -7,6 +7,7 @@
 | Curriculum | AC9M8N02 |
 | Unit | Index laws with numbers. Lessons: `multiplying-and-dividing-powers`, `powers-of-powers-and-zero`. |
 | Copy from | `check-year8` for the Level Check shape (BUILD-RULES section 8); take helpers and components from the two lessons above. |
+| Terms | None. A Level Check has no tappable definitions (no `TERMS` line). |
 
 Eight new questions, interleaved (Rohrer and Taylor 2007). Mixing the three laws is the point: the student has to decide whether to add, subtract or multiply the indices. Questions 4, 5, 6 and 7 surface the target misconceptions.
 

@@ -6,6 +6,8 @@
 Reads  cards/src/card_frame.html   shared frame: look, engine, fonts
        cards/src/lessons.json      units, order and settings for every lesson
        cards/src/lessons/<slug>/   lesson.js (helpers, cards, sections, finish) and lesson.css
+       cards/src/glossary.json     definitions of maths words; a lesson asks for some with
+                                   const TERMS = ['numerator', 'denominator'];  in its lesson.js
 Writes cards/<slug>.html           one self-contained page per lesson
        cards/lessons.json          published list of lessons (slug, title, unit, href)
        cards/index.html            the course map
@@ -18,6 +20,7 @@ from the first card, but its tick on the map stays.
 import html
 import json
 import os
+import re
 import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -38,8 +41,22 @@ def has_source(slug):
     return os.path.exists(os.path.join(SRC, 'lessons', slug, 'lesson.js'))
 
 
+def lesson_terms(slug, js, glossary):
+    """The definitions a lesson asks for with  const TERMS = ['word', ...];  (none if it has no such line)."""
+    m = re.search(r'^const TERMS = \[(.*?)\];', js, flags=re.S | re.M)
+    if not m:
+        return None
+    words = re.findall(r"'([^']*)'|\"([^\"]*)\"", m.group(1))
+    words = [a or b for a, b in words]
+    unknown = [w for w in words if w not in glossary]
+    if unknown:
+        raise SystemExit('%s: TERMS has words that are not in cards/src/glossary.json: %s' % (slug, ', '.join(unknown)))
+    return {w: {k: v for k, v in glossary[w].items() if k in ('forms', 'def', 'eg')} for w in words}
+
+
 def main():
     only = sys.argv[sys.argv.index('--only') + 1] if '--only' in sys.argv else None
+    glossary = json.loads(read(SRC, 'glossary.json'))['terms']
     manifest = json.loads(read(SRC, 'lessons.json'))
     frame = read(SRC, 'card_frame.html')
     lessons = manifest['lessons']
@@ -79,6 +96,10 @@ def main():
                                       'kind': L.get('kind', 'lesson')}
         if only and slug != only:
             continue
+        js = read(SRC, 'lessons', slug, 'lesson.js')
+        terms = lesson_terms(slug, js, glossary)
+        if terms:
+            config['terms'] = terms
         meta = '\n'.join('<meta name="%s" content="%s">' % (k, html.escape(str(v), quote=True)) for k, v in [
             ('description', L['description']), ('lesson-id', slug),
             ('lesson-format', 'card-check' if L.get('kind') == 'check' else 'card'),
@@ -89,7 +110,7 @@ def main():
                 .replace('{{HEAD_META}}', meta)
                 .replace('{{LESSON_CSS}}', read(SRC, 'lessons', slug, 'lesson.css'))
                 .replace('{{LESSON_CONFIG}}', json.dumps(config, ensure_ascii=False))
-                .replace('{{LESSON_JS}}', read(SRC, 'lessons', slug, 'lesson.js')))
+                .replace('{{LESSON_JS}}', js))
         write(os.path.join(HERE, slug + '.html'), page)
         print('built', slug + '.html')
 
