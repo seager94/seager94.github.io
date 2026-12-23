@@ -357,6 +357,7 @@ i.v2{font-style:italic;font-weight:400;color:var(--var2);font-family:var(--maths
 .term{all:unset;display:inline;cursor:help;text-decoration:underline dotted rgba(28,30,33,.5);text-decoration-thickness:.09em;text-underline-offset:.2em;padding:.25em 0;margin:-.25em 0;-webkit-tap-highlight-color:transparent}
 .term:hover,.term[aria-expanded="true"]{text-decoration-color:var(--var)}
 .term:focus-visible{outline:3px solid var(--var);outline-offset:2px;border-radius:.25rem}
+.termnw{white-space:nowrap}   /* keeps punctuation that touches a word on the same line as the word */
 .termpop{position:fixed;z-index:60;left:0;top:0;width:max-content;max-width:min(22rem,calc(100vw - 1rem));background:var(--paper);color:var(--ink);border:1px solid var(--line);border-radius:.9rem;padding:.6rem .85rem .7rem;box-shadow:0 12px 30px rgba(28,35,64,.18);font:400 .98rem/1.45 var(--body);text-align:left}
 .termpop[hidden]{display:none}
 .termpop p{margin:0}
@@ -1432,8 +1433,19 @@ function gloss(...els) {
         const b = document.createElement('button');
         b.type = 'button'; b.className = 'term'; b.dataset.term = best.k; b.setAttribute('aria-expanded', 'false');
         b.textContent = text.slice(best.at, best.at + best.len);
-        frag.append(text.slice(pos, best.at), b);
-        used.add(best.k); pos = best.at + best.len;
+        // A button cannot share a line box the way a word does, so a full stop or bracket touching the word
+        // could wrap onto the next line by itself. Tie that punctuation to the word.
+        let before = text.slice(pos, best.at), end = best.at + best.len;
+        const lead = /[(\[\u201c"']$/.exec(before), trail = /^[.,;:?!)\]\u201d"'%]+/.exec(text.slice(end));
+        if (lead || trail) {
+          const nw = document.createElement('span');
+          nw.className = 'termnw';
+          if (lead) { before = before.slice(0, -1); nw.append(lead[0]); }
+          nw.append(b);
+          if (trail) { nw.append(trail[0]); end += trail[0].length; }
+          frag.append(before, nw);
+        } else frag.append(before, b);
+        used.add(best.k); pos = end;
       }
       if (frag) { frag.append(text.slice(pos)); node.replaceWith(frag); }
     });
