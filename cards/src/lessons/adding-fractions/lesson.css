@@ -1,0 +1,76 @@
+/* stacked fractions in text */
+.af-fr{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;font-family:var(--maths);font-weight:400;font-size:.9em;line-height:1.1;margin:0 .14em;font-variant-numeric:lining-nums;white-space:nowrap}
+.af-fr span{padding:0 .22em}
+.af-fr span+span{border-top:.09em solid currentColor}
+.af-nw{white-space:nowrap}
+.prompt .af-fr{font-size:.82em}
+.choice .af-fr{font-size:1.15em}
+.claim .af-fr{font-size:.85em}
+.recap .art .af-fr{font-size:.95rem}
+.recap .art .m{font-size:1.05rem;white-space:nowrap}
+
+/* fraction strips: yellow is the known amount, blue is the number still to find */
+.af-wallbox{width:min(100%,37rem);display:flex;justify-content:center;border-radius:.6rem}
+.af-wall{display:block;width:100%;height:auto;overflow:visible}
+.af-p{fill:#fff}
+.af-p.on{fill:var(--num)}
+.af-o{fill:none;stroke:var(--ink);stroke-width:2}
+.af-b{stroke:var(--ink);stroke-width:1.6}
+.af-b.thin{stroke:#9AA1AC;stroke-width:1}
+.af-c{stroke:var(--ink-2);stroke-width:1.1;stroke-dasharray:3 3}
+.af-g{stroke:var(--ink);stroke-width:3.4}
+.af-hit{fill:transparent;cursor:pointer;outline:none}
+.af-hit:hover{fill:rgba(47,111,237,.12)}
+.af-hit:focus-visible{stroke:var(--var);stroke-width:3}
+.af-nm{font:600 15px var(--body);fill:var(--ink)}
+.af-cap{font:500 13px var(--body);fill:var(--ink-2)}
+.af-sf text{font:400 17px var(--maths);fill:var(--ink)}
+.af-sf line{stroke:var(--ink);stroke-width:1.4}
+.af-sf.q text{fill:var(--var-deep)}
+.af-q{font:700 20px var(--body);fill:var(--var)}
+.af-wallbox.bad .af-o{stroke:var(--no);stroke-width:3}
+.af-wallbox.good .af-o{stroke:var(--go-deep);stroke-width:2.6}
+
+/* answers: fraction boxes */
+.af-blanks{gap:.4rem .7rem}
+.af-blanks .m{font-size:1.4rem}
+.answer.af-blanks input{width:4.2rem;padding:.08rem .3rem;font-size:1.3rem}
+.af-fbx{display:inline-flex;flex-direction:column;align-items:center;gap:.2rem}
+.af-fbx i{display:block;width:100%;min-width:2.4rem;height:.16rem;background:var(--ink);border-radius:.1rem}
+.af-fbx .m{line-height:1.2}
+.choices.af-three .choice,.choices.af-four .choice{text-align:center}
+@media (min-width:34.01rem){.choices.af-three{grid-template-columns:repeat(3,1fr)}.choices.af-four{grid-template-columns:repeat(4,1fr)}}
+@media (max-width:34rem){.choices.af-four{grid-template-columns:1fr 1fr}}
+
+/* Why? panels and bridge pictures */
+.af-wy{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:.5rem 2rem}
+.af-wy-pic{flex:0 1 auto;min-width:0;max-width:100%;display:flex;justify-content:center}
+.af-wy-t{flex:1 1 17rem;min-width:0}
+.af-wy-t p{margin:.3rem 0}
+.card.bridge .af-wallbox{margin-top:.4rem}
+.af-wy-pic .af-wallbox{width:100%}
+.af-ld{font-family:var(--maths);font-weight:400;font-variant-numeric:lining-nums}
+.claim .af-ld{font-size:1.05em}
+
+/* rectangle cut both ways: yellow is the first amount, purple is the second amount beside it */
+.af-rects{display:flex;align-items:flex-start;justify-content:center;gap:.3rem .7rem;width:min(100%,31rem);border-radius:.6rem}
+.af-rect{margin:0;flex:1 1 0;min-width:0;max-width:10.5rem;text-align:center}
+.af-rect svg{display:block;width:100%;height:auto;overflow:visible}
+.af-rect figcaption{font-size:.95rem;line-height:1.3;margin-top:.3rem;color:var(--ink)}
+.af-op{flex:0 0 auto;font-size:1.5rem;padding-top:1.4rem}
+.af-c{fill:#fff}
+.af-c.on{fill:var(--num)}
+.af-c.p2{fill:var(--var2)}
+.af-l{stroke:var(--ink);stroke-width:1.5}
+.af-d{stroke:var(--ink-2);stroke-width:1.1;stroke-dasharray:3 3}
+.af-ro{fill:none;stroke:var(--ink);stroke-width:2}
+.af-rects.good .af-ro{stroke:var(--go-deep);stroke-width:2.6}
+.af-wy-pic .af-rects{width:100%}
+.card.bridge .af-rects{margin-top:.6rem}
+@media (max-width:34rem){.af-op{font-size:1.2rem;padding-top:.9rem}.af-rect figcaption{font-size:.85rem}}
+
+/* answers: two lines of working, mixed numerals */
+.af-ln{display:flex;flex:1 0 100%;align-items:center;justify-content:center;gap:.4rem .6rem}
+.answer.af-blanks.af-tight input{width:3.6rem}
+.af-unit{font-size:1.1rem}
+.af-pair{display:inline-flex;align-items:center;gap:.4rem .6rem;margin:0 .7rem}
