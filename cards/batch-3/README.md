@@ -94,6 +94,7 @@ lesson's prefix.
 | `makeClaims`, `whyBox`, `makeChoices`, `makeAnswer`, `makeBlanks` | both pilots | The pilots' versions are the ones to copy. |
 | `makeRL` | `fractions-on-the-number-line` | Number line on any interval: negatives, fractions, mixed numerals, zoom. |
 | `makeHundred`, `makeDecimal` | `fractions-decimals-percentages` | Hundred grid; decimal input. |
+| `makeDL`, `dlSvg`, `gradeRound` | `rounding` | A number line labelled in decimals, with a zoom strip under it for a finer scale (`makeRL` labels its marks as fractions, so use this one for decimals). Marking a rounded decimal digit for digit. |
 | `makeRect` | `adding-fractions` | A rectangle cut one way by one denominator and the other way by the other. |
 | `makeHop` | `adding-integers` | Jumps along an integer number line. |
 | `makeCounters`, `makeParts` | `ratios` | Two or three groups of counters; a bar cut into ratio parts. |
