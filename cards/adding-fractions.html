@@ -752,7 +752,7 @@ const ln = s => '<span class="af-ln">' + s + '</span>';
 // Two short equations that sit side by side when there is room.
 const pair = s => '<span class="af-pair">' + s + '</span>';
 // A short sum that must stay on one line.
-const nw = s => '<span class="af-nw">' + s + '</span>';
+const nw = s => '<span class="af-nw">' + s.replace(/ (?![^<]*>)/g, '\u00a0') + '</span>';   // non-breaking spaces: the balanced prompt can split a nowrap span
 const ONE = 'Type a whole number, using digits only.';
 
 // A rectangle cut into columns by one denominator and rows by the other, so every small part is the same size.

@@ -77,6 +77,13 @@ These add to `cards/BUILD-RULES.md`. Where they differ, BUILD-RULES wins.
 8. **Layout check.** Run the checker a second time with `--github-font` (see BUILD-RULES section 9).
    The GitHub check lays text out in DejaVu Sans, which is wider than the font on most laptops. A card
    that fits in the plain run can still fail there.
+9. **Expressions that must stay on one line.** A wrapper that keeps a sum such as 1/3 + 1/6 together
+   needs non-breaking spaces inside it as well as `white-space:nowrap`. The prompt is laid out with
+   `text-wrap:balance`, and Chrome splits a nowrap span that holds two stacked fractions when it
+   balances the lines (seen on the last card of `adding-fractions`; its `nw()` helper has the fix).
+   Do not use `display:inline-block` for this: a closing quote mark after the wrapper then drops to
+   a line of its own. The checker does not catch either case, so look at the prompt of any card
+   that puts two fractions in one wrapper.
 
 ## Where the shared components live
 
