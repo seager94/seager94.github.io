@@ -1,0 +1,83 @@
+/* stacked fractions and mixed numerals in text */
+.cf-fr{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;font-family:var(--maths);font-weight:400;font-size:.9em;line-height:1.1;margin:0 .14em;font-variant-numeric:lining-nums;white-space:nowrap}
+.cf-fr span{padding:0 .22em}
+.cf-fr span+span{border-top:.09em solid currentColor}
+.cf-nw{white-space:nowrap}
+.cf-ld{font-family:var(--maths);font-weight:400;font-variant-numeric:lining-nums}
+.prompt .cf-fr{font-size:.82em}
+.choice .cf-fr{font-size:1.15em}
+
+/* a picture on a card */
+.cf-pic{width:100%;display:flex;justify-content:center;border-radius:.6rem}
+
+/* fraction strips: yellow is the known amount */
+.cf-wallbox{width:min(100%,37rem);display:flex;justify-content:center}
+.cf-wall{display:block;width:100%;height:auto;overflow:visible}
+.cf-p{fill:#fff}
+.cf-p.on{fill:var(--num)}
+.cf-o{fill:none;stroke:var(--ink);stroke-width:2}
+.cf-b{stroke:var(--ink);stroke-width:1.6}
+.cf-cut{stroke:var(--ink-2);stroke-width:1.1;stroke-dasharray:3 3}
+.cf-cap{font:500 13px var(--body);fill:var(--ink-2)}
+.cf-sf text{font:400 17px var(--maths);fill:var(--ink)}
+.cf-sf line{stroke:var(--ink);stroke-width:1.4}
+
+/* rectangles cut both ways: yellow is the first amount, purple is the second amount beside it */
+.cf-rects{display:flex;align-items:flex-start;justify-content:center;gap:.3rem .7rem;width:min(100%,31rem)}
+.cf-rect{margin:0;flex:1 1 0;min-width:0;max-width:10.5rem;text-align:center}
+.cf-rect svg{display:block;width:100%;height:auto;overflow:visible}
+.cf-rect figcaption{font-size:.95rem;line-height:1.3;margin-top:.3rem;color:var(--ink)}
+.cf-op{flex:0 0 auto;font-size:1.5rem;padding-top:1.4rem}
+.cf-rc{fill:#fff}
+.cf-rc.on{fill:var(--num)}
+.cf-rc.p2{fill:var(--var2)}
+.cf-rl{stroke:var(--ink);stroke-width:1.5}
+.cf-rd{stroke:var(--ink-2);stroke-width:1.1;stroke-dasharray:3 3}
+.cf-rh{stroke:var(--var2);stroke-width:1.7}
+.cf-ro{fill:none;stroke:var(--ink);stroke-width:2}
+.cf-rov{fill:none;stroke:var(--ink);stroke-width:3.6}
+@media (max-width:34rem){.cf-op{font-size:1.2rem;padding-top:.9rem}.cf-rect figcaption{font-size:.85rem}}
+
+/* hundred grid as a 1 by 1 square */
+.cf-grid{width:min(100%,13.5rem)}
+.cf-grid svg{display:block;width:100%;height:auto;overflow:visible}
+.cf-gc{fill:#fff;stroke:#9AA1AC;stroke-width:.8}
+.cf-gc.on{fill:var(--num)}
+.cf-go{fill:none;stroke:var(--ink);stroke-width:2}
+.cf-blk{fill:none;stroke:var(--ink);stroke-width:2.4}
+.cf-dim{fill:none;stroke:var(--ink-2);stroke-width:1.4}
+.cf-dt{font:400 17px var(--maths);fill:var(--ink)}
+
+/* "how many fit" line: the yellow strip is the known amount, the blue jumps are the count */
+.cf-fitbox{width:min(100%,36rem);text-align:center}
+.cf-fit{display:block;width:100%;height:auto;overflow:visible}
+.cf-amt{fill:var(--num);stroke:var(--ink);stroke-width:1.6}
+.cf-ax{stroke:var(--ink);stroke-width:2.5;stroke-linecap:round}
+.cf-tk{stroke:var(--ink);stroke-width:2.2}
+.cf-tk.s{stroke-width:1.2}
+.cf-el{stroke:var(--ink-2);stroke-width:1.2;stroke-dasharray:3 3}
+.cf-int{font:400 17px var(--maths);fill:var(--ink)}
+.cf-jump{fill:none;stroke:var(--var);stroke-width:2.4}
+.cf-jc{stroke:var(--var);stroke-width:2.4}
+.cf-num{font:700 14px var(--body);fill:var(--var-deep)}
+
+/* answers */
+.cf-blanks{gap:.4rem .7rem}
+.cf-blanks .m{font-size:1.4rem}
+.answer.cf-blanks input{width:4.2rem;padding:.08rem .3rem;font-size:1.3rem}
+.cf-fbx{display:inline-flex;flex-direction:column;align-items:center;gap:.2rem}
+.cf-fbx i{display:block;width:100%;min-width:2.4rem;height:.16rem;background:var(--ink);border-radius:.1rem}
+.cf-box{display:inline-flex;align-items:center;gap:.3rem}
+.answer .cf-box input{width:7rem}
+.cf-unit{font-size:1.1rem}
+.answer .cf-nw{font-size:1.3rem}
+.choices.cf-four .choice{text-align:center}
+@media (min-width:34.01rem){.choices.cf-four{grid-template-columns:repeat(4,1fr)}}
+@media (max-width:34rem){.choices.cf-four{grid-template-columns:1fr 1fr}}
+
+/* Why? panels */
+.cf-wy{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:.5rem 2rem}
+.cf-wy-pic{flex:0 1 auto;min-width:0;max-width:100%;display:flex;justify-content:center}
+.cf-wy-t{flex:1 1 17rem;min-width:0}
+.cf-wy-t p{margin:.3rem 0}
+.cf-wy-pic .cf-wallbox,.cf-wy-pic .cf-rects,.cf-wy-pic .cf-grid,.cf-wy-pic .cf-fitbox{width:100%}
