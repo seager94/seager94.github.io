@@ -1,0 +1,103 @@
+/* stacked fractions in text */
+.fd-fr{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;font-family:var(--maths);font-weight:400;font-size:.9em;line-height:1.1;margin:0 .14em;font-variant-numeric:lining-nums;white-space:nowrap}
+.fd-fr span{padding:0 .22em}
+.fd-fr span+span{border-top:.09em solid currentColor}
+.fd-nw{white-space:nowrap}
+.prompt .fd-fr{font-size:.82em}
+.choice .fd-fr{font-size:1.15em}
+.claim .fd-fr{font-size:.85em}
+.recap .art .fd-fr{font-size:.95rem}
+.recap .art .m{font-size:1.05rem;white-space:nowrap}
+
+/* fraction strips: yellow is the known amount, blue is the number still to find */
+.fd-wallbox{width:min(100%,37rem);display:flex;justify-content:center;border-radius:.6rem}
+.fd-wall{display:block;width:100%;height:auto;overflow:visible}
+.fd-p{fill:#fff}
+.fd-p.on{fill:var(--num)}
+.fd-o{fill:none;stroke:var(--ink);stroke-width:2}
+.fd-b{stroke:var(--ink);stroke-width:1.6}
+.fd-b.thin{stroke:#9AA1AC;stroke-width:1}
+.fd-b.hair{stroke:#AEB4BD;stroke-width:.6}
+.fd-rt{font:400 16px var(--maths);fill:var(--ink)}
+.fd-cut{stroke:var(--ink-2);stroke-width:1.1;stroke-dasharray:3 3}
+.fd-g{stroke:var(--ink);stroke-width:3.4}
+.fd-hit{fill:transparent;cursor:pointer;outline:none}
+.fd-hit:hover{fill:rgba(47,111,237,.12)}
+.fd-hit:focus-visible{stroke:var(--var);stroke-width:3}
+.fd-nm{font:600 15px var(--body);fill:var(--ink)}
+.fd-cap{font:500 13px var(--body);fill:var(--ink-2)}
+.fd-sf text{font:400 17px var(--maths);fill:var(--ink)}
+.fd-sf line{stroke:var(--ink);stroke-width:1.4}
+.fd-sf.q text{fill:var(--var-deep)}
+.fd-q{font:700 20px var(--body);fill:var(--var)}
+.fd-wallbox.bad .fd-o{stroke:var(--no);stroke-width:3}
+.fd-wallbox.good .fd-o{stroke:var(--go-deep);stroke-width:2.6}
+
+/* answers: fraction boxes */
+.fd-blanks{gap:.4rem .7rem}
+.fd-blanks .m{font-size:1.4rem}
+.answer.fd-blanks input{width:4.2rem;padding:.08rem .3rem;font-size:1.3rem}
+.fd-fbx{display:inline-flex;flex-direction:column;align-items:center;gap:.2rem}
+.fd-fbx i{display:block;width:100%;min-width:2.4rem;height:.16rem;background:var(--ink);border-radius:.1rem}
+.fd-fbx .m{line-height:1.2}
+.choices.fd-three .choice,.choices.fd-four .choice{text-align:center}
+@media (min-width:34.01rem){.choices.fd-three{grid-template-columns:repeat(3,1fr)}.choices.fd-four{grid-template-columns:repeat(4,1fr)}}
+@media (max-width:34rem){.choices.fd-four{grid-template-columns:1fr 1fr}}
+
+/* Why? panels and bridge pictures */
+.wy{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:.5rem 2rem}
+.wy-pic{flex:0 1 auto;min-width:0;max-width:100%;display:flex;justify-content:center}
+.wy-t{flex:1 1 17rem;min-width:0}
+.wy-t p{margin:.3rem 0}
+.card.bridge .fd-wallbox{margin-top:.4rem}
+.wy-pic .fd-wallbox,.wy-pic .fd-tenbox,.wy-pic .fd-grid,.wy-pic .fd-two{width:100%}
+
+
+/* hundred grid: yellow cells are the known amount. Rows are tenths, cells are hundredths. */
+.fd-hbox{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:.5rem 1.6rem;width:100%}
+.fd-grid{width:min(100%,13.5rem);flex:0 0 auto;border-radius:.4rem}
+.fd-grid svg{display:block;width:100%;height:auto;overflow:visible}
+.fd-c{fill:#fff;stroke:#9AA1AC;stroke-width:.8}
+.fd-c.on{fill:var(--num)}
+.fd-hf{fill:var(--num)}
+.fd-go{fill:none;stroke:var(--ink);stroke-width:2}
+.fd-ch{fill:transparent;cursor:pointer;outline:none}
+.fd-ch:hover{fill:rgba(47,111,237,.14)}
+.fd-ch:focus-visible{stroke:var(--var);stroke-width:2.5}
+.fd-grid.bad .fd-go{stroke:var(--no);stroke-width:3}
+.fd-grid.good .fd-go{stroke:var(--go-deep);stroke-width:2.6}
+.fd-side{flex:0 1 auto;min-width:0;font-size:1.05rem;line-height:1.5}
+.fd-side:empty{display:none}
+.fd-side p{margin:.15rem 0}
+.fd-side .m{font-size:1.3rem}
+.fd-names{display:grid;grid-template-columns:auto auto;gap:.3rem .9rem;align-items:center;margin:0}
+.fd-names dt{color:var(--ink-2);font-size:.95rem}
+.fd-names dd{margin:0}
+.fd-names .m{font-size:1.35rem}
+.fd-two{display:flex;justify-content:center;align-items:flex-start;gap:1rem;width:min(100%,21rem)}
+.fd-two .fd-grid{width:auto;flex:1 1 0;min-width:0}
+.fd-two figure{margin:0;flex:1 1 0;min-width:0;text-align:center}
+.fd-two figcaption{font-size:.9rem;color:var(--ink-2);margin-top:.2rem}
+@media (max-width:34rem) and (min-height:44rem){.fd-hbox>.fd-grid{width:min(100%,18rem)}}
+
+/* number line in tenths */
+.fd-tenbox{width:min(100%,34rem);display:flex;justify-content:center}
+.fd-ten{display:block;width:100%;height:auto;overflow:visible}
+.fd-ax{stroke:var(--ink);stroke-width:2.5;stroke-linecap:round}
+.fd-tk{stroke:var(--ink);stroke-width:2}
+.fd-fx{fill:var(--num);stroke:var(--num-deep);stroke-width:2}
+.fd-n{font:600 15px var(--body);fill:var(--ink)}
+.fd-n.s{font:400 13px var(--maths);fill:var(--ink-2)}
+
+/* decimal and percentage boxes */
+.fd-box{display:inline-flex;align-items:center;gap:.3rem}
+.fd-box .m{font-size:1.5rem}
+.answer .fd-box input{width:7rem}
+.choices.fd-five .choice{text-align:center}
+@media (min-width:34.01rem){.choices.fd-five{grid-template-columns:repeat(5,1fr)}}
+@media (max-width:34rem){.choices.fd-five{grid-template-columns:1fr 1fr 1fr}.choices.fd-five .choice{padding:.6rem .3rem}}
+
+/* bridge: hidden denominators */
+.fd-eqs{display:grid;grid-template-columns:repeat(2,auto);gap:.5rem 2.2rem;justify-content:center;font-size:1.05rem}
+.fd-eqs .m{font-size:1.3rem}
+.card.bridge .fd-hbox{margin-top:.4rem}
