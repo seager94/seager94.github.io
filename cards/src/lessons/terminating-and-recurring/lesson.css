@@ -1,0 +1,102 @@
+/* stacked fractions in text */
+.tr-fr{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;font-family:var(--maths);font-weight:400;font-size:.9em;line-height:1.1;margin:0 .14em;font-variant-numeric:lining-nums;white-space:nowrap}
+.tr-fr span{padding:0 .22em}
+.tr-fr span+span{border-top:.09em solid currentColor}
+.tr-nw{white-space:nowrap}
+.prompt .tr-fr{font-size:.82em}
+.choice .tr-fr{font-size:1em}
+.claim .tr-fr{font-size:.85em}
+.recap .art .tr-fr{font-size:.95rem}
+.recap .art .m{font-size:1.05rem;white-space:nowrap}
+.recap .art .m .m{font-size:1em}
+
+/* recurring decimals: a dot over the first and the last digit of the repeating block */
+.tr-rec{white-space:nowrap}
+.tr-d{position:relative}
+.tr-d::before{content:"";position:absolute;left:50%;top:.07em;width:.19em;height:.19em;margin-left:-.095em;border-radius:50%;background:currentColor}
+.m .tr-rec.m{font-size:1em}
+
+/* answers */
+.tr-blanks{gap:.4rem .7rem}
+.tr-blanks .m{font-size:1.4rem}
+.answer.tr-blanks input{width:4.2rem;padding:.08rem .3rem;font-size:1.3rem}
+.tr-fbx{display:inline-flex;flex-direction:column;align-items:center;gap:.2rem}
+.tr-fbx i{display:block;width:100%;min-width:2.4rem;height:.16rem;background:var(--ink);border-radius:.1rem}
+.tr-fbx .m{line-height:1.2}
+.tr-pairbox{display:inline-flex;gap:.35rem}
+.answer.tr-blanks .tr-pairbox input{width:3rem;padding:.2rem .3rem;font-size:1.4rem}
+.tr-pow{display:inline-flex;align-items:flex-start}
+.tr-pow .m{padding-top:.55rem}
+.answer.tr-blanks .tr-idx input{width:2.6rem;font-size:1.05rem;padding:.05rem .2rem;margin-left:.15rem}
+.tr-box{display:inline-flex;align-items:center;gap:.3rem}
+.answer .tr-box input{width:7rem}
+
+/* choices */
+.choices.tr-three .choice,.choices.tr-four .choice,.choices.tr-six .choice{text-align:center}
+.choices.tr-one{grid-template-columns:1fr}
+@media (min-width:34.01rem){.choices.tr-three{grid-template-columns:repeat(3,1fr)}.choices.tr-four{grid-template-columns:repeat(4,1fr)}.choices.tr-six{grid-template-columns:repeat(6,1fr)}}
+@media (max-width:34rem){.choices.tr-three{grid-template-columns:1fr}.choices.tr-mid{grid-template-columns:1fr 1fr 1fr}.choices.tr-mid .choice{padding:.6rem .3rem}.choices.tr-four{grid-template-columns:1fr 1fr}.choices.tr-six{grid-template-columns:1fr 1fr 1fr}}
+.choice .tr-rec{font-size:1.35rem}
+
+/* one choice per row */
+.tr-pr{display:grid;gap:.45rem}
+@media (min-width:44rem){.tr-pr.tr-two{grid-template-columns:1fr 1fr}}
+.tr-prow{background:var(--paper);border:2px solid var(--line);border-radius:1rem;padding:.4rem .8rem;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.35rem .8rem}
+.tr-prow p{margin:0;display:flex;flex-wrap:wrap;align-items:center;gap:.1rem .9rem}
+.tr-prow .m{font-size:1.2rem;white-space:nowrap}
+.tr-prow .m .tr-fr{font-size:.85em}
+.tr-prow .tr-pf .m{font-size:1.05rem;color:var(--ink-2)}
+.tr-prow.bad{border-color:var(--no);background:var(--no-soft)}
+.tr-prow.good{border-color:var(--go);background:var(--go-soft)}
+.tr-prow .yn button{padding:.5rem .65rem}
+
+/* division, one digit at a time: a ringed remainder has been seen before */
+.tr-dbox{display:flex;flex-direction:column;align-items:center;gap:.5rem;width:100%}
+.tr-div{display:flex;flex-direction:column;align-items:center;gap:.3rem;max-width:100%}
+.tr-grid{display:grid;align-items:center;justify-content:center;gap:.25rem .3rem;background:var(--paper);border:1px solid var(--line);border-radius:.8rem;padding:.4rem .6rem;max-width:100%}
+.tr-lb{font-size:.82rem;color:var(--ink-2);text-align:right;padding-right:.5rem;white-space:nowrap;line-height:1.2}
+.tr-c{min-height:1.9rem;display:grid;place-items:center;font:400 1.15rem/1 var(--maths);font-variant-numeric:lining-nums;color:var(--ink)}
+.tr-c.tr-dg{font-size:1.4rem;font-weight:700;background:var(--num-soft);border-radius:.35rem;align-self:stretch}
+.tr-c.tr-dg:empty{background:none}
+.tr-q{color:var(--var);font-family:var(--body);font-weight:700}
+.tr-rm{display:grid;place-items:center;min-width:1.7rem;height:1.7rem;border-radius:1rem;border:2px solid transparent;padding:0 .15rem}
+.tr-rm.ring{border-color:var(--var)}
+.tr-res{margin:0;text-align:center;line-height:1.3}
+.tr-res .m{font-size:1.25rem}
+.tr-res small{color:var(--ink-2);font-size:.85rem;white-space:nowrap}
+.tr-note{margin:0;font-size:.9rem;color:var(--ink-2);text-align:center}
+.tr-next{align-self:center}
+
+/* prime tiles: yellow tiles are known numbers */
+.tr-strip{display:flex;flex-wrap:nowrap;justify-content:center;align-items:flex-start;gap:.3rem .45rem;--pt:2rem;margin:.1rem auto 0}
+.tr-nm{font:400 1.2rem/2rem var(--maths);font-variant-numeric:lining-nums;white-space:nowrap;min-width:3.6rem;text-align:right}
+.tr-g{display:inline-flex;flex-direction:column;align-items:stretch}
+.tr-row{display:flex;gap:2px;justify-content:center}
+.tr-t{flex:none;width:var(--pt);height:var(--pt);border-radius:.45rem;background:var(--num);box-shadow:inset 0 -.18rem 0 var(--num-deep);color:var(--ink);display:grid;place-items:center;font:400 1.1rem/1 var(--maths);font-variant-numeric:lining-nums}
+.tr-br{height:.4rem;margin-top:.2rem;border:1.5px solid var(--ink-2);border-top:0}
+.tr-lab{text-align:center;font:400 1rem/1.3 var(--maths);min-height:1.3rem}
+.tr-op{font:400 1.2rem/1 var(--maths);height:var(--pt);display:grid;place-items:center}
+.tr-stack{display:flex;flex-direction:column;align-items:flex-start;gap:.35rem;margin:0 auto}
+.tr-stack .tr-strip{margin:0;justify-content:flex-start}
+
+/* calculator screen */
+.tr-calc{font:400 1.7rem/1 ui-monospace,Consolas,"Courier New",monospace;letter-spacing:.06em;background:#E9EFE4;border:2px solid var(--ink);border-radius:.5rem;padding:.55rem .9rem;min-width:13rem;text-align:right;color:var(--ink)}
+
+/* bridges: two pictures side by side */
+.tr-pair{display:flex;flex-wrap:wrap;justify-content:center;align-items:flex-start;gap:.6rem 2.2rem;margin-top:.4rem}
+.tr-pair figure{margin:0;display:flex;flex-direction:column;align-items:center;gap:.3rem}
+.tr-pair figcaption{font-size:.95rem;text-align:center}
+.tr-pair figcaption .m{font-size:1.2rem}
+
+/* place-value comparison */
+.tr-pv{border-collapse:collapse;margin:0 auto;font:400 1.25rem var(--maths);font-variant-numeric:lining-nums}
+.tr-pv th{font:500 .72rem var(--body);color:var(--ink-2);padding:.1rem .3rem}
+.tr-pv tbody th{font:400 1.2rem var(--maths);color:var(--ink);text-align:right;padding-right:.7rem}
+.tr-pv td{text-align:center;padding:.2rem .3rem}
+.tr-pv td.tr-hot{background:var(--num-soft);font-weight:700}
+
+/* Why? panels */
+.tr-wy{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:.5rem 2rem}
+.tr-wy-pic{flex:0 1 auto;min-width:0;max-width:100%;display:flex;justify-content:center}
+.tr-wy-t{flex:1 1 17rem;min-width:0}
+.tr-wy-t p{margin:.3rem 0}
