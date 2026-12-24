@@ -561,7 +561,7 @@ const typed = (row, get, bad, ctx) => {
   inp.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); ctx.submit(); } });
   return { get: () => get(inp.value.trim()), bad, mark: c => inp.classList.add(c), lock: () => { inp.disabled = true; }, inp };
 };
-const MONEY = 'Type the amount in dollars, using digits, like 1250.';
+const MONEY = 'Type the amount in dollars, using digits, like 250.';
 const WHOLE = 'Type a whole number, using digits only.';
 
 // A whole-number answer. post: a unit after the box. A typed $, % or unit and a comma in a large number are ignored.
@@ -883,7 +883,7 @@ const cards = [
       45000: '$45,000 is where the 30c bracket starts. How far past $45,000 does $60,000 go?',
       41800: '$41,800 is every dollar over $18,200. But $26,800 of those are in the 15c bracket.',
       33200: 'You took away the $26,800 only. Take away everything below $45,000.',
-      18000: 'That is an amount of tax. This question asks how many dollars of the income are over $45,000.'
+      18000: '$18,000 is 30% of the whole income. This question asks how many dollars of the income are over $45,000.'
     },
     last: 'The 30c bracket starts at $45,000. How far past $45,000 does $60,000 go?',
     win: () => '15,000 dollars. ' + mx('$60,000 − $45,000 = $15,000') + '.',
@@ -904,7 +904,7 @@ const cards = [
       2700000: '$27,000 is 30% of all $90,000. The 30c rate applies only to each $1 over $45,000. The dollars below that keep their lower rates.',
       1350000: '$13,500 is the tax on the 30c piece alone. Add the tax on the first $45,000, which the table gives.',
       402000: '$4,020 is the tax on the first $45,000. Add 30c for each $1 over $45,000.',
-      2556000: 'You took 30c for every dollar over $18,200. The 30c rate starts at $45,000. Between $18,200 and $45,000 the rate is 15c.',
+      2556000: 'You added $4,020 to 30c for every dollar over $18,200. The 30c rate starts at $45,000. Between $18,200 and $45,000 the rate is 15c.',
       1077000: '$10,770 is 15c for every dollar over $18,200. The dollars over $45,000 are taxed at 30c.',
       3102000: '$31,020 is the tax on $135,000, from the fourth row. $90,000 is in the third row.'
     },
@@ -980,7 +980,7 @@ const cards = [
       2700000: '$27,000 is the tax on the 30c piece alone. Add the tax on the first $45,000.',
       402000: '$4,020 is the tax on the first $45,000. Add 30c for each $1 over $45,000.',
       4995000: '$49,950 is 37% of all $135,000. The 37c rate is for each $1 over $135,000, and this income has none.',
-      3906000: 'You took 30c for every dollar over $18,200. The 30c rate starts at $45,000. Between $18,200 and $45,000 the rate is 15c.',
+      3906000: 'You added $4,020 to 30c for every dollar over $18,200. The 30c rate starts at $45,000. Between $18,200 and $45,000 the rate is 15c.',
       2025000: '$20,250 is 15% of all $135,000. Each piece of the bar has its own rate.',
       1752000: '$17,520 is the tax on $90,000. This income is $135,000, so $90,000 of it is in the 30c bracket.'
     },
@@ -1189,7 +1189,7 @@ function drawFinish() {
   stage.replaceChildren(h('<ul class="recap">' +
     '<li>' + art('$0') + '<span>The first $18,200 of income in a year is tax-free.</span></li>' +
     '<li>' + art('30c') + '<span>Each rate applies only to the dollars in its bracket: on $60,000, only $15,000 is taxed at 30c for each $1.</span></li>' +
-    '<li>' + art('18%') + '<span>The overall percentage is tax ÷ income, and it is below the top rate you reach: $14,220 ÷ $79,000 is 18%.</span></li>' +
+    '<li>' + art('18%') + '<span>The overall percentage is tax ÷ income. For anyone who pays tax, it is below the top rate they reach: $14,220 ÷ $79,000 is 18%.</span></li>' +
     '<li>' + art('+$700') + '<span>A pay rise always leaves you with more. Only the extra dollars are taxed at the higher rate.</span></li></ul>'));
 }
 
