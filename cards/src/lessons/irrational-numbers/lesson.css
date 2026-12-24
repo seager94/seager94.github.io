@@ -1,0 +1,104 @@
+/* stacked fractions in text */
+.ir-fr{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;font-family:var(--maths);font-weight:400;font-size:.9em;line-height:1.1;margin:0 .14em;font-variant-numeric:lining-nums;white-space:nowrap}
+.ir-fr span{padding:0 .22em}
+.ir-fr span+span{border-top:.09em solid currentColor}
+.ir-nw{white-space:nowrap}
+.prompt .ir-fr{font-size:.82em}
+.choice .ir-fr{font-size:1em}
+.claim .ir-fr{font-size:.85em}
+.recap .art .ir-fr{font-size:.95rem}
+.recap .art .m{font-size:1.05rem;white-space:nowrap}
+.recap .art .m .m{font-size:1em}
+
+/* recurring decimals: a dot over the first and the last digit of the repeating block */
+.ir-rec{white-space:nowrap}
+.ir-d{position:relative}
+.ir-d::before{content:"";position:absolute;left:50%;top:.07em;width:.19em;height:.19em;margin-left:-.095em;border-radius:50%;background:currentColor}
+.m .ir-rec.m{font-size:1em}
+
+/* one choice per row */
+.ir-pr{display:grid;gap:.45rem}
+@media (min-width:44rem){.ir-pr.ir-two{grid-template-columns:1fr 1fr}}
+.ir-prow{background:var(--paper);border:2px solid var(--line);border-radius:1rem;padding:.4rem .8rem;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.35rem .8rem}
+.ir-prow p{margin:0;display:flex;flex-wrap:wrap;align-items:center;gap:.1rem .9rem}
+.ir-prow .m{font-size:1.2rem;white-space:nowrap}
+.ir-prow .m .ir-fr{font-size:.85em}
+.ir-prow .ir-pf .m{font-size:1.05rem;color:var(--ink-2)}
+.ir-prow.bad{border-color:var(--no);background:var(--no-soft)}
+.ir-prow.good{border-color:var(--go);background:var(--go-soft)}
+.ir-prow .yn button{padding:.5rem .65rem}
+
+/* Why? panels */
+.ir-wy{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:.5rem 2rem}
+.ir-wy-pic{flex:0 1 auto;min-width:0;max-width:100%;display:flex;justify-content:center}
+.ir-wy-t{flex:1 1 17rem;min-width:0}
+.ir-wy-t p{margin:.3rem 0}
+
+
+/* answers */
+.ir-blanks{gap:.4rem .6rem}
+.answer.ir-blanks input{width:5.4rem;padding:.2rem .3rem;font-size:1.35rem}
+.ir-box{display:inline-flex;align-items:center;gap:.3rem}
+.answer .ir-box input{width:7rem}
+.answer label .m{font-size:1.35rem}
+
+/* choices */
+.choices.ir-three .choice,.choices.ir-five .choice{text-align:center}
+.choices .choice .ir-fr{font-size:.95em}
+@media (min-width:34.01rem){.choices.ir-three{grid-template-columns:repeat(3,1fr)}.choices.ir-five{grid-template-columns:repeat(5,1fr)}}
+@media (max-width:34rem){.choices.ir-three{grid-template-columns:1fr}.choices.ir-mid{grid-template-columns:1fr 1fr 1fr}.choices.ir-mid .choice{padding:.6rem .3rem}.choices.ir-five{grid-template-columns:repeat(5,1fr)}.choices.ir-five .choice{padding:.6rem .1rem}.choices.ir-five .choice .m{font-size:1.1rem}}
+
+/* number line: yellow points are known numbers, the blue band is the gap that holds the number being found */
+.ir-line{width:min(100%,33rem);border-radius:.6rem}
+.ir-svg{display:block;width:100%;height:auto;overflow:visible}
+.ir-ax{stroke:var(--ink);stroke-width:2.4;stroke-linecap:round}
+.ir-tk{stroke:var(--ink);stroke-width:2}
+.ir-tk.s{stroke-width:1.3;stroke:var(--ink-2)}
+.ir-svg.dense .ir-lb{font-size:13.5px}
+.ir-lb{font:400 15px var(--maths);fill:var(--ink);font-variant-numeric:lining-nums}
+.ir-sl{stroke:var(--ink-2);stroke-width:1}
+.ir-sq{font:400 13.5px var(--maths);fill:var(--ink-2);font-variant-numeric:lining-nums}
+.ir-band{fill:var(--var-soft);stroke:var(--var);stroke-width:1.5}
+.ir-sel{fill:var(--var-soft);stroke:var(--var);stroke-width:2}
+.ir-bl{font:400 15px var(--maths);fill:var(--var-deep)}
+.ir-pt{fill:var(--num);stroke:var(--num-deep);stroke-width:2}
+.ir-pl{font:400 15px var(--maths);fill:var(--ink)}
+.ir-hit{fill:transparent;cursor:pointer;outline:none}
+.ir-hit:hover{fill:rgba(47,111,237,.1)}
+.ir-hit:focus-visible{stroke:var(--var);stroke-width:2.5}
+.ir-line.bad .ir-sel{fill:var(--no-soft);stroke:var(--no)}
+.ir-line.good .ir-band{fill:var(--go-soft);stroke:var(--go-deep)}
+.ir-zoom{display:flex;flex-direction:column;align-items:center;gap:.35rem;width:100%}
+.ir-cap{margin:0;font-size:.9rem;color:var(--ink-2)}
+.card.bridge .ir-line{margin:.5rem auto 0}
+
+/* circles */
+.ir-circs{width:100%}
+.ir-circs svg{display:block;width:100%;height:auto;overflow:visible}
+.ir-circ{fill:#fff;stroke:var(--ink);stroke-width:2.2}
+.ir-dia{stroke:var(--num-deep);stroke-width:3;stroke-linecap:round}
+.ir-ct{font:400 14px var(--maths);fill:var(--ink)}
+.ir-cn{font:500 13px var(--body);fill:var(--ink)}
+.ir-cq{font:400 14px var(--maths);fill:var(--ink)}
+
+/* put in order */
+.ir-ord{display:flex;flex-direction:column;align-items:center;gap:.7rem}
+.ir-slots{display:flex;justify-content:center;gap:.5rem}
+.ir-slot{display:flex;flex-direction:column;align-items:center;gap:.15rem}
+.ir-slot small{font-size:.8rem;color:var(--ink-2);min-height:1.1rem}
+.ir-hole{width:4.6rem;height:3.3rem;border:2px dashed var(--line);border-radius:.9rem;background:rgba(255,255,255,.8);display:grid;place-items:center}
+.ir-tray{display:flex;flex-wrap:wrap;justify-content:center;gap:.5rem;min-height:3rem}
+.ir-chip{border:0;background:var(--num);box-shadow:inset 0 -.2rem 0 var(--num-deep);border-radius:.7rem;min-width:4rem;height:2.8rem;padding:0 .5rem;cursor:pointer;color:var(--ink)}
+.ir-chip .m{font-size:1.3rem}
+.ir-chip:disabled{cursor:default;color:var(--ink)}
+.ir-ord.bad .ir-hole{border-color:var(--no);background:var(--no-soft)}
+.ir-ord.good .ir-hole{border-color:var(--go);border-style:solid;background:var(--go-soft)}
+@media (max-width:24rem){.ir-hole{width:4rem}.ir-chip{min-width:3.5rem}}
+
+/* equations in Why? panels */
+.ir-eqs{display:grid;grid-template-columns:repeat(2,auto);gap:.4rem 1.4rem;justify-content:center;align-items:center}
+.ir-eqs.one{grid-template-columns:auto}
+.ir-eqs span{white-space:nowrap}
+.ir-eqs .m{font-size:1.2rem}
+.ir-eqs .m .m{font-size:1em}
+.ir-wy-pic .ir-line,.ir-wy-pic .ir-circs{width:100%}
