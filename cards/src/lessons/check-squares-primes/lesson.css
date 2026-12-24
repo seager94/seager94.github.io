@@ -1,0 +1,131 @@
+/* squares, square roots and numbers kept on one line */
+.cs-nw{white-space:nowrap}
+.cs-rt{white-space:nowrap}
+.cs-rt span{display:inline-block;line-height:.8;border-top:.07em solid currentColor;padding:.05em .08em 0 .05em;margin-left:-.03em}
+.prompt .m,.sub .m{white-space:nowrap}
+
+/* the square of tiles: yellow is a known square, a blue ? is a side still to find */
+.cs-q-box{width:min(100%,14.5rem);display:flex;justify-content:center;margin:0 auto}
+.cs-q-svg{display:block;width:100%;height:auto;overflow:visible}
+.cs-q-y{fill:var(--num)}
+.cs-q-g{fill:none;stroke:var(--num-deep);stroke-width:.8}
+.cs-q-o{fill:none;stroke:var(--ink);stroke-width:2}
+.cs-q-br{fill:none;stroke:var(--ink-2);stroke-width:1.3}
+.cs-q-sl{font:400 17px var(--maths);fill:var(--ink);font-variant-numeric:lining-nums}
+.cs-q-sl.q{font:700 19px var(--body);fill:var(--var)}
+.cs-q-pill{fill:#fff;stroke:var(--ink);stroke-width:1.4}
+.cs-q-ct{font:600 16px var(--body);fill:var(--ink);font-variant-numeric:lining-nums}
+.cs-q-box.good .cs-q-o{stroke:var(--go-deep);stroke-width:2.8}
+
+/* number line of square roots */
+.cs-r-linebox{width:min(100%,34rem);display:flex;justify-content:center;margin:0 auto}
+.cs-r-line{display:block;width:100%;height:auto;overflow:visible}
+.cs-r-ax{stroke:var(--ink);stroke-width:2.5;stroke-linecap:round}
+.cs-r-ar{fill:none;stroke:var(--ink);stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
+.cs-r-mk{stroke:var(--ink);stroke-width:2}
+.cs-r-lb{font:400 17px var(--maths);fill:var(--ink)}
+.cs-r-sv{font:400 15px var(--maths);fill:var(--ink-2)}
+.cs-r-pt{fill:var(--var);stroke:var(--var-deep);stroke-width:2}
+.cs-r-ptl{font:700 16px var(--maths);fill:var(--var-deep)}
+
+/* the area model: a square split into tens and ones each way. Yellow parts are known lengths multiplied. */
+.cs-a-box{width:min(100%,16.5rem);margin:0 auto}
+.cs-a-am{display:grid;grid-template-columns:2.7rem minmax(0,1fr);grid-template-rows:1.55rem auto;gap:.25rem .3rem}
+.cs-a-top{grid-area:1/2;display:grid;column-gap:4px}
+.cs-a-side{grid-area:2/1;display:grid;row-gap:4px}
+.cs-a-len{font:400 1.08rem/1 var(--maths);font-variant-numeric:lining-nums;white-space:nowrap;display:flex;min-width:0;min-height:0}
+.cs-a-top .cs-a-len{align-items:flex-end;justify-content:center;padding-bottom:.25rem;box-shadow:inset 0 -2px 0 var(--ink-2)}
+.cs-a-side .cs-a-len{align-items:center;justify-content:flex-end;padding-right:.4rem;box-shadow:inset -2px 0 0 var(--ink-2)}
+.cs-a-sq{grid-area:2/2;aspect-ratio:1;display:grid;background:var(--ink);gap:2px;border:2px solid var(--ink)}
+.cs-a-part{background:var(--num-soft);display:grid;place-items:center;min-width:0;min-height:0;overflow:hidden}
+.cs-a-lab{font:400 1.05rem/1.1 var(--maths);font-variant-numeric:lining-nums;white-space:nowrap;background:rgba(255,255,255,.88);border-radius:.4rem;padding:.12rem .3rem}
+.cs-a-part.sm .cs-a-lab{font-size:.92rem;padding:.1rem .15rem}
+.cs-a-note{grid-area:3/2;margin:0;text-align:center;font-size:.78rem;line-height:1.1;color:var(--ink-2)}
+.cs-a-box.good .cs-a-sq{border-color:var(--go-deep);box-shadow:0 0 0 1.5px var(--go-deep)}
+
+/* factor tree: yellow ends are prime */
+.cs-p-treebox{width:min(100%,17rem);margin:0 auto}
+.cs-p-svg{display:block;width:100%;height:auto;overflow:visible}
+.cs-p-ln{stroke:var(--ink-2);stroke-width:1.6}
+.cs-p-nd circle{fill:var(--paper);stroke:var(--ink);stroke-width:1.6}
+.cs-p-nd text{font:400 17px var(--maths);fill:var(--ink);font-variant-numeric:lining-nums}
+.cs-p-nd.p circle{fill:var(--num);stroke:var(--num-deep)}
+.cs-p-treebox.good .cs-p-nd.p circle{stroke:var(--go-deep);stroke-width:2.4}
+.cs-p-row3{display:flex;justify-content:center;align-items:flex-start;gap:.5rem;width:100%;margin:0 auto}
+.cs-p-row3 figure{flex:1 1 0;min-width:0;margin:0}
+.cs-p-row3 figcaption{text-align:center;font-size:.98rem;line-height:1.3;margin-bottom:.2rem;white-space:nowrap}
+.cs-p-row3 .cs-p-treebox{width:100%}
+
+/* prime tiles: tiles in a group touch, because they are multiplied together */
+.cs-p-strip{display:flex;flex-wrap:wrap;justify-content:center;align-items:flex-start;gap:.3rem .45rem;--pt:2.1rem;margin:.2rem auto 0}
+.cs-p-g{display:inline-flex;flex-direction:column;align-items:stretch}
+.cs-p-tr{display:flex;gap:2px;justify-content:center}
+.cs-p-t{flex:none;width:var(--pt);height:var(--pt);border-radius:.45rem;background:var(--num);box-shadow:inset 0 -.18rem 0 var(--num-deep);color:var(--ink);display:grid;place-items:center;font:400 1.15rem/1 var(--maths);font-variant-numeric:lining-nums}
+.cs-p-br{height:.4rem;margin-top:.2rem;border:1.5px solid var(--ink-2);border-top:0}
+.cs-p-lab{text-align:center;font:400 1.05rem/1.3 var(--maths);min-height:1.3rem}
+.cs-p-op{font:400 1.2rem/1 var(--maths);height:var(--pt);display:grid;place-items:center}
+
+/* paired prime tiles: yellow for the first number, purple for the second; a blue ring joins a pair */
+.cs-h-sharebox{width:100%}
+.cs-h-share{--pt:2.1rem;--rg:.55rem;display:flex;flex-direction:column;align-items:center;gap:.3rem;margin:0 auto}
+.cs-h-grid{display:grid;grid-template-columns:auto auto auto;grid-template-rows:auto var(--pt) var(--pt);gap:var(--rg) .9rem;align-items:center;justify-content:center}
+.cs-h-hd{grid-row:1;font-size:.8rem;line-height:1.2;color:var(--ink-2);text-align:center;white-space:nowrap}
+.cs-h-hd.s{grid-column:2}
+.cs-h-hd.r{grid-column:3;text-align:left}
+.cs-h-nm{grid-column:1;justify-self:end;font:400 1.2rem/1 var(--maths);font-variant-numeric:lining-nums;white-space:nowrap}
+.cs-h-nm.r0{grid-row:2}
+.cs-h-nm.r1{grid-row:3}
+.cs-h-mid{grid-column:2;grid-row:2 / 4;align-self:stretch;display:flex;gap:.5rem;align-items:stretch;justify-content:center;min-width:3.4rem;padding:0 .3rem;border-radius:.5rem;outline:2px dashed var(--line);outline-offset:.22rem}
+.cs-h-rest{grid-column:3;display:flex;gap:.3rem;min-width:var(--pt);min-height:var(--pt)}
+.cs-h-rest.r0{grid-row:2}
+.cs-h-rest.r1{grid-row:3}
+.cs-h-t{flex:none;width:var(--pt);height:var(--pt);border:0;padding:0;border-radius:.45rem;color:var(--ink);display:grid;place-items:center;font:400 1.15rem/1 var(--maths);font-variant-numeric:lining-nums}
+.cs-h-t.a{background:var(--num);box-shadow:inset 0 -.18rem 0 var(--num-deep)}
+.cs-h-t.b{background:var(--var2-soft);box-shadow:inset 0 0 0 2px var(--var2)}
+.cs-h-t.off{background:none;box-shadow:none;border:2px dashed var(--line);color:var(--ink-2);opacity:.75}
+button.cs-h-t{cursor:pointer}
+button.cs-h-t.sel,button.cs-h-t.self{outline:3px solid var(--var);outline-offset:2px}
+button.cs-h-t:focus-visible{outline:3px solid var(--var-deep);outline-offset:3px}
+.cs-h-pair{display:flex;flex-direction:column;justify-content:space-between;border:0;padding:0;margin:0;background:var(--var-soft);border-radius:.5rem;box-shadow:0 0 0 2.5px var(--var)}
+button.cs-h-pair{cursor:pointer}
+button.cs-h-pair:focus-visible{outline:3px solid var(--var-deep);outline-offset:4px}
+.cs-h-sharebox.good .cs-h-pair{box-shadow:0 0 0 2.5px var(--go)}
+.cs-h-note{margin:.15rem 0 0;min-height:1.35rem;font-size:.9rem;line-height:1.35;color:var(--no-ink);text-align:center}
+.cs-h-cap{margin:.35rem 0 0;text-align:center;line-height:1.5}
+.cs-h-cap .m{font-size:1.15em}
+
+/* repeated-factor tiles of 10: the tiles touch, because they are multiplied together */
+.cs-t-strip{display:flex;justify-content:center;margin:.2rem auto 0;--tw:2.3rem}
+.cs-t-g{display:inline-flex;flex-direction:column;align-items:stretch}
+.cs-t-row{display:flex;gap:2px;justify-content:center}
+.cs-t-t{flex:none;width:var(--tw);height:2.1rem;border-radius:.45rem;background:var(--num);box-shadow:inset 0 -.18rem 0 var(--num-deep);color:var(--ink);display:grid;place-items:center;font:400 1.1rem/1 var(--maths);font-variant-numeric:lining-nums}
+.cs-t-br{height:.4rem;margin-top:.2rem;border:1.5px solid var(--ink-2);border-top:0}
+.cs-t-lab{text-align:center;font:400 1.1rem/1.4 var(--maths);font-variant-numeric:lining-nums;min-height:1.4rem;white-space:nowrap}
+@media (max-width:34rem){.cs-t-strip{--tw:2rem}}
+
+/* place value chart: one column for each place, digits in yellow */
+.cs-t-pvbox{width:min(100%,calc(var(--cols) * 4.3rem));margin:0 auto}
+.cs-t-pv{width:100%;table-layout:fixed;border-collapse:collapse;background:var(--paper)}
+.cs-t-pv th,.cs-t-pv td{border:1.5px solid var(--line);text-align:center;padding:.2rem .1rem;font-weight:400}
+.cs-t-pw th{font:400 1.05rem/1.3 var(--maths);font-variant-numeric:lining-nums}
+.cs-t-dg td{height:2.6rem;padding:.25rem .1rem}
+.cs-t-d{display:inline-grid;place-items:center;width:min(2rem,90%);height:2rem;border-radius:.45rem;background:var(--num);box-shadow:inset 0 -.18rem 0 var(--num-deep);font:400 1.2rem/1 var(--maths);font-variant-numeric:lining-nums}
+@media (max-width:34rem){.cs-t-pw th{font-size:.92rem}}
+
+/* answers */
+.cs-blanks{gap:.4rem .7rem}
+.cs-blanks .m{font-size:1.4rem}
+.answer.cs-blanks input{width:4.2rem;margin:0 .2rem;padding:.08rem .3rem;font-size:1.3rem;vertical-align:middle}
+.cs-blanks .m sup.cs-bx{font-size:1em;top:-.8rem}
+.answer.cs-blanks sup input{width:2.7rem;margin:0 .1rem;padding:.05rem .2rem;font-size:1.1rem}
+.answer label .m{font-size:1.4rem}
+.answer.cs-wide input{width:9rem}
+.choices.cs-four .choice{text-align:center;font-family:var(--maths);font-size:1.25rem}
+@media (min-width:34.01rem){.choices.cs-four{grid-template-columns:repeat(4,1fr)}}
+
+/* Why? panels */
+.cs-wy{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:.5rem 2rem}
+.cs-wy-pic{flex:0 1 auto;min-width:0;max-width:100%;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.cs-wy-pic>div{width:100%}
+.cs-wy-t{flex:1 1 17rem;min-width:0}
+.cs-wy-t p{margin:.3rem 0}
