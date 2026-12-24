@@ -230,6 +230,11 @@ def check_lesson(browser, slug):
                 problems.append('finish screen did not open')
             if not page.inner_text('#primary').startswith(('Next lesson', 'Back to the course map')):
                 problems.append('finish screen has no Next lesson / course map button')
+        else:
+            # the Next lesson button holds a lesson title, which once pushed the page wider than the phone
+            side = page.evaluate('document.documentElement.scrollWidth - document.documentElement.clientWidth')
+            if side > SLACK:
+                problems.append('finish screen: %dpx wider than a 390px phone' % side)
         if errors:
             problems.append('%dpx wide: page errors: %s' % (vp['width'], ' | '.join(sorted(set(errors))[:3])))
         ctx.close()

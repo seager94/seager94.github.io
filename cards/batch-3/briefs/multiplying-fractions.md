@@ -38,7 +38,7 @@ Section "Bigger or smaller?"
 
 Section "Quick ways"
 13. 4/9 × 3/4, in simplest form. Answer 1/3. Plan for 12/36 (equal hint). The why shows swapping the numerators: 3/9 × 4/4.
-14. 1 1/2 × 2/3. Answer 1 (`makeAnswer`). Plan for 1 2/6: write 1 1/2 as 3/2 first.
+14. 1 1/2 × 4/5, typed in mixed-numeral boxes (`makeMixed`, as in `adding-fractions`), so a wrong mixed numeral is typed as worked. Answer 1 1/5. Plan for 1 2/5 or 1 4/10 (only the half multiplied), 1 3/10 (only the whole multiplied), 2 3/10 (added) and 6/5 (regroup): write 1 1/2 as 3/2 first. Changed 23 Dec 2026 with Sam's approval: the first version (1 1/2 × 2/3 in a whole-number box, answer 1) marked a student right who got 1 2/6 and typed only the 1.
 15. A recipe uses 3/4 cup of rice. You make 2/3 of the recipe. How much rice, in simplest form? Answer 1/2. Plan for 6/12 (equal hint) and 17/12 (added).
 16. Claims. "Is 8 × 1/4 bigger or smaller than 8?" Ava: "Bigger. Multiplying always makes a number bigger." (disagree) Ben: "Smaller. It is a quarter of 8, which is 2." (agree) Cam: "Smaller. 1/4 is less than 1, so you get less than one lot of 8." (agree)
 
@@ -61,7 +61,8 @@ assert 12 * F(3, 4) == 9 < 12
 assert [20 * F(1, 2), 20 * 1, 20 * (1 + F(1, 2))] == [10, 20, 30]
 assert F(2, 3) * 15 == 10
 assert F(4, 9) * F(3, 4) == F(1, 3) == F(3, 9) * F(4, 4)
-assert (1 + F(1, 2)) * F(2, 3) == 1
+assert (1 + F(1, 2)) * F(4, 5) == F(6, 5) == 1 + F(1, 5) == F(12, 10)
+assert 1 + F(1, 2) * F(4, 5) == 1 + F(2, 5) and 1 * F(4, 5) + F(1, 2) == 1 + F(3, 10) and 1 + F(1, 2) + F(4, 5) == 2 + F(3, 10)
 assert F(3, 4) * F(2, 3) == F(1, 2)
 assert 8 * F(1, 4) == 2
 ```

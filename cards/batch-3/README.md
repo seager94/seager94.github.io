@@ -84,6 +84,14 @@ These add to `cards/BUILD-RULES.md`. Where they differ, BUILD-RULES wins.
    Do not use `display:inline-block` for this: a closing quote mark after the wrapper then drops to
    a line of its own. The checker does not catch either case, so look at the prompt of any card
    that puts two fractions in one wrapper.
+10. **Order of choices.** A brief lists the right choice first and marks it "(right)". That order is
+   for the builder, not the student: do not keep it. Numbers go in ascending order. Choices that
+   repeat the prompt's order of mention ("−7 °C or −2 °C") keep that order, and "They are the same"
+   or "Neither" goes last. Every other set is placed so that the right choice is first on no more
+   than one card in the lesson and its position varies from card to card (Haladyna, Downing and
+   Rodriguez 2002: balance the key's position; put choices in logical or numerical order). A Level
+   Check follows the same rule. The lessons built before this rule (up to `multiplying-integers`)
+   have the right choice first on 38 of their 54 single-choice cards.
 
 ## Where the shared components live
 
