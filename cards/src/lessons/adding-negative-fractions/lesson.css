@@ -1,0 +1,64 @@
+/* numbers and sums kept on one line */
+.nf-nw{white-space:nowrap}
+.prompt .m,.sub .m{white-space:nowrap}
+.recap .art .m{font-size:.95rem;white-space:nowrap}
+.recap li{grid-template-columns:7.2rem 1fr}
+
+/* stacked fractions and mixed numerals in text */
+.nf-fr{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;font-family:var(--maths);font-weight:400;font-size:.9em;line-height:1.1;margin:0 .14em;font-variant-numeric:lining-nums;white-space:nowrap}
+.nf-fr span{padding:0 .22em}
+.nf-fr span+span{border-top:.09em solid currentColor}
+.nf-ld{font-family:var(--maths);font-weight:400;font-variant-numeric:lining-nums}
+.prompt .nf-fr{font-size:.82em}
+.claim .nf-fr{font-size:.85em}
+.claim .nf-ld{font-size:1.05em}
+.recap .art .nf-fr{font-size:.9rem}
+
+/* jumps on a number line with steps smaller than 1: yellow is a known number, blue is the student's own jump */
+.nf-box{width:min(100%,40rem);display:flex;justify-content:center}
+.nf-svg{display:block;width:100%;height:auto;overflow:visible}
+.nf-ax{stroke:var(--ink);stroke-width:2.5;stroke-linecap:round}
+.nf-ar{fill:none;stroke:var(--ink);stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
+.nf-tk{stroke:var(--ink);stroke-width:2.2}
+.nf-tk.s{stroke-width:1.6}
+.nf-fx{fill:var(--num);stroke:var(--num-deep);stroke-width:2}
+.nf-lb{font:400 17px var(--maths);fill:var(--ink)}
+.nf-lb.sm{font-size:15px}
+.nf-sf text{font:400 17px var(--maths);fill:var(--ink)}
+.nf-sf line{stroke:var(--ink);stroke-width:1.4}
+.nf-arc{fill:none;stroke:var(--num-deep);stroke-width:2.6;stroke-linecap:round}
+.nf-hd{fill:var(--num-deep)}
+.nf-arc.me{stroke:var(--var)}
+.nf-hd.me{fill:var(--var)}
+.nf-jl{font:400 17px var(--maths);fill:var(--ink)}
+/* a number on an arrow keeps a white edge, so that a second arrow passing behind it does not hide it */
+.nf-jl,.nf-sf.j text{paint-order:stroke;stroke:#fff;stroke-width:5px;stroke-linejoin:round}
+.nf-mk{outline:none}
+.nf-mhit{fill:transparent;cursor:pointer}
+.nf-pin{fill:var(--var);opacity:0}
+.nf-mk[data-k]:hover .nf-pin{opacity:.3}
+.nf-mk.on .nf-pin{opacity:1}
+.nf-mk.on.bad .nf-pin{fill:var(--no)}
+.nf-mk.on.good .nf-pin{fill:var(--go)}
+.nf-mk:focus-visible .nf-mhit{stroke:var(--var);stroke-width:2.5}
+
+/* answers: fraction boxes and a decimal box, each of which takes a negative sign */
+.nf-blanks{gap:.4rem .7rem}
+.nf-blanks .m{font-size:1.4rem;white-space:nowrap}
+.answer.nf-blanks input{width:4.4rem;padding:.08rem .3rem;font-size:1.3rem}
+.nf-fbx{display:inline-flex;flex-direction:column;align-items:center;gap:.2rem}
+.nf-fbx i{display:block;width:100%;min-width:2.4rem;height:.16rem;background:var(--ink);border-radius:.1rem}
+.nf-dbox{display:inline-flex;align-items:center;gap:.3rem}
+.nf-dbox .m{font-size:1.5rem}
+.answer .nf-dbox input{width:7rem}
+.answer.nf-dec label .m{font-size:1.4rem}
+.choices.nf-three .choice{text-align:center}
+@media (min-width:34.01rem){.choices.nf-three{grid-template-columns:repeat(3,1fr)}}
+
+/* Why? panels and bridge pictures */
+.nf-wy{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:.5rem 2rem}
+.nf-wy-pic{flex:0 1 auto;min-width:0;max-width:100%;display:flex;justify-content:center}
+.nf-wy-t{flex:1 1 17rem;min-width:0}
+.nf-wy-t p{margin:.3rem 0}
+.nf-wy-pic .nf-box{width:100%}
+.card.bridge .nf-box{margin-top:.4rem}
