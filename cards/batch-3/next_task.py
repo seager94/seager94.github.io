@@ -5,7 +5,9 @@
 
 Reads queue.txt and log.md in this folder and looks for cards/src/lessons/<slug>/lesson.js.
 A task is done when that file exists. The next task is the first one in queue order that is
-not done, whose needs are all done, and that has failed fewer than two times.
+not done, whose needs are all done, and that has failed fewer than two times. A task that
+has failed twice is skipped. A Level Check that needs a skipped lesson is blocked; a batch 4
+lesson that needs one is still built, and is told which lessons are missing.
 Prints one line starting NEXT, or one line starting NONE.
 """
 import pathlib
@@ -60,11 +62,17 @@ def state():
         else:
             waiting = [n for n in t['needs'] if not done(n)]
             dead = [n for n in waiting if n in blocked]
-            if dead:
+            if dead and (t['kind'] == 'check' or brief_of(s)[0] == 3):
+                # A Level Check cannot be built without every lesson in its unit. (Batch 3 lessons also stop here.)
                 status = 'blocked by ' + ', '.join(dead)
                 blocked.add(s)
-            elif waiting:
-                status = 'waiting for ' + ', '.join(waiting)
+            elif [n for n in waiting if n not in blocked]:
+                status = 'waiting for ' + ', '.join(n for n in waiting if n not in blocked)
+            elif dead:
+                # A batch 4 lesson whose copy-from lesson was skipped is still built: it writes the
+                # missing components itself (cards/batch-4/README.md, convention 12).
+                status = 'ready'
+                t['without'] = dead
             else:
                 status = 'ready'
         out.append((t, status))
@@ -81,8 +89,9 @@ def main():
     if ready:
         t = ready[0]
         batch, brief, readme, check = brief_of(t['slug'])
-        print('NEXT %s | %s | brief: %s | batch: %d | conventions: %s | check the brief with: %s | %d of %d tasks still to build'
-              % (t['slug'], t['kind'], brief, batch, readme, check, len(left), len(rows)))
+        note = (' | NOT BUILT, so write their components yourself: ' + ', '.join(t['without'])) if t.get('without') else ''
+        print('NEXT %s | %s | brief: %s | batch: %d | conventions: %s | check the brief with: %s | %d of %d tasks still to build%s'
+              % (t['slug'], t['kind'], brief, batch, readme, check, len(left), len(rows), note))
     elif not left:
         print('NONE finished: all %d tasks are built' % len(rows))
     else:

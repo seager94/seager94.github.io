@@ -15,7 +15,7 @@ PHASE 0 - SET UP
 
 PHASE 1 - SELECT (no building)
 6. Run python3 cards/batch-3/next_task.py. If it prints a line starting NONE, stop: report that line, build nothing and commit nothing.
-7. Otherwise it prints NEXT <slug> | <kind> | brief: <path> | batch: <3 or 4> | conventions: <path> | check the brief with: <command>. That slug is your task. Do not choose a different one.
+7. Otherwise it prints NEXT <slug> | <kind> | brief: <path> | batch: <3 or 4> | conventions: <path> | check the brief with: <command>. That slug is your task. Do not choose a different one. If the line ends with "NOT BUILT, so write their components yourself: <slugs>", those lessons failed in earlier runs: write the components your brief says to copy from them yourself, from the brief's description, and say so in the log note.
 8. Read, in this order: cards/BUILD-RULES.md; cards/batch-3/README.md; for a batch 4 task, cards/batch-4/README.md as well (where the two differ, the batch 4 file wins); your brief. Do not read any other brief.
 9. Run the brief check command from the NEXT line. It must print ok. If it does not, the brief itself is wrong: do not build; go to IF THE BUILD CANNOT BE COMPLETED with the reason "brief numbers do not check".
 
@@ -62,7 +62,7 @@ IF THE BUILD CANNOT BE COMPLETED
 23. Keep the attempt, off the batch branch: create a branch claude/cards-batch-3-wip-<slug>, commit whatever lesson files exist to it (never check-output/ or __pycache__), and push it. Open no pull request for it. If there is nothing to commit, skip this step.
 24. Return to a clean claude/cards-batch-3 at origin/claude/cards-batch-3 (git checkout claude/cards-batch-3, then make sure no lesson files are left: git status --short must be empty). Add one line to cards/batch-3/log.md: the date, the slug, failed, the model, a dash for the counts, the checker result, and the reason in one sentence. Commit "Batch 3 log: <slug> failed" and push. This commit changes only log.md.
 25. Add a comment to the batch PR: the slug, failed, the failing step, the exact checker or error lines, what you tried, and the name of the wip branch if there is one. Finish with one line as your final message: "Batch 3: <slug> FAILED - <reason>."
-A task that has failed twice is skipped by later runs, along with every task that needs it. That is intended: do not work around it.
+A task that has failed twice is skipped by later runs. A Level Check that needs a skipped lesson is skipped too; a batch 4 lesson that needs one is still built (step 7). That is intended: do not work around it.
 
 MORE THAN ONE TASK
 This applies only if the message that started this run says "Build up to N tasks". Note the time when the run starts (date).
