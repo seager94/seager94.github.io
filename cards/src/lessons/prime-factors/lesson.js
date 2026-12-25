@@ -1,5 +1,7 @@
 // Maths words a student can tap for a definition (from cards/src/glossary.json).
 const TERMS = ['prime number', 'prime factors', 'factor', 'factor tree', 'index', 'index notation'];
+// The order each card shows its choices in (card number, b for part 2; choices numbered from 0 as written below).
+const CHOICE_ORDER = {"8": [1, 2, 0]};
 
 /* ---------- helpers ---------- */
 const $ = (s, r = document) => r.querySelector(s);

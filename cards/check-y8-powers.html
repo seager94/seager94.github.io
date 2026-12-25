@@ -763,22 +763,23 @@ const cards = [
 
 /* 8: two laws in one calculation, ending at an index of 1 */ {
   from: PZ,
-  prompt: 'Work out the value of ' + mx('10^5 ÷ (10^2)^2') + '.',
-  why: () => whyBox(fracPic(10, 5, 4, 4), [
-    mx('(10^2)^2') + ' is two groups of two 10s: ' + mx('10^4') + '. Dividing by it cancels four of the five 10s on top: ' + mx('10^(5 − 4) = 10^1') + '.',
-    mx('10^1') + ' is one factor of 10, so the value is 10. Check: ' + mx('100,000 ÷ 10,000 = 10') + '.']),
+  prompt: 'Work out the value of ' + mx('10^7 ÷ (10^2)^3') + '.',
+  why: () => whyBox(fracPic(10, 7, 6, 6), [
+    mx('(10^2)^3') + ' is three groups of two 10s: ' + mx('10^6') + '. Dividing by it cancels six of the seven 10s on top: ' + mx('10^(7 − 6) = 10^1') + '.',
+    mx('10^1') + ' is one factor of 10, so the value is 10. Check: ' + mx('10,000,000 ÷ 1,000,000 = 10') + '.']),
   build: boxCard({
-    expr: '10^5 ÷ (10^2)^2 = {}', ans: 10,
+    expr: '10^7 ÷ (10^2)^3 = {}', ans: 10,
     own: {
       1: '1 is the index of what is left, not its value. What is a power of 10 with that index worth?',
-      100: '100 is ' + mx('10^2') + '. Check each step: ' + mx('(10^2)^2') + ' is two groups of two 10s. Cancel that many of the five 10s on top, then count the 10s that are left.',
-      1000: '1000 is ' + mx('10^5 ÷ 10^2') + '. The number you divide by is ' + mx('(10^2)^2') + ', which is two groups of ' + mx('10^2') + '.',
-      10000: '10,000 is the value of ' + mx('(10^2)^2') + ' on its own. ' + mx('10^5') + ' still has to be divided by it.',
-      100000: '100,000 is ' + mx('10^5') + ' on its own. It still has to be divided by ' + mx('(10^2)^2') + '.',
-      0: 'Not every 10 cancels, and cancelling never leaves 0. Write ' + mx('(10^2)^2') + ' as one power of 10, then see how many 10s are left on top.'
+      100: '100 would come from ' + mx('(10^2)^3 = 10^5') + ', which adds the indices. ' + mx('(10^2)^3') + ' is three groups of two 10s. Count them, cancel that many of the seven 10s on top, then count the 10s that are left.',
+      10000: '10,000 is ' + mx('10^7 ÷ 10^3') + '. The number you divide by is ' + mx('(10^2)^3') + ': three groups of two 10s, which is more than three 10s.',
+      100000: '100,000 is ' + mx('10^7 ÷ 10^2') + '. The number you divide by is ' + mx('(10^2)^3') + ', which is three groups of ' + mx('10^2') + '.',
+      1000000: '1,000,000 is the value of ' + mx('(10^2)^3') + ' on its own. ' + mx('10^7') + ' still has to be divided by it.',
+      10000000: '10,000,000 is ' + mx('10^7') + ' on its own. It still has to be divided by ' + mx('(10^2)^3') + '.',
+      0: 'Not every 10 cancels, and cancelling never leaves 0. Write ' + mx('(10^2)^3') + ' as one power of 10, then see how many 10s are left on top.'
     },
-    last: 'Do it in two steps. Write ' + mx('(10^2)^2') + ' as one power of 10, then divide ' + mx('10^5') + ' by it.',
-    win: () => '10. ' + mx('(10^2)^2 = 10^4') + ', and ' + mx('10^5 ÷ 10^4 = 10^1 = 10') + '.'
+    last: 'Do it in two steps. Write ' + mx('(10^2)^3') + ' as one power of 10, then divide ' + mx('10^7') + ' by it.',
+    win: () => '10. ' + mx('(10^2)^3 = 10^6') + ', and ' + mx('10^7 ÷ 10^6 = 10^1 = 10') + '.'
   })
 }
 ];
@@ -860,6 +861,20 @@ function drawProgress() {
 // Bridge screens are skipped.
 // Words in bold are left alone (a bridge is already defining them), and so is anything inside a button or a picture.
 const TERM_DEFS = LESSON.terms || {};
+// The order a card's choices are shown in, where the lesson sets one (CHOICE_ORDER in lesson.js, keyed by card
+// number, with b for part 2). Only the order on screen changes: the card's own code still numbers its choices
+// as it wrote them, so marking and feedback are untouched.
+const CHOICE_ORD = LESSON.choiceOrder || {};
+function orderChoices() {
+  const ord = CHOICE_ORD[(S.i + 1) + (part === 1 ? 'b' : '')];
+  if (!ord) return;
+  const groups = cardEl.querySelectorAll('.choices');
+  if (groups.length !== 1) return;
+  const g = groups[0], bs = [...g.children].filter(b => b.classList.contains('choice'));
+  if (bs.length !== ord.length || bs.length !== g.children.length) return;
+  ord.forEach(i => g.appendChild(bs[i]));
+  g.dataset.ordered = '1';
+}
 const TERM_FORMS = Object.keys(TERM_DEFS).flatMap(k => (TERM_DEFS[k].forms || [k]).map(f => [f, k])).sort((a, b) => b[0].length - a[0].length)
   .map(([f, k]) => [new RegExp('(^|[^A-Za-z])(' + f.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + ')(?![A-Za-z])', 'i'), k]);
 const termPop = $('#termPop');
@@ -955,6 +970,7 @@ function render() {
   } else {
     tools.hidden = c.reset === false;
     ctrl = c.build(stage, ctl, ctx);
+    orderChoices();
   }
   drawProgress(); save();
   $('#main').scrollTop = 0;
@@ -990,6 +1006,7 @@ function toPart2() {
   showMe.hidden = true; whyBtn.hidden = true; skip.hidden = true;
   tools.hidden = c.then.reset === false;
   ctrl = c.then.build(stage, ctl, ctx, p1);
+  orderChoices();
   save();
   $('#main').scrollTop = 0;
   focusCard();
@@ -1087,7 +1104,7 @@ document.addEventListener('keydown', e => {
 });
 
 // Test hook for cards/check_cards.py: only when the page is opened with ?test.
-if (/[?&]test\b/.test(location.search)) window.__T = { get cards() { return cards; }, go, get ctrl() { return ctrl; }, finishCard, get mode() { return mode; }, nextPart: toPart2, get part() { return part; }, kind: LESSON.kind || 'lesson', terms: TERM_DEFS };
+if (/[?&]test\b/.test(location.search)) window.__T = { get cards() { return cards; }, go, get ctrl() { return ctrl; }, finishCard, get mode() { return mode; }, nextPart: toPart2, get part() { return part; }, kind: LESSON.kind || 'lesson', terms: TERM_DEFS, choiceOrder: CHOICE_ORD };
 
 render();
 })();

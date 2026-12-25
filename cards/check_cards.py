@@ -124,6 +124,8 @@ CARD_PROBE = """async (k) => {
   const out = { startOff: document.getElementById('primary').disabled, bridge: !!T.cards[k].bridge };
   out.startOver = m.scrollHeight - m.clientHeight;
   out.terms = await termProbe();
+  const ordOk = key => !(T.choiceOrder || {})[key] || !!document.querySelector('#card .choices[data-ordered]');
+  out.ordOk = ordOk(String(k + 1));
   if (!out.bridge) {
     try { T.ctrl.solve(); await wait(80); out.solveOk = T.ctrl.check(1) === true; } catch (e) { out.err = String(e); }
     try { T.finishCard('good', true); } catch (e) { out.err = out.err || String(e); }
@@ -141,6 +143,7 @@ CARD_PROBE = """async (k) => {
     out.p2 = { opened: T.part === 1, startOff: primary.disabled, startOver: m.scrollHeight - m.clientHeight };
     if (out.p2.opened) {
       out.p2.terms = await termProbe();
+      out.p2.ordOk = ordOk((k + 1) + 'b');
       try { T.ctrl.solve(); await wait(80); out.p2.solveOk = T.ctrl.check(1) === true; } catch (e) { out.p2.err = String(e); }
       try { T.finishCard('good', true); } catch (e) { out.p2.err = out.p2.err || String(e); }
       await wait(150);
@@ -183,6 +186,9 @@ def check_lesson(browser, slug):
                     if t['stuck']:
                         problems.append(word + ' did not close on Escape')
             if vp is LAPTOP:
+                for otag, ok in ((tag, r.get('ordOk', True)), (tag + ' part 2', (r.get('p2') or {}).get('ordOk', True))):
+                    if not ok:
+                        problems.append(otag + ': CHOICE_ORDER is set but was not used (it needs one group of choices with that many choices)')
                 if not r['bridge'] and not r['startOff']:
                     problems.append(tag + ': Check is on before any answer')
                 if not r['bridge'] and not r.get('solveOk'):
@@ -219,6 +225,10 @@ def check_lesson(browser, slug):
                     if w and w['side'] > SLACK:
                         problems.append('%s: the Why? panel is %dpx wider than a 390px phone' % (wtag, w['side']))
         if vp is LAPTOP:
+            # every card that CHOICE_ORDER names must exist
+            for key in page.evaluate('Object.keys(window.__T.choiceOrder || {})'):
+                if int(key.rstrip('b')) > n:
+                    problems.append('CHOICE_ORDER names card %s but the lesson has %d cards' % (key, n))
             # every word a lesson lists in TERMS should be tappable on at least one card
             for word in page.evaluate('Object.keys(window.__T.terms || {})'):
                 if word not in seen:

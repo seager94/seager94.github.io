@@ -77,6 +77,12 @@ for Number lessons and where each shared component lives.
   a prompt uses and a student may have forgotten; the checker reports a listed word that no card
   shows. Do not list a word used in another sense ("power bill", "tax rate"). A Level Check has no
   `TERMS` line: recalling the vocabulary is part of the check. Do not edit the glossary.
+- Choices: write them in the order the student should see them. Numbers go in ascending order,
+  "They are the same" goes last, and the right choice is first on no more than one card in a
+  lesson. (A `const CHOICE_ORDER = {...};` line changes the order shown on lessons built before
+  this rule; do not use it in a new lesson.)
+- On every scored card, check that no likely wrong method gives the right answer and that the
+  right answer is not a number already in the prompt.
 - No retrieval warm-up, exit ticket or tiered practice.
 
 ## 5. Design rules (Sam's evidence base: keep them)

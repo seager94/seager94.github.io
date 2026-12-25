@@ -20,7 +20,7 @@ except that a Level Check reads the `lesson.js` of each lesson in its unit (BUIL
   misconception, the maths words to make tappable (Terms) and what is out of scope.
 - **Cards**: every screen in order. `[B]` is a bridge (not scored). `[2P]` is a two-part card (`then`).
   Each scored card gives the prompt idea, the component, the answer and the wrong answers to plan
-  feedback for. Wording is yours; numbers and answers are fixed.
+  feedback for. Wording is yours; numbers and answers are fixed, except under convention 11.
 - **Finish**: the ideas `drawFinish()` restates.
 - **Numbers**: a `python` block of `assert` lines. If you change a number in a card, change its line
   here and run `py cards/batch-3/check_briefs.py <slug>`.
@@ -90,8 +90,24 @@ These add to `cards/BUILD-RULES.md`. Where they differ, BUILD-RULES wins.
    or "Neither" goes last. Every other set is placed so that the right choice is first on no more
    than one card in the lesson and its position varies from card to card (Haladyna, Downing and
    Rodriguez 2002: balance the key's position; put choices in logical or numerical order). A Level
-   Check follows the same rule. The lessons built before this rule (up to `multiplying-integers`)
-   have the right choice first on 38 of their 54 single-choice cards.
+   Check follows the same rule. The lessons built before this rule had the right choice first on 40
+   of their 56 single-choice cards. On 25 Dec they were given a display order (15 of 56 now): a
+   `const CHOICE_ORDER = {"3": [1, 2, 0], "7b": [2, 0, 1]};` line at the top of `lesson.js` sets the
+   order a card shows its choices in (card number, `b` for part 2; choices numbered from 0 as the
+   card wrote them). Marking and feedback still use the card's own numbering. In a new lesson, write
+   the choices in the order they are shown and do not use `CHOICE_ORDER`.
+
+11. **A wrong method must not give the right answer.** A card checks understanding only if the
+   reasoning it is aimed at fails on it (Wiliam 2011, on hinge questions). Before building a scored
+   card, work out what each planned wrong method gives, and what a student gets by using a number
+   as it stands, dividing by the wrong number, adding where the method multiplies, or stopping a
+   step early. If any of these gives the right answer, or the right answer is a number already in
+   the prompt, change the numbers, keeping the context, the idea and the difficulty. Then change
+   the card's line and its assert in the brief, and say so in the log note. Four cards were changed
+   this way on 25 Dec: `sharing-in-a-ratio` 13 (12 ÷ 3 gave sand's 4 buckets), `one-amount-as-a-
+   percentage` 7 (the $60 price was the answer, 60) and 8 (10 ÷ 2.50 = 4: cents over dollars always
+   gives the percentage), and `check-y8-powers` question 8 (adding and multiplying the indices both
+   gave 10⁴).
 
 ## Where the shared components live
 
@@ -130,10 +146,15 @@ A component in the lower half of the table exists only once the lesson that intr
 
 ## Sources cited in the briefs
 
+
+Where a brief says "no source claimed", the misconception is a common classroom error that the brief
+does not tie to a study.
+
 - Aleven, V., Stahl, E., Schworm, S., Fischer, F., and Wallace, R. (2003). Help seeking and help design in interactive learning environments. *Review of Educational Research*, 73(3), 277–320.
 - Bofferding, L. (2014). Negative integer understanding: Characterizing first graders' mental models. *Journal for Research in Mathematics Education*, 45(2), 194–245.
 - Bright, G. W., Behr, M. J., Post, T. R., and Wachsmuth, I. (1988). Identifying fractions on number lines. *Journal for Research in Mathematics Education*, 19(3), 215–232.
 - Fischbein, E., Deri, M., Nello, M. S., and Marino, M. S. (1985). The role of implicit models in solving verbal problems in multiplication and division. *Journal for Research in Mathematics Education*, 16(1), 3–17.
+- Haladyna, T. M., Downing, S. M., and Rodriguez, M. C. (2002). A review of multiple-choice item-writing guidelines for classroom assessment. *Applied Measurement in Education*, 15(3), 309–333.
 - Hart, K. M. (1984). *Ratio: Children's strategies and errors*. NFER-Nelson.
 - Hiebert, J., and Wearne, D. (1985). A model of students' decimal computation procedures. *Cognition and Instruction*, 2(3–4), 175–205.
 - Kalyuga, S., Ayres, P., Chandler, P., and Sweller, J. (2003). The expertise reversal effect. *Educational Psychologist*, 38(1), 23–31.
@@ -148,7 +169,5 @@ A component in the lower half of the table exists only once the lesson that intr
 - Stephan, M., and Akyuz, D. (2012). A proposed instructional theory for integer addition and subtraction. *Journal for Research in Mathematics Education*, 43(4), 428–464.
 - Tirosh, D. (2000). Enhancing prospective teachers' knowledge of children's conceptions: The case of division of fractions. *Journal for Research in Mathematics Education*, 31(1), 5–25.
 - Vlassis, J. (2004). Making sense of the minus sign or becoming flexible in "negativity". *Learning and Instruction*, 14(5), 469–484.
+- Wiliam, D. (2011). *Embedded formative assessment*. Solution Tree Press.
 - Zazkis, R., and Campbell, S. (1996). Prime decomposition: Understanding uniqueness. *Journal of Mathematical Behavior*, 15(2), 207–218.
-
-Where a brief says "no source claimed", the misconception is a common classroom error that the brief
-does not tie to a study.

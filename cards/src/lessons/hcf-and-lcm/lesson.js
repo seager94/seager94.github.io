@@ -1,5 +1,7 @@
 // Maths words a student can tap for a definition (from cards/src/glossary.json).
 const TERMS = ['HCF', 'LCM', 'common factor', 'multiple', 'prime factors'];
+// The order each card shows its choices in (card number, b for part 2; choices numbered from 0 as written below).
+const CHOICE_ORDER = {"5b": [3, 2, 0, 1]};
 
 /* ---------- helpers ---------- */
 const $ = (s, r = document) => r.querySelector(s);

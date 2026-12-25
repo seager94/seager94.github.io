@@ -54,6 +54,23 @@ def lesson_terms(slug, js, glossary):
     return {w: {k: v for k, v in glossary[w].items() if k in ('forms', 'def', 'eg')} for w in words}
 
 
+def lesson_choice_order(slug, js):
+    """The order a lesson shows its choices in, from one line:  const CHOICE_ORDER = {"3": [1, 2, 0], "7b": [2, 0, 1]};
+    The key is the card number (b for part 2); the list gives the choices, numbered from 0 as the card wrote them,
+    in the order to show them. The text between the braces must be JSON."""
+    m = re.search(r'^const CHOICE_ORDER = (\{.*?\});', js, flags=re.M)
+    if not m:
+        return None
+    try:
+        order = json.loads(m.group(1))
+    except ValueError as e:
+        raise SystemExit('%s: CHOICE_ORDER is not valid JSON (%s)' % (slug, e))
+    for k, v in order.items():
+        if not re.fullmatch(r'\d+b?', k) or sorted(v) != list(range(len(v))):
+            raise SystemExit('%s: CHOICE_ORDER["%s"] must list each choice once, numbered from 0: %s' % (slug, k, v))
+    return order
+
+
 def main():
     only = sys.argv[sys.argv.index('--only') + 1] if '--only' in sys.argv else None
     glossary = json.loads(read(SRC, 'glossary.json'))['terms']
@@ -100,6 +117,9 @@ def main():
         terms = lesson_terms(slug, js, glossary)
         if terms:
             config['terms'] = terms
+        choice_order = lesson_choice_order(slug, js)
+        if choice_order:
+            config['choiceOrder'] = choice_order
         meta = '\n'.join('<meta name="%s" content="%s">' % (k, html.escape(str(v), quote=True)) for k, v in [
             ('description', L['description']), ('lesson-id', slug),
             ('lesson-format', 'card-check' if L.get('kind') == 'check' else 'card'),

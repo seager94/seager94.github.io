@@ -1,5 +1,7 @@
 // Maths words a student can tap for a definition (from cards/src/glossary.json).
 const TERMS = ['integer', 'magnitude', 'opposite'];
+// The order each card shows its choices in (card number, b for part 2; choices numbered from 0 as written below).
+const CHOICE_ORDER = {"2": [1, 0, 2], "11": [1, 0, 2], "13": [1, 0, 2]};
 
 /* ---------- helpers ---------- */
 const $ = (s, r = document) => r.querySelector(s);
@@ -313,7 +315,7 @@ const cards = [
 },
 
 /* 2 */ {
-  prompt: 'Which is colder, ' + deg(-7) + ' or ' + deg(-2, '?'),
+  prompt: 'Which is colder, ' + deg(-2) + ' or ' + deg(-7, '?'),
   why: () => whyBox(ilPic(line(L20, { pts: two(-7, -2) })), 26, [
     t(-7) + ' is 7 degrees below zero. ' + t(-2) + ' is only 2 degrees below zero.',
     'Further below zero is colder, and it is further left on the line.'
@@ -472,7 +474,7 @@ const cards = [
 },
 
 /* 11 */ {
-  prompt: 'Which number has the greater magnitude, ' + t(-9) + ' or 4?',
+  prompt: 'Which number has the greater magnitude, 4 or ' + t(-9, '?'),
   why: () => whyBox(ilPic(line(L20, { pts: two(-9, 4), jumps: [[0, -9], [0, 4]] })), 26, [
     t(-9) + ' is 9 jumps from zero. 4 is 4 jumps from zero.',
     'Magnitude is the distance from zero, whichever side the number is on, so ' + t(-9) + ' has the greater magnitude. 4 is still the greater number.'

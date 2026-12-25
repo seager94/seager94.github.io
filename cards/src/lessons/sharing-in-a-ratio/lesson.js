@@ -1,5 +1,7 @@
 // Maths words a student can tap for a definition (from cards/src/glossary.json).
 const TERMS = ['ratio'];
+// The order each card shows its choices in (card number, b for part 2; choices numbered from 0 as written below).
+const CHOICE_ORDER = {"11": [3, 1, 0, 2]};
 
 /* ---------- helpers ---------- */
 const $ = (s, r = document) => r.querySelector(s);
@@ -614,29 +616,30 @@ const cards = [
 },
 
 /* 13 */ {
-  prompt: 'Concrete is made from cement, sand and gravel in the ratio ' + rt(1, 2, 3) + '. A job needs 12 buckets altogether. How many buckets of sand is that?',
-  why: () => whyBox(partsPic(bar([['cement', 1, 'y'], ['sand, 4', 2, 'p'], ['gravel', 3, 'w']], '12 buckets', '2')), 19, [
-    mx('1 + 2 + 3 = 6') + ' parts, so one part is ' + mx('12 ÷ 6 = 2') + ' buckets.',
-    'Sand is 2 parts: ' + mx('2 × 2 = 4') + ' buckets. Cement is 2 buckets and gravel is 6.'
+  prompt: 'Concrete is made from cement, sand and gravel in the ratio ' + rt(1, 2, 3) + '. A job needs 24 buckets altogether. How many buckets of gravel is that?',
+  why: () => whyBox(partsPic(bar([['cement', 1, 'y'], ['sand', 2, 'p'], ['gravel, 12', 3, 'w']], '24 buckets', '4')), 19, [
+    mx('1 + 2 + 3 = 6') + ' parts, so one part is ' + mx('24 ÷ 6 = 4') + ' buckets.',
+    'Gravel is 3 parts: ' + mx('3 × 4 = 12') + ' buckets. Cement is 4 buckets and sand is 8.'
   ]),
   build(stage, ctl, ctx) {
     stage.hidden = true;
-    const ans = makeAnswer(ctl, 'Sand:', ctx, 'buckets');
+    const ans = makeAnswer(ctl, 'Gravel:', ctx, 'buckets');
     return {
       check() {
         const v = ans.value();
-        if (v === 4) return true;
+        if (v === 12) return true;
         ans.mark('bad');
         if (isNaN(v)) return ONE;
-        if (v === 2) return '2 buckets is one part. In ' + rt(1, 2, 3) + ' sand has more than one part.';
-        if (v === 6) return '6 is the number of parts, and also the buckets of gravel. Sand is the middle number in the ratio.';
-        if (v === 12) return '12 buckets is the whole job. Sand is only some of the parts.';
-        if (v === 3) return '3 is the number of parts of gravel, and it is also 12 ÷ 4. Add the parts of the ratio to find how many equal parts the 12 buckets make.';
-        return 'Add the parts of the ratio, find how many buckets one part is, then multiply by the number of parts of sand.';
+        if (v === 4) return '4 buckets is one part. In ' + rt(1, 2, 3) + ' gravel has more than one part.';
+        if (v === 8) return '8 is 24 ÷ 3. There are three materials, but they do not get equal shares. Add the parts of the ratio to find how many equal parts the 24 buckets make.';
+        if (v === 6) return '6 is the number of parts. How many buckets is each part? Then count the parts of gravel.';
+        if (v === 24) return '24 buckets is the whole job. Gravel is only some of the parts.';
+        if (v === 3) return '3 is the number of parts of gravel. How many buckets is each part?';
+        return 'Add the parts of the ratio, find how many buckets one part is, then multiply by the number of parts of gravel.';
       },
-      win: () => '4 buckets. There are ' + mx('1 + 2 + 3 = 6') + ' parts, one part is ' + mx('12 ÷ 6 = 2') + ' buckets, and sand is ' + mx('2 × 2 = 4') + '.',
+      win: () => '12 buckets. There are ' + mx('1 + 2 + 3 = 6') + ' parts, one part is ' + mx('24 ÷ 6 = 4') + ' buckets, and gravel is ' + mx('3 × 4 = 12') + '.',
       won() { ans.mark('good'); ans.lock(); },
-      solve() { ans.set(4); }
+      solve() { ans.set(12); }
     };
   }
 },

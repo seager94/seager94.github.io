@@ -1,5 +1,7 @@
 // Maths words a student can tap for a definition (from cards/src/glossary.json).
 const TERMS = ['power', 'index', 'expanded notation', 'place value'];
+// The order each card shows its choices in (card number, b for part 2; choices numbered from 0 as written below).
+const CHOICE_ORDER = {"3": [1, 2, 0, 3], "13": [1, 0, 2], "15": [1, 2, 0]};
 
 /* ---------- helpers ---------- */
 const $ = (s, r = document) => r.querySelector(s);

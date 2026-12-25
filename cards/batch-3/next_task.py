@@ -1,4 +1,4 @@
-"""Say which batch 3 task to build next.
+"""Say which card-lesson task to build next (batch 3, then batch 4: both are in queue.txt here).
 
     py cards/batch-3/next_task.py           the next task, or why there is none
     py cards/batch-3/next_task.py --all     the state of every task
@@ -15,6 +15,14 @@ import sys
 HERE = pathlib.Path(__file__).resolve().parent
 LESSONS = HERE.parent / 'src' / 'lessons'
 MAX_FAILS = 2
+
+
+def brief_of(slug):
+    """(batch number, brief path, conventions file, command that checks the brief) for a task."""
+    cards = HERE.parent
+    if (cards / 'batch-4' / 'briefs' / (slug + '.md')).exists():
+        return 4, 'cards/batch-4/briefs/%s.md' % slug, 'cards/batch-4/README.md', 'python3 cards/batch-4/check_briefs.py %s' % slug
+    return 3, 'cards/batch-3/briefs/%s.md' % slug, 'cards/batch-3/README.md', 'python3 cards/batch-3/check_briefs.py %s' % slug
 
 
 def read_queue():
@@ -72,8 +80,9 @@ def main():
     left = [t for t, status in rows if status != 'done']
     if ready:
         t = ready[0]
-        print('NEXT %s | %s | brief: cards/batch-3/briefs/%s.md | %d of %d tasks still to build'
-              % (t['slug'], t['kind'], t['slug'], len(left), len(rows)))
+        batch, brief, readme, check = brief_of(t['slug'])
+        print('NEXT %s | %s | brief: %s | batch: %d | conventions: %s | check the brief with: %s | %d of %d tasks still to build'
+              % (t['slug'], t['kind'], brief, batch, readme, check, len(left), len(rows)))
     elif not left:
         print('NONE finished: all %d tasks are built' % len(rows))
     else:

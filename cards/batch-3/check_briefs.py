@@ -18,6 +18,7 @@ import json
 HERE = pathlib.Path(__file__).resolve().parent
 BRIEFS = HERE / 'briefs'
 GLOSSARY = json.loads((HERE.parent / 'src' / 'glossary.json').read_text(encoding='utf-8'))['terms']
+NEED_BLOCK = True      # batch 4 briefs get their python block from the run: cards/batch-4/check_briefs.py turns this off
 
 
 def terms(slug, text):
@@ -79,7 +80,7 @@ def main():
         text = f.read_text(encoding='utf-8')
         problems = shape(f.stem, text) + terms(f.stem, text)
         bl = blocks(text)
-        if not bl:
+        if not bl and NEED_BLOCK:
             problems.append('no python block')
         n = 0
         for code in bl:

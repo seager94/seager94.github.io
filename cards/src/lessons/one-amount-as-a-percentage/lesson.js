@@ -1,5 +1,7 @@
 // Maths words a student can tap for a definition (from cards/src/glossary.json).
 const TERMS = ['percentage', 'simplest form'];
+// The order each card shows its choices in (card number, b for part 2; choices numbered from 0 as written below).
+const CHOICE_ORDER = {"10b": [1, 2, 0], "12": [1, 0, 2]};
 
 /* ---------- helpers ---------- */
 const $ = (s, r = document) => r.querySelector(s);
@@ -215,9 +217,9 @@ const PARK = { total: 40, fmt: unit('spaces'), step: 25, pieces: [{ pct: 75 }], 
 const PARK_DONE = Object.assign({}, PARK, { pieces: rep(3, { pct: 25, lab: '10' }).concat([{ pct: 25, lab: '10', off: true }]) });
 const BUS = { total: 150, fmt: unit('students'), step: 100, pieces: [{ pct: 30 }], top: '45' };
 const BUS_TENTHS = { step: 10, pieces: rep(3, { pct: 10, lab: '15' }) };                         // 150 students in tenths of 15
-const SAVE = { total: 6000, fmt: dollars, step: 100, pieces: [{ pct: 60 }], top: '$36' };
-const BOTTLE = { total: 250, fmt: () => '$2.50', say: 'the $2.50 drink', step: 100, pieces: [{ pct: 4 }], top: '10c' };
-const BOTTLE_DONE = Object.assign({}, BOTTLE, { fmt: () => '250c' });
+const SAVE = { total: 8000, fmt: dollars, step: 100, pieces: [{ pct: 60 }], top: '$48' };
+const HIKE = { total: 300, fmt: () => '5 hours', say: 'the 5-hour hike', step: 100, pieces: [{ pct: 15 }], top: '45 min' };
+const HIKE_DONE = Object.assign({}, HIKE, { fmt: () => '300 min' });
 const WALK = { total: 25, fmt: unit('students'), step: 100, pieces: [{ pct: 40, lab: '10 walk' }, { pct: 60, lab: '15 do not walk', off: true }] };
 const SITE = { total: 5, fmt: unit('ha'), step: 20, pieces: [{ pct: 40 }], top: '2 ha' };       // one part for each hectare
 const VOTE = { total: 300, fmt: unit('students'), step: 100 };
@@ -469,15 +471,15 @@ const cards = [
 },
 
 /* 7 */ {
-  prompt: 'Cam has saved $36 towards a $60 pair of headphones. What percentage of the price has he saved?',
-  why: () => whyBox(barPic(Object.assign({}, SAVE, { step: 20, pieces: rep(3, { pct: 20, lab: '$12' }) })), 26, [
-    '12 divides both numbers: ' + fr(36, 60) + ' = ' + fr(3, 5, '.') + ' The price is 5 lots of $12, and Cam has 3 of them.',
+  prompt: 'Cam has saved $48 towards an $80 pair of headphones. What percentage of the price has he saved?',
+  why: () => whyBox(barPic(Object.assign({}, SAVE, { step: 20, pieces: rep(3, { pct: 20, lab: '$16' }) })), 26, [
+    '16 divides both numbers: ' + fr(48, 80) + ' = ' + fr(3, 5, '.') + ' The price is 5 lots of $16, and Cam has 3 of them.',
     mx('5 × 20 = 100') + ' and ' + mx('3 × 20 = 60') + ', so ' + fr(3, 5) + ' = ' + fr(60, 100, ',') + ' which is 60%.'
   ]),
   build(stage, ctl, ctx) {
     const bar = makeBar(stage, Object.assign({ ask: true }, SAVE));
     const ans = pct(ctl, 'Saved:', ctx);
-    const hint = 'Write ' + fr(36, 60) + ' and simplify it: both numbers are in the 6 times table. Then make the simpler fraction out of 100.';
+    const hint = 'Write ' + fr(48, 80) + ' and simplify it: both numbers are in the 8 times table. Then make the simpler fraction out of 100.';
     return {
       check() {
         const v = ans.value();
@@ -485,51 +487,53 @@ const cards = [
         ans.mark('bad');
         if (isDec(ans.raw(), 60)) return DEC;
         if (isNaN(v)) return WHOLE;
-        if (v === 36) return '36 is the dollars saved. 36% would mean $36 out of $100, and the headphones cost only $60. ' + hint;
-        if (v === 24) return '$24 is what Cam still has to save. The question asks for the $36 as a percentage of the $60.';
-        if (v === 40) return '40% is the part still to save: $24 out of $60. The question asks about the $36 already saved.';
-        if (v === 96) return '96 is 36 + 60. Adding the two amounts does not compare them. ' + hint;
+        if (v === 48) return '48 is the dollars saved. 48% would mean $48 out of $100, and the headphones cost only $80. ' + hint;
+        if (v === 80) return '80 is the price in dollars. The price is the whole, which is 100%. ' + hint;
+        if (v === 32) return '$32 is what Cam still has to save. The question asks for the $48 as a percentage of the $80.';
+        if (v === 40) return '40% is the part still to save: $32 out of $80. The question asks about the $48 already saved.';
+        if (v === 128) return '128 is 48 + 80. Adding the two amounts does not compare them. ' + hint;
         if (v === 6) return '6 is the numerator of ' + fr(6, 10, ':') + ' 6 out of 10. A percentage is out of 100.';
-        if (v === 3 || v === 5) return fr(36, 60) + ' simplifies to ' + fr(3, 5, ',') + ' and ' + v + ' is one of its two numbers. A percentage is out of 100: what is ' + fr(3, 5) + ' out of 100?';
+        if (v === 3 || v === 5) return fr(48, 80) + ' simplifies to ' + fr(3, 5, ',') + ' and ' + v + ' is one of its two numbers. A percentage is out of 100: what is ' + fr(3, 5) + ' out of 100?';
         if (v === 35) return 'The digits 3 and 5 of ' + fr(3, 5) + ' do not make the percentage. What is ' + fr(3, 5) + ' out of 100?';
         if (v > 100) return OVER('price');
         return hint;
       },
-      win: () => '60%. ' + fr(36, 60) + ' = ' + fr(3, 5) + ' = ' + fr(60, 100, '.'),
-      won() { ans.mark('good'); ans.lock(); bar.set({ ask: false, step: 20, pieces: rep(3, { pct: 20, lab: '$12' }) }); bar.mark('good'); },
+      win: () => '60%. ' + fr(48, 80) + ' = ' + fr(3, 5) + ' = ' + fr(60, 100, '.'),
+      won() { ans.mark('good'); ans.lock(); bar.set({ ask: false, step: 20, pieces: rep(3, { pct: 20, lab: '$16' }) }); bar.mark('good'); },
       solve() { ans.set(60); }
     };
   }
 },
 
 /* 8 */ {
-  prompt: 'A drink costs $2.50. Returning the empty bottle gets a 10 cent refund. What percentage of the cost is the refund?',
-  why: () => whyBox(barPic(BOTTLE_DONE), 26, [
-    'Put both amounts in cents: $2.50 is 250 cents. The refund is ' + fr(10, 250) + ' of the cost.',
-    fr(10, 250) + ' = ' + fr(1, 25) + ' = ' + fr(4, 100, ',') + ' which is 4%.'
+  prompt: 'A hike takes 5 hours, and 45 minutes of that is the lunch stop. What percentage of the hike is the lunch stop?',
+  why: () => whyBox(barPic(HIKE_DONE), 26, [
+    'Put both amounts in minutes: 5 hours is ' + mx('5 × 60 = 300') + ' minutes. The lunch stop is ' + fr(45, 300) + ' of the hike.',
+    fr(45, 300) + ' = ' + fr(3, 20) + ' = ' + fr(15, 100, ',') + ' which is 15%.'
   ]),
   build(stage, ctl, ctx) {
-    const bar = makeBar(stage, Object.assign({ ask: true }, BOTTLE));
-    const ans = pct(ctl, 'Refund:', ctx);
-    const cents = 'Write both amounts in cents first. Then write the part over the whole and simplify.';
+    const bar = makeBar(stage, Object.assign({ ask: true }, HIKE));
+    const ans = pct(ctl, 'Lunch stop:', ctx);
+    const mins = 'Write both amounts in minutes first. Then write the part over the whole and simplify.';
     return {
       check() {
         const v = ans.value();
-        if (v === 4) return true;
+        if (v === 15) return true;
         ans.mark('bad');
-        if (isDec(ans.raw(), 4)) return DEC;
+        if (isDec(ans.raw(), 15)) return DEC;
         if (isNaN(v)) return WHOLE;
-        if (v === 10) return '10 is the refund in cents. 10% would mean 10 cents out of every 100 cents, and the drink costs more than 100 cents. ' + cents;
-        if (v === 25) return '25 is the whole divided by the part: it takes 25 refunds to make the cost. A percentage needs the part over the whole. ' + cents;
-        if (v === 40) return 'That treats the cost as 25. In cents, $2.50 is a bigger number than that. ' + cents;
-        if (v === 400) return 'You divided 10 by 2.50, which mixes cents with dollars. The refund is much smaller than the cost, so it is far less than 100% of it. ' + cents;
-        if (v === 1) return '1% of the cost is ' + mx('250 ÷ 100 = 2.5') + ' cents. The refund is more than that. ' + cents;
-        if (v > 100) return OVER('cost') + ' ' + cents;
-        return cents;
+        if (v === 9) return 'That uses the 5 without changing hours to minutes, or counts 100 minutes in an hour. An hour is 60 minutes. ' + mins;
+        if (v === 45) return '45 is the lunch stop in minutes. 45% would mean 45 minutes out of every 100 minutes, and the hike is longer than 100 minutes. ' + mins;
+        if (v === 75) return '75% is 45 minutes out of one hour. The whole is the 5-hour hike. ' + mins;
+        if (v === 900) return 'You divided 45 by 5, which mixes minutes with hours. The lunch stop is much shorter than the hike, so it is far less than 100% of it. ' + mins;
+        if (v === 300) return '300 is the hike in minutes, which is the whole. What fraction of it is the 45-minute lunch stop?';
+        if (v === 3 || v === 20) return fr(45, 300) + ' simplifies to ' + fr(3, 20, ',') + ' and ' + v + ' is one of its two numbers. A percentage is out of 100: what is ' + fr(3, 20) + ' out of 100?';
+        if (v > 100) return OVER('hike') + ' ' + mins;
+        return mins;
       },
-      win: () => '4%. $2.50 is 250 cents, and ' + fr(10, 250) + ' = ' + fr(1, 25) + ' = ' + fr(4, 100, '.'),
-      won() { ans.mark('good'); ans.lock(); bar.set({ ask: false, fmt: BOTTLE_DONE.fmt }); bar.mark('good'); },
-      solve() { ans.set(4); }
+      win: () => '15%. 5 hours is 300 minutes, and ' + fr(45, 300) + ' = ' + fr(3, 20) + ' = ' + fr(15, 100, '.'),
+      won() { ans.mark('good'); ans.lock(); bar.set({ ask: false, fmt: HIKE_DONE.fmt }); bar.mark('good'); },
+      solve() { ans.set(15); }
     };
   }
 },
@@ -537,8 +541,8 @@ const cards = [
 /* bridge */ {
   bridge: true,
   prompt: 'Use the <b>same units</b> for both amounts. Then write the part over the whole: part ÷ whole.',
-  sub: '10 cents out of $2.50 is 10 cents out of 250 cents: ' + fr(10, 250) + ' = ' + fr(4, 100, ',') + ' which is 4%.',
-  show(stage) { stage.append(h(barPic(BOTTLE_DONE))); }
+  sub: '45 minutes out of 5 hours is 45 minutes out of 300 minutes: ' + fr(45, 300) + ' = ' + fr(15, 100, ',') + ' which is 15%.',
+  show(stage) { stage.append(h(barPic(HIKE_DONE))); }
 },
 
 /* 10 */ {

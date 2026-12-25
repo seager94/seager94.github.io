@@ -1,5 +1,7 @@
 // Maths words a student can tap for a definition (from cards/src/glossary.json).
 const TERMS = ['numerator', 'denominator', 'simplest form'];
+// The order each card shows its choices in (card number, b for part 2; choices numbered from 0 as written below).
+const CHOICE_ORDER = {"11b": [1, 0, 2]};
 
 /* ---------- helpers ---------- */
 const $ = (s, r = document) => r.querySelector(s);

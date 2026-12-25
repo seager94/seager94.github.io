@@ -1,3 +1,5 @@
+// The order each card shows its choices in (card number, b for part 2; choices numbered from 0 as written below).
+const CHOICE_ORDER = {"8": [1, 0, 2, 3]};
 /* ---------- helpers ---------- */
 const $ = (s, r = document) => r.querySelector(s);
 const h = html => { const t = document.createElement('template'); t.innerHTML = html.trim(); return t.content.firstElementChild; };
