@@ -280,7 +280,7 @@ function render() {
     '<div class="cols' + (firstPaint ? ' anim' : '') + '" style="--n:' + shown.length + '">' +
     shown.map((u, c) => {
       const its = items(u), d = its.filter(it => done(it.slug)).length;
-      return '<a class="col' + (d === its.length ? ' full' : '') + '" href="#u-' + esc(u.id) + '" data-unit="' + esc(u.id) + '" style="grid-column:' + (c + 1) + '" title="' + esc('Unit ' + u.n + ': ' + u.title) + '" aria-label="' +
+      return '<a class="col' + (its.length && d === its.length ? ' full' : '') + '" href="#u-' + esc(u.id) + '" data-unit="' + esc(u.id) + '" style="grid-column:' + (c + 1) + '" title="' + esc('Unit ' + u.n + ': ' + u.title) + '" aria-label="' +
         esc('Unit ' + u.n + ', ' + u.title + ': ' + d + ' of ' + its.length + ' done') + '"><span class="stack">' +
         its.map((it, r) => '<span class="blk' + (it.lc ? ' lc' : '') + (done(it.slug) ? ' done' : it.slug === nextSlug ? ' next' : '') + '" style="--c:' + c + ';--r:' + r + '"></span>').join('') +
         '</span><span class="cnum">' + u.n + '</span></a>';
@@ -304,7 +304,7 @@ function render() {
     if (!u.check && u.soon) stations.push('<li class="node soon"><span class="link"><span class="dot soon" aria-hidden="true">?</span><span class="lbl"><b>Level Check</b><small>Coming soon</small></span></span></li>');
     return '<section class="unit" id="u-' + esc(u.id) + '" aria-labelledby="h-' + esc(u.id) + '">' +
       '<div class="u-head"><span class="emblem">' + emblem(u, u.n - 1) + (complete ? '<span class="badge">' + TICK + '</span>' : '') + '</span>' +
-      '<div class="u-title"><h2 id="h-' + esc(u.id) + '" tabindex="-1">' + esc(u.title) + '</h2><p class="u-meta">Unit ' + u.n + ', Year ' + u.year + '</p></div>' +
+      '<div class="u-title"><h2 id="h-' + esc(u.id) + '" tabindex="-1">' + esc(u.title) + '</h2><p class="u-meta">Unit ' + u.n + ', Year ' + u.year + (u.strand ? ', ' + esc(u.strand) : '') + '</p></div>' +
       (complete ? '<p class="u-count complete">Unit complete</p>' : !u.lessons.length ? '<p class="u-count">Coming soon</p>' : '<p class="u-count"><b>' + dlu + '</b> of ' + u.lessons.length + (u.lessons.length === 1 ? ' lesson' : ' lessons') + ' done</p>') + '</div>' +
       '<ol class="track" style="--n:' + stations.length + '">' + stations.join('') + '</ol></section>';
   }).join('');

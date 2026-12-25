@@ -94,7 +94,7 @@ def main():
     published = {'title': manifest['title'], 'intro': manifest.get('intro', ''), 'units': [], 'lessons': {}}
     for u in manifest['units']:
         # soon: the unit has a Level Check planned that is not built yet (the map shows Coming soon).
-        published['units'].append({'id': u['id'], 'title': u['title'], 'year': u['year'], 'lessons': live[u['id']],
+        published['units'].append({'id': u['id'], 'title': u['title'], 'year': u['year'], 'strand': u.get('strand', ''), 'lessons': live[u['id']],
                                    'check': checks.get(u['id']), 'soon': bool(u.get('check')) and u['id'] not in checks})
 
     for i, slug in enumerate(order):
