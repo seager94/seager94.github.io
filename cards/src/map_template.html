@@ -78,6 +78,12 @@ h1{font:700 clamp(2.5rem,1.4rem + 4vw,4.4rem)/1 var(--maths);letter-spacing:-.01
   text-align:center;font-size:.78rem;color:var(--chalk);white-space:nowrap}
 .yrun::before,.yrun::after{content:"";position:absolute;top:-.35rem;width:1px;height:.35rem;background:rgba(255,255,255,.35)}
 .yrun::before{left:0} .yrun::after{right:0}
+/* more than 24 units in view: one row of columns for each year, so the blocks stay large enough to see */
+.chart.rows .cols{--cw:min(2.2rem,calc(min(30rem,100vw - 2.5rem) / var(--nw)))}
+.chart.rows .cols + .cols{margin-top:1.1rem}
+.chart.rows .stack{min-height:6.4rem}
+.chart.rows .yrun{text-align:left;border-top:0;margin-top:.35rem;padding-top:0}
+.chart.rows .yrun::before,.chart.rows .yrun::after{display:none}
 
 /* ---------- year switcher ---------- */
 .bar{position:sticky;top:0;z-index:10;background:rgba(255,255,255,.96);border-bottom:1px solid var(--line)}
@@ -95,8 +101,12 @@ h1{font:700 clamp(2.5rem,1.4rem + 4vw,4.4rem)/1 var(--maths);letter-spacing:-.01
 .bar-next .btn{min-height:2.3rem;padding:0 1.05rem;font-size:.9rem}
 .bar-next > span:first-child{color:var(--ink-2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:22rem}
 .bar-next > span:first-child b{color:var(--ink)}
+.strand{flex:none;display:flex;align-items:center;gap:.45rem;font-size:.9rem;color:var(--ink-2)}
+.strand select{font:inherit;font-weight:650;color:var(--ink);background:var(--paper);border:2px solid var(--line);border-radius:999px;padding:.35rem .7rem;min-height:2.3rem;cursor:pointer}
+.strand[hidden]{display:none}
+@media (max-width:30rem){ .unit{scroll-margin-top:7rem} }
 @media (min-width:52rem){ .bar.show-next .bar-next{display:flex} }
-@media (max-width:30rem){ .yr{padding:.3rem .8rem;font-size:.9rem} .yr .wide{display:none} .bar .in{min-height:3.75rem} }
+@media (max-width:30rem){ .yr{padding:.3rem .8rem;font-size:.9rem} .yr .wide{display:none} .bar .in{min-height:3.75rem;flex-wrap:wrap;row-gap:0;padding-bottom:.45rem} .strand{font-size:.85rem} .strand select{min-height:2.1rem;padding:.25rem .6rem} }
 
 /* ---------- units ---------- */
 main .in{padding-bottom:1rem}
@@ -182,6 +192,7 @@ footer code{font-size:.85rem;background:var(--paper);border:1px solid var(--line
 <nav class="bar" id="bar" aria-label="Choose a year">
   <div class="in">
     <div class="years" id="years" role="group" aria-label="Show lessons for"></div>
+    <label class="strand" id="strandBox" hidden>Strand <select id="strand"></select></label>
     <a class="bar-next" id="bar-next" href="#"></a>
   </div>
 </nav>
@@ -232,14 +243,23 @@ const VIEW_KEY = 'card-map:view';
 function viewFromHash() { const m = /^#(?:year-?|y)(\d+)$/i.exec(location.hash); return m && years.includes(+m[1]) ? +m[1] : null; }
 let view = viewFromHash();
 if (view === null) { try { const v = localStorage.getItem(VIEW_KEY); view = v && years.includes(+v) ? +v : 'all'; } catch (_) { view = 'all'; } }
+const STRAND_KEY = 'card-map:strand', STRANDS = ['Number', 'Algebra', 'Measurement', 'Space', 'Statistics', 'Probability'];
+let strand = 'all';
+try { const v = localStorage.getItem(STRAND_KEY); if (STRANDS.includes(v)) strand = v; } catch (_) {}
 let firstPaint = true;
 
 function render() {
-  const shown = units.filter(u => view === 'all' || u.year === view);
+  const inYear = units.filter(u => view === 'all' || u.year === view);
+  const strands = STRANDS.filter(s => inYear.some(u => u.strand === s));
+  if (strand !== 'all' && !strands.includes(strand)) strand = 'all';
+  const shown = inYear.filter(u => strand === 'all' || u.strand === strand);
   const order = shown.flatMap(u => items(u).map(it => Object.assign({ unit: u }, it)));
   const next = order.find(it => !done(it.slug));     // suggested next: the first lesson in this view not finished on this device
   const nextSlug = next ? next.slug : null;
-  const where = view === 'all' ? '' : ' in Year ' + view;
+  const where = (view === 'all' ? '' : ' in Year ' + view) + (strand === 'all' ? '' : (view === 'all' ? ' in ' : ', ') + strand);
+  $('strandBox').hidden = strands.length < 2;
+  $('strand').innerHTML = '<option value="all">All strands</option>' + strands.map(s => '<option value="' + esc(s) + '">' + esc(s) + '</option>').join('');
+  $('strand').value = strand;
 
   // year buttons
   $('years').innerHTML = ['all'].concat(years).map(y => {
@@ -263,8 +283,11 @@ function render() {
     $('bar-next').href = L.href;
     $('bar-next').innerHTML = '<span>Up next: <b>' + esc(lessonName(next)) + '</b></span><span class="btn">Start</span>';
   } else {
-    $('ticket').innerHTML = '<div class="ticket all-done"><span class="dot done" aria-hidden="true">' + TICK + '</span><div class="t-text"><p class="t-label">All done' + esc(where) + '</p>' +
-      '<p class="t-title">Every lesson here has a tick</p><p class="t-meta">Open any lesson to try it again.</p></div></div>';
+    $('ticket').innerHTML = !order.length
+      ? '<div class="ticket all-done"><div class="t-text"><p class="t-label">Coming soon' + esc(where) + '</p>' +
+        '<p class="t-title">These lessons are not ready yet</p><p class="t-meta">Choose another year or strand.</p></div></div>'
+      : '<div class="ticket all-done"><span class="dot done" aria-hidden="true">' + TICK + '</span><div class="t-text"><p class="t-label">All done' + esc(where) + '</p>' +
+        '<p class="t-title">Every lesson here has a tick</p><p class="t-meta">Open any lesson to try it again.</p></div></div>';
     $('bar-next').removeAttribute('href');
     $('bar-next').innerHTML = '';
   }
@@ -274,18 +297,26 @@ function render() {
   const dl = lessonsAll.filter(done).length, dc = checksAll.filter(done).length;
   let runs = [];
   shown.forEach(u => { const r = runs[runs.length - 1]; if (r && r.year === u.year) r.n++; else runs.push({ year: u.year, n: 1 }); });
+  const inRows = shown.length > 24 && runs.length > 1;       // too many columns for one row
   $('chart').innerHTML = '<figcaption><b>Your progress</b><span>' + (dl + dc ? dl + ' of ' + lessonsAll.length + ' lessons' +
     (checksAll.length ? ' and ' + dc + ' of ' + checksAll.length + ' Level Checks' : '') + ' done' + esc(where) :
     'Each block is a lesson. Finish one and it turns green.') + '</span></figcaption>' +
-    '<div class="cols' + (firstPaint ? ' anim' : '') + '" style="--n:' + shown.length + '">' +
-    shown.map((u, c) => {
-      const its = items(u), d = its.filter(it => done(it.slug)).length;
-      return '<a class="col' + (its.length && d === its.length ? ' full' : '') + '" href="#u-' + esc(u.id) + '" data-unit="' + esc(u.id) + '" style="grid-column:' + (c + 1) + '" title="' + esc('Unit ' + u.n + ': ' + u.title) + '" aria-label="' +
-        esc('Unit ' + u.n + ', ' + u.title + ': ' + d + ' of ' + its.length + ' done') + '"><span class="stack">' +
-        its.map((it, r) => '<span class="blk' + (it.lc ? ' lc' : '') + (done(it.slug) ? ' done' : it.slug === nextSlug ? ' next' : '') + '" style="--c:' + c + ';--r:' + r + '"></span>').join('') +
-        '</span><span class="cnum">' + u.n + '</span></a>';
-    }).join('') +
-    (years.length > 1 ? runs.map(r => '<span class="yrun" style="grid-column:span ' + r.n + '">' + (r.n > 1 ? 'Year ' : 'Y') + r.year + '</span>').join('') : '') + '</div>';
+    (() => {
+      const col = (u, c) => {
+        const its = items(u), d = its.filter(it => done(it.slug)).length;
+        return '<a class="col' + (its.length && d === its.length ? ' full' : '') + '" href="#u-' + esc(u.id) + '" data-unit="' + esc(u.id) + '" style="grid-column:' + (c + 1) + '" title="' + esc('Unit ' + u.n + ': ' + u.title) + '" aria-label="' +
+          esc('Unit ' + u.n + ', ' + u.title + ': ' + d + ' of ' + its.length + ' done') + '"><span class="stack">' +
+          its.map((it, r) => '<span class="blk' + (it.lc ? ' lc' : '') + (done(it.slug) ? ' done' : it.slug === nextSlug ? ' next' : '') + '" style="--c:' + c + ';--r:' + r + '"></span>').join('') +
+          '</span><span class="cnum">' + u.n + '</span></a>';
+      };
+      const widest = Math.max(...runs.map(r => r.n));      // every row uses the column width of the longest row
+      const grid = (us, labels) => '<div class="cols' + (firstPaint ? ' anim' : '') + '" style="--n:' + us.length + ';--nw:' + widest + '">' + us.map(col).join('') + labels + '</div>';
+      const label = r => '<span class="yrun" style="grid-column:span ' + r.n + '">' + (r.n > 1 ? 'Year ' : 'Y') + r.year + '</span>';
+      if (!inRows) return grid(shown, years.length > 1 ? runs.map(label).join('') : '');
+      let at = 0;
+      return runs.map(r => { const us = shown.slice(at, at + r.n); at += r.n; return grid(us, label(r)); }).join('');
+    })();
+  $('chart').classList.toggle('rows', inRows);
 
   // units and their stations
   $('units').innerHTML = shown.map(u => {
@@ -320,6 +351,11 @@ function setView(v) {
 $('years').addEventListener('click', e => {
   const b = e.target.closest('.yr'); if (!b) return;
   setView(b.dataset.y === 'all' ? 'all' : +b.dataset.y);
+});
+$('strand').addEventListener('change', e => {
+  strand = e.target.value;
+  try { localStorage.setItem(STRAND_KEY, strand); } catch (_) {}
+  render();
 });
 // A chart column scrolls to its unit without changing the address.
 $('chart').addEventListener('click', e => {
