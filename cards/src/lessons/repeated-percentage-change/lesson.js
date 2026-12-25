@@ -72,7 +72,7 @@ function makeIndex(host, expr, ctx) {
 // A money answer in dollars and cents. 4.5, 4.50 and $4.50 are all read as 450 cents, so no number of decimal places is demanded.
 function makeMoney(host, label, ctx) {
   const row = h('<div class="answer"><label for="ans">' + label + '</label><span class="rp-box"><span class="m">$</span>' +
-    '<input id="ans" type="text" inputmode="decimal" autocomplete="off" maxlength="11"></span></div>');
+    '<input id="ans" class="rp-money" type="text" inputmode="decimal" autocomplete="off" maxlength="11"></span></div>');
   host.append(row);
   const a = typed(row, s => {
     const v = s.replace(/^\$\s*/, '').replace(/(\d),(?=\d{3})/g, '$1');
