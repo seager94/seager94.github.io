@@ -8,7 +8,8 @@ jobs:
   check:
     # Pinned: ubuntu-latest moved to 26.04, which Playwright 1.56 cannot install browsers on.
     runs-on: ubuntu-24.04
-    timeout-minutes: 30
+    # The card check clicks through every card page: about 15 minutes for 99 pages (Dec 2026), and the course is growing.
+    timeout-minutes: 60
     steps:
       - name: Check out the PR
         uses: actions/checkout@v4
@@ -83,7 +84,7 @@ jobs:
             git diff --stat -- cards/
             echo "failed=1" >> "$GITHUB_OUTPUT"; exit 0
           fi
-          if python cards/check_cards.py; then echo "failed=0" >> "$GITHUB_OUTPUT"; else echo "failed=1" >> "$GITHUB_OUTPUT"; fi
+          if python cards/check_cards.py --jobs 4; then echo "failed=0" >> "$GITHUB_OUTPUT"; else echo "failed=1" >> "$GITHUB_OUTPUT"; fi
       - name: Fail on any FAIL
         if: steps.check.outputs.failed == '1' || steps.cardcheck.outputs.failed == '1'
         run: |

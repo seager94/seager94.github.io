@@ -1,0 +1,99 @@
+/* Why? panels */
+.ra-wy{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:.5rem 2rem}
+.ra-wy-pic{flex:0 1 auto;min-width:0;max-width:100%;display:flex;justify-content:center}
+.ra-wy-t{flex:1 1 13rem;min-width:0}
+.ra-wy-t p{margin:.3rem 0}
+.ra-wy-pic .ra-pic{width:100% !important}
+.ra-wy-pic .ra-row{width:100%;flex-wrap:nowrap;gap:.4rem}
+.ra-wy-pic .ra-row .ra-pic{width:auto !important;flex:1 1 0}
+
+/* answers */
+.ra-box{display:inline-flex;align-items:center;gap:.2rem}
+.answer .ra-box .m{font-size:1.4rem}
+.answer .ra-box input{width:6.4rem}
+
+/* choices */
+.choices.ra-three .choice{text-align:center}
+@media (min-width:34.01rem){.choices.ra-three{grid-template-columns:repeat(3,1fr)}}
+
+/* pictures: yellow is a known angle, blue is the angle to find or the student's own choice, purple is a copy */
+.ra-svg{display:block;width:100%;height:auto;overflow:visible}
+.ra-pic{max-width:100%;margin:0 auto}
+.ra-wrap{display:flex;flex-direction:column;align-items:center;gap:.35rem;width:100%}
+.ra-row{display:flex;flex-wrap:nowrap;justify-content:center;align-items:flex-start;gap:.4rem 1.2rem;width:100%}
+.ra-row .ra-pic{flex:0 1 auto;min-width:0;margin:0}
+@media (max-width:34rem){.ra-row.big,.ra-wy-pic .ra-row.big{flex-wrap:wrap}.ra-wy-pic .ra-row.big .ra-pic{flex:0 0 auto;width:min(100%,15rem) !important}}
+.ra-cap{margin:.1rem 0 0;text-align:center;font-size:.95rem;line-height:1.3}
+.ra-ln{stroke:var(--ink);stroke-width:2;stroke-linecap:round}
+.ra-rail{stroke:var(--ink);stroke-width:4;stroke-linecap:round}
+.ra-arrow{fill:none;stroke:var(--ink);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.ra-w{stroke:none}
+.ra-w.known{fill:var(--num)}
+.ra-w.find,.ra-w.sel{fill:#BCD0FA}
+.ra-w.second{fill:#DDB8EE}
+.ra-w.tapf{fill:#E4E8EE}
+.ra-arc{fill:none;stroke-width:2}
+.ra-arc.known{stroke:var(--num-deep)}
+.ra-arc.find,.ra-arc.sel{stroke:var(--var)}
+.ra-arc.second{stroke:var(--var2)}
+.ra-arc.tapf{stroke:#A3ABB8;stroke-width:1.5}
+.ra-w.sel.no{fill:var(--no-soft)}
+.ra-arc.sel.no{stroke:var(--no)}
+.ra-pic.good .ra-w.sel{fill:#BFE8CD}
+.ra-pic.good .ra-arc.sel{stroke:var(--go)}
+.ra-l{font:400 17px var(--maths);fill:var(--ink);font-variant-numeric:lining-nums;paint-order:stroke;stroke:#fff;stroke-width:3px;stroke-linejoin:round}
+.ra-l.q{fill:var(--var-deep);font-weight:700}
+.ra-hit{fill:transparent;stroke:none;cursor:pointer;outline:none}
+.ra-hit:hover{fill:rgba(47,111,237,.1)}
+.ra-hit:focus-visible{fill:rgba(47,111,237,.22)}
+
+/* the copy of the first crossing that slides onto the second */
+.ra-ghost{transition:transform .9s ease-in-out}
+.ra-pic.slid .ra-ghost{transform:translate(var(--dx),var(--dy))}
+.ra-gl{stroke:var(--var2);stroke-width:3.5;stroke-linecap:round}
+@media (prefers-reduced-motion:reduce){.ra-ghost{transition:none}}
+
+/* turning the transversal */
+.ra-knob{fill:var(--var);stroke:#fff;stroke-width:2}
+.ra-grab{fill:transparent;cursor:grab;touch-action:none;outline:none}
+.ra-grab:hover{fill:rgba(47,111,237,.12)}
+.ra-grab:focus-visible{stroke:var(--var);stroke-width:2.5}
+.ra-bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:.4rem .8rem}
+.ra-btn{border:0;border-radius:999px;background:var(--paper);box-shadow:0 .2rem 0 var(--line),inset 0 0 0 2px var(--line);padding:.4rem 1.1rem;font-size:.98rem;color:var(--var-deep);cursor:pointer;margin-bottom:.2rem}
+.ra-btn:disabled{opacity:.45;cursor:default}
+
+/* an argument in rows */
+.ra-steps{display:grid;gap:.4rem;width:100%;max-width:34rem;margin:0 auto}
+.ra-step{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:.35rem .7rem;background:var(--paper);border:2px solid var(--line);border-radius:.9rem;padding:.3rem .7rem}
+.ra-step label{font-size:1.15rem}
+.ra-step input{width:4.6rem;font:400 1.3rem var(--maths);text-align:center;padding:.2rem .4rem;border:2px solid var(--line);border-radius:.7rem;background:var(--paper)}
+.ra-step select{flex:1 1 13rem;min-width:0;max-width:100%;font-size:.98rem;padding:.4rem .5rem;border:2px solid var(--line);border-radius:.7rem;background:var(--paper);color:var(--ink)}
+.ra-step input:focus,.ra-step select:focus{outline:3px solid var(--var);outline-offset:2px;border-color:var(--var)}
+.ra-step input.bad,.ra-step select.bad{border-color:var(--no);background:var(--no-soft)}
+.ra-step input.good,.ra-step select.good{border-color:var(--go);background:var(--go-soft);color:var(--ink);opacity:1}
+.ra-arg{flex:1 1 13rem;min-width:0}
+.ra-arg p{margin:.3rem 0}
+.ra-wy>.ra-pic{flex:0 1 auto;margin:0}
+.ra-ln.dash{stroke-dasharray:6 5;stroke-linecap:butt}
+.ra-l.it{font-style:italic}
+.ra-l.sm{font-size:15px;fill:var(--ink-2)}
+.card i.v,.why-body i.v{font-family:var(--maths)}
+
+/* steps to put in order, and rows to choose from */
+.ra-order{display:grid;gap:.35rem;width:100%;max-width:36rem;margin:0 auto}
+.ra-num{flex:none;width:1.7rem;height:1.7rem;border-radius:50%;border:2px dashed var(--ink-2);display:grid;place-items:center;font:400 1rem var(--maths)}
+.ra-tile{display:flex;align-items:center;gap:.6rem;border:0;border-radius:.8rem;background:var(--paper);color:var(--ink);box-shadow:inset 0 0 0 2px var(--line);padding:.4rem .7rem;font-size:.98rem;line-height:1.3;text-align:left;cursor:pointer}
+.ra-tile.on{box-shadow:inset 0 0 0 3px var(--var);background:var(--var-soft)}
+.ra-tile.on .ra-num{border-style:solid;border-color:var(--var);background:var(--var);color:#fff}
+.ra-tile.bad{box-shadow:inset 0 0 0 3px var(--no);background:var(--no-soft)}
+.ra-tile.bad .ra-num{border-color:var(--no);background:var(--no);color:#fff}
+.ra-tile.good{box-shadow:inset 0 0 0 3px var(--go);background:var(--go-soft)}
+.ra-tile.good .ra-num{border-color:var(--go);background:var(--go);color:#fff}
+.ra-tile:disabled{cursor:default;color:var(--ink)}
+.choices.ra-rows{grid-template-columns:1fr;max-width:32rem;margin:0 auto;width:100%;gap:.4rem}
+.choices.ra-rows .choice{min-height:0;padding:.5rem 1rem}
+
+/* finish screen */
+.recap .art .ra-svg{width:auto}
+.recap .art .ra-ln,.recap .art .ra-arrow{vector-effect:non-scaling-stroke;stroke-width:1.6}
+.recap .art .ra-arc{vector-effect:non-scaling-stroke;stroke-width:1.2}

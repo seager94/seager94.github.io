@@ -1,0 +1,65 @@
+.prompt .m,.sub .m{white-space:nowrap}
+
+/* repeated-factor tiles of 10: the tiles touch, because they are multiplied together */
+.p10-strip{display:flex;justify-content:center;margin:.2rem auto 0;--tw:2.3rem}
+.p10-g{display:inline-flex;flex-direction:column;align-items:stretch}
+.p10-row{display:flex;gap:2px;justify-content:center}
+.p10-t{flex:none;width:var(--tw);height:2.1rem;border-radius:.45rem;background:var(--num);box-shadow:inset 0 -.18rem 0 var(--num-deep);color:var(--ink);display:grid;place-items:center;font:400 1.1rem/1 var(--maths);font-variant-numeric:lining-nums}
+.p10-br{height:.4rem;margin-top:.2rem;border:1.5px solid var(--ink-2);border-top:0}
+.p10-lab{text-align:center;font:400 1.1rem/1.4 var(--maths);font-variant-numeric:lining-nums;min-height:1.4rem;white-space:nowrap}
+.card.bridge .p10-strip{margin-top:.8rem}
+@media (max-width:34rem){.p10-strip{--tw:2rem}}
+
+/* place value chart: one column for each place, digits in yellow */
+.p10-pvhost{width:100%}
+.p10-pvbox{width:min(100%,calc(var(--cols) * 4.3rem));margin:0 auto}
+.p10-pv{width:100%;table-layout:fixed;border-collapse:collapse;background:var(--paper)}
+.p10-pv th,.p10-pv td{border:1.5px solid var(--line);text-align:center;padding:.2rem .1rem;font-weight:400}
+.p10-nm th{font-size:.72rem;line-height:1.15;color:var(--ink-2);vertical-align:bottom;hyphens:none}
+.p10-vl th,.p10-pw th{font:400 1.05rem/1.3 var(--maths);font-variant-numeric:lining-nums}
+.p10-vl th{font-size:.95rem}
+.p10-pw sup.q{font:700 .8em var(--body);color:var(--var)}
+.p10-dg td{height:2.6rem;padding:.25rem .1rem}
+.p10-d{display:inline-grid;place-items:center;width:min(2rem,90%);height:2rem;border-radius:.45rem;background:var(--num);box-shadow:inset 0 -.18rem 0 var(--num-deep);font:400 1.2rem/1 var(--maths);font-variant-numeric:lining-nums}
+.p10-pv .hi{background:var(--var-soft);border-left:2.5px solid var(--var);border-right:2.5px solid var(--var)}
+.p10-pv tr:first-child .hi{border-top:2.5px solid var(--var)}
+.p10-pv tr:last-child .hi{border-bottom:2.5px solid var(--var)}
+.card.bridge .p10-pvbox{margin-top:.8rem}
+@media (max-width:34rem){.p10-nm th{font-size:.62rem}.p10-vl th{font-size:.8rem}.p10-pw th{font-size:.92rem}}
+
+/* answers */
+.p10-blanks{gap:.45rem 1.6rem}
+.p10-blanks .m{font-size:1.35rem}
+.answer.p10-blanks input{width:4.4rem;margin:0 .2rem;padding:.1rem .3rem;font-size:1.3rem;vertical-align:middle}
+.p10-blanks .m sup.p10-bx{font-size:1em;top:-.8rem}
+.answer.p10-blanks sup input{width:2.6rem;margin:0 .1rem;padding:.05rem .2rem;font-size:1.1rem}
+.answer label .m{font-size:1.4rem}
+.answer input#ans{width:9rem}
+@media (min-width:34.01rem){.choices.p10-three{grid-template-columns:repeat(3,1fr)}}
+.choices.p10-three .choice{text-align:center}
+.choices.p10-wide{grid-template-columns:1fr}
+@media (max-width:34rem){.p10-blanks .m{font-size:1.1rem;white-space:normal}.answer.p10-blanks input{width:3.6rem;font-size:1.15rem}.answer.p10-blanks sup input{width:2.1rem;font-size:1rem}}
+
+/* match each power to its name */
+.p10-match{display:grid;gap:.4rem;width:min(100%,38rem);margin:0 auto}
+.p10-mr{display:grid;grid-template-columns:3.6rem 1fr;align-items:center;gap:.5rem;background:var(--paper);border:2px solid var(--line);border-radius:1rem;padding:.3rem .5rem .3rem .7rem}
+.p10-mr.bad{border-color:var(--no);background:var(--no-soft)}
+.p10-mr.good{border-color:var(--go);background:var(--go-soft)}
+.p10-mn{font-size:1.25rem;white-space:nowrap}
+.p10-opts{display:grid;grid-template-columns:repeat(4,1fr);gap:.35rem}
+.p10-opt{border:0;background:#fff;color:var(--ink);border-radius:.7rem;padding:.15rem .3rem;cursor:pointer;box-shadow:inset 0 0 0 2px var(--line);min-height:2.4rem;font-size:.93rem;line-height:1.2}
+.p10-opt[aria-pressed=true]{box-shadow:inset 0 0 0 3px var(--var);background:var(--var-soft)}
+.p10-opt:disabled{cursor:default;color:var(--ink)}
+.p10-opt:focus-visible{outline:3px solid var(--var);outline-offset:2px}
+@media (max-width:34rem){.p10-opts{grid-template-columns:repeat(2,1fr)}.p10-opt{min-height:2.1rem}}
+
+/* Why? panels */
+.p10-wy{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:.5rem 2rem}
+.p10-wy-pic{flex:0 1 auto;min-width:0;max-width:100%;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.p10-wy-pic .p10-pvbox{width:100%}
+.p10-wy-t{flex:1 1 17rem;min-width:0}
+.p10-wy-t p{margin:.3rem 0}
+.p10-wy-t .m{white-space:normal}
+.p10-list{display:grid;grid-template-columns:auto auto;gap:.2rem .5rem;justify-content:center;font:400 1.15rem/1.4 var(--maths);font-variant-numeric:lining-nums}
+.p10-list span:nth-child(odd){text-align:right}
+.recap .art .m{font-size:1.2rem;white-space:nowrap}

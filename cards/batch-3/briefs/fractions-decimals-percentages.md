@@ -10,6 +10,7 @@
 | Also read | `makeAnswer` with a suffix in `percentage-of-an-amount` |
 | New components | `makeHundred` (a 10 by 10 grid; tap a cell to shade up to it, counting along rows; option to show a half cell; a still version for Why? panels). `makeDecimal` (typed decimal; see batch README, convention 4). Later lessons copy both from here, so keep them self-contained. |
 | Target misconception | Reading the digits across forms: 0.5 = 5%, 0.07 = 0.7, 1/4 = 0.4 or 0.14. Students treat the three notations as unrelated symbols (Moss and Case 1999) and misread decimal places (Resnick et al. 1989). |
+| Terms | `percentage`, `simplest form`, `denominator` |
 | Model | Hundred grid first (per cent as "out of 100"), then the 0 to 1 number line from `equivalent-fractions`. |
 | Not in this lesson | Percentage of an amount (unit 6). Recurring decimals (Year 8). Rounding (next lesson but one). |
 

@@ -10,6 +10,7 @@
 | Also read | `makeBar` in `equations-from-stories`; `makePick` in `index-laws` |
 | New components | `makeCounters`: two or three groups of counters in rows; the student taps + and − to set each group; an option to draw the counters in equal sets. `makeParts`: one bar cut into equal parts, each part belonging to a group, with an amount on each part or a `?`. Ratio input is boxes with colons (`makeBlanks`, "☐ : ☐"). Still versions of both for Why? panels. `sharing-in-a-ratio` copies both. |
 | Target misconception | Additive reasoning: adding the same number to both parts is thought to keep the ratio (2:3 and 4:5 "both differ by one") (Hart 1984; Lamon 2007). Also part-part read as part-whole: 2:3 taken as 2/3 of the total. |
+| Terms | `ratio`, `equivalent ratios`, `simplest form`, `rate` |
 | Model | Counters, then a part bar, before any procedure (Siegler et al. 2010, recommendation 4). First group yellow, second purple (batch README, convention 1). |
 | Not in this lesson | Sharing an amount in a ratio (next lesson). Rate problems (Year 8): card 15 only shows a rate as another way to write the relationship. Ratios with fractions or decimals as parts. |
 

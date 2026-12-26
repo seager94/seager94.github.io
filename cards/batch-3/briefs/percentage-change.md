@@ -10,6 +10,7 @@
 | Also read | `percentage-of-an-amount` for `makeBar`; `makeDecimal` in `fractions-decimals-percentages`; `makeMatch` in `factorised-form`; `makePick` in `index-laws` |
 | New components | A bar that runs past 100% (to 150%) with the original amount marked at 100%, and the multiplier written under the end of the new amount. |
 | Target misconception | Treating a percentage as a number of dollars ("10% off means $10 off"); using the percentage itself as the multiplier for a discount (× 0.3 for 30% off); and taking GST as 10% of the price that already includes it (Parker and Leinhardt 1995). |
+| Terms | `multiplier`, `GST`, `mark-up`, `discount` |
 | Model | The percent bar: an increase makes more than 100% of the original; a decrease leaves less than 100%. The multiplier is that percentage as a decimal. |
 | Not in this lesson | Repeated changes (next lesson). Compound interest (Year 10). Finding the original amount is limited to GST (card 15). |
 

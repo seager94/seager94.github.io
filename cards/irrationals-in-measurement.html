@@ -1,0 +1,1756 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>Irrational numbers in measurement</title>
+<meta name="description" content="Year 8 card lesson on where irrational numbers appear: the diagonal of a square, the side of a square with a given area, paper sizes, the golden ratio and historical values of pi.">
+<meta name="lesson-id" content="irrationals-in-measurement">
+<meta name="lesson-format" content="card">
+<meta name="lesson-version" content="1">
+<meta name="ac9-descriptor" content="AC9M8N01">
+<meta name="sa-year" content="8">
+<meta name="sa-strand" content="Number">
+<style>
+
+:root{
+  /* Shared card frame. Approved style 17 Nov 2026: white page, sans-serif text, maths font for maths only,
+     full-width Check in a bottom bar, feedback that slides up (green right, amber not yet).
+     Colour carries meaning: blue is always the variable; yellow is always a known number;
+     purple is a second variable in the same problem and means nothing else. */
+  --ink:#1C1E21; --ink-2:#5F6670; --desk:#F3F4F6; --paper:#FFFFFF; --grid:#E6E9EE; --line:#D8DCE3;
+  --charcoal:#2B2D2F; --charcoal-deep:#121314;
+  --var:#2F6FED; --var-deep:#1F55C8; --var-soft:#E6EEFF;
+  --var2:#8A2BB8; --var2-deep:#6B1F91; --var2-soft:#F2E3FA;
+  --num:#FFCB3D; --num-deep:#D9A300; --num-soft:#FFF4D1;
+  --go:#2EAD5B; --go-deep:#1F8A45; --go-soft:#E7F7EC;
+  --no:#E0A100; --no-soft:#FFF4D6; --no-ink:#6B4E00;
+  --body:"Segoe UI Variable Text","Segoe UI",system-ui,-apple-system,Roboto,"Helvetica Neue",Arial,sans-serif;
+  --display:var(--body);
+  --maths:"Schola","Century Schoolbook","Cambria","Georgia",serif;
+  color-scheme:light;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{height:100%;font-size:clamp(15px,min(1.2vw + 6px,2.4vh + 1px),40px);-webkit-text-size-adjust:100%}
+body{height:100%;margin:0;background:var(--desk);color:var(--ink);font:400 1rem/1.5 var(--body);overflow:hidden}
+button,input{font:inherit;color:inherit}
+[hidden]{display:none !important}
+:focus-visible{outline:3px solid var(--var);outline-offset:3px}
+.app{height:100%;display:grid;grid-template-rows:auto minmax(0,1fr) auto}
+.wrap{width:100%;max-width:47rem;margin:0 auto;padding:0 1rem}
+
+/* top bar */
+.top{padding:.45rem 0 .2rem}
+.top .wrap{position:relative}
+.top-row{display:flex;align-items:center;gap:.4rem}
+.title{flex:1;margin:0;font:700 1rem/1.2 var(--display);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.count{font-size:.85rem;color:var(--ink-2);font-variant-numeric:tabular-nums;white-space:nowrap}
+.icon-btn{width:2.1rem;height:2.1rem;flex:none;border:0;border-radius:.65rem;background:transparent;display:grid;place-items:center;cursor:pointer}
+.icon-btn svg{width:1.15rem;height:1.15rem}
+.icon-btn:hover{background:#DCE1EE}
+.icon-btn:disabled{opacity:.3;cursor:default;background:transparent}
+.progress{display:flex;gap:3px;margin-top:.1rem}
+.seg{flex:1;height:1.2rem;padding:0;border:0;background:none;cursor:pointer;position:relative;min-width:0}
+.seg::after{content:"";position:absolute;left:0;right:0;top:50%;height:.45rem;margin-top:-.225rem;border-radius:.25rem;background:#D2D8E7;transition:background .25s}
+.seg.sec{margin-left:.5rem}
+.seg.done::after{background:var(--ink)}
+.seg.now::after{background:var(--var);height:.7rem;margin-top:-.35rem;border-radius:.35rem}
+.seg:disabled{cursor:default}
+.menu{position:absolute;right:1rem;top:2.6rem;z-index:20;background:var(--paper);border:1px solid var(--line);border-radius:1rem;padding:.4rem;box-shadow:0 12px 30px rgba(28,35,64,.18);display:grid;min-width:15rem}
+.menu button{border:0;background:none;text-align:left;padding:.65rem .8rem;border-radius:.7rem;cursor:pointer}
+.menu button:hover{background:var(--desk)}
+
+/* card */
+main{overflow:auto;overscroll-behavior:contain}
+.card{display:flex;flex-direction:column;gap:.65rem;padding-top:.45rem;padding-bottom:1rem}
+.prompt{margin:0;font:700 1.42rem/1.24 var(--display);text-wrap:balance}
+.sub{margin:0;color:var(--ink-2);max-width:62ch;line-height:1.4}
+.stage{position:relative;container-type:inline-size;background-color:var(--paper);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:1.5rem 1.5rem;background-position:-1px -1px;border:1px solid var(--line);border-radius:1.4rem;padding:.8rem .9rem;display:flex;flex-direction:column;align-items:center;gap:.5rem;-webkit-user-select:none;user-select:none}
+.ctl{display:flex;flex-direction:column;gap:.65rem;-webkit-user-select:none;user-select:none}
+
+/* maths */
+.m{font-family:var(--maths);white-space:nowrap;font-size:1.1em;font-variant-numeric:lining-nums}
+i.v{font-style:italic;font-weight:400;color:var(--var);font-family:var(--maths)}
+.prompt .m{font-size:1em;font-weight:400}
+
+/* drawn objects */
+.mb-b{fill:var(--num);stroke:var(--num-deep);stroke-width:1.5}
+.mb-h{fill:#fff;opacity:.8}
+.mb.rm{cursor:pointer}
+.bag-body,.bag-neck{fill:var(--var);stroke:var(--var-deep);stroke-width:2;stroke-linejoin:round}
+.bag-tie{fill:var(--var-deep)}
+.bag.xray .bag-body{fill:var(--var-soft)}
+.bag-txt{font:700 26px var(--maths);fill:#fff}
+.bag-tag rect{fill:#fff;stroke:var(--var-deep);stroke-width:1.5}
+.bag-tag line{stroke:var(--var-deep);stroke-width:1.5}
+.bag-tag text{font:italic 400 15px var(--maths);fill:var(--var)}
+
+/* balance */
+.scale-wrap{width:min(100%,36rem,calc(34vh * 2.42))}
+.scale{display:block;width:100%;height:auto;overflow:visible}
+.sc-ink{fill:var(--ink)}
+.sc-plate{fill:#8B95B4}
+.sc-beam{transform-origin:280px 214.5px;transition:transform .6s cubic-bezier(.3,1.35,.5,1)}
+.sc-pan{transition:transform .6s cubic-bezier(.3,1.35,.5,1)}
+.sc-hit{fill:transparent}
+.sc-hit.drop-hot{fill:var(--var-soft);stroke:var(--var);stroke-width:2;stroke-dasharray:6 5}
+.sc-pivot{fill:var(--paper);stroke:var(--ink);stroke-width:4;transition:fill .3s}
+.scale.level .sc-pivot{fill:var(--go)}
+.eqbar{display:grid;grid-template-columns:35.6% 28.8% 35.6%;text-align:center;align-items:start;font-size:1.2rem;line-height:1.25;margin-top:.2rem}
+.eqbar small{display:block;font-size:.85rem;color:var(--ink-2);font-family:var(--body)}
+.eq-m{font-family:var(--maths);font-size:1.5rem;color:var(--ink-2)}
+.eq-m.ok{color:var(--go);font-weight:700}
+.eq-m.word{font-family:var(--body);font-size:.95rem;padding-top:.2rem}
+
+/* slider */
+.slider{display:flex;align-items:center;gap:.8rem;background:var(--paper);border:1px solid var(--line);border-radius:1rem;padding:.35rem 1rem}
+.slider label{font-size:1.35rem;min-width:4.6rem;white-space:nowrap}
+.slider .end{font-size:.85rem;color:var(--ink-2)}
+.slider input{flex:1;min-width:0}
+input[type=range]{-webkit-appearance:none;appearance:none;height:2.2rem;background:transparent;margin:0;cursor:pointer}
+input[type=range]::-webkit-slider-runnable-track{height:.55rem;border-radius:.3rem;background:linear-gradient(90deg,var(--var) var(--fill,0%),#D2D8E7 var(--fill,0%))}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:1.8rem;height:1.8rem;border-radius:50%;background:var(--var);border:.22rem solid #fff;box-shadow:0 2px 6px rgba(28,35,64,.4);margin-top:-.63rem}
+input[type=range]::-moz-range-track{height:.55rem;border-radius:.3rem;background:#D2D8E7}
+input[type=range]::-moz-range-progress{height:.55rem;border-radius:.3rem;background:var(--var)}
+input[type=range]::-moz-range-thumb{width:1.4rem;height:1.4rem;border-radius:50%;background:var(--var);border:.22rem solid #fff;box-shadow:0 2px 6px rgba(28,35,64,.4)}
+
+/* sources and mat */
+.tray{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:.6rem 1rem}
+.src{display:flex;align-items:center;gap:.6rem;text-align:left;background:var(--paper);border:0;border-radius:1rem;padding:.4rem 1rem .4rem .6rem;cursor:grab;touch-action:none;box-shadow:0 .22rem 0 var(--line),inset 0 0 0 2px var(--line);line-height:1.25}
+.src:active{cursor:grabbing}
+.src svg{width:2.5rem;height:2.5rem;flex:none}
+.src small{display:block;color:var(--ink-2);font-size:.8rem}
+.linkbtn{border:0;background:none;color:var(--ink-2);text-decoration:underline;cursor:pointer;padding:.5rem}
+.mat{width:100%;display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:center;gap:.5rem .7rem;padding:.6rem;border-radius:1rem;border:2px dashed transparent}
+.mat.droppable{border-color:var(--line);min-height:9.6rem}
+.mat.drop-hot{border-color:var(--var);background:rgba(227,233,255,.65)}
+.it{border:0;background:none;padding:0;display:block;line-height:0}
+button.it{cursor:pointer}
+.bagit svg{width:5.4rem;height:5.9rem;display:block}
+.mbit svg{width:2.3rem;height:2.3rem;display:block}
+.mbs{display:flex;flex-wrap:wrap-reverse;gap:.25rem;max-width:8rem;justify-content:center}
+.mat-empty{align-self:center;color:var(--ink-2)}
+.live{font-size:1.2rem;text-align:center;min-height:1.9rem;line-height:1.3}
+.live .lab{font-size:.9rem;color:var(--ink-2);margin-right:.5rem}
+.live small{display:block;font-size:.95rem;color:var(--ink-2)}
+.note{background:var(--var-soft);border-radius:2rem;padding:.15rem .9rem;font-size:1.15rem}
+.pic{height:8.5rem;display:block}
+
+/* tiles */
+.tile{min-width:3rem;height:3.1rem;padding:0 .6rem;border:0;border-radius:.75rem;display:inline-grid;place-items:center;font:400 1.5rem/1 var(--maths);cursor:grab;touch-action:none;margin-bottom:.22rem}
+.tile.var{background:var(--var);color:#fff;font-style:italic;box-shadow:0 .22rem 0 var(--var-deep)}
+.tile.num{background:var(--num);color:var(--ink);box-shadow:0 .22rem 0 var(--num-deep)}
+.tile.op{background:var(--paper);color:var(--ink);box-shadow:0 .22rem 0 var(--line),inset 0 0 0 2px var(--line)}
+.tile.still{cursor:default}
+.strip{width:100%;min-height:4.3rem;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:.4rem;padding:.5rem .7rem .3rem;border:2px dashed var(--line);border-radius:1rem;background:rgba(255,255,255,.8)}
+.strip .tile{cursor:pointer}
+.strip.drop-hot{border-color:var(--var);background:var(--var-soft)}
+.strip .ph{color:var(--ink-2);font-size:.95rem;padding-bottom:.2rem}
+.tiles{display:flex;flex-wrap:wrap;justify-content:center;gap:.5rem}
+
+/* tile pattern */
+.pat{display:flex;gap:.25rem;justify-content:center;align-items:flex-start;padding:.9rem 0 0;--pt:min(3rem,calc((100cqw - 5.5rem) / 14))}
+.pt{flex:none;width:var(--pt);height:var(--pt);border-radius:.4rem}
+.pt.e{background:var(--num);box-shadow:inset 0 -.2rem 0 var(--num-deep)}
+.pt.n{background:var(--var);box-shadow:inset 0 -.2rem 0 var(--var-deep)}
+.pat-mid{display:flex;flex-direction:column;align-items:stretch}
+.pat-row{display:flex;gap:.25rem}
+.brace{height:.5rem;margin-top:.35rem;border:2px solid var(--var);border-top:0;border-radius:0 0 .4rem .4rem}
+.brace-l{text-align:center;font-size:1.15rem;white-space:nowrap;line-height:1.5}
+.readout{font-size:1.1rem;text-align:center}
+
+/* sorter */
+.bins{display:grid;grid-template-columns:1fr 1fr;gap:.7rem;width:100%}
+.bin{min-height:8.2rem;border:2px dashed var(--line);border-radius:1rem;padding:.5rem;display:flex;flex-direction:column;gap:.5rem;background:rgba(255,255,255,.8);cursor:pointer}
+.bin.drop-hot{border-color:var(--var);background:var(--var-soft)}
+.bin-h{border:0;background:none;font-weight:600;font-size:.95rem;padding:.2rem;cursor:pointer}
+.bin-c{display:flex;flex-wrap:wrap;gap:.5rem;justify-content:center}
+.chips{display:flex;flex-wrap:wrap;gap:.6rem;justify-content:center;min-height:4rem;border-radius:1rem;padding:.2rem}
+.chips.drop-hot{background:var(--var-soft)}
+.chip{border:0;background:var(--paper);border-radius:.9rem;padding:.4rem .8rem .45rem;box-shadow:0 .22rem 0 var(--line),inset 0 0 0 2px var(--line);cursor:grab;touch-action:none;text-align:center;line-height:1.25;margin-bottom:.22rem}
+.chip .m{display:block;font-size:1.3rem}
+.chip small{color:var(--ink-2);font-size:.78rem}
+.chip.sel{box-shadow:0 .22rem 0 var(--var-deep),inset 0 0 0 3px var(--var);background:var(--var-soft)}
+.chip.bad{box-shadow:0 .22rem 0 var(--no),inset 0 0 0 3px var(--no);background:var(--no-soft);animation:shake .4s}
+.chip.good{box-shadow:0 .22rem 0 var(--go),inset 0 0 0 3px var(--go);background:var(--go-soft)}
+
+/* machine */
+.mach{display:flex;align-items:center;justify-content:center;row-gap:2rem;width:100%;padding-top:1.6rem}
+.m-slot{width:4.8rem;height:4.8rem;flex:none;border-radius:1rem;border:2px dashed var(--line);display:grid;place-items:center;background:rgba(255,255,255,.85);position:relative}
+.m-slot .tile,.m-wide .tile{margin-bottom:0}
+.cap{position:absolute;top:-1.5rem;left:0;right:0;text-align:center;font-size:.82rem;color:var(--ink-2)}
+.m-in.drop-hot{border-color:var(--var);background:var(--var-soft)}
+.m-pipe{flex:0 1 2.6rem;min-width:.8rem;height:.7rem;background:var(--ink)}
+.m-body{width:8.6rem;height:6.4rem;flex:none;border-radius:1.4rem;background:var(--ink);display:grid;place-items:center}
+.m-body svg{width:3.3rem;height:3.3rem}
+.m-body.run svg{animation:spin .6s cubic-bezier(.4,0,.2,1)}
+.m-wide{flex:1 1 12rem;min-width:11rem;position:relative}
+.mach.wide{flex-wrap:wrap}
+.m-log{display:flex;flex-wrap:wrap;gap:.4rem .5rem;justify-content:center;min-height:2.2rem}
+.pair{font-family:var(--maths);font-size:1.1rem;background:var(--paper);border:1px solid var(--line);border-radius:.6rem;padding:.1rem .6rem;white-space:nowrap}
+.pop{animation:pop .22s cubic-bezier(.3,1.5,.5,1)}
+
+/* answers */
+.choices{display:grid;grid-template-columns:1fr 1fr;gap:.6rem}
+.choice{border:0;background:var(--paper);border-radius:1rem;padding:.7rem 1rem;text-align:left;cursor:pointer;box-shadow:0 .22rem 0 var(--line),inset 0 0 0 2px var(--line);min-height:3.3rem;margin-bottom:.22rem;line-height:1.3}
+.choice .m{font-size:1.35rem}
+.choice[aria-pressed=true]{box-shadow:0 .22rem 0 var(--var-deep),inset 0 0 0 3px var(--var);background:var(--var-soft)}
+.choice.bad{box-shadow:0 .22rem 0 var(--no),inset 0 0 0 3px var(--no);background:var(--no-soft)}
+.choice.good{box-shadow:0 .22rem 0 var(--go-deep),inset 0 0 0 3px var(--go);background:var(--go-soft)}
+.choice:disabled{cursor:default;color:var(--ink)}
+.answer{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:.5rem .8rem;font-size:1.05rem}
+.answer input{width:6rem;font:400 1.5rem var(--maths);text-align:center;padding:.3rem .5rem;border:2px solid var(--line);border-radius:.8rem;background:var(--paper);-webkit-user-select:text;user-select:text}
+.answer input:focus{outline:3px solid var(--var);outline-offset:2px;border-color:var(--var)}
+.answer input.bad{border-color:var(--no);background:var(--no-soft)}
+.answer input.good{border-color:var(--go);background:var(--go-soft)}
+.claims{display:grid;gap:.45rem}
+.claim{background:var(--paper);border:2px solid var(--line);border-radius:1rem;padding:.5rem .9rem;display:grid;grid-template-columns:auto 1fr auto;gap:.5rem .9rem;align-items:center}
+.av{width:2.2rem;height:2.2rem;border-radius:50%;background:#DCE1EE;display:grid;place-items:center;font:700 1.05rem var(--display)}
+.claim p{margin:0;line-height:1.4}
+.claim .who{font-weight:600}
+.claim.bad{border-color:var(--no);background:var(--no-soft)}
+.claim.good{border-color:var(--go);background:var(--go-soft)}
+.claim .why{grid-column:2 / -1;font-size:.93rem;line-height:1.35}
+.yn{display:inline-flex;border-radius:.8rem;box-shadow:inset 0 0 0 2px var(--line);background:var(--paper);overflow:hidden}
+.yn button{border:0;background:none;padding:.5rem .85rem;cursor:pointer;font-size:.93rem}
+.yn button[aria-pressed=true]{background:var(--ink);color:#fff}
+.yn button:disabled{cursor:default}
+
+/* dock */
+.dock{background:var(--paper);border-top:1px solid var(--line);transition:background .25s}
+.dock .wrap{display:flex;align-items:center;gap:1rem;min-height:4.5rem;padding-top:.65rem;padding-bottom:.8rem}
+.dock.good{background:var(--go-soft)}
+.dock.bad{background:var(--no-soft)}
+.dock.info{background:var(--var-soft)}
+.fb{flex:1;min-width:0;display:flex;gap:.7rem;align-items:flex-start;font-size:.96rem;line-height:1.4}
+.fb.in{animation:rise .22s ease-out}
+.fb .ic{flex:none;width:1.6rem;height:1.6rem;border-radius:50%;display:grid;place-items:center;color:#fff;margin-top:.1rem}
+.fb .ic svg{width:1rem;height:1rem}
+.good .ic{background:var(--go)} .bad .ic{background:var(--no)} .info .ic{background:var(--var)}
+.verdict{display:block;font-weight:700}
+.good .verdict{color:var(--go-deep)} .bad .verdict{color:var(--no)} .info .verdict{color:var(--var-deep)}
+.acts{display:flex;gap:.6rem;flex:none;align-items:center;justify-content:flex-end}
+.btn{font-weight:600;font-size:1.05rem;border:0;border-radius:.9rem;padding:.7rem 1.5rem;cursor:pointer;white-space:nowrap}
+.primary{background:var(--ink);color:#fff;box-shadow:0 .25rem 0 #080C20;margin-bottom:.25rem}
+.primary:active:not(:disabled){transform:translateY(.18rem);box-shadow:0 .07rem 0 #080C20}
+.primary:disabled{background:#C3C9DA;box-shadow:0 .25rem 0 #AAB1C6;color:#F3F5FA;cursor:not-allowed}
+.dock.good .primary{background:var(--go);box-shadow:0 .25rem 0 var(--go-deep)}
+.ghost{background:transparent;box-shadow:inset 0 0 0 2px var(--line);margin-bottom:.25rem}
+.ghost:hover{background:rgba(255,255,255,.6)}
+
+/* recap */
+.recap{display:grid;gap:.6rem;width:100%;margin:0;padding:0;list-style:none}
+.recap li{display:grid;grid-template-columns:4.6rem 1fr;gap:.9rem;align-items:center;background:rgba(255,255,255,.9);border:1px solid var(--line);border-radius:.9rem;padding:.55rem .8rem;line-height:1.4}
+.recap .art{display:flex;justify-content:center;align-items:flex-end;gap:.15rem}
+.recap .art svg{height:2.7rem;display:block}
+.recap .art .pt{width:.85rem;height:.85rem;border-radius:.2rem;box-shadow:none}
+.recap .art .tile{min-width:1.35rem;height:1.6rem;padding:0 .2rem;font-size:1rem;border-radius:.4rem;box-shadow:none;margin:0;cursor:default}
+
+.drag-ghost{position:fixed;left:0;top:0;z-index:60;pointer-events:none;margin:0 !important;animation:none !important;transform:translate(-50%,-50%) scale(1.08) !important;filter:drop-shadow(0 8px 10px rgba(28,35,64,.28))}
+.drag-ghost svg{width:2.6rem;height:2.6rem;display:block}
+.dragging{opacity:.45}
+
+@keyframes pop{from{transform:scale(.5);opacity:0}}
+@keyframes shake{20%{transform:translateX(-5px)}40%{transform:translateX(5px)}60%{transform:translateX(-3px)}80%{transform:translateX(3px)}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes rise{from{transform:translateY(.5rem);opacity:0}}
+@media (max-width:34rem){
+  .choices{grid-template-columns:1fr}
+  .dock .wrap{flex-direction:column;align-items:stretch;gap:.5rem}
+  .claim{grid-template-columns:auto 1fr}
+  .claim .yn{grid-column:2;justify-self:start}
+  .mach.wide .p2{display:none}
+  .prompt{font-size:1.25rem}
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms !important;transition-duration:.01ms !important}}
+
+
+/* ===================== approved style (17 Nov 2026) ===================== */
+body{background:#fff}
+.top{padding:.6rem 0 .3rem}
+.top-row{gap:.7rem}
+.top-row .progress{flex:1;margin:0}
+a.icon-btn{color:var(--ink-2);text-decoration:none}
+.icon-btn:hover{background:var(--desk)}
+.seg{height:1.4rem}
+.seg::after{height:.62rem;margin-top:-.31rem;border-radius:.31rem;background:#E6E9EE}
+.seg.sec{margin-left:.35rem}
+.seg.done::after{background:var(--go)}
+.seg.now::after{background:#9EDDB5;height:.62rem;margin-top:-.31rem;border-radius:.31rem;box-shadow:0 0 0 2px var(--go)}
+.count{min-width:3.2rem;text-align:right}
+.menu{top:2.9rem}
+.card{gap:.6rem;padding-top:.55rem}
+.prompt{font:650 1.42rem/1.24 var(--body);letter-spacing:-.005em}
+.prompt .m{font-size:1.12em}
+.stage{background:transparent;background-image:none;border:0;border-radius:0;padding:.3rem 0}
+.card{padding-bottom:.6rem}
+.dock .wrap{padding-top:.6rem;padding-bottom:.8rem}
+.tools{display:flex;justify-content:flex-end;margin-top:-.4rem}
+.again{border:0;background:none;color:var(--ink-2);font-size:.95rem;cursor:pointer;padding:.3rem .5rem;border-radius:.6rem;display:inline-flex;align-items:center;gap:.35rem}
+.again:hover{background:var(--desk);color:var(--ink)}
+.again svg{width:1rem;height:1rem}
+.m-body,.m-pipe{background:var(--charcoal)}
+.m-body{box-shadow:inset 0 -.3rem 0 var(--charcoal-deep),0 .5rem 1.1rem rgba(0,0,0,.12)}
+.tile.num{box-shadow:0 .22rem 0 var(--num-deep)}
+i.v2{font-style:italic;font-weight:400;color:var(--var2);font-family:var(--maths)}
+.tile.var2{background:var(--var2);color:#fff;font-style:italic;box-shadow:0 .22rem 0 var(--var2-deep)}
+
+/* bottom bar and feedback sheet */
+.dock{background:#fff;border-top:0;position:relative;z-index:5}
+.dock .wrap{flex-direction:column;align-items:stretch;gap:.65rem;min-height:0;padding-top:.75rem;padding-bottom:1rem}
+.dock.good,.dock.bad,.dock.info{border-radius:1.2rem 1.2rem 0 0;box-shadow:0 -.4rem 1.2rem rgba(0,0,0,.06);animation:sheet .25s ease-out}
+.dock.good{background:var(--go-soft)} .dock.bad{background:var(--no-soft)} .dock.info{background:var(--var-soft)}
+.fb:empty{display:none}
+.fb{font-size:1rem}
+.verdict{font-size:1.15rem;margin-bottom:.1rem}
+.bad .verdict{color:var(--no-ink)}
+.bad .ic{background:var(--no)}
+.acts{width:100%;justify-content:stretch}
+.acts .primary{flex:1}
+.btn{border-radius:999px;padding:.78rem 1.4rem}
+.primary{background:var(--charcoal);box-shadow:0 .25rem 0 var(--charcoal-deep);font-size:1.1rem}
+.primary:active:not(:disabled){box-shadow:0 .07rem 0 var(--charcoal-deep)}
+.primary:disabled{background:#E9ECEF;box-shadow:none;color:#A9B0B9}
+.dock.good .primary{background:var(--go);box-shadow:0 .25rem 0 var(--go-deep)}
+.dock.bad .primary{background:#F2B01E;color:#3A2A00;box-shadow:0 .25rem 0 #C98F00}
+.dock.info .primary{background:var(--var);box-shadow:0 .25rem 0 var(--var-deep)}
+.ghost{background:rgba(0,0,0,.06);box-shadow:none}
+.again-btn{display:inline-flex;align-items:center;gap:.4rem;color:var(--ink-2);background:none;padding-left:.6rem;padding-right:.9rem}
+.again-btn svg{width:1.05rem;height:1.05rem}
+.again-btn:hover{background:var(--desk);color:var(--ink)}
+/* With feedback showing on a wide screen, message left and buttons right, so the card keeps its height. */
+@media (min-width:34.01rem){
+  .dock.good .wrap,.dock.bad .wrap,.dock.info .wrap{flex-direction:row;align-items:center;gap:1.2rem}
+  .dock.good .acts,.dock.bad .acts,.dock.info .acts{width:auto;flex:none}
+  .dock.good .acts .primary,.dock.bad .acts .primary,.dock.info .acts .primary{flex:none;min-width:11rem}
+}
+/* Why? sits beside the verdict ("Correct!  Why?"), so the sheet's text keeps the full width. */
+.why-chip{margin-left:.6rem;font:600 .85rem/1 var(--body);padding:.34rem .8rem;border:0;border-radius:999px;background:rgba(0,0,0,.08);color:var(--ink);cursor:pointer;vertical-align:.12rem}
+.why-chip:hover{background:rgba(0,0,0,.14)}
+.why-chip:focus-visible{outline:3px solid var(--var);outline-offset:2px}
+
+/* Phones: Start over, Show me and Try again must fit side by side in 390px. */
+@media (max-width:34rem){
+  .acts{gap:.45rem}
+  .acts .btn{padding-left:1rem;padding-right:1rem}
+  .acts .again-btn{padding-left:.25rem;padding-right:.45rem}
+  /* The finish screen's button holds the next lesson's title: let it wrap, or the page grows wider than the phone. */
+  .acts .primary{min-width:0;white-space:normal;line-height:1.2;text-wrap:balance}
+}
+/* Short laptop screens: keep the answered sheet to two lines where possible, so nothing scrolls. */
+@media (min-width:34.01rem) and (max-height:760px){
+  .dock.good .wrap,.dock.bad .wrap,.dock.info .wrap{gap:1rem;padding-top:.55rem;padding-bottom:.7rem}
+  .dock.good .acts .primary,.dock.bad .acts .primary,.dock.info .acts .primary{min-width:9rem}
+  .fb{font-size:.93rem;line-height:1.36}
+}
+.ghost:hover{background:rgba(0,0,0,.1)}
+
+/* Why? panel */
+/* the overlay is .whysheet, not .why: lesson claim cards use <p class="why"> for their notes */
+.whysheet{position:fixed;inset:0;z-index:70;background:rgba(28,30,33,.35);display:flex;align-items:flex-end}
+.why-panel{width:100%;max-height:85%;overflow:auto;background:#fff;border-radius:1.3rem 1.3rem 0 0;padding:1.1rem 0 1.2rem;animation:sheet .25s ease-out}
+.why-panel h2{margin:0 0 .6rem;font:700 1.2rem/1.3 var(--body)}
+.why-body{line-height:1.5}
+.why-panel .primary{width:100%;margin-top:1rem}
+
+/* Maths words: a dotted underline on a word that has a definition; tapping it opens .termpop.
+   Lessons opt in with const TERMS = [...]; the definitions come from cards/src/glossary.json. */
+.term{all:unset;display:inline;cursor:help;text-decoration:underline dotted rgba(28,30,33,.5);text-decoration-thickness:.09em;text-underline-offset:.2em;padding:.25em 0;margin:-.25em 0;-webkit-tap-highlight-color:transparent}
+.term:hover,.term[aria-expanded="true"]{text-decoration-color:var(--var)}
+.term:focus-visible{outline:3px solid var(--var);outline-offset:2px;border-radius:.25rem}
+.termnw{white-space:nowrap}   /* keeps punctuation that touches a word on the same line as the word */
+.termpop{position:fixed;z-index:60;left:0;top:0;width:max-content;max-width:min(22rem,calc(100vw - 1rem));background:var(--paper);color:var(--ink);border:1px solid var(--line);border-radius:.9rem;padding:.6rem .85rem .7rem;box-shadow:0 12px 30px rgba(28,35,64,.18);font:400 .98rem/1.45 var(--body);text-align:left}
+.termpop[hidden]{display:none}
+.termpop p{margin:0}
+.termpop .tp-word{font-weight:700}
+.termpop .tp-eg{margin-top:.3rem;color:var(--ink-2);font-size:.92rem}
+.gfr{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;line-height:1.05;font-size:.86em;margin:0 .12em}
+.gfr span:first-child{border-bottom:.09em solid currentColor;padding:0 .2em .04em}
+.gfr span:last-child{padding:.04em .2em 0}
+
+/* two-part cards: part 1, answered, shrinks to one line above part 2 */
+.part1{display:flex;gap:.45rem;align-items:flex-start;margin:0 0 .3rem;color:var(--ink-2);font-size:.92rem;line-height:1.35}
+.part1 svg{width:1.05rem;height:1.05rem;color:var(--go);flex:none;margin-top:.1rem}
+.part1[hidden]{display:none}
+.card.part2 .prompt{animation:rise .22s ease-out}
+
+/* Level Check finish */
+.lc-score{font:700 2.6rem/1 var(--body);color:var(--ink);margin:.4rem 0 .2rem}
+.lc-list{list-style:none;margin:.6rem 0 0;padding:0;display:grid;gap:.45rem;width:100%;max-width:30rem}
+.lc-list li{display:flex;justify-content:space-between;gap:1rem;align-items:center;border:2px solid var(--line);border-radius:.9rem;padding:.55rem .9rem;background:#fff}
+.lc-list li.miss{border-color:var(--no);background:var(--no-soft)}
+.lc-list a{color:var(--var-deep);font-weight:600}
+.lc-list small{color:var(--ink-2);white-space:nowrap}
+
+/* bridge cards: text only */
+.card.bridge .prompt{font-size:1.3rem;font-weight:600;margin-top:12vh}
+.card.bridge.shows .prompt{margin-top:1.5rem}
+.card.bridge .prompt b,.card.bridge .prompt strong{font-weight:800}
+
+@keyframes sheet{from{transform:translateY(1rem);opacity:0}}
+@media (max-width:34rem){.prompt{font-size:1.25rem}}
+
+
+/* ===================== this lesson ===================== */
+/* stacked fractions in text */
+.im-fr{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;font-family:var(--maths);font-weight:400;font-size:.9em;line-height:1.1;margin:0 .14em;font-variant-numeric:lining-nums;white-space:nowrap}
+.im-fr span{padding:0 .22em}
+.im-fr span+span{border-top:.09em solid currentColor}
+.im-nw{white-space:nowrap}
+.prompt .im-fr{font-size:.82em}
+.choice .im-fr{font-size:1em}
+.recap .art .m{font-size:1.05rem;white-space:nowrap}
+
+/* Why? panels */
+.im-wy{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:.5rem 2rem}
+.im-wy-pic{flex:0 1 auto;min-width:0;max-width:100%;display:flex;justify-content:center}
+.im-wy-t{flex:1 1 13rem;min-width:0}
+.im-wy-t p{margin:.3rem 0}
+.im-wy-pic .im-line,.im-wy-pic .im-dots,.im-wy-pic .im-sq,.im-wy-pic .im-rect{width:100% !important}
+.im-eqs{display:grid;grid-template-columns:auto;gap:.4rem 1.4rem;justify-content:center;align-items:center}
+.im-eqs span{white-space:nowrap}
+.im-eqs .m{font-size:1.2rem}
+.im-eqs .m .m{font-size:1em}
+
+/* answers */
+.im-blanks{gap:.4rem .6rem}
+.answer.im-blanks input{width:4.6rem;padding:.2rem .3rem;font-size:1.35rem}
+.im-box{display:inline-flex;align-items:center;gap:.3rem}
+.answer .im-box .m{font-size:1.25rem}
+.answer label .m{font-size:1.35rem}
+
+/* choices */
+.choices.im-three .choice,.choices.im-four .choice{text-align:center}
+@media (min-width:34.01rem){.choices.im-three{grid-template-columns:repeat(3,1fr)}.choices.im-four{grid-template-columns:repeat(4,1fr)}}
+@media (max-width:34rem){.choices.im-three{grid-template-columns:1fr}}
+
+/* pictures: yellow is a known amount, blue is the number still to find */
+.im-svg{display:block;width:100%;height:auto;overflow:visible}
+.im-dots,.im-sq,.im-rect{max-width:100%}
+.im-gl{stroke:var(--line);stroke-width:1}
+.im-bx{fill:none;stroke:var(--ink);stroke-width:2}
+.im-tri{fill:var(--num-soft);stroke:var(--num-deep);stroke-width:1.2;stroke-linejoin:round}
+.im-trl{font:400 15px var(--maths);fill:var(--ink);font-variant-numeric:lining-nums}
+.im-tsq{fill:var(--var-soft);stroke:var(--var);stroke-width:2.2;stroke-linejoin:round}
+.im-tsq.known{fill:var(--num-soft);stroke:var(--num-deep)}
+.im-al{font:400 17px var(--maths);fill:var(--var-deep);font-variant-numeric:lining-nums}
+.im-al.known{fill:var(--ink)}
+.im-side{stroke:var(--var);stroke-width:4;stroke-linecap:round}
+.im-sdl{font:400 15px var(--maths);fill:var(--var-deep);font-variant-numeric:lining-nums}
+.im-un{fill:none;stroke:var(--ink-2);stroke-width:1.3}
+.im-unl{font:400 13.5px var(--maths);fill:var(--ink-2);font-variant-numeric:lining-nums}
+.im-dot{fill:var(--ink-2)}
+.im-pick{fill:var(--var);stroke:#fff;stroke-width:1.5}
+.im-hit{fill:transparent;cursor:pointer;outline:none}
+.im-hit:hover{fill:rgba(47,111,237,.12)}
+.im-hit:focus-visible{stroke:var(--var);stroke-width:2.5}
+.im-dots.bad .im-pick{fill:var(--no);}
+.im-dots.bad .im-tsq{fill:var(--no-soft);stroke:var(--no)}
+.im-pair{display:flex;justify-content:center;align-items:flex-end;gap:1.5rem;width:100%}
+.im-pair .im-dots{flex:0 1 auto;min-width:0}
+
+.im-tile,.im-rc{fill:var(--num-soft);stroke:var(--num-deep);stroke-width:2}
+.im-rc.plain{fill:#fff;stroke:var(--ink-2);stroke-width:1.5}
+.im-dg{stroke:var(--var);stroke-width:3.5;stroke-linecap:round}
+.im-dgl{font:400 13.5px var(--maths);fill:var(--var-deep);font-variant-numeric:lining-nums}
+.im-ta{font:400 17px var(--maths);fill:var(--ink);font-variant-numeric:lining-nums}
+.im-tl,.im-rl{font:400 15px var(--maths);fill:var(--ink);font-variant-numeric:lining-nums}
+.im-tl.q{fill:var(--var-deep)}
+.im-fold{stroke:var(--ink);stroke-width:1.6;stroke-dasharray:5 4}
+
+/* decimals one under another */
+.im-dt{border-collapse:collapse;font-family:var(--maths);font-size:1.35rem;font-variant-numeric:lining-nums tabular-nums}
+.im-dt th{font-weight:400;text-align:right;padding:.15rem .3rem .15rem 0}
+.im-dt td{text-align:center;padding:.15rem .22rem;min-width:.95rem}
+.im-dt td.pt{min-width:.4rem;padding:.15rem 0}
+.im-dt td.hi{background:var(--var-soft);box-shadow:inset 2px 0 0 var(--var),inset -2px 0 0 var(--var)}
+.im-dt tr:first-child td.hi{box-shadow:inset 2px 0 0 var(--var),inset -2px 0 0 var(--var),inset 0 2px 0 var(--var)}
+.im-dt tr:last-child td.hi{box-shadow:inset 2px 0 0 var(--var),inset -2px 0 0 var(--var),inset 0 -2px 0 var(--var)}
+.im-dt .im-fr{font-size:.8em}
+@media (max-width:24rem){.im-dt{font-size:1.15rem}.im-dt td{padding:.15rem .12rem;min-width:.8rem}}
+
+/* number line in Why? panels */
+.im-line{width:min(100%,33rem)}
+.im-ax{stroke:var(--ink);stroke-width:2.4;stroke-linecap:round}
+.im-tk{stroke:var(--ink);stroke-width:2}
+.im-lb{font:400 15px var(--maths);fill:var(--ink);font-variant-numeric:lining-nums}
+.im-sl{stroke:var(--ink-2);stroke-width:1}
+.im-sqn{font:400 13.5px var(--maths);fill:var(--ink-2);font-variant-numeric:lining-nums}
+.im-band{fill:var(--var-soft);stroke:var(--var);stroke-width:1.5}
+.im-bl{font:400 15px var(--maths);fill:var(--var-deep)}
+.im-pt{fill:var(--num);stroke:var(--num-deep);stroke-width:2}
+.im-pl{font:400 15px var(--maths);fill:var(--ink)}
+
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="top"><div class="wrap">
+    <div class="top-row">
+      <a class="icon-btn" id="close" href="index.html" aria-label="Back to the course map"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 5l10 10M15 5L5 15" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></a>
+      <div class="progress" id="progress"></div>
+      <span class="count" id="count"></span>
+      <button type="button" class="icon-btn" id="menuBtn" aria-label="Lesson menu" aria-expanded="false"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="4" cy="10" r="1.8" fill="currentColor"/><circle cx="10" cy="10" r="1.8" fill="currentColor"/><circle cx="16" cy="10" r="1.8" fill="currentColor"/></svg></button>
+    </div>
+    <div class="menu" id="menu" hidden>
+      <button type="button" id="back">Previous card</button>
+      <button type="button" id="restart">Restart the lesson</button>
+      <button type="button" id="unlock">Unlock all cards (teacher)</button>
+    </div>
+  </div></header>
+  <main id="main"><div class="wrap card" id="card">
+    <p class="part1" id="part1" hidden></p>
+    <h1 class="prompt" id="prompt"></h1>
+    <p class="sub" id="sub"></p>
+    <div class="stage" id="stage"></div>
+    <div class="ctl" id="ctl"></div>
+  </div></main>
+  <footer class="dock" id="dock"><div class="wrap">
+    <div class="fb" id="fb" role="status" aria-live="polite"></div>
+    <div class="acts">
+      <button type="button" class="btn ghost again-btn" id="startOver"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4.5 10a5.5 5.5 0 1 0 1.7-4" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><path d="M5.4 2.6v3.8h3.8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Start over</span></button>
+      <button type="button" class="why-chip" id="whyBtn" hidden>Why?</button>
+      <button type="button" class="btn ghost" id="showMe" hidden>Show me</button>
+      <button type="button" class="btn ghost" id="skip" hidden>Next</button>
+      <button type="button" class="btn ghost" id="again" hidden>Start again</button>
+      <button type="button" class="btn primary" id="primary" disabled>Check</button>
+    </div>
+  </div></footer>
+  <div class="whysheet" id="why" hidden role="dialog" aria-modal="true" aria-labelledby="whyTitle">
+    <div class="why-panel"><div class="wrap">
+      <h2 id="whyTitle">Why</h2>
+      <div class="why-body" id="whyBody"></div>
+      <button type="button" class="btn primary" id="whyOk">Got it</button>
+    </div></div>
+  </div>
+  <div class="termpop" id="termPop" hidden role="note" aria-live="polite"></div>
+</div>
+
+<script>
+(() => {
+'use strict';
+
+/* ---------- lesson settings (written by build_cards.py) ---------- */
+const LESSON = {"slug": "irrationals-in-measurement", "title": "Irrational numbers in measurement", "version": 1, "map": "index.html", "next": {"title": "Level Check: Real numbers", "href": "check-real-numbers.html"}, "terms": {"irrational number": {"forms": ["irrational number", "irrational numbers", "irrational"], "def": "A number that cannot be written as a fraction of two integers. Its decimal never ends and never repeats.", "eg": "√2 = 1.41421…"}, "rational number": {"forms": ["rational number", "rational numbers", "rational"], "def": "A number that can be written as a fraction of two integers.", "eg": "0.75 is rational: it is {3/4}."}, "square root": {"forms": ["square root", "square roots"], "def": "The number that multiplies by itself to give the number you started with.", "eg": "√81 = 9, because 9 × 9 = 81."}, "diagonal": {"forms": ["diagonal", "diagonals"], "def": "A straight line joining two corners of a shape that are not next to each other."}, "area": {"forms": ["area", "areas"], "def": "The amount of flat space inside a shape, measured in square units.", "eg": "A 4 m by 3 m room has an area of 12 m²."}}};
+
+/* ===================== this lesson: helpers, components, cards ===================== */
+// Maths words a student can tap for a definition (from cards/src/glossary.json).
+const TERMS = ['irrational number', 'rational number', 'square root', 'diagonal', 'area'];
+
+/* ---------- helpers ---------- */
+const $ = (s, r = document) => r.querySelector(s);
+const h = html => { const t = document.createElement('template'); t.innerHTML = html.trim(); return t.content.firstElementChild; };
+const mx = s => '<span class="m">' + s + '</span>';
+const andList = a => a.length < 2 ? String(a[0]) : a.slice(0, -1).join(', ') + ' and ' + a[a.length - 1];
+// A stacked fraction in a line of text.
+// after: punctuation that must stay on the same line as the fraction.
+const fr = (a, b, after) => {
+  const f = '<span class="im-fr" role="img" aria-label="' + a + ' over ' + b + '"><span>' + a + '</span><span>' + b + '</span></span>';
+  return after ? '<span class="im-nw">' + f + after + '</span>' : f;
+};
+
+/* ---------- components ---------- */
+function makeChoices(host, items, ctx, multi) {
+  const wrap = h('<div class="choices" role="group"></div>');
+  const btns = items.map(html => {
+    const b = h('<button type="button" class="choice" aria-pressed="false">' + html + '</button>');
+    b.onclick = () => {
+      if (multi) b.setAttribute('aria-pressed', b.getAttribute('aria-pressed') !== 'true');
+      else btns.forEach(x => x.setAttribute('aria-pressed', x === b));
+      btns.forEach(x => x.classList.remove('bad', 'good'));
+      ctx.touch(sel().length > 0);
+    };
+    wrap.append(b);
+    return b;
+  });
+  const sel = () => btns.map((b, i) => b.getAttribute('aria-pressed') === 'true' ? i : -1).filter(i => i >= 0);
+  host.append(wrap);
+  return {
+    wrap, sel,
+    mark: (i, c) => btns[i].classList.add(c),
+    set: arr => btns.forEach((b, i) => b.setAttribute('aria-pressed', arr.includes(i))),
+    lock: () => btns.forEach(b => { b.disabled = true; })
+  };
+}
+
+// Whole-number boxes inside a line of text: each {} in html becomes a box.
+function makeBlanks(host, html, ctx, names) {
+  const row = h('<div class="answer im-blanks">' + html.replace(/\{\}/g, '<input type="text" inputmode="numeric" autocomplete="off" spellcheck="false" maxlength="4">') + '</div>');
+  const inps = [...row.querySelectorAll('input')];
+  inps.forEach((inp, i) => {
+    inp.setAttribute('aria-label', names ? names[i] : 'Box ' + (i + 1) + ' of ' + inps.length);
+    inp.addEventListener('input', () => { inps.forEach(n => n.classList.remove('bad', 'good')); ctx.touch(inps.every(n => n.value.trim() !== '')); });
+    inp.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); ctx.submit(); } });
+  });
+  host.append(row);
+  const num = s => { s = s.trim(); return /^\d+$/.test(s) ? +s : NaN; };
+  return {
+    vals: () => inps.map(n => num(n.value)),
+    mark: c => inps.forEach(n => n.classList.add(c)),
+    set(a) { a.forEach((v, i) => { inps[i].value = v; }); },
+    lock: () => inps.forEach(n => { n.disabled = true; })
+  };
+}
+
+// A typed whole number. post: a unit shown after the box. ready: a further condition before Check turns on.
+function makeAnswer(host, label, ctx, post, ready) {
+  const row = h('<div class="answer"><label for="ans">' + label + '</label><span class="im-box">' +
+    '<input id="ans" type="text" inputmode="numeric" autocomplete="off" maxlength="6">' + (post ? '<span class="m">' + post + '</span>' : '') + '</span></div>');
+  const inp = $('input', row);
+  const filled = () => inp.value.trim() !== '';
+  inp.addEventListener('input', () => { inp.classList.remove('bad', 'good'); ctx.touch(filled() && (!ready || ready())); });
+  inp.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); ctx.submit(); } });
+  host.append(row);
+  return {
+    filled,
+    value: () => { const v = inp.value.trim(); return /^\d+$/.test(v) ? +v : NaN; },
+    mark: c => { inp.classList.remove('bad', 'good'); if (c) inp.classList.add(c); },
+    set: v => { inp.value = v; },
+    lock: () => { inp.disabled = true; }
+  };
+}
+const WHOLE = 'Type a whole number, using digits only.';
+
+// A typed decimal. It is read as a number: is(want) compares to within 0.000000001.
+// When a prompt states the number of decimal places, compare text() instead: the digits as typed, with a zero before the point.
+// post: a unit shown after the box (a typed copy of it is ignored).
+function makeDecimal(host, label, ctx, post) {
+  const row = h('<div class="answer"><label for="ans">' + label + '</label><span class="im-box">' +
+    '<input id="ans" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" maxlength="9">' + (post ? '<span class="m">' + post + '</span>' : '') + '</span></div>');
+  const inp = $('input', row);
+  inp.addEventListener('input', () => { inp.classList.remove('bad', 'good'); ctx.touch(inp.value.trim() !== ''); });
+  inp.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); ctx.submit(); } });
+  host.append(row);
+  const text = () => {
+    let v = inp.value.replace(/\s+/g, '');
+    if (post && v.toLowerCase().endsWith(post)) v = v.slice(0, -post.length);
+    if (!/^(\d+(\.\d+)?|\.\d+)$/.test(v)) return null;
+    return v[0] === '.' ? '0' + v : v.replace(/^0+(?=\d)/, '');
+  };
+  const value = () => { const t = text(); return t === null ? NaN : parseFloat(t); };
+  return {
+    text, value,
+    is: want => Math.abs(value() - want) < 1e-9,
+    places: () => { const t = text(); return t === null ? NaN : (t.split('.')[1] || '').length; },
+    mark: c => inp.classList.add(c),
+    set: v => { inp.value = v; },
+    lock: () => { inp.disabled = true; }
+  };
+}
+const DEC = 'Type a decimal using digits and a point, like 2.75.';
+
+// Why? panels: the card's picture, width in rem, beside two short lines of working.
+const whyBox = (pic, width, lines) => '<div class="im-wy"><div class="im-wy-pic" style="width:' + width + 'rem">' + pic + '</div><div class="im-wy-t">' + lines.map(l => '<p>' + l + '</p>').join('') + '</div></div>';
+const eqs = list => '<div class="im-eqs">' + list.map(e => '<span>' + e + '</span>').join('') + '</div>';
+
+// Agree or disagree with each student. claims: [{ who, say, agree, hint, why }]
+function makeClaims(host, claims, ctx) {
+  const pick = claims.map(() => null);
+  let locked = false;
+  const list = h('<div class="claims"></div>');
+  const rows = claims.map((c, i) => {
+    const row = h('<div class="claim"><span class="av" aria-hidden="true">' + c.who[0] + '</span><p><span class="who">' + c.who + ':</span> ' + c.say + '</p><div class="yn" role="group" aria-label="' + c.who + '">' +
+      '<button type="button" aria-pressed="false">Agree</button><button type="button" aria-pressed="false">Disagree</button></div></div>');
+    const btns = row.querySelectorAll('.yn button');
+    btns.forEach((b, k) => { b.onclick = () => { if (locked) return; pick[i] = k === 0; paint(i); ctx.touch(pick.every(p => p !== null)); }; });
+    list.append(row);
+    return { row, btns };
+  });
+  function paint(i) {
+    const r = rows[i];
+    r.btns[0].setAttribute('aria-pressed', pick[i] === true);
+    r.btns[1].setAttribute('aria-pressed', pick[i] === false);
+    r.row.classList.remove('bad', 'good');
+    const w = $('.why', r.row); if (w) w.remove();
+  }
+  const explain = (i, cls, txt) => { rows[i].row.classList.add(cls); const w = $('.why', rows[i].row); if (w) w.remove(); rows[i].row.append(h('<p class="why">' + txt + '</p>')); };
+  host.append(list);
+  return {
+    wrong: () => claims.map((c, i) => pick[i] !== c.agree ? i : -1).filter(i => i >= 0),
+    hint: i => explain(i, 'bad', claims[i].hint),
+    lock() { locked = true; claims.forEach((c, i) => { rows[i].row.classList.remove('bad'); explain(i, 'good', c.why); rows[i].btns.forEach(b => { b.disabled = true; }); }); },
+    solve() { claims.forEach((c, i) => { pick[i] = c.agree; paint(i); }); }
+  };
+}
+
+/* ---------- dot grid ---------- */
+// A square grid of dots, 1 unit apart, with an upright n by n square on it and a tilted square inside that.
+// o: { n, sq: the four corners of the tilted square, in order, as [across, up] counted from the bottom left dot,
+//      known: true once the tilted square's area is known (yellow; blue while its area is still to find),
+//      areaLab: written in the middle of the tilted square, cut: true shades the four corner triangles (known areas, yellow),
+//      triLab: written in each corner triangle, sideLab: written beside the first side of the tilted square, which is drawn in blue,
+//      unit: a label under the first gap ('1 cm'), tap: true (the student taps four dots), sel: the dots chosen, say: the description }
+const DU = { 2: 62, 3: 50, 4: 42 }, DP = 22;
+const same = (a, b) => a[0] === b[0] && a[1] === b[1];
+// four dots in order around their centre
+function ring(ps) {
+  const cx = ps.reduce((t, p) => t + p[0], 0) / ps.length, cy = ps.reduce((t, p) => t + p[1], 0) / ps.length;
+  return ps.slice().sort((a, b) => Math.atan2(a[1] - cy, a[0] - cx) - Math.atan2(b[1] - cy, b[0] - cx));
+}
+// room at the right for the label of a side
+const dotsWide = o => o.n * DU[o.n] + 2 * DP + (o.sideLab ? 46 : 0);
+function dotsSvg(o, live) {
+  const n = o.n, U = DU[n], base = DP + n * U, W = dotsWide(o), H = base + (o.unit ? 31 : DP);
+  const P = p => [DP + p[0] * U, DP + (n - p[1]) * U], pts = a => a.map(p => P(p).join(',')).join(' ');
+  const mid = a => { const q = a.map(P); return [q.reduce((t, p) => t + p[0], 0) / q.length, q.reduce((t, p) => t + p[1], 0) / q.length]; };
+  const sel = o.sel || [], sq = o.sq || (sel.length === 4 ? ring(sel) : null);
+  let s = '';
+  // the corner triangle between two corners of the tilted square
+  const tri = i => {
+    const a = sq[i], b = sq[(i + 1) % 4], on = v => v === 0 || v === n;
+    const c = [[a[0], b[1]], [b[0], a[1]]].find(p => on(p[0]) && on(p[1]));
+    return c ? [a, c, b] : null;
+  };
+  if (sq && o.cut) for (let i = 0; i < 4; i++) {
+    const t = tri(i);
+    if (!t) continue;
+    const m = mid(t);
+    s += '<polygon class="im-tri" points="' + pts(t) + '"/>' + (o.triLab ? '<text class="im-trl" x="' + m[0].toFixed(1) + '" y="' + (m[1] + 5).toFixed(1) + '" text-anchor="middle">' + o.triLab + '</text>' : '');
+  }
+  if (sq) s += '<polygon class="im-tsq' + (o.known ? ' known' : '') + '" points="' + pts(sq) + '"/>';
+  // the lines of the small squares go over the shading, so the small squares can still be counted
+  for (let k = 1; k < n; k++) {
+    s += '<line class="im-gl" x1="' + (DP + k * U) + '" y1="' + DP + '" x2="' + (DP + k * U) + '" y2="' + base + '"/><line class="im-gl" x1="' + DP + '" y1="' + (DP + k * U) + '" x2="' + (DP + n * U) + '" y2="' + (DP + k * U) + '"/>';
+  }
+  s += '<rect class="im-bx" x="' + DP + '" y="' + DP + '" width="' + n * U + '" height="' + n * U + '"/>';
+  let skip = null;
+  if (sq) {
+    const m = mid(sq);
+    if (o.areaLab) skip = m;
+    if (o.areaLab) s += '<text class="im-al' + (o.known ? ' known' : '') + '" x="' + m[0].toFixed(1) + '" y="' + (m[1] + 6).toFixed(1) + '" text-anchor="middle">' + o.areaLab + '</text>';
+    if (o.sideLab) {
+      const a = P(sq[0]), b = P(sq[1]);
+      s += '<line class="im-side" x1="' + a[0] + '" y1="' + a[1] + '" x2="' + b[0] + '" y2="' + b[1] + '"/>' +
+        '<text class="im-sdl" x="' + (DP + n * U + 9) + '" y="' + ((a[1] + b[1]) / 2 + 5).toFixed(1) + '">' + o.sideLab + '</text>';
+    }
+  }
+  if (o.unit) {
+    const y = base + 9;
+    s += '<path class="im-un" d="M' + DP + ' ' + (y - 4) + 'v8M' + DP + ' ' + y + 'h' + U + 'M' + (DP + U) + ' ' + (y - 4) + 'v8"/><text class="im-unl" x="' + (DP + U / 2) + '" y="' + (y + 18) + '" text-anchor="middle">' + o.unit + '</text>';
+  }
+  for (let y = 0; y <= n; y++) for (let x = 0; x <= n; x++) {
+    const p = P([x, y]), on = sel.some(q => same(q, [x, y]));
+    if (!(skip && !on && Math.abs(p[0] - skip[0]) < 1 && Math.abs(p[1] - skip[1]) < 1)) s += '<circle class="' + (on ? 'im-pick' : 'im-dot') + '" cx="' + p[0] + '" cy="' + p[1] + '" r="' + (on ? 7 : 3.2) + '"/>';
+    if (live && o.tap) s += '<circle class="im-hit" data-x="' + x + '" data-y="' + y + '" tabindex="0" role="button" aria-pressed="' + on + '" aria-label="Dot ' + x + ' across and ' + y + ' up" cx="' + p[0] + '" cy="' + p[1] + '" r="' + (U * 0.42).toFixed(1) + '"/>';
+  }
+  return '<svg class="im-svg" viewBox="0 0 ' + W + ' ' + H + '" role="' + (live && o.tap ? 'group' : 'img') + '" aria-label="' + (o.say || 'A square on a dot grid') + '">' + s + '</svg>';
+}
+const dotsW = o => (dotsWide(o) / 16 * (o.scale || 1.22)).toFixed(2);
+const dotsPic = o => '<div class="im-dots" style="width:min(100%,' + dotsW(o) + 'rem)">' + dotsSvg(o, false) + '</div>';
+
+// The dot grid on a card. update(more) redraws it with changes. With o.tap the student taps dots: four at most, and a second tap takes one away.
+function makeDots(host, o, onchange) {
+  o = Object.assign({ sel: [] }, o);
+  const box = h('<div class="im-dots" style="width:min(100%,' + dotsW(o) + 'rem)"></div>');
+  let locked = false;
+  function draw(focus) {
+    box.innerHTML = dotsSvg(o, !locked);
+    if (focus) { const el = box.querySelector('.im-hit[data-x="' + focus[0] + '"][data-y="' + focus[1] + '"]'); if (el) el.focus({ preventScroll: true }); }
+  }
+  function tap(p, key) {
+    if (locked) return;
+    const at = o.sel.findIndex(q => same(q, p));
+    if (at >= 0) o.sel.splice(at, 1); else if (o.sel.length < 4) o.sel.push(p); else return;
+    box.classList.remove('bad', 'good');
+    draw(key ? p : null);
+    if (onchange) onchange();
+  }
+  box.addEventListener('click', e => { const el = e.target.closest('.im-hit'); if (el) tap([+el.dataset.x, +el.dataset.y], false); });
+  box.addEventListener('keydown', e => {
+    const el = e.target.closest('.im-hit');
+    if (!el || (e.key !== 'Enter' && e.key !== ' ')) return;
+    e.preventDefault(); e.stopPropagation(); tap([+el.dataset.x, +el.dataset.y], true);
+  });
+  draw();
+  host.append(box);
+  return {
+    sel: () => o.sel.slice(),
+    set(ps) { o.sel = ps.map(p => p.slice()); draw(); },
+    update(more) { Object.assign(o, more); draw(); },
+    mark(c) { box.classList.remove('bad', 'good'); if (c) box.classList.add(c); },
+    lock() { locked = true; draw(); }
+  };
+}
+
+/* ---------- still pictures ---------- */
+// An upright square: a paver, a tile or a courtyard.
+// o: { side: the label under it, sideQ: true while the side is still to find (blue), area: written in the middle,
+//      diag: a label along the diagonal, which is drawn in blue, say }
+function sqPic(o) {
+  const S = 112, x0 = 30, y0 = 10, W = S + 60, H = S + 38, cx = x0 + S / 2, cy = y0 + S / 2;
+  let s = '<rect class="im-tile" x="' + x0 + '" y="' + y0 + '" width="' + S + '" height="' + S + '"/>';
+  if (o.diag) s += '<line class="im-dg" x1="' + x0 + '" y1="' + (y0 + S) + '" x2="' + (x0 + S) + '" y2="' + y0 + '"/>' +
+    '<text class="im-dgl" x="' + (cx - 7) + '" y="' + (cy - 7) + '" text-anchor="middle" transform="rotate(-45 ' + (cx - 7) + ' ' + (cy - 7) + ')">' + o.diag + '</text>';
+  if (o.area) s += '<text class="im-ta" x="' + cx + '" y="' + (cy + 6) + '" text-anchor="middle">' + o.area + '</text>';
+  if (o.side) s += '<text class="im-tl' + (o.sideQ ? ' q' : '') + '" x="' + cx + '" y="' + (y0 + S + 21) + '" text-anchor="middle">' + o.side + '</text>';
+  return '<div class="im-sq" style="width:min(100%,' + (W / 16 * 1.3).toFixed(2) + 'rem)"><svg class="im-svg" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="' + o.say + '">' + s + '</svg></div>';
+}
+
+// A rectangle drawn to scale with its long side across.
+// o: { L, S: the two sides, k: pixels to a unit, long, short: their labels, fold: the label of half the long side (the left half is then shaded), say }
+function rectPic(o) {
+  const w = o.L * o.k, ht = o.S * o.k, x0 = 64, y0 = o.fold ? 26 : 8, W = x0 + w + 12, H = y0 + ht + 28;
+  let s = '<rect class="im-rc' + (o.fold ? ' plain' : '') + '" x="' + x0 + '" y="' + y0 + '" width="' + w.toFixed(1) + '" height="' + ht.toFixed(1) + '"/>';
+  if (o.fold) s += '<rect class="im-rc" x="' + x0 + '" y="' + y0 + '" width="' + (w / 2).toFixed(1) + '" height="' + ht.toFixed(1) + '"/>' +
+    '<line class="im-fold" x1="' + (x0 + w / 2).toFixed(1) + '" y1="' + (y0 - 6) + '" x2="' + (x0 + w / 2).toFixed(1) + '" y2="' + (y0 + ht + 6).toFixed(1) + '"/>' +
+    '<text class="im-rl" x="' + (x0 + w / 4).toFixed(1) + '" y="' + (y0 - 9) + '" text-anchor="middle">' + o.fold + '</text>';
+  s += '<text class="im-rl" x="' + (x0 + w / 2).toFixed(1) + '" y="' + (y0 + ht + 21).toFixed(1) + '" text-anchor="middle">' + o.long + '</text>' +
+    '<text class="im-rl" x="' + (x0 - 8) + '" y="' + (y0 + ht / 2 + 5).toFixed(1) + '" text-anchor="end">' + o.short + '</text>';
+  return '<div class="im-rect" style="width:min(100%,' + (W / 16).toFixed(2) + 'rem)"><svg class="im-svg" viewBox="0 0 ' + W.toFixed(0) + ' ' + H.toFixed(0) + '" role="img" aria-label="' + o.say + '">' + s + '</svg></div>';
+}
+const A4 = { L: 297, S: 210, k: 0.6, long: '297 mm', short: '210 mm', say: 'A sheet of A4 paper, 297 millimetres long and 210 millimetres wide' };
+const A5 = Object.assign({}, A4, { fold: '148.5 mm', say: 'The A4 sheet folded in half across its long side. Each half is 210 millimetres by 148.5 millimetres' });
+const FRAME = { L: 13, S: 8, k: 13, long: '13 cm', short: '8 cm', say: 'A photo frame 13 centimetres long and 8 centimetres wide' };
+
+// Decimals written one under another, a digit to a column. hi: the column to ring.
+// rows: [{ lab, say, d }]
+function digitPic(rows, hi) {
+  return '<table class="im-dt" role="img" aria-label="' + rows.map(r => r.say + ' is ' + r.d + ' and so on').join('. ') + '"><tbody>' + rows.map(r => '<tr><th>' + r.lab + '</th><td class="eq">=</td>' +
+    r.d.split('').map((c, i) => '<td class="' + (c === '.' ? 'pt' : '') + (i === hi ? ' hi' : '') + '">' + c + '</td>').join('') + '<td>…</td></tr>').join('') + '</tbody></table>';
+}
+const ZU = [{ lab: fr(355, 113), say: '355 over 113', d: '3.1415929' }, { lab: mx('π'), say: 'pi', d: '3.1415926' }];
+
+/* ---------- number line ---------- */
+// A line from lo to hi cut into n equal gaps.
+// o: { lo, hi, n, dp: decimal places in the labels, sq: { mark: its square, written small under the label },
+//      band: a gap shaded blue (the gap that holds the number being found), bandLab: its label, pts: [{ v, lab }] known numbers as yellow points }
+const LX0 = 28;
+function lineSvg(o) {
+  const LX1 = o.w || 436, LW = LX1 + 28;
+  const X = k => LX0 + k / o.n * (LX1 - LX0), XV = v => LX0 + (v - o.lo) / (o.hi - o.lo) * (LX1 - LX0);
+  const val = k => (o.lo + k * (o.hi - o.lo) / o.n).toFixed(o.dp), y = 34, sq = o.sq || {}, ks = Object.keys(sq).map(Number);
+  let s = '';
+  if (o.band != null) s += '<rect class="im-band" x="' + X(o.band).toFixed(1) + '" y="' + (y - 11) + '" width="' + (X(o.band + 1) - X(o.band)).toFixed(1) + '" height="22" rx="3"/>' +
+    (o.bandLab ? '<text class="im-bl" x="' + ((X(o.band) + X(o.band + 1)) / 2).toFixed(1) + '" y="' + (y - 17) + '" text-anchor="middle">' + o.bandLab + '</text>' : '');
+  s += '<line class="im-ax" x1="' + (LX0 - 16) + '" y1="' + y + '" x2="' + (LX1 + 16) + '" y2="' + y + '"/>';
+  for (let k = 0; k <= o.n; k++) {
+    const xs = X(k).toFixed(1);
+    s += '<line class="im-tk" x1="' + xs + '" y1="' + (y - 9) + '" x2="' + xs + '" y2="' + (y + 9) + '"/><text class="im-lb" x="' + xs + '" y="' + (y + 26) + '" text-anchor="middle">' + val(k) + '</text>';
+  }
+  ks.forEach(k => {
+    const xs = X(k).toFixed(1);
+    s += '<line class="im-sl" x1="' + xs + '" y1="' + (y + 31) + '" x2="' + xs + '" y2="' + (y + 37) + '"/><text class="im-sqn" x="' + xs + '" y="' + (y + 50) + '" text-anchor="middle">' + sq[k] + '</text>';
+  });
+  (o.pts || []).forEach(p => {
+    const x = XV(p.v).toFixed(1);
+    s += '<circle class="im-pt" cx="' + x + '" cy="' + y + '" r="6"/><text class="im-pl" x="' + x + '" y="' + (y - 14) + '" text-anchor="middle">' + p.lab + '</text>';
+  });
+  const say = 'Number line from ' + val(0) + ' to ' + val(o.n) + ' in ' + o.n + ' equal steps' +
+    (ks.length ? '. Squares: ' + ks.map(k => val(k) + ' squared is ' + sq[k]).join(', ') : '') +
+    (o.band != null ? '. The gap from ' + val(o.band) + ' to ' + val(o.band + 1) + ' is shaded' + (o.bandLab ? ' and labelled ' + o.bandLab : '') : '') +
+    ((o.pts || []).length ? '. Points: ' + o.pts.map(p => p.lab).join(', ') : '');
+  return '<svg class="im-svg" viewBox="0 0 ' + LW + ' ' + (y + (ks.length ? 58 : 34)) + '" role="img" aria-label="' + say + '">' + s + '</svg>';
+}
+const linePic = o => '<div class="im-line">' + lineSvg(o) + '</div>';
+
+/* ---------- cards ---------- */
+const PI = mx('π');
+const rt = n => mx('√' + n);
+// a fraction and its decimal, kept on one line (the spaces inside must not break: batch 3 README, convention 9)
+const eqn = (f, v, after) => '<span class="im-nw">' + f + mx('\u00a0=\u00a0' + v) + (after || '') + '</span>';
+const pair = bl => { const v = bl.vals(); return [Math.min(v[0], v[1]), Math.max(v[0], v[1])]; };
+const TWO = 'Type a whole number in each box, using digits only.';
+const BOXES = '<span>Between</span>{}<span>and</span>{}';
+const MID2 = [[1, 0], [2, 1], [1, 2], [0, 1]], TILT3 = [[1, 0], [3, 1], [2, 3], [0, 2]], MID4 = [[2, 0], [4, 2], [2, 4], [0, 2]];
+const SAY2 = 'A 2 centimetre by 2 centimetre square on a dot grid. A tilted square joins the midpoints of its four sides, so each side of the tilted square is the diagonal of a 1 centimetre square';
+const SAY3 = 'A 3 centimetre by 3 centimetre square on a dot grid. A tilted square has one corner on each side, 1 centimetre along from a corner of the outer square. Outside it are four right triangles, each 2 centimetres by 1 centimetre';
+const SAY4 = 'A 4 centimetre by 4 centimetre square on a dot grid. A tilted square joins the midpoints of its four sides. Outside it are four right triangles, each 2 centimetres by 2 centimetres';
+const D2 = { n: 2, sq: MID2, unit: '1 cm', say: SAY2 }, D3 = { n: 3, sq: TILT3, unit: '1 cm', say: SAY3 }, D4 = { n: 4, sq: MID4, unit: '1 cm', say: SAY4 };
+const more = (a, b) => Object.assign({}, a, b);
+const YARD = 'A square courtyard with an area of 20 square metres';
+const ARCH = { lo: 3.14, hi: 3.143, n: 3, dp: 3, w: 340, pts: [{ v: 223 / 71, lab: '223/71' }, { v: Math.PI, lab: 'π' }, { v: 22 / 7, lab: '22/7' }] };
+
+const cards = [
+
+/* 1 */ {
+  prompt: 'On this 1 cm dot grid, a tilted square joins the midpoints of the sides of a 2 cm by 2 cm square. It covers exactly half of that square. What is the area of the tilted square?',
+  sub: 'Cut a square tile from corner to corner: is the cut the same length as a side? Each side of the tilted square is a diagonal of a small square, so it can tell us.',
+  why: () => whyBox(dotsPic(more(D2, { cut: true, triLab: '½', areaLab: '2', known: true })), 13, [
+    'The 2 cm by 2 cm square has an area of ' + mx('2 × 2 = 4 cm²') + '. Each yellow corner triangle is half of a small square, so the four of them make ' + mx('4 × ½ = 2 cm²') + '.',
+    'That leaves ' + mx('4 − 2 = 2 cm²') + ' for the tilted square: half of the outer square.'
+  ]),
+  then: {
+    prompt: 'The tilted square has an area of 2 cm². How long is each of its sides?',
+    why: () => whyBox(dotsPic(more(D2, { areaLab: '2 cm²', known: true, sideLab: '√2 cm' })), 13, [
+      'Side × side = area, so the side times itself makes 2. The number whose square is 2 is ' + mx('√2 = 1.414…'),
+      'Each side of the tilted square is the diagonal of a 1 cm square. So that diagonal is ' + rt(2) + ' cm: longer than 1 cm and shorter than 2 cm.'
+    ]),
+    build(stage, ctl, ctx, p1) {
+      p1.dots.update({ areaLab: '2 cm²', known: true, sideLab: '?' });
+      const ch = makeChoices(ctl, [mx('1 cm'), mx('1.5 cm'), mx('√2 cm'), mx('2 cm')], ctx);
+      ch.wrap.classList.add('im-four');
+      return {
+        check() {
+          const s = ch.sel()[0];
+          if (s === 2) return true;
+          ch.mark(s, 'bad');
+          if (s === 0) return 'A square with 1 cm sides has an area of ' + mx('1 × 1 = 1 cm²') + ', like each small square. The tilted square has twice that area, so its side is longer than 1 cm.';
+          if (s === 1) return mx('1.5 × 1.5 = 2.25') + ', which is more than 2. The side times itself must make exactly 2.';
+          return 'A square with 2 cm sides has an area of ' + mx('2 × 2 = 4 cm²') + ': that is the whole outer square. One across and one up is a walk around the corner, and the straight diagonal is shorter than that.';
+        },
+        win: () => 'Each side is ' + rt(2) + ' cm, because ' + mx('√2 × √2 = 2') + '. So the diagonal of a 1 cm square is ' + rt(2) + ' cm: more than 1 cm and less than 2 cm.',
+        won() { ch.mark(2, 'good'); ch.lock(); p1.dots.update({ sideLab: '√2 cm' }); },
+        solve() { ch.set([2]); }
+      };
+    }
+  },
+  build(stage, ctl, ctx) {
+    const dots = makeDots(stage, more(D2, { areaLab: '?' }));
+    const ans = makeAnswer(ctl, 'Area of the tilted square =', ctx, 'cm²');
+    return {
+      dots,
+      check() {
+        const v = ans.value();
+        if (v === 2) return true;
+        ans.mark('bad');
+        if (isNaN(v)) return WHOLE;
+        if (v === 4) return 'That is the area of the whole 2 cm by 2 cm square. The tilted square covers half of it.';
+        if (v === 1) return 'That is the area of one small square. The outer square is made of four of them, and the tilted square covers half of each one.';
+        if (v === 8) return 'That is the distance around the outer square. Its area is ' + mx('2 × 2') + ' cm², and the tilted square covers half of it.';
+        return 'First find the area of the whole 2 cm by 2 cm square. The tilted square covers half of it.';
+      },
+      win: () => 'Half of 4 cm² is 2 cm². The tilted square covers half of each of the four small squares.',
+      won() { ans.mark('good'); ans.lock(); dots.update({ areaLab: '2 cm²', known: true }); },
+      solve() { ans.set('2'); },
+      recap: () => 'The tilted square has an area of 2 cm².'
+    };
+  }
+},
+
+/* 2 */ {
+  prompt: 'A square paver has sides of 1 m. About how long is its diagonal?',
+  sub: mx('√2 = 1.414…'),
+  why: () => whyBox(sqPic({ side: '1 m', diag: '√2 m, about 1.41 m', say: 'A square paver with 1 metre sides. Its diagonal is the square root of 2 metres, about 1.41 metres' }), 12, [
+    'The diagonal of a square with 1 cm sides is ' + rt(2) + ' cm. In the same way, the diagonal of a square with 1 m sides is ' + rt(2) + ' m.',
+    mx('√2 = 1.414…') + ' The third decimal place is 4, which is less than 5, so it rounds to 1.41. The diagonal is about 1.41 m.'
+  ]),
+  build(stage, ctl, ctx) {
+    stage.append(h(sqPic({ side: '1 m', diag: '?', say: 'A square paver with 1 metre sides and its diagonal, marked with a question mark' })));
+    const ch = makeChoices(ctl, [mx('1 m'), mx('1.14 m'), mx('1.41 m'), mx('2 m')], ctx);
+    ch.wrap.classList.add('im-four');
+    return {
+      check() {
+        const s = ch.sel()[0];
+        if (s === 2) return true;
+        ch.mark(s, 'bad');
+        if (s === 0) return 'The diagonal is longer than the side. It is ' + rt(2) + ' m, and ' + mx('√2 = 1.414…') + ' is more than 1.';
+        if (s === 1) return 'Read the digits of 1.414… in order. Which digit is in the tenths place?';
+        return '2 m is the walk along two sides of the paver. The straight diagonal is shorter: it is ' + rt(2) + ' m, and ' + mx('√2 = 1.414…');
+      },
+      win: () => 'About 1.41 m. The diagonal is exactly ' + rt(2) + ' m, and ' + mx('√2 = 1.414…') + ' rounds to 1.41.',
+      won() { ch.mark(2, 'good'); ch.lock(); stage.replaceChildren(h(sqPic({ side: '1 m', diag: '√2 m, about 1.41 m', say: 'A square paver with 1 metre sides. Its diagonal is the square root of 2 metres, about 1.41 metres' }))); },
+      solve() { ch.set([2]); }
+    };
+  }
+},
+
+/* 3 */ {
+  prompt: 'This tilted square sits inside a 3 cm by 3 cm square. Each yellow corner triangle has an area of 1 cm². What is the area of the tilted square?',
+  why: () => whyBox(dotsPic(more(D3, { cut: true, triLab: '1', areaLab: '5', known: true })), 14, [
+    'The outer square has an area of ' + mx('3 × 3 = 9 cm²') + '. Each yellow triangle is half of a 2 cm by 1 cm rectangle, so its area is 1 cm².',
+    'Take the four triangles away: ' + mx('9 − 4 × 1 = 5') + '. The tilted square has an area of 5 cm².'
+  ]),
+  build(stage, ctl, ctx) {
+    const dots = makeDots(stage, more(D3, { cut: true, triLab: '1', areaLab: '?' }));
+    const ans = makeAnswer(ctl, 'Area of the tilted square =', ctx, 'cm²');
+    return {
+      check() {
+        const v = ans.value();
+        if (v === 5) return true;
+        ans.mark('bad');
+        if (isNaN(v)) return WHOLE;
+        if (v === 9) return 'That is the area of the whole 3 cm by 3 cm square. The tilted square is what is left when the four yellow triangles are taken away.';
+        if (v === 4) return 'That is the area of the four yellow triangles together. Take it away from the area of the whole 3 cm by 3 cm square.';
+        if (v === 8) return 'That takes away one triangle. There are four yellow triangles to take away from the outer square.';
+        if (v === 3) return '3 cm is the side of the outer square. Its area is ' + mx('3 × 3') + ' cm². Then take away the four yellow triangles.';
+        return 'Start with the area of the whole 3 cm by 3 cm square. Then take away the four yellow triangles.';
+      },
+      win: () => mx('9 − 4 = 5') + '. The outer square has an area of 9 cm², and the four triangles take away 4 cm².',
+      won() { ans.mark('good'); ans.lock(); dots.update({ areaLab: '5 cm²', known: true }); },
+      solve() { ans.set('5'); }
+    };
+  }
+},
+
+/* 4 */ {
+  prompt: 'The tilted square has an area of 5 cm². How long is each of its sides?',
+  why: () => whyBox(dotsPic(more(D3, { areaLab: '5 cm²', known: true, sideLab: '√5 cm' })), 13, [
+    'The side times itself makes 5, so the side is ' + mx('√5 = 2.236…') + ' cm, which is about 2.24 cm.',
+    'That fits: ' + mx('2 × 2 = 4') + ' is a little less than 5 and ' + mx('3 × 3 = 9') + ' is much more, so the side is a little more than 2 cm.'
+  ]),
+  build(stage, ctl, ctx) {
+    const dots = makeDots(stage, more(D3, { areaLab: '5 cm²', known: true, sideLab: '?' }));
+    const ch = makeChoices(ctl, [rt(3) + ' cm, about 1.73 cm', rt(5) + ' cm, about 2.24 cm', mx('2.5 cm'), mx('5 cm')], ctx);
+    return {
+      check() {
+        const s = ch.sel()[0];
+        if (s === 1) return true;
+        ch.mark(s, 'bad');
+        if (s === 0) return '3 cm is the side of the outer square. The tilted square has an area of 5 cm², so its side times itself must make 5.';
+        if (s === 2) return 'Half of 5 is 2.5, but a side is not half of the area: ' + mx('2.5 × 2.5 = 6.25') + '. Which number times itself makes 5?';
+        return 'A square with 5 cm sides has an area of ' + mx('5 × 5 = 25 cm²') + '. The side times itself must make 5.';
+      },
+      win: () => 'Each side is ' + rt(5) + ' cm, about 2.24 cm. Check: ' + mx('2.24 × 2.24 = 5.0176') + ', very close to 5.',
+      won() { ch.mark(1, 'good'); ch.lock(); dots.update({ sideLab: '√5 cm' }); },
+      solve() { ch.set([1]); }
+    };
+  }
+},
+
+/* bridge */ {
+  bridge: true,
+  prompt: 'The side of a square is the <b>square root of its area</b>. When the area is a whole number that is not a perfect square, the side length is <b>irrational</b>.',
+  sub: 'An area of 2 cm² gives a side of ' + rt(2) + ' cm, and an area of 5 cm² gives a side of ' + rt(5) + ' cm. Both are real lengths you can draw, and neither can be written as a fraction.',
+  show(stage) {
+    stage.append(h('<div class="im-pair">' + dotsPic(more(D2, { unit: null, areaLab: '2 cm²', known: true, sideLab: '√2 cm', scale: 1.15 })) + dotsPic(more(D3, { unit: null, areaLab: '5 cm²', known: true, sideLab: '√5 cm', scale: 1.15 })) + '</div>'));
+  }
+},
+
+/* 6 */ {
+  prompt: 'A square courtyard has an area of 20 m², so its side is ' + rt(20) + ' m. This square root is between which two whole numbers?',
+  why: () => whyBox(linePic({ lo: 3, hi: 6, n: 3, dp: 0, w: 300, sq: { 0: '9', 1: '16', 2: '25', 3: '36' }, band: 1, bandLab: '√20' }), 18, [
+    mx('4² = 16') + ' is less than 20, and ' + mx('5² = 25') + ' is more than 20.',
+    'So ' + rt(20) + ' is between 4 and 5: the courtyard is between 4 m and 5 m along each side. The small number under a mark is its square.'
+  ]),
+  build(stage, ctl, ctx) {
+    const pic = t => stage.replaceChildren(h(sqPic({ area: '20 m²', side: t, sideQ: true, say: YARD })));
+    pic('? m');
+    const bl = makeBlanks(ctl, BOXES, ctx, ['The smaller whole number', 'The greater whole number']);
+    return {
+      check() {
+        const v = bl.vals(), [lo, hi] = pair(bl);
+        if (lo === 4 && hi === 5) return true;
+        bl.mark('bad');
+        if (v.some(isNaN)) return TWO;
+        if (lo === 16 && hi === 25) return 'Those are the two squares either side of 20. Give the two whole numbers that were squared.';
+        if (lo * lo < 20 && hi * hi > 20) return 'True, but give two whole numbers that are next to each other.';
+        if (v.includes(10) || (lo === 9 && hi === 11)) return 'Half of 20 is 10, but a side is not half of the area: ' + mx('10 × 10 = 100') + '. Which whole numbers have squares close to 20?';
+        if (lo === 5 && hi === 6) return mx('5 × 5 = 25') + ' is already more than 20, so the side is less than 5 m.';
+        if (lo === 3 && hi === 4) return mx('4 × 4 = 16') + ' is still less than 20, so the side is more than 4 m.';
+        return 'Square some whole numbers: ' + mx('3 × 3 = 9') + ', and so on. Find the two next to each other whose squares sit either side of 20.';
+      },
+      win: () => 'Between 4 and 5. ' + mx('4² = 16') + ' is less than 20 and ' + mx('5² = 25') + ' is more than 20.',
+      won() { bl.mark('good'); bl.lock(); pic('between 4 m and 5 m'); },
+      solve() { bl.set(['4', '5']); }
+    };
+  }
+},
+
+/* 7 */ {
+  prompt: 'Tap the midpoint of each side of this 4 cm by 4 cm square to draw a tilted square. What is its area?',
+  sub: 'A midpoint is halfway along a side. Tap a dot again to take it away.',
+  why: () => whyBox(dotsPic(more(D4, { cut: true, triLab: '2', areaLab: '8', known: true })), 13, [
+    'The outer square has an area of ' + mx('4 × 4 = 16 cm²') + '. Each yellow triangle is half of a 2 cm by 2 cm square, so its area is 2 cm².',
+    mx('16 − 4 × 2 = 8') + '. The tilted square has an area of 8 cm²: half of the outer square again.'
+  ]),
+  then: {
+    prompt: 'So each side of the tilted square is ' + rt(8) + ' cm. ' + rt(8) + ' is between which two whole numbers?',
+    why: () => whyBox(linePic({ lo: 1, hi: 4, n: 3, dp: 0, w: 300, sq: { 0: '1', 1: '4', 2: '9', 3: '16' }, band: 1, bandLab: '√8' }), 18, [
+      mx('2² = 4') + ' is less than 8, and ' + mx('3² = 9') + ' is more than 8. So ' + rt(8) + ' is between 2 and 3.',
+      '8 is much closer to 9 than to 4, so ' + rt(8) + ' is close to 3: ' + mx('√8 = 2.828…') + ', which is 2.83 to 2 decimal places.'
+    ]),
+    build(stage, ctl, ctx, p1) {
+      p1.dots.update({ cut: false, triLab: null, sideLab: '?' });
+      const bl = makeBlanks(ctl, BOXES, ctx, ['The smaller whole number', 'The greater whole number']);
+      return {
+        check() {
+          const v = bl.vals(), [lo, hi] = pair(bl);
+          if (lo === 2 && hi === 3) return true;
+          bl.mark('bad');
+          if (v.some(isNaN)) return TWO;
+          if (lo === 4 && hi === 9) return 'Those are the two squares either side of 8. Give the two whole numbers that were squared.';
+          if (lo === 3 && hi === 4) return mx('3 × 3 = 9') + ' is already more than 8, so ' + rt(8) + ' is less than 3.';
+          if (lo === 1 && hi === 2) return mx('2 × 2 = 4') + ' is still less than 8, so ' + rt(8) + ' is more than 2.';
+          if (lo * lo < 8 && hi * hi > 8) return 'True, but give two whole numbers that are next to each other.';
+          if (v.includes(4)) return 'Half of 8 is 4, but a side is not half of the area: ' + mx('4 × 4 = 16') + '. Which whole numbers have squares close to 8?';
+          return 'Square some whole numbers: ' + mx('1 × 1 = 1') + ', and so on. Find the two next to each other whose squares sit either side of 8.';
+        },
+        win: () => 'Between 2 and 3: ' + mx('2² = 4') + ' and ' + mx('3² = 9') + '. To 2 decimal places, ' + mx('√8 = 2.83') + '.',
+        won() { bl.mark('good'); bl.lock(); p1.dots.update({ sideLab: '√8 cm' }); },
+        solve() { bl.set(['2', '3']); }
+      };
+    }
+  },
+  build(stage, ctl, ctx) {
+    const isMid = s => s.length === 4 && MID4.every(m => s.some(p => same(p, m)));
+    let ans = null;
+    const dots = makeDots(stage, { n: 4, tap: true, unit: '1 cm', say: 'A 4 centimetre by 4 centimetre square on a dot grid, with 5 rows of 5 dots. Tap four dots to draw a square' }, () => ctx.touch(dots.sel().length === 4 && ans.filled()));
+    ans = makeAnswer(ctl, 'Area of the tilted square =', ctx, 'cm²', () => dots.sel().length === 4);
+    return {
+      dots,
+      check() {
+        const s = dots.sel(), v = ans.value(), edge = p => p[0] === 0 || p[0] === 4 || p[1] === 0 || p[1] === 4;
+        if (isMid(s) && v === 8) return true;
+        if (!isMid(s)) {
+          dots.mark('bad');
+          if (s.some(p => (p[0] === 0 || p[0] === 4) && (p[1] === 0 || p[1] === 4))) return 'A corner of the outer square is the end of a side, not its middle. Each midpoint is 2 cm from both ends of its side.';
+          if (s.some(p => !edge(p))) return 'One of your dots is inside the outer square. Each midpoint is on a side of it, 2 cm from both ends.';
+          return 'Each side is 4 cm long, so its midpoint is 2 cm from both ends. Choose one dot on each of the four sides.';
+        }
+        ans.mark('bad');
+        if (isNaN(v)) return WHOLE;
+        if (v === 16) return 'That is the area of the whole 4 cm by 4 cm square. The tilted square leaves out the four corner triangles.';
+        if (v === 4) return 'Count again. Each corner triangle is half of a 2 cm by 2 cm square, and the tilted square is what is left of the 4 cm by 4 cm square without the four triangles.';
+        if (v === 12) return 'That takes away 1 cm² for each corner triangle. Each one is half of a 2 cm by 2 cm square, which is more than 1 cm².';
+        if (v === 14) return 'That takes away one corner triangle. There are four of them.';
+        if (v === 2) return 'That is the area of one corner triangle. Take the four triangles away from the area of the whole 4 cm by 4 cm square.';
+        return 'Start with the area of the whole 4 cm by 4 cm square. Then take away the four corner triangles: each is half of a 2 cm by 2 cm square.';
+      },
+      win: () => 'Half of 16 cm² is 8 cm². Each corner triangle has an area of 2 cm², and ' + mx('16 − 4 × 2 = 8') + '.',
+      won() { ans.mark('good'); ans.lock(); dots.lock(); dots.mark(''); dots.update({ tap: false, sel: [], sq: MID4, cut: true, triLab: '2', areaLab: '8 cm²', known: true, say: SAY4 }); },
+      solve() { dots.set(MID4); ans.set('8'); ans.mark(''); dots.mark(''); },
+      recap: () => 'The tilted square inside the 4 cm by 4 cm square has an area of 8 cm².'
+    };
+  }
+},
+
+/* 8 */ {
+  prompt: 'Four squares have these areas. Choose every square whose side length is a rational number of metres.',
+  why: () => whyBox(eqs([rt(2.25) + mx(' = 1.5'), rt(49) + mx(' = 7'), rt(12) + mx(' = 3.4641…'), rt(50) + mx(' = 7.0710…')]), 17, [
+    mx('1.5² = 2.25') + ' and ' + mx('7² = 49') + ', so those two squares have sides of 1.5 m and 7 m. Both are rational: ' + mx('1.5 = ') + fr(3, 2, '.'),
+    '12 and 50 are whole numbers that are not perfect squares, so ' + rt(12) + ' and ' + rt(50) + ' are irrational.'
+  ]),
+  build(stage, ctl, ctx) {
+    stage.hidden = true;
+    const ch = makeChoices(ctl, ['2.25 m²', '12 m²', '49 m²', '50 m²'].map(a => 'Area ' + mx(a)), ctx, true);
+    ch.wrap.classList.add('im-four');
+    return {
+      check() {
+        const s = ch.sel();
+        if (s.length === 2 && s.includes(0) && s.includes(2)) return true;
+        if (s.includes(3)) { ch.mark(3, 'bad'); return mx('7 × 7 = 49') + ' and ' + mx('8 × 8 = 64') + ', so 50 is not a perfect square. Its square root is 7.0710…, a decimal that never ends or repeats. Is that a rational number?'; }
+        if (s.includes(1)) { ch.mark(1, 'bad'); return mx('3 × 3 = 9') + ' and ' + mx('4 × 4 = 16') + ', so 12 is not a perfect square. Its square root is 3.4641…, a decimal that never ends or repeats. Is that a rational number?'; }
+        if (s.includes(2)) return 'There is one more. A rational side does not have to be a whole number: try squaring a decimal between 1 and 2.';
+        return 'There is one more. Which whole number times itself makes 49?';
+      },
+      win: () => 'An area of 49 m² gives a side of 7 m, and an area of 2.25 m² gives a side of 1.5 m, because ' + mx('1.5 × 1.5 = 2.25') + '. Both are rational.',
+      won() { [0, 2].forEach(i => ch.mark(i, 'good')); ch.lock(); },
+      solve() { ch.set([0, 2]); }
+    };
+  }
+},
+
+/* 9 */ {
+  prompt: 'A calculator gives ' + mx('√20 = 4.472135…') + ' How long is the side of the 20 m² courtyard, to the nearest centimetre? Answer in metres.',
+  sub: 'There are 100 centimetres in a metre, so the nearest centimetre is 2 decimal places of a metre.',
+  why: () => whyBox(sqPic({ area: '20 m²', side: '√20 m, about 4.47 m', say: YARD + '. Its side is the square root of 20 metres, about 4.47 metres' }), 12, [
+    mx('√20 = 4.472135…') + ' The third decimal place is 2, which is less than 5, so the 7 stays: 4.47 m.',
+    'The exact side is ' + rt(20) + ' m. A tape measure can only give a rounded value such as 4.47 m.'
+  ]),
+  build(stage, ctl, ctx) {
+    const pic = t => stage.replaceChildren(h(sqPic({ area: '20 m²', side: t, sideQ: true, say: YARD })));
+    pic('? m');
+    const ans = makeDecimal(ctl, 'Side =', ctx, 'm');
+    return {
+      check() {
+        const t = ans.text(), v = ans.value();
+        if (t === '4.47') return true;
+        ans.mark('bad');
+        if (t === null) return DEC;
+        if (ans.is(4.47)) return 'That is the right length. Write it with exactly 2 decimal places.';
+        if (ans.is(447)) return 'That is the length in centimetres. Give it in metres.';
+        if (ans.is(4.5)) return 'That is to the nearest tenth of a metre, which is 10 cm. The nearest centimetre needs 2 decimal places.';
+        if (ans.is(4.48)) return 'Look at the third decimal place of 4.472135… Is it 5 or more?';
+        if (ans.is(4) || ans.is(4.4)) return 'That is not close enough. The nearest centimetre needs 2 decimal places of a metre.';
+        if (v > 4.47 && v < 4.48) return 'That has more than 2 decimal places. A centimetre is a hundredth of a metre, so round 4.472135… to 2 decimal places.';
+        if (ans.is(20) || ans.is(5) || ans.is(10)) return 'The side is ' + rt(20) + ' m. Round the calculator’s 4.472135… to 2 decimal places.';
+        return 'Round 4.472135… to 2 decimal places. The third decimal place tells you whether the second one goes up.';
+      },
+      win: () => '4.47 m. The exact side is ' + rt(20) + ' m, and to the nearest centimetre that is 4.47 m.',
+      won() { ans.mark('good'); ans.lock(); pic('4.47 m'); },
+      solve() { ans.set('4.47'); }
+    };
+  }
+},
+
+/* bridge */ {
+  bridge: true,
+  prompt: 'An irrational length is <b>exact</b>. The decimal we measure and write down is <b>rounded</b>.',
+  sub: 'The side of a 20 m² square is exactly ' + rt(20) + ' m. A builder measures it as 4.47 m.',
+  show(stage) { stage.append(h(sqPic({ area: '20 m²', side: '√20 m, about 4.47 m', say: YARD + '. Its side is the square root of 20 metres, about 4.47 metres' }))); }
+},
+
+/* 11 */ {
+  prompt: 'A sheet of A4 paper is 297 mm long and 210 mm wide. What is the long side divided by the short side, to 2 decimal places?',
+  sub: 'Use a calculator, or test a choice by multiplying it by 210.',
+  why: () => whyBox(rectPic(A4), 15.9, [
+    mx('297 ÷ 210 = 1.4142857…') + ', which is 1.41 to 2 decimal places. Check: ' + mx('210 × 1.41 = 296.1') + ', very close to 297.',
+    'Compare ' + mx('√2 = 1.4142135…') + ' The long side of A4 is as close to ' + rt(2) + ' times the short side as whole millimetres allow.'
+  ]),
+  then: {
+    prompt: 'Fold the A4 sheet in half to make A5: 210 mm by 148.5 mm. What is the long side divided by the short side now, to 2 decimal places?',
+    why: () => whyBox(rectPic(A5), 15.9, [
+      'The long side of A5 is 210 mm and its short side is 148.5 mm. ' + mx('210 ÷ 148.5 = 1.4141…') + ', which is 1.41 to 2 decimal places.',
+      'A sheet with sides in the ratio ' + rt(2) + ' to 1 keeps that ratio when it is cut in half. That is why A3, A4 and A5 all have the same shape.'
+    ]),
+    build(stage, ctl, ctx) {
+      stage.replaceChildren(h(rectPic(A5)));
+      const ch = makeChoices(ctl, ['0.71', '1.21', '1.41', '2.00'].map(mx), ctx);
+      ch.wrap.classList.add('im-four');
+      return {
+        check() {
+          const s = ch.sel()[0];
+          if (s === 2) return true;
+          ch.mark(s, 'bad');
+          if (s === 0) return 'That is the short side divided by the long side: ' + mx('148.5 ÷ 210') + '. Divide the long side of A5 by its short side.';
+          if (s === 1) return 'Test it: ' + mx('148.5 × 1.21') + ' is about 180, well short of 210.';
+          return '2 is ' + mx('297 ÷ 148.5') + ', and 297 mm is the long side of A4. The long side of A5 is 210 mm.';
+        },
+        win: () => mx('210 ÷ 148.5 = 1.41') + ' to 2 decimal places, the same as before. Every A size has the same shape, with sides in the ratio ' + rt(2) + ' to 1.',
+        won() { ch.mark(2, 'good'); ch.lock(); },
+        solve() { ch.set([2]); }
+      };
+    }
+  },
+  build(stage, ctl, ctx) {
+    stage.append(h(rectPic(A4)));
+    const ch = makeChoices(ctl, ['1.21', '1.41', '1.50', '1.61'].map(mx), ctx);
+    ch.wrap.classList.add('im-four');
+    return {
+      check() {
+        const s = ch.sel()[0];
+        if (s === 1) return true;
+        ch.mark(s, 'bad');
+        if (s === 0) return 'Test it: ' + mx('210 × 1.21') + ' is about 254, well short of 297.';
+        if (s === 2) return 'Test it: ' + mx('210 × 1.5 = 315') + ', which is more than 297.';
+        return 'Test it: ' + mx('210 × 1.61') + ' is about 338, much more than 297.';
+      },
+      win: () => mx('297 ÷ 210 = 1.41') + ' to 2 decimal places. That number has come up before: ' + mx('√2 = 1.414…'),
+      won() { ch.mark(1, 'good'); ch.lock(); },
+      solve() { ch.set([1]); },
+      recap: () => 'A4: ' + mx('297 ÷ 210 = 1.41') + ' to 2 decimal places.'
+    };
+  }
+},
+
+/* 12 */ {
+  prompt: 'The diagonal of a square is ' + rt(2) + ' times its side. A square tile has 10 cm sides. How long is its diagonal, to 1 decimal place?',
+  sub: mx('√2 = 1.41421…'),
+  why: () => whyBox(sqPic({ side: '10 cm', diag: '10 × √2 cm', say: 'A square tile with 10 centimetre sides. Its diagonal is 10 times the square root of 2 centimetres, about 14.1 centimetres' }), 12, [
+    'A square with sides 10 times as long has a diagonal 10 times as long: ' + mx('10 × √2') + ' cm.',
+    mx('10 × 1.41421… = 14.1421…') + ' The second decimal place is 4, which is less than 5, so the diagonal is 14.1 cm to 1 decimal place.'
+  ]),
+  build(stage, ctl, ctx) {
+    const pic = t => stage.replaceChildren(h(sqPic({ side: '10 cm', diag: t, say: 'A square tile with 10 centimetre sides and its diagonal' })));
+    pic('?');
+    const ans = makeDecimal(ctl, 'Diagonal =', ctx, 'cm');
+    return {
+      check() {
+        const t = ans.text(), v = ans.value();
+        if (t === '14.1') return true;
+        ans.mark('bad');
+        if (t === null) return DEC;
+        if (ans.is(14.1)) return 'That is the right length. Write it with exactly 1 decimal place.';
+        if (ans.is(10)) return 'That is the side. The diagonal is longer: multiply the side by ' + rt(2) + '.';
+        if (ans.is(20)) return '20 cm is the walk along two sides of the tile. The straight diagonal is shorter: multiply the side by ' + rt(2) + '.';
+        if (ans.is(14.2)) return 'Work out ' + mx('10 × 1.41421') + ' and look at its second decimal place. Is it 5 or more?';
+        if (v > 14.1 && v < 14.2) return 'That has more than 1 decimal place. Work out ' + mx('10 × 1.41421') + ' and round it to 1 decimal place.';
+        if (ans.is(14)) return 'That is to the nearest centimetre. Give 1 decimal place.';
+        if (v > 1.4 && v < 1.42) return 'That is ' + rt(2) + ' itself, the diagonal of a square with sides of 1 cm. This tile has sides of 10 cm.';
+        if (v > 141 && v < 142) return 'That is ' + mx('100 × √2') + '. Multiplying by 10 moves each digit one place to the left, not two.';
+        return 'Multiply 1.41421 by 10, then round to 1 decimal place.';
+      },
+      win: () => '14.1 cm. ' + mx('10 × √2 = 14.142…') + ', which rounds to 14.1.',
+      won() { ans.mark('good'); ans.lock(); pic('about 14.1 cm'); },
+      solve() { ans.set('14.1'); }
+    };
+  }
+},
+
+/* 13 */ {
+  prompt: 'In a golden rectangle, the long side divided by the short side is about 1.618. A photo frame is 13 cm by 8 cm. What is ' + mx('13 ÷ 8') + '?',
+  sub: 'The golden ratio is used in art and design.',
+  why: () => whyBox(rectPic(FRAME), 15.3, [
+    '8 goes into 13 once, with 5 left over. ' + mx('5 ÷ 8 = 0.625') + ', so ' + mx('13 ÷ 8 = 1.625') + '.',
+    mx('1.625 − 1.618 = 0.007') + '. The frame is very close to a golden rectangle, but not exactly one.'
+  ]),
+  build(stage, ctl, ctx) {
+    stage.append(h(rectPic(FRAME)));
+    const ans = makeDecimal(ctl, mx('13 ÷ 8 ='), ctx);
+    return {
+      check() {
+        const v = ans.value();
+        if (ans.is(1.625)) return true;
+        ans.mark('bad');
+        if (isNaN(v)) return DEC;
+        if (ans.is(1.6) || ans.is(1.62) || ans.is(1.63)) return 'That has been cut short or rounded. ' + mx('13 ÷ 8') + ' stops after 3 decimal places: give all of them.';
+        if (ans.is(1.618)) return 'That is the golden ratio, rounded. Work out ' + mx('13 ÷ 8') + ' for this frame: it is close, but not the same.';
+        if (ans.is(5)) return '5 is ' + mx('13 − 8') + '. Divide the long side by the short side.';
+        if (ans.is(104)) return '104 is ' + mx('13 × 8') + ', the area of the frame. Divide the long side by the short side.';
+        if (ans.is(1.5)) return mx('8 × 1.5 = 12') + ', which is 1 short of 13. The answer is a little more than 1.5.';
+        if (v < 1) return 'The long side is greater than the short side, so the answer is more than 1. Divide 13 by 8, not 8 by 13.';
+        return '8 goes into 13 once, with 5 left over. Then work out ' + mx('5 ÷ 8') + ' as a decimal: one eighth is 0.125.';
+      },
+      win: () => mx('13 ÷ 8 = 1.625') + '. That is close to the golden ratio, 1.618…, but not exactly equal to it.',
+      won() { ans.mark('good'); ans.lock(); },
+      solve() { ans.set('1.625'); }
+    };
+  }
+},
+
+/* 14 */ {
+  prompt: 'The golden ratio is exactly ' + mx('(1 + √5) ÷ 2 = 1.6180339…') + ' Is it rational or irrational?',
+  why: () => whyBox(eqs([rt(5) + mx(' = 2.2360679…'), mx('1 + √5 = 3.2360679…'), mx('(1 + √5) ÷ 2 = 1.6180339…'), mx(fr(13, 8) + ' = 1.625')]), 17, [
+    '5 is not a perfect square, so ' + rt(5) + ' is irrational: its decimal never ends or repeats.',
+    'Adding 1 and then halving changes the digits, but they still never end or repeat. So the golden ratio is irrational, and no fraction such as ' + fr(13, 8) + ' can equal it.'
+  ]),
+  build(stage, ctl, ctx) {
+    stage.hidden = true;
+    const ch = makeChoices(ctl, ['Rational, because it is given by a formula.', 'Rational, because it is equal to <span class="im-nw">' + fr(13, 8) + '.</span>', 'Irrational, because it is built from <span class="im-nw">' + rt(5) + '.</span>'], ctx);
+    ch.wrap.classList.add('im-three');
+    return {
+      check() {
+        const s = ch.sel()[0];
+        if (s === 2) return true;
+        ch.mark(s, 'bad');
+        if (s === 0) return 'A formula does not make a number rational. A rational number can be written as a fraction of two whole numbers. What kind of number is ' + rt(5) + '?';
+        return 'Compare the decimals: ' + fr(13, 8) + mx(' = 1.625') + ' and the golden ratio is 1.6180339… Are they equal, or only close?';
+      },
+      win: () => 'It is irrational. ' + rt(5) + ' is irrational, and adding 1 and then halving cannot turn it into a fraction of two whole numbers.',
+      won() { ch.mark(2, 'good'); ch.lock(); },
+      solve() { ch.set([2]); }
+    };
+  }
+},
+
+/* 15 */ {
+  prompt: 'Archimedes (Greece, about 250 BCE) showed that ' + PI + ' is between ' + eqn(fr(223, 71), '3.1408…') + ' and ' + eqn(fr(22, 7), '3.1428…', '.') + ' How many decimal places of ' + PI + ' does that fix?',
+  sub: 'A decimal place is fixed when both values have the same digit there and in every place before it.',
+  why: () => whyBox(linePic(ARCH), 19, [
+    PI + ' is trapped between 3.1408… and 3.1428… Every number in that gap starts 3.14, so the first 2 decimal places are fixed.',
+    'The third decimal place could still be 0, 1 or 2, so it is not fixed yet.'
+  ]),
+  build(stage, ctl, ctx) {
+    stage.hidden = true;
+    const ans = makeAnswer(ctl, 'Number of decimal places fixed:', ctx);
+    return {
+      check() {
+        const v = ans.value();
+        if (v === 2) return true;
+        ans.mark('bad');
+        if (isNaN(v)) return WHOLE;
+        if (v === 3) return 'Compare the third decimal places: 3.1408… has a 0 there and 3.1428… has a 2. Do the two values agree in that place?';
+        if (v === 4) return 'Both values have an 8 in the fourth decimal place, but they already differ in an earlier place. Compare them one place at a time from the point, and stop at the first difference.';
+        if (v === 1) return 'Both values have a 1 in the first decimal place, so that place is fixed. Check the next place as well.';
+        if (v === 0) return 'Both values start 3.1, so at least one decimal place is fixed. Compare them one place at a time.';
+        return 'Compare 3.1408… and 3.1428… one decimal place at a time. Count the places before they first differ.';
+      },
+      win: () => 'Two decimal places. Both values start 3.14, so ' + PI + ' must start 3.14 as well.',
+      won() { ans.mark('good'); ans.lock(); },
+      solve() { ans.set('2'); }
+    };
+  }
+},
+
+/* 16 */ {
+  prompt: 'Zu Chongzhi (China, about 480 CE) used ' + fr(355, 113) + ' for ' + PI + '. In which decimal place do the two numbers first differ?',
+  why: () => whyBox(digitPic(ZU, 8), 17, [
+    'The first six decimal places match: 3.141592. In the seventh place ' + fr(355, 113) + ' has a 9 and ' + PI + ' has a 6.',
+    'So ' + fr(355, 113) + ' is greater than ' + PI + ' by less than 0.0000003. It is still not equal to ' + PI + ', because ' + PI + ' is irrational.'
+  ]),
+  build(stage, ctl, ctx) {
+    const pic = hi => stage.replaceChildren(h(digitPic(ZU, hi)));
+    pic(null);
+    const ans = makeAnswer(ctl, 'They first differ in decimal place number', ctx);
+    return {
+      check() {
+        const v = ans.value();
+        if (v === 7) return true;
+        ans.mark('bad');
+        if (isNaN(v)) return WHOLE;
+        if (v === 8) return 'Decimal places are counted from the first digit after the point. Do not count the 3 in front of it.';
+        if (v === 6) return 'Count again from the first digit after the point. Both numbers have a 2 in the sixth decimal place.';
+        if (v === 9) return 'Count the places, not the digits: give the number of the place where the two numbers have different digits, counting from the point.';
+        return 'Compare the two rows one column at a time, counting from the first digit after the point. Stop at the first column where the digits are different.';
+      },
+      win: () => 'The seventh decimal place: 9 against 6. Much earlier, the method in the Rhind papyrus (Egypt, about 1650 BCE) gives ' + fr(256, 81) + mx(' = 3.16…') + ', which matches ' + PI + ' in the first decimal place only.',
+      won() { ans.mark('good'); ans.lock(); pic(8); },
+      solve() { ans.set('7'); }
+    };
+  }
+},
+
+/* 17 */ {
+  prompt: 'How long is the diagonal of a square with 1 cm sides? Agree or disagree with each student.',
+  why: () => whyBox(dotsPic(more(D2, { areaLab: '2 cm²', known: true, sideLab: '√2 cm' })), 13, [
+    'The tilted square has the diagonal of a 1 cm square as its side, and its area is 2 cm². So the diagonal is ' + rt(2) + ' cm, about 1.41 cm.',
+    'A length of 1 cm would give that square an area of only 1 cm², and a length of 2 cm would give it 4 cm².'
+  ]),
+  build(stage, ctl, ctx) {
+    stage.hidden = true;
+    const who = ['Ava', 'Ben', 'Cam'];
+    const cl = makeClaims(ctl, [
+      { who: who[0], say: '“1 cm, the same as the side.”', agree: false,
+        hint: 'The square drawn on the diagonal had an area of 2 cm². What area does a square with 1 cm sides have?', why: 'A side of 1 cm gives an area of 1 cm², but the square on the diagonal has an area of 2 cm². The diagonal is longer than the side.' },
+      { who: who[1], say: '“' + rt(2) + ' cm. The square drawn on the diagonal has an area of 2 cm².”', agree: true,
+        hint: 'On the first card, the tilted square was half of a 4 cm² square, so its area was 2 cm². What is the side of a square with an area of 2 cm²?', why: 'An area of 2 cm² means a side of ' + rt(2) + ' cm, which is about 1.41 cm.' },
+      { who: who[2], say: '“2 cm: one across and one up.”', agree: false,
+        hint: 'One across and one up is the walk around the corner. Is the straight diagonal as long as that walk?', why: 'The straight diagonal is a shortcut. It is ' + rt(2) + ' cm, about 1.41 cm, which is less than 2 cm.' }
+    ], ctx);
+    return {
+      check() {
+        const wrong = cl.wrong();
+        if (!wrong.length) return true;
+        wrong.forEach(cl.hint);
+        return wrong.length === 1 ? 'Look again at what ' + who[wrong[0]] + ' said. The note under it gives a hint.'
+                                  : 'Look again at ' + andList(wrong.map(i => who[i])) + '. The notes under them give hints.';
+      },
+      win: () => 'Ben has it. The diagonal of a 1 cm square is ' + rt(2) + ' cm: more than 1 cm and less than 2 cm.',
+      won() { cl.lock(); },
+      solve() { cl.solve(); }
+    };
+  }
+}
+];
+
+const SECTIONS = [[0, 'Tilted squares'], [5, 'Squares with a given area'], [9, 'Paper and screens'], [12, 'The golden ratio'], [14, 'π through history']];
+
+// Finish screen: sets the prompt, sub-line and recap for this lesson.
+function drawFinish() {
+  promptEl.textContent = 'Irrational numbers are real lengths: the side of a square, the diagonal of a tile, the shape of a sheet of paper.';
+  subEl.hidden = false; subEl.textContent = 'Four things to remember:';
+  ctl.replaceChildren(); stage.hidden = false;
+  const art = s => '<span class="art"><span class="m">' + s + '</span></span>';
+  stage.replaceChildren(h('<ul class="recap">' +
+    '<li>' + art('√5') + '<span>The side of a square is the square root of its area: an area of 5 cm² gives a side of ' + rt(5) + ' cm.</span></li>' +
+    '<li>' + art('× √2') + '<span>The diagonal of a square is its side × ' + rt(2) + '. For a tile with whole-number sides, that is an irrational length.</span></li>' +
+    '<li>' + art('4.47') + '<span>A measured length is a rounded value of an exact length: ' + rt(20) + ' m is measured as 4.47 m.</span></li>' +
+    '<li>' + art('π') + '<span>People have trapped ' + PI + ' between fractions for more than two thousand years: ' + fr(223, 71) + mx(' < π < ') + fr(22, 7, '.') + '</span></li></ul>'));
+}
+
+
+/* ===================== shared card engine ===================== */
+// A card is { prompt, sub, build(stage, ctl, ctx) } and build returns { check(attempt), win(), won(), solve() }.
+// Optional on a card: why (string or function: the Why? panel), reset: false (hide Start over),
+// bridge: true (a screen between groups of cards that names the idea just met; no check, not scored; optional
+// show(stage) draws a still diagram under the text),
+// then: { prompt, sub, why, reset, build(stage, ctl, ctx, part1) } (a second question on the same card, shown once
+// part 1 is right: part 1's prompt shrinks to a recap line, the stage stays, and build gets part 1's controller;
+// part 1's controller may add recap() returning HTML for that line), from: '<lesson slug>' (Level Checks: the lesson
+// the question comes from, for the review list at the end).
+// LESSON.kind === 'check' makes a Level Check: no Show me; a second wrong answer shows the answer and moves on.
+const sectionOf = i => SECTIONS.filter(s => s[0] <= i).pop() || [0, ''];
+const KEY = 'card-lesson:' + LESSON.slug + ':v' + LESSON.version;
+const DONE_KEY = 'card-lesson:' + LESSON.slug + ':done';
+const fresh = () => ({ i: 0, done: [], first: [], unlocked: false });
+let S = fresh();
+try { const saved = JSON.parse(localStorage.getItem(KEY)); if (saved && typeof saved.i === 'number' && Array.isArray(saved.done)) S = Object.assign(fresh(), saved); } catch (_) {}
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (_) {} };
+
+const part1El = $('#part1'), cardEl = $('#card'), promptEl = $('#prompt'), subEl = $('#sub'), stage = $('#stage'), ctl = $('#ctl'), dock = $('#dock'), fb = $('#fb');
+const primary = $('#primary'), showMe = $('#showMe'), skip = $('#skip'), back = $('#back'), progress = $('#progress'), count = $('#count');
+const tools = $('#startOver'), startOver = $('#startOver'), whyBtn = $('#whyBtn'), whyWrap = $('#why'), whyBody = $('#whyBody'), whyOk = $('#whyOk'), againBtn = $('#again');
+const menu = $('#menu'), menuBtn = $('#menuBtn');
+$('#close').href = LESSON.map;
+const ICON = {
+  good: '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4.5 10.5l3.5 3.5 7.5-8" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+  bad: '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M15.5 10a5.5 5.5 0 1 1-1.7-4" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><path d="M14.6 2.6v3.8h-3.8" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+  info: '<svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="5" r="1.6" fill="currentColor"/><path d="M10 9v7" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"/></svg>'
+};
+const VERDICT = { good: 'Correct!', bad: 'Not yet.', info: 'Here’s how it works.' };
+let ctrl = null, attempts = 0, mode = 'check', fbKind = null, part = 0, partFirst = true;
+const IS_CHECK = LESSON.kind === 'check';
+const partSpec = () => { const c = cards[S.i]; return part ? c.then : c; };
+const scored = () => cards.map((_, k) => k).filter(k => !cards[k].bridge);
+
+function setFb(kind, html, verdict) {
+  fbKind = kind;
+  dock.className = 'dock' + (kind ? ' ' + kind : '');
+  fb.className = 'fb' + (kind ? ' in' : '');
+  fb.innerHTML = kind ? '<span class="ic">' + ICON[kind] + '</span><div><span class="verdict">' + (verdict || VERDICT[kind]) + '</span>' + html + '</div>' : '';
+}
+// After the sheet opens, move focus to the main button, late enough that the key which opened it can't press it.
+function focusPrimary() { setTimeout(() => { if (!primary.disabled && whyWrap.hidden) primary.focus({ preventScroll: true }); }, 200); }
+function focusCard() { const el = cardEl.querySelector('input:not([disabled]), [tabindex="0"]'); if (el) el.focus({ preventScroll: true }); }
+const ctx = {
+  // A card calls touch() whenever its state changes. ready = there is something to check.
+  touch(ready) {
+    if (mode === 'retry') { mode = 'check'; setFb(null); primary.textContent = 'Check'; }
+    if (mode !== 'check') return;
+    primary.disabled = !ready;
+    if (fbKind === 'bad') setFb(null);
+  },
+  submit() { if (!primary.disabled && mode === 'check') primary.click(); }
+};
+const cardWhy = () => { const c = cards[S.i] && partSpec(); if (!c || !c.why) return ''; return typeof c.why === 'function' ? c.why() : c.why; };
+
+function drawProgress() {
+  const firstOpen = cards.findIndex((_, k) => !S.done[k]);
+  const reach = firstOpen < 0 ? cards.length : firstOpen;
+  [...progress.children].forEach((b, k) => {
+    b.className = 'seg' + (k && SECTIONS.some(s => s[0] === k) ? ' sec' : '') + (S.done[k] ? ' done' : '') + (k === S.i ? ' now' : '');
+    b.disabled = !(S.unlocked || k <= reach);
+    if (k === S.i) b.setAttribute('aria-current', 'step'); else b.removeAttribute('aria-current');
+  });
+  count.textContent = S.i < cards.length ? (S.i + 1) + ' / ' + cards.length : 'Finished';
+  back.disabled = S.i === 0;
+}
+
+// ---- Maths words ----
+// A lesson lists the words it wants defined: const TERMS = ['numerator', 'denominator']. The build puts their
+// definitions (from cards/src/glossary.json) in LESSON.terms. On each card the first use of each word in the
+// prompt or the line under it becomes a button with a dotted underline; tapping it opens the definition.
+// Bridge screens are skipped.
+// Words in bold are left alone (a bridge is already defining them), and so is anything inside a button or a picture.
+const TERM_DEFS = LESSON.terms || {};
+// The order a card's choices are shown in, where the lesson sets one (CHOICE_ORDER in lesson.js, keyed by card
+// number, with b for part 2). Only the order on screen changes: the card's own code still numbers its choices
+// as it wrote them, so marking and feedback are untouched.
+const CHOICE_ORD = LESSON.choiceOrder || {};
+function orderChoices() {
+  const ord = CHOICE_ORD[(S.i + 1) + (part === 1 ? 'b' : '')];
+  if (!ord) return;
+  const groups = cardEl.querySelectorAll('.choices');
+  if (groups.length !== 1) return;
+  const g = groups[0], bs = [...g.children].filter(b => b.classList.contains('choice'));
+  if (bs.length !== ord.length || bs.length !== g.children.length) return;
+  ord.forEach(i => g.appendChild(bs[i]));
+  g.dataset.ordered = '1';
+}
+const TERM_FORMS = Object.keys(TERM_DEFS).flatMap(k => (TERM_DEFS[k].forms || [k]).map(f => [f, k])).sort((a, b) => b[0].length - a[0].length)
+  .map(([f, k]) => [new RegExp('(^|[^A-Za-z])(' + f.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + ')(?![A-Za-z])', 'i'), k]);
+const termPop = $('#termPop');
+let termBtn = null;
+const termText = t => String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;')
+  .replace(/\{(-?\d+)\/(\d+)\}/g, '<span class="gfr"><span>$1</span><span>$2</span></span>').replace(/\^(\d+)/g, '<sup>$1</sup>');
+function closeTerm() {
+  if (termBtn) termBtn.setAttribute('aria-expanded', 'false');
+  termBtn = null; termPop.hidden = true;
+}
+function openTerm(btn) {
+  const d = TERM_DEFS[btn.dataset.term];
+  if (!d) return;
+  closeTerm();
+  termPop.innerHTML = '<p class="tp-word">' + termText(btn.dataset.term) + '</p><p>' + termText(d.def) + '</p>' + (d.eg ? '<p class="tp-eg">' + termText(d.eg) + '</p>' : '');
+  termPop.hidden = false; termBtn = btn; btn.setAttribute('aria-expanded', 'true');
+  // under the word if there is room above the bottom bar, otherwise over it; never off the side of the window
+  const r = btn.getBoundingClientRect(), w = termPop.offsetWidth, ht = termPop.offsetHeight;
+  const floor = Math.min(window.innerHeight, dock.getBoundingClientRect().top) - 6;
+  const top = r.bottom + 6 + ht <= floor || r.top - 6 - ht < 6 ? r.bottom + 6 : r.top - 6 - ht;
+  termPop.style.left = Math.max(6, Math.min(r.left, window.innerWidth - w - 6)) + 'px';
+  termPop.style.top = Math.max(6, Math.min(top, window.innerHeight - ht - 6)) + 'px';
+}
+function gloss(...els) {
+  closeTerm();
+  if (!TERM_FORMS.length) return;
+  const used = new Set();
+  els.forEach(el => {
+    const walk = document.createTreeWalker(el, NodeFilter.SHOW_TEXT, { acceptNode: n => n.parentElement.closest('b, strong, button, a, svg, input, .term') ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT });
+    const nodes = [];
+    while (walk.nextNode()) nodes.push(walk.currentNode);
+    nodes.forEach(node => {
+      const text = node.nodeValue;
+      let pos = 0, frag = null;
+      for (;;) {
+        let best = null;                                   // the earliest word not yet used on this card
+        for (const [re, k] of TERM_FORMS) {
+          if (used.has(k)) continue;
+          const m = re.exec(text.slice(pos));
+          if (m && (!best || pos + m.index + m[1].length < best.at)) best = { at: pos + m.index + m[1].length, len: m[2].length, k };
+        }
+        if (!best) break;
+        frag = frag || document.createDocumentFragment();
+        const b = document.createElement('button');
+        b.type = 'button'; b.className = 'term'; b.dataset.term = best.k; b.setAttribute('aria-expanded', 'false');
+        b.textContent = text.slice(best.at, best.at + best.len);
+        // A button cannot share a line box the way a word does, so a full stop or bracket touching the word
+        // could wrap onto the next line by itself. Tie that punctuation to the word.
+        let before = text.slice(pos, best.at), end = best.at + best.len;
+        const lead = /[(\[\u201c"']$/.exec(before), trail = /^[.,;:?!)\]\u201d"'%]+/.exec(text.slice(end));
+        if (lead || trail) {
+          const nw = document.createElement('span');
+          nw.className = 'termnw';
+          if (lead) { before = before.slice(0, -1); nw.append(lead[0]); }
+          nw.append(b);
+          if (trail) { nw.append(trail[0]); end += trail[0].length; }
+          frag.append(before, nw);
+        } else frag.append(before, b);
+        used.add(best.k); pos = end;
+      }
+      if (frag) { frag.append(text.slice(pos)); node.replaceWith(frag); }
+    });
+  });
+}
+document.addEventListener('click', e => {
+  const b = e.target.closest('.term');
+  if (b) { if (b === termBtn) closeTerm(); else openTerm(b); }
+  else if (!termPop.hidden && !e.target.closest('#termPop')) closeTerm();
+});
+$('#main').addEventListener('scroll', closeTerm, { passive: true });
+window.addEventListener('resize', closeTerm);
+
+function render() {
+  if (S.i >= cards.length) return renderFinish();
+  const c = cards[S.i];
+  attempts = 0; mode = 'check'; part = 0; partFirst = true;
+  part1El.hidden = true; part1El.replaceChildren(); cardEl.classList.remove('part2');
+  cardEl.classList.toggle('bridge', !!c.bridge);
+  promptEl.innerHTML = c.prompt;
+  subEl.innerHTML = c.sub || ''; subEl.hidden = !c.sub;
+  if (c.bridge) closeTerm(); else gloss(promptEl, subEl);   // a bridge is itself defining words, so none are underlined there
+  stage.hidden = false; stage.replaceChildren(); ctl.replaceChildren();
+  setFb(null);
+  primary.textContent = 'Check'; primary.disabled = true;
+  showMe.hidden = true; whyBtn.hidden = true; againBtn.hidden = true;
+  skip.hidden = !(S.done[S.i] || S.unlocked);
+  if (c.bridge) {
+    ctrl = null; mode = 'done'; tools.hidden = true;
+    stage.hidden = !c.show; if (c.show) c.show(stage);
+    cardEl.classList.toggle('shows', !!c.show);
+    S.done[S.i] = true; S.first[S.i] = true;
+    primary.textContent = S.i === cards.length - 1 ? 'Finish' : 'Continue'; primary.disabled = false; skip.hidden = true;
+  } else {
+    tools.hidden = c.reset === false;
+    ctrl = c.build(stage, ctl, ctx);
+    orderChoices();
+  }
+  drawProgress(); save();
+  $('#main').scrollTop = 0;
+}
+
+function finishCard(kind, first, verdict) {
+  mode = 'done';
+  const c = cards[S.i], more = !!c.then && part === 0;
+  if (more) partFirst = first;
+  else if (!S.done[S.i]) { S.done[S.i] = true; S.first[S.i] = !!(first && partFirst); }
+  if (ctrl.won) ctrl.won();
+  setFb(kind, ctrl.win(), verdict);
+  primary.textContent = more || S.i < cards.length - 1 ? 'Continue' : 'Finish';
+  primary.disabled = false;
+  showMe.hidden = true; skip.hidden = true; tools.hidden = true;
+  whyBtn.hidden = !cardWhy();
+  if (!whyBtn.hidden) { const v = fb.querySelector('.verdict'); if (v) v.append(whyBtn); }
+  drawProgress(); save();
+  focusPrimary();
+}
+
+// Part 2 of a two-part card: part 1 shrinks to a recap line, the stage stays, new controls replace the old.
+function toPart2() {
+  const c = cards[S.i], p1 = ctrl;
+  part = 1; attempts = 0; mode = 'check';
+  part1El.innerHTML = ICON.good + '<span>' + (p1 && p1.recap ? p1.recap() : c.prompt) + '</span>';
+  part1El.hidden = false; cardEl.classList.add('part2');
+  promptEl.innerHTML = c.then.prompt;
+  subEl.innerHTML = c.then.sub || ''; subEl.hidden = !c.then.sub;
+  gloss(promptEl, subEl);
+  ctl.replaceChildren(); setFb(null);
+  primary.textContent = 'Check'; primary.disabled = true;
+  showMe.hidden = true; whyBtn.hidden = true; skip.hidden = true;
+  tools.hidden = c.then.reset === false;
+  ctrl = c.then.build(stage, ctl, ctx, p1);
+  orderChoices();
+  save();
+  $('#main').scrollTop = 0;
+  focusCard();
+}
+
+function renderFinish() {
+  ctrl = null; mode = 'finish';
+  cardEl.classList.remove('bridge'); tools.hidden = true; whyBtn.hidden = true;
+  const ks = scored();
+  const done = ks.filter(k => S.done[k]).length, firsts = ks.filter(k => S.first[k]).length;
+  if (IS_CHECK) {
+    checkFinish(ks, firsts);
+    setFb('good', done === ks.length ? 'Your result shows on the course map with a tick.' : 'Answer every question to get the tick on the course map.', 'Level Check finished.');
+  } else {
+    drawFinish();
+    setFb('good', 'You completed ' + done + ' of ' + ks.length + ' cards and got ' + firsts + ' right on the first try.', 'Lesson finished.');
+  }
+  if (done === ks.length) {
+    try { localStorage.setItem(DONE_KEY, JSON.stringify({ date: new Date().toISOString().slice(0, 10), first: firsts, total: ks.length, version: LESSON.version })); } catch (_) {}
+  }
+  primary.textContent = LESSON.next ? 'Next lesson: ' + LESSON.next.title : 'Back to the course map';
+  primary.disabled = false;
+  showMe.hidden = true; skip.hidden = true; againBtn.hidden = false;
+  drawProgress(); save();
+  $('#main').scrollTop = 0;
+}
+
+// Level Check finish: score, then each lesson the questions came from, with the ones to revisit highlighted.
+function checkFinish(ks, firsts) {
+  promptEl.innerHTML = 'You got ' + firsts + ' of ' + ks.length + ' right first time.';
+  subEl.innerHTML = 'Questions you missed point back to the lesson they came from.'; subEl.hidden = false;
+  stage.hidden = false; stage.replaceChildren(); ctl.replaceChildren();
+  const by = {};
+  ks.forEach(k => { const f = cards[k].from || ''; (by[f] = by[f] || { n: 0, ok: 0 }).n++; if (S.first[k]) by[f].ok++; });
+  const titles = LESSON.review || {};
+  const rows = Object.keys(by).filter(f => f).map(f => {
+    const r = by[f], miss = r.ok < r.n, t = titles[f] || f;
+    return '<li class="' + (miss ? 'miss' : '') + '">' + (miss ? '<a href="' + f + '.html">' + t + '</a>' : '<span>' + t + '</span>') +
+      '<small>' + r.ok + ' of ' + r.n + (miss ? ' · revisit' : '') + '</small></li>';
+  }).join('');
+  stage.append(h('<div class="lc-score" aria-hidden="true">' + firsts + ' / ' + ks.length + '</div>'));
+  if (rows) stage.append(h('<ul class="lc-list">' + rows + '</ul>'));
+}
+
+function go(i) { S.i = Math.max(0, Math.min(cards.length, i)); render(); }
+function restart() { S = fresh(); render(); }
+
+primary.addEventListener('click', () => {
+  if (mode === 'finish') { location.href = LESSON.next ? LESSON.next.href : LESSON.map; return; }
+  if (mode === 'done') { if (cards[S.i] && cards[S.i].then && part === 0) return toPart2(); return go(S.i + 1); }
+  if (mode === 'retry') { mode = 'check'; setFb(null); primary.textContent = 'Check'; primary.disabled = true; focusCard(); return; }
+  attempts++;
+  const r = ctrl.check(attempts);
+  if (r === true) return finishCard('good', attempts === 1);
+  if (IS_CHECK && attempts >= 2) { ctrl.solve(); return finishCard('info', false, 'Here’s the answer.'); }
+  setFb('bad', r);
+  mode = 'retry'; primary.textContent = 'Try again'; primary.disabled = false;
+  if (attempts >= 2 && !IS_CHECK) showMe.hidden = false;
+  focusPrimary();
+});
+showMe.addEventListener('click', () => { ctrl.solve(); finishCard('info', false); });
+skip.addEventListener('click', () => go(S.i + 1));
+back.addEventListener('click', () => { closeMenu(); go(S.i - 1); });
+againBtn.addEventListener('click', () => restart());
+// Start over redraws the card. Tries already used still count, so it can't reset "Show me" or the first-try score.
+startOver.addEventListener('click', () => {
+  if (mode !== 'check' && mode !== 'retry') return;
+  const used = attempts, inPart2 = part === 1, pf = partFirst;
+  render();
+  if (inPart2) { ctrl.solve(); if (ctrl.won) ctrl.won(); toPart2(); partFirst = pf; }
+  attempts = used; showMe.hidden = !(used >= 2) || IS_CHECK;
+});
+whyBtn.addEventListener('click', () => { whyBody.innerHTML = cardWhy(); whyWrap.hidden = false; whyOk.focus(); });
+whyOk.addEventListener('click', () => { whyWrap.hidden = true; primary.focus({ preventScroll: true }); });
+
+cards.forEach((_, k) => {
+  const b = h('<button type="button" class="seg" aria-label="Card ' + (k + 1) + ' of ' + cards.length + ', ' + sectionOf(k)[1] + '"></button>');
+  b.addEventListener('click', () => go(k));
+  progress.append(b);
+});
+
+const closeMenu = () => { menu.hidden = true; menuBtn.setAttribute('aria-expanded', 'false'); };
+menuBtn.addEventListener('click', e => {
+  e.stopPropagation();
+  menu.hidden = !menu.hidden;
+  menuBtn.setAttribute('aria-expanded', String(!menu.hidden));
+  $('#unlock').textContent = S.unlocked ? 'Lock cards again' : 'Unlock all cards (teacher)';
+});
+document.addEventListener('click', e => { if (!menu.hidden && !e.target.closest('#menu')) closeMenu(); });
+$('#restart').addEventListener('click', () => { closeMenu(); restart(); });
+$('#unlock').addEventListener('click', () => { S.unlocked = !S.unlocked; closeMenu(); render(); });
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') { closeMenu(); closeTerm(); if (!whyWrap.hidden) whyOk.click(); }
+  if (e.key === 'Enter' && !e.target.closest('button, input, a, textarea, select') && !primary.disabled && whyWrap.hidden) primary.click();
+});
+
+// Test hook for cards/check_cards.py: only when the page is opened with ?test.
+if (/[?&]test\b/.test(location.search)) window.__T = { get cards() { return cards; }, go, get ctrl() { return ctrl; }, finishCard, get mode() { return mode; }, nextPart: toPart2, get part() { return part; }, kind: LESSON.kind || 'lesson', terms: TERM_DEFS, choiceOrder: CHOICE_ORD };
+
+render();
+})();
+</script>
+<script id="fonts">
+/* Embedded type: TeX Gyre Schola (a Century Schoolbook revival), subset. GUST Font License. Falls back to Georgia if it cannot load. */
+(() => {
+  const F = [["400","normal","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"],
+["700","normal","d09GRk9UVE8AAC+8AAsAAAAAP6AAAgFHAAAAAAAAAAAAAAAAAAAAAAAAAABDRkYgAAAC6AAAJgMAADG8iESE50dQT1MAACjsAAAEjAAAB3oWpBg9R1NVQgAALXgAAADqAAABgK6UwqpPUy8yAAABaAAAAFEAAABgaf6NMWNtYXAAAAH8AAAA2AAAATqxE07+aGVhZAAAAQgAAAA2AAAANhFV5xVoaGVhAAABQAAAACAAAAAkCKIDLGhtdHgAAC5kAAABVgAAAcwTJQ07bWF4cAAAAWAAAAAGAAAABgBzUABuYW1lAAABvAAAAD0AAABAAzALzHBvc3QAAALUAAAAEwAAACD/yQBaAAEAAAACAUcmBDCEXw889QADA+gAAAAAxxIJBwAAAADnIJmU/67/MgRcAyEAAQADAAIAAAAAAAB4nGNgZGBgmfqvh4GBpeP/uv9LWGIYGBlQQTEAoLIG1QAAUAAAcwAAeJxjYGbyZtrDwMrAw9TFFMHAwOANoRnjGKIYpRkYGBg4GOCAmQEJhHqH+zEoMCgoJTDL/TdjOMEylbGEgYGBESTHeJPpEgMDgwIDCwDntQsdAAAAeJwtxiEKgDAAAMDbNOgXFvYYiw/QYJVtYBAEm78XxHSHKOuEfhQk/keDZNVsZo9bsygOl9Nu+qwvhTgHBQAAAHicbcg3ToIBAIDRh2Dvgoj9FxV77733jmJvN/AGHsLEkzm4EW7hiIlxcPBbvuShAGHEhIV+HgmlEFcjrMirT19BNGgMWoNUx1uyLvmczyP49UTQ8tfz7/mXXCZ3nUvn1rIf2ZtspZC4/zrSbMOUuCVhmxYsKrIiKmXZoSezzpxq1+bAvkaT6uwZ0aTTumIhJWrENGgR6NKjz4Aho8ZNm7Nqy45jaRlXbtx5UKVMtYgLSQVK1aqX0KpDt179Bg0bM2HGvDXbdp04d+narXuPKpSrVPgNO0gq7HicY2BmAIP/xxiiGLAAADGRAiMAeJytWndYFOfWn3WZGUTcKOsgzCYzWAEVEHtXUBQVYwMp0paO9LYr0mHpvUuVLohKE1SUXdaO5tqixquJKSY3iUmuJtGcWd/Nvd+zYHJN4r033/N9f+zsPDPvvHPOe8p7zu83PExrHMbj8YT2vk6bYiN9d3sHhAWLzazDgn00l025WRg3m8cZj+NM+NwUrZm6/C90tZYjr5fPVP04t/StC29bpump3p6MCcZhPEwLG48JsMnYFEyEMdg0zBSbh1nyaN483nI/Dz8/Dz+PQM0hePQ/OCY0cIHl8gWbPbYEeuwLDYv2jYgRB/t5BC0wnz9/8fqw8NjIQP+AaKMF8+cvmac5LjfyC4s0svd1MtJIauS7P9o3NCowLDTKyCvWyNrcaIvYOyhMGhUUaCQO9THaYr7N3OjdMKnYOyjQyCQs1MjLN0Ac7GcU5jc6RUyUb2SUkX9kWEx4lKm5kX1AYJSRNCwyyCgwyijSN9hXHOXrYxQT6uMbaRQd4Gu0yWG3vdHGsNBoI7tAb9/QKF8jMzMjoyhfX6OA6OjwFRYW0TH+5mGR/hZ+YaHRURbBY4OiLDTPmW3c/q69md3m9Tbv7rYxj94fPaqHj2+0ODA4yvyPC/+bKxiGYdMxa4zE1mIe2ARsGjYDW4+txtwwV8wdW4WtwWZiGzARNhGbhdlgODYb24gZYgw2DjPGNmH6GIWZYLZYPMZipthmTIDNwbZgc7Gt2DzMDjPDtmHvYObYu5gFth2jMS1sPrYD08MssZ3YeEwHI7C3MF1sAbYLM8L4WAC2ENuNLcLssbcxA2wqNgnjYYsxB2wKJsSWYHuwddhSzBFbhjlhyzFnbAXmgq3E9mKTeZm8LF42L4eXy8vDDmGxWBgvn1eAtWHtvEIsEJNiVpg2rwiLGvMfL+wZr4f3wTgT/jT+Q60Ura+0/onr43H4A/wlISLiiA/It8jt5DXtpdrPxyeP/1AnQEem8/6E3RMGdHfpdkxcJsAEMwQbBd+9JX4r6q3LkwwnZU/6eXK5no5emF673lWhu/D7KZ5TblB21HF9Qn+3fvXUKVMzpsqngoHc4JEhbthJz6Vr6L+LWNHdt5e8PfzO8neq3nnG+DEJTDLzJbuUvWfkZvRk2vZpntOOT1NNl0z/+4zoGc9nBs98PMtkVuiss7NDjLeY0CaHTCnTVabJprdMP5vTPNd7btTctrmfzXOYd8EMN9tgPlmtLfgpVwnLrnNOUp6qXl9J7sqPK5fIUbkKM1hLIKm6zQ1hfj470g0doF9Jri8Mqz9N59QWVVS21/QYQD7RY1oSWxyfk2YoTcxxz2IO5OAOJPRoIRfiGaThAq/4G5s+4cYp9LpgJTKCpWAIlsJg7usbVHl6cSqTHJuQIorJqLrIwgYSpqzsR7MQY+m02vN40OnTXYe7GWH0oegjhXTtseq+y40RGxlHMjkrMSs1RxtF7t3kP5e2uuD57aeKesUw417bEyEXXRjuG2BRKvApYdkaf5fdPpFtA4ojne/XMMOVuABc4wGDKiV0KPR6YY0MjMAExgm/VV2FFZRzBW6fFB0aKPIPajgVyB7uKatqPdt3r6H2/XxtJWp1IK/mtCYE0mEJIYFeTFTrlu+cPtMG3bPnzjykP7G+iHhoysJVRnvL/du3M8IiNHXHhi0z6GkfL4DZD280nrrKeJxUxIyIPv/oIrx1kFXrraEORB3IiBRZWzwArYH6o91N7MCCiwvuWmoPcVnUjn0+28MZ4Tzvm/G9PXR/x9G+U0e97BmBG3wp4UykPE4Otynkw5ngSwjkqzbBYQIBhlAAU1EBLnCDRUDsAUJPmMwpoJVaOox7h8UlRYvicmSFnjV76g2E62rcJCXRInsX33Xe7Md78L7DNZVNouq8koyT8cP7DYTJB04fSm8WnTvTc+8EK0Dz4LaEs5PyIK2Fz+3mrKgjEU0+BYxLQWp+cG1cmUFNWdPB2uLWPMO+woLcyiLtQ+UH6xroVsmhiJjY5Kg4Jkycnh4SG5diUE+2FNZXNjH1fXmFVXRHTHN4RExUaHJBYkki0+ycLwui95Nx5dEHEw/GNxhKO3Jz00q1y5PjihNF4RJJZHBLTG8WK88qzT5yoCbVIC5FkiRNj8w29MnOyknM0JamJu6X0JENktbG+sqmaqatr7Ssvbam3GA/GZEZmxTNxPpkZ8TToY1RrW0NzR3lWQdlB5nos9mlnXQ9WZPSkFSTUCU1dD9akdomajlU38IKnsRf+bsC7it+uMJrvvb+Dxx7ja/y49ZQYIVMgEHbkAdaglYiH+QHi9FKcIdJYHoHDIaZjYT5rvlORiK0Bk0FFjaDDUwBQ1gHloAjDJnO2oIwq7i00qqy/INF1eyXcAKfQSQF4t2RUVUeIjTVDJmjyUsvbLk31NUsb2NzZDnpWXTgkZjToAfaYAizGNQ4REXsMwq3YxyiQ0ODRKEHGnq+vAVWd1obJFGsAPRyldB/DpqUejARbCECNqMFsFt4ShUNO6nvV9xEpocYEDWOKP5GXwhRuBxmjti7lqEJIrW+QzWhaMhMKWNLUnOzttLqjaRdbqYsjUlOlWQ6iuIdOFPiB2VJk5wVRl873H/tOo32wXNqkeduRDEuEEAomws7mQ5CeP/xoMcytgl9TVk4O8xkQgj79IIrLMTcJIVaMPWkszkryEyQc7r3IF/KewTzwRWs+BwH2RRMt3yGhLau0Y5eDNwnkSwed6onrxRkLmDV2uSczE0p9sxZ4r2H+K5BedQ9Ecz78QWYs8gqiUJUoO2WzQEjgINh141bV49sR7qMwK1BooqR8jiFvnq9Kga3Irj1P8fgArdFEtVtKQ+Kn/LhBcIo1W3jn2+TAlTz6voieIsP3yCMOk2GFSQWp9Rop1bn5n5Kgw55P/rwqkPMg0NNh+/TYE0OVtefKmROO5ILxCFIl0XjSKSdkL0tnvEge1Kq0iql2hX781I205obuv0hnzO/vuQrzTsGoIc6Se6sisuH8TSMI0FX3LGAcXAjTmfW7HelkTW5pinsgZRZJY0OW0MjHXJxbm5KPJMSl5gemqXtpiQ/7+8AXVbzJHGw8Eq1ZnqEDalCh3gfa+b/EmHUEDJQhYLBECod0/HVfViqGdA7qj0qdQaDn0ORgTMpAL34EZWegtcHe/kqfyigtlXjiA1fuQqRIvT21h8gHLyvAQZvAf/OGrTyFDtcnAK9uCfh4IL3bXY7uEGEwtECtBhFzziy/NoGdu3NTwJhvAhsvv8UNvWwgrnxNzihgncErMAI1vG5ZlhEOdbiy4K8vGxEK1xvwSSYcPLWvfbmpLis7IzUZPaAJDN1P+15LOTMuePH5B+tVqKJaAXSRRiai2YDZgqLQeuvF2F8NyNQ68TDdhDAdt4F2M6HrAeUXNzv6CQWOzn1ew4N9/crGBjR+sM1gVoHLZfAerDT6wXnOd8KPSFZQb3vdXa7g9jT3qXL70xhfm5ePlNICIsK8rIzff32bvNk27xw4F+/+NHntAA25yq5l0oevAW2cFKzcMc4nALa5QezEaZvu1UVmiZC3Fh4JZexJWm5mXZvCC8tAvQe1g2MsJ+PnAUevEOjvfkUCn93DjJlJIRLcuUwyyWQZyorzzAtBLDX5yBXVlAdf4Pj39BEUjdYgQdY8FXTKyhlOOmflVuSxqaWZlV20BwiUXE87tQ5FkvIkjzt695gJ0JTjBGOZqNZn5uA/vvytssn2PWkDFIoxBOv22bnfw0ImNB969pI33rEZwSrkbbk5RqpXgusRMag+83F87AUETBZ6MqdBn/qp+0jaOYpJqIUh0BSnnE4QZoYvS+a9j4aPCDv6lE8WHIO0WXMs52zSMQcWL0Ejadz5p7fA0KvY8kGKJXcUejY2EgX5ucXFTHCIw21VR1tdH/AETdnfx97i0+2wdxEBr11ESaTYFz76EOYTKMTIKMSC3Ehvbs2vGOQVnYeuVbBwFK1jNrh5b01nYEQsjwLf0/aEWhPj9Y7p87BISUPdMGWr3KERmoPgeaIN2xBE0UhhEtifmUSm1iZVXGUhshu8uJZZ4sKVglfOhAWyS7OO0V+sJk4kV9RWslUVzSXnBAdJu5eCXc9xjaENDpXO2oriHQ4iP+88L+ZWbWSEKyOvwHrz4GZgtcJVrARLPlcN8ykXA7hq73d920RrdkxCFNYeFxDgKn5EzQbWSACaaGZaOaPM2EFjL+v+OkkgyxhLRUlS5MyaA7xpOfiZflh8SpGsDpBwf1DodcG+ggDfQiBySYwSejEDUAQ9bXb1Tm9zIMjvQM36C8XXkUUsjBeiqhV3TsfiBlhi3mIu89SGmHfboR5sBh4X8I7DJoDDymvOO+IaEaWjgvvI17rjua/0udOnxi53u9hw7Sqp1KbdrmsZoQzV7iceais7hjsZWGehzx5FS1wg3FPHz7lcZdggHqqrjYmuWpkO3YmQFw8bOdGpK9iVTWZuhrQvXNHgJ9dRNG+shCmDxmUeBajWdrDRCHwyu/Xv6fdCePyy3pp9bk3xPCtf5lXT2PejZwXNWqQOf817mYqI4g9ksKKVFZWmlt4lQb3bvLSmV+tb56812XHH6xf/4v1Qxudq/doC1BN7hD88zL4KHjPwFIO5nzOR6VFjWwbXIamLjJBJkziou2foZukd45sC5PgDI+GYomtySV9LNyEyZfR5Avk9fzG8kamqbyp9pCorCQzk5WFhEbQPkdD+k8fOz7ICFYnnofvb3wAFnpHYDOy+CtEwkbht1wnJFKgP/0bNNM1OC1kM1MNFJ4y2JfRK4IpTz74pDirKCMzPSc7nU3bZ5O+WrTMufDgNjYafYjHxGTK4mhJTVxDY31dY2FOcU4x09LRd/CE6F6PPcLQRM8tK909GxqKCwrKiljhlN766vpj9NnAo047fb23GX+xBRhYBlrPwJgRrM5VgvA65ynlQb/GnQdgM3XdGK6QxTAP30ioMbUzbgVNfqNrn8qkpCVmuoskDvC1UkJ4JRaVpbGyMs3ad5PI8jqFnAlwhgJcAJvjFZCthO8VvF5whb/CMr7qIhynlAgc6slHuVnWCNvx7oJ3nTuVkWz4xYQPv6ZfHHrcfZkZbB8+fEkEOp8tQvOOssNEKvThHsQOZ7zPxqVqvQiRpl4rrdhN64OXonE0CobpyBS8r1ypbj3NtFTXHGzvOGtqMAxexNXcopJSpqy8puBCnrbAC7krfgKjkTPgDtQshV4H6CMeLIE5sEQ4ScXnQqjekFYPd58oew9GqFPv617uJELvmKw3se1xeT+SXZ3gG+RIexzddzGOEb6wTfEJcqU3fxgES+HdHy/99MOmDrSM2UjsSSpqbqkrvcjWEWD+YOTZYFyHRxdbd7CyvFJUkJ+TyWaS0W0xbcfbDncx6CAyozaEi10ZYe7O2OG/3Gntlp9p8V7L3labUV7O0pmMcMMaj4buxsqalgoWphLfFx4IZQWqACkP8rlOCuHA4AMBSaUhoqDImDBJ5YHmBBaMF+ECtzQJd07K46rBi3pMqp0hCUdaJNxFK9FdtFJzLoDQXCX0XIZGJQ8mgS1UaeLub/rKeNIx5lU0FVyjORvyWm5hSSlTUdZYqBBVK9WGr0dkhh2NNqIq2PgfR2VupdU2v49bQ2U88fqbwBGqkOPvRhGCo7ly+PYrzQ75d7AEa7Dkq8z15Qnk1pziEywEkiPJPeHtzJFwj1pH0VrHsK1iFr7+pfQcycuel8eqI0jvnPQtTIITXJQTO1M0z80gTxW2VjQzXTXHm7pFp1sCt7LIlfRJke1gnEgB2II+D06CLQX6KB/pkwLk86pGMABbPrf4D6uk0b/g3+v/hrxFCNDxXDm3QvoCpum9AEtkCtOEN+FrfXkc+W5OSS/L6ZIoSYY7VZFXCjIWsChKk3vsmAQnQmgCUpUO1RPU6esTFOTr0xnU09t5pI8RZMZfeQxO8DclrxCkmnKGrxKq5lOj0pC/SpO1lUafkutlPtJQxj9yb7SjaNvu470VpaUVbFlNRoVouLdPeclzYPt6x22LkeDLdTAHbID/KfiyIP+NmgI0jNwHXWE9lzWqxXKYMQSWyAKmCY9CA/AoDiNRsUxTuFwqSl/Jqily04Fg/0RZQWk601BVWtVIC+16ww/7uu8L8tx5UfzRvZu9I0eY1qGy8z/SQr0Eru4NOsLSV5aYoFHvkr6StC/IyHO/g3zgE4NHn332yVD7XwoNlegLh2bybGtSNJuTnBAZux9FoEQDSCSv/ic3fdP28hs3LbxKvyA/fgxGKBYvTShMTaXjYmRuTKIDIajOlXOkHGqlvCcaHzXRl5MBqSUXPFhkCU73r+HHT7RX9oia5GjQqZLoaUyJTZIlxcaxaBLCcC7pt81SzG8dtqSPvUuePvEl4uOlKUVJqXRiiiyCSXQiNNvmL5UrX7VztCSSboz1Dd+n7eK1K2KDSPKbuohz+VX9hsJhUaNSbfR79W3Irb8tdxYQAjScK1dZj8YfHz7WxN5+aUGhjE0qziptoVVT/o3sxL+SUCgFWiS6CyvhLqzEQYtUO6MkfCEpgI9eKTD+OpcFtvyXzvrKZPLX3bxoRBNZI6NJfEzmCiV6QKDZamtkwVnj6J5DBTH8mvzoZ3JhRoQkhok7EJ7qk6PtAD1K0jsvrCyuVlvSmNHyOc0tIkH680RcQUCEaiquznzN3ntEyQ6EAK6NZhzeU7CE2WO/KcteWo/lnJJeFnLIjzZdXbDVLWKrK3NesueYrch2T7CdN/uARPtluFPNr/HqlZO+lYl3gjNywilPVtxLw2bydtfpc7014ZsZ5El6y9KdcxgnaJGT/7p//PT5ntrwbQzyJX1k6U45o/loc56S487xYNJ1zvc6X3VXE9Sox4HszWlLrTmg3RBTFLGQRkmkWp9zwlGRPXEqp2t/i7+2miHRvND0VZnM6Ep45keWvlqJxzR8RHK+6iH8OldGfF7U0tDI1NQeLuvL036Vckfz7QaNL89/U751r3UUrXIOtXJhH5MoVoY7VWscwJxF4WN6jznvjhTNis3UZNvKsWzbJRps/W22XZ2ggJh7cFuh1wJWyAw2wTSwFT7j+jl9ClyRDgjQPDRr+mzEIp2PFwEx0l8/2M8gJ895ZjFJpZXF+cWFxYzwvbr2/OJG+kzgUWd7b/HO1XecAQcx8GADRDPI9htqYdBuJ0a4aGfE2R+B137+/IWWVfNYweoGCYQ/AuwReEl5XAdnQT0yJ9vBC7ckQpEXvpjoGD0PQV640bJviDiE4dOWfU0EoXD8C6ITwvFPXzt/8ciMqAYMt9TXjFtC1AA2VgSp3h6rgABc+arj8CMFAcgCrFEkkqK5yAb5oQCYj8wgBJLAGBaDmEGuORTy2IbGIQJNcYKZsAP2DIMA9ED3PHob7WUEXvEKbsZYK+6uQWA+0BSS09EE0ELz0EKkgzA0E80CchosgAUw/gXMYJBVHoWEfhu22gZeBwMwOH7j+v2mhQgfLQC51vM3pTzYp6n/kvSVQaRTTGFF2qusx10JILe5WkuRTrb27n7y89zs5SwCcltuxq+xE+RAjHZpZefg3DkeTAFbSAQHviqKq6OAnTWCAhj1NPvfgVSafJOlqSh/SbdGyhhNNV+eqqkoNVXBCtAiwffFbTBikUMehUhXMaKYnZBBnC2vOMX0EU9OuhuzgmrkPgTv3AD1Pd63YAlisOKrdCGfAsbsGZqyyTNmlztzjUTJo476qi5YqdlRt2qq+Q+G4oktMk01b0F69J2SXBAB/T0QMIdFVgcopOVra2frexVw0On7y53LR+2QjgarmSNRfSPlvQ+T+fA3pEMNkdPv+MNE2ErDli4QPL/LDJFo7YJ5aClaTyObb9FSWL3wX8/Bbs2DN2GEAhtTWIpWPWacyefWXUiAttBoiz8STLdinElY8/k3sAQ2aHCKqkFvCdwYlClg++CHUr3aH8G375sfIKBPGIapWJUf5Ubs9HCJthL5hRUfDGePRYRXeYnQeKSDZiFdq/MO94F8Dm+DoDSnNLuKlbVWZ7eIupoLq/pZ9L2aw+XEV9xfqenLEbE2RNLYebzmxMn7TNe1ysrug7X7q1NaU7ULE/KTE2guCckpYdHw+06KDWgCItB0NNn6wp6/gt7XsAh4jHcmNWMpItaERTd1dDfI5Y+Ysx0tDYdFnS2BYnYU5tnBOwU7+JDwgFKI+x0dxWJHp35P+Vgr6FYpAd+n4DuG8HGXwJV6inzB1xj5Il9j8EWam5qciHZ8dV/apACn85yRgtcDrvBcE15nYykHYndGoiRYFBx5GPih7Itb10AXKBp80ApYgXxQEFqKlqAA5A/L0Urwaq7OK2xm3Enby5t//P7W3W8YFMoZUCtTrePEzAchu3rXiTa6hq4PYxMGZNce0eB++UfQBuFZZITWMwhHTVRKTnx2DJMYkZgVJbJ177lwqatfcbHTdTEryBxzS06o0DsGVuAMlsgczIWcagpyp4ZGd5Q+lptIXim6V/6AcSG2rsTPu+9pWStCsxEP8ZDx5ub13V6s1/GR8Iuiq2eahgZYtJT0ThttQokvuL0UmuSzduvWfVdBVxPPfznWGelTwwi1KkOK/PfQAjQvHnZwhRd4TbD5G9jA58K58xTwFt5ERsjAfKuFQ5/POfnxo4PMaaejpXRVY8WRy8e8bbzinSLdGXvTNKk7nZIXlx/HKImCW2W1I2e+et/geMeh02doZKaOfoPxuM0SuCvlJcHbn8LbfJiksqD6Qjt8fEJDfJLzUvKTmH4Uhp8m+iEMz6/MqyijIVL/Pw8QqC1eTarQzLjjv84ogKV5o2BCvVJvtLE5ALtXfCjUVl2EZZQDYZcTHxQiipAVfJbEynoOfBFwamG7ITCtI8qntPD55VC54zGm2de20kKkXvt7SP0P2UqDPTjGvJat3M+TdzoTZpSyRbbFngXx2qtrLnp9KgJs5M4LFnVx2tQscRAyZOzBnbhQUnKNaSaE2l/1e81nBcgwVw4FsJ33LSx4Bov5XBU3lbroNrB1zR4PC38GJpIo6o277GfyGGJrcvEJ9i/krdoHLSeZhu6GumPl2omxmcmxtGdn8MDZ7u6zjKB6bBtSAAl/B12+aiJEUSBcdxtZ9TB7K9ZU5+ZGlhm610S3n6CvnD/54MdH1mj6JWaYSIRK3J1wdMN7djvU2IiQ+XRLZIgEXywCy1B2JOla0qGM5kTDw/E1IQG0zS7XRQg3+Rzm2DNORDHqwk8RI5dwtyvXJA9FMB+w78BIw0uNbV2cH1hQ/fHHw1qYiCZJ2fo6y0YDl4OJ5a30sePNZ68NBi4/ywwSmbAA9yT8YvBGX9/yvSKktWKTmW91QFsE2xHanvBewp04g6HkQwdCaP990XvW7Bp4spdxJ4qQFd5P9NbhMd2KRIUIdB7deqpJPWiZBKxhG+jCdr1BcEb2sN3iW+EOyBr+BTHe/RvEuGUMMXbd5sG2ef+CGGfA41FomhGavI5isYLVJRLuPJjyYDvs5nMDKnOqn0yx25Y5U2Sxt6DChA1EinPp5afwx/VFB7vbr2d2icCgYNPslWiS2DYjxdBvfZyLF72jy+f81a7e98Gu/gaYwi0NJjgI79+DWIVeO1iBsQY9Amshx53WWFB32cdIZ6t37F4xA7vOP/+gpS41gUkK8w+h3buCFBe6jp/71FqJSLQTTUJrURxy+wlNgIWM8AIY//QU3mGRdTKFtEPt9jgEX/zhWcOF64wiu22vJS1Q6xRLVDIpD86pYigrAhX+LMPvEgI1b7TrUCt40DwKxHKOVDw04z/PIeJRMz5MHLxb1dt8XPtMZ0/TaVFHsSyQVcf+psiOceBMxnb5X5sqLpY8VlzSMXA01quTOexXI65eoS1AEs7yMrhIeV+D5VMlnzOFpVRRbmlOObOHsJKIxaFpdTcYKAf9y0gfXOzIODTFwXZesrbjbZRGLi+Mqg1jAhoGpBdEQJx79IQVrE6Uw+DtLUqoles1gw2aB+uAgiVoPlgLl3Bt4EA936VEghrmx9YLQ5/RL8xuo+mIMt1g5tjrozhztHOwLbkhtI3JKMouKKTre+p7rna7rV4c4uDKCNfFOVekiKITkyQx1XENrLCjr6G4SDRyZK+ZsXinldhDg8IVlxSzHe0lBw/Tg35dznv8fHbP/m4jzIR5oHUTGE0JBnO47Au8E2AHhrCGzx2GesqBSHZO9U5PTMswTJFl59rlaCMH4nhHa31vKzBfdDa1d2sfO3lIOUj/NP1DNA29PX0hImx63S8rjh5VDOxvcWtkkosyikvpTuWxoVt9nlbLgrZPQ1oM0kI6Pm7O67VdyYLWyrwqEadL1FblZHWwmnL1Hvd8rL+GZ9f5qvf+2GxELqCRG7k80ycxjLEL3Rm0TDRzZzcsZuHOf+uv0S1yaYm4PoBZd+Jbb5gmgin3j90/yx4+VXoKdGhwIx8Xtb7eicR/xbEats0SbDSdiEUFpQwjXdNKuliOR6KUV+1Wpjm7knTODEuMZALjAqJ9Rc6SIx+wcOKXEWP1HhKSVvmxVWGMfdtw8A3R7TOtty+yy0lNd2HyBY/LQibUF+osS1LwU7FEtVbJU9WPan7GgbzVFuadnJWUHs+i6YhDCzkTPL0mq6KYrqsrOck0KNE/HIhLNck7m1jIVL/EHxMQyw0ffThwYqTYUOBVIuE2D/G4J9xKaghJnclzjclhCVmp8X6sNbIzgkQ8ozyrvJiurSruYYbQcWeyO7tc1uABduopBp8QYA7f49fbaxv6RAL4aEyyl+JRyYocyPeyWyRedEJ2crI/swj1GAGHZ1TnFBfT9ZVFgwWMEp11IHuyK9OqPLsQbrASFSJteImn12aXl9B1lUWD+YwSXXUgT1Wn7K1hwfNnHL9HgAE3Fyar5+J3CLDmTrf/vb7pcqWhAFJKJJytnPcS41ZQciRxqiT7G2PDkjLjUqJYG7TGAqLwzLLs0iK6pqKkh6mUo04nortCFnyQbdm+Hq1ZBBG4rC43t4iuLyvsy2PkqN2J7M2uSqoTw1L1JIMPCCCg5idUoxHBEn5sv3ao7lSB4S8YhypKX0nuyU8q2/YFsoEKA5gNG08qu+vkRYZKdMWBvHo0dt+B5P3RYazN4ukwF5eVZ5WW0vVlBZc0Or50IE9mVaUd9gYxOmWAjNHmnRvCDuzMNnSAj5Xk2vyg6uN0TUndwRrmMWgBD83HS5KLE1PoA3GaFt2BFHiNwjs87om+nPTLSyr2GkIMLDP48Tu850RH1YBIjnKcmsiW6tSElPSU+ATWyWXXTTytLKu4mC6vLG5gKuTorBPRkV2R3hoMM9BaAzQRkf6BUcmhOYZOkChPJENjK2rLi8rLytjLly5twEtTC9JldFyaLJxJeg3pGc25Ua8cs4E82b4/lM1JytyfGm+MNhogAwjDU2qyi8vo6rqSHqZGidQOxMlaWWgdC57oIY4W/6Zne0MqBmsS5kB5z0hf2/lCQ4EX8oJNnIOcVw5L+NyTUdPHOFWTA4cSIpIzYzOS2GVo6zQIHnXiErqqoqSZqZOjbieiJ6dYVhsEYvV0g2jPcKfQ0NA8w4zMggK2oqy8hu4LPuzh4uvrYn/W797Hl+Sgc46B9dzEw1ca60/kGwqqc89pAA+VANqpPUTsXFfrrUHaccFhmRtECwhuFgf4efUtMgkV4XKiVlnd2dihPXJysP6F6C6hnqV+ge/k/kYKEJk7xI0f4nFpsItyIRL2JobHhGsHRcSlbxJtI6CJm4CfUW8gk5AtLifqR8qbq2u0mxrrim6J5ARqUb+Fe3B7yFeMHK8N1oEVWGu4kScUuM6EFWg+moPGITPkg3xgHDKDOWAMWmAGHgyyLqBQbOJqa5sD1yEDYisf3rtZuxllM4KPfuGZ9MZ4ptzRo5BTXf8d3YTE/41S+nPklPh314V+/zvaihPkDjnL4R8amV0HX0mdBZawEFagWWApDFz3skoDWu/KLu1juclkxjK/bE8Rsu4igBo887j5oCyRES5OliVGHqA9j4YOyo8fPXvTthtNQlsQbxVaxSQi9zeIIRzA/vfakkLxOnBHNwjvHNk2TXF8SZ5IjAoG10GHvFiYvpBFEaRPTtr2UYTy3ypnC5bCmOSXB/Xl8WOKqfTIGVK8PNC12F+EFiJiOVrO/r8KHpj8bwW3RTd+FfkeF0Ih2y4ChGeG7jdXZKQwWZIQKR1RG9MsY0aRu39chsBBve9es9BzlcV/NRD3H+yzbPsjdIN885IKZX9Y1F+F4H03tpKjjM1/Wsd//4I/rzo8q5OAx1PwkPJemkIBhTZA8fLdz5Ax/vMiY9UiYjYy/mg3LnCLgh1dT7thBw98YccreEHDaMMLiKPk4gFHR7Gnk2O/WKHQNLToZ60/XBPAMw2CcQd2wKyx35RwqHoDlAGf6v+pa5oP9XY/53FZsJt6rs6aTgq4ovgrbsqHo1yOHpiALZiNETpCF87m/4N8ennhP/NCwoH/GzN0eowYavuF4ALBGMN19F8U0SoMVH+C7PqV6mKENcmvU0EsJ1TX/RmKaXPyv+OYfmGYGKH2ut9MLXAD19EPH145h8BtWMLZSnlc3fcUMgYTMAYTm1vIBBkjEzC2sQHjsfNbNmP3kDEucDskAf7Th0+BL9XMNI56iiTkuYc4rH06k+g+t+z8OsTH0aAxSAj7lThaa/wD4Wf/aPc94OMCtJYzgG1gLdVr/HYOOJ/QHIRXODcujjrr3703My07l8nNzC+ke7rPjAww4SdwxLfduXwBvf6Ey2VG+Lmyf+A8i1L1/8zgSaODNa+cKQEr2KbXpPmK6sSrT6nCuZ+p2693xqX5uYzwfm5hdibt5+eyTcz860sqSNX/41DZG4dqUJ3XNRR+AmF/UrlX8qotfpG38ZWoYW8UtejN7wf1q8zvJAcfRaH0Ve5PB0uhffLLkv8leyfsxNCZTHwszbP/h09FGOG65GNt9Ycr2WTyz9OA0kNcyCFwO1R6iGCWe1/8p+54hQ5YThjMz8vLy88rKq0tPaOrq6g+eqKmqKgwL6/kkO5E+HSKyoj6H88I9JAAeJxVlT9sG3UUxz9353PaK1L++BAOtFGiEitN20ilVVwiZLVSSROEHCkmdhqbASEmqgZHXUBMDEyIASHEgJBYuqRDBsJgIXWxkLJ0wIsHrsMN9eIBM3jAwxf9XlwEw8mnn997v+/7fr/vHR4QscxNgjvr775H/OGnB/eJ73/w8AExGQAJF+V9/NHBA864N3sy+PZ7Bo8Di7zBM++Ot+fd9z7zvgpS7zvvZ+93P+Mv+7f8bb/hH/if+1/4R/6z4HxQCG4Ge8HD4OvgcfBL0A3S4M/g78xS5svMt5kfM4/DV8Mb4Xb4PPw+fJ6dyq5mN7LfZH/N/pb9I/vXhLvxBh4+ZzjLFNPkiMlzngvMs8AiBZa4xGWucJUVrvEG11mlyE3eZI0St3mbde6ywTuU2WKbHarU2OUee9Rp8D4P2OcTmsziE3OWiCklTGtEjovkNWJeKQvErCqhqBEl5rilhNuElJWypSHb6lLRkB0dUtUJNR2xqxPqSmmozb5OaOqEkGWlVJWya/+kNDUiw6pG7GhATSl1DQioasCu+jTUJ4OnHq9ryGWNWNUQn0UNuKIBE3hKueSwELGjhJq63LM6KRNsaTBGdVpvTwOr2WSSl/B0hK+UnI7Iq0NBXZYIuaQTlokoqkNJR6wTUSHiLL5G5DXgAjFLxCwTs0KRogZsMUmTtwjxNKKsPjsaUVOfuobOSZbbZ0Uj1pnDp6HEGHiRccyOnloHdbXwja2yenh46nAO3/TpWJV5w9tjVR2K6nOXiDKTVNSjoUOLDskRkVePBUIKFplSImSDkAohO+pQU8IkHnNMETLvIrnKKiF3TeMTtpVSMY2OqalFXSeGfd8xqT4+VdOqR4Y19agqYVeJxZyx3nz1mdJgjHzAqgaG2qHNWk5Z3bEzkn95yeIpoWw4nbKdsbIJExbv1K2qZ27as75TmkT45NSjpJ7dfmS35/SIvFIKSrikp6dM6BG+VXHYA24qZZ+QJiE+0xqYqx2Tk+SZpMAcRSYpa8C2oXee7xuD9XGVV5hxvKvFBWZZVJ8CIUtMmlecZ1fU5xox14lZI6akFuvEpskmEVvEVIipMssuMXvM0iCmyVUCtpwORNQNo5u+JjEBM+qQU5eSOrxmU2GcEzGtLjNuotUmr4R5IhaMiWPD5dhw2JziRSWU9MTwOPU3NGBTI8Ozw0WqxNSIDVedOcOVtep5QhY1omi+iSxrwnzrtLimhOtKWLP6PdbdlsHTD/g6tJ0zo+OxRofMK2FBhxTUHu+dQ0r6iXU9ZVPHlLlIRR0arjqeDvHVssmYUZucnpBXyyZkQS3z/ZJ5zqneOuVbXe6qz6balB3f6tJQ13lHQ6bVG7PVZ8EpqB4r6lE0V7XZ0MjtAmJDntdwPIldihradqyYG47IMK3UJtD57bb6zIy1aY27bo1vetF161QX23Snna+pbZps6gll5qioTVVtwzqw+qcd91hQj4LSMdbUsjZsX1Ztqrq2aZ4Yf07NGrOm4ovTufFp/L/T/8Ze5Jyd5jTiZae2+yJoyPp4p2wRUiVil4gG0T+VspEieJxNjjFLw1AUhb93XxNKKcUhiEMjjyJtlJLBoTg4RKwuDSIlU6fGClJ5dig6dO2v8Hf4Byu5KSXLeed93HM4GKCD5w87fc4LotVu64l8+b3hgiEwIHhYPDmyx3nhyF7yqWP8ms8ck2I+c2RwOCBA6+jk5OzJGVoEfv1R4lQT1VT1zm9+vqoevauaDNUui6kblAfKIaTHgD0Fe36VGNoYwmOuTtTsSl9LmzPOecMSk7JEiHlHSDURNxKXCB0i3btGuFb3iXCj20Ykjet7vb7F0G/QodI+QkiXFULCFmGsXaX+jW5Y/gPotyeQAAB4nD2Qv0ojYRTFf/d8QTFoEk2YjPgnsrpGl0hALbT5YDq3SLUKVoMQ8AG28wEG8g7zBgvxAWS7fYOArWCnLAjCQCoZmTFaXA5cLuec+7MQNM1fNGTHndNVzLFijizjRP8JXZVljUAxh4p5s4RzS+h8qquypx4dCzi1gK6LaCrluzyrmtKQZ0ueNcX0bI9TTQgsoSZPR56mi+hqyKYNkGIid01LYxo24If9Zd1+s64RFbvKb12fulIWNaFpVzTK+3sW3D9aLqKhMa0y17M/8y0yfmlKqJQVSzizhEMXsWwBB0UnF7GrEd8so22DPOOVY9enpXlWlJYcdi2gL8+BPBsW5M/WAU2o2x/a8oSzP+oas2TZF89Fd8+cu6GpSZ5pyNJMq0oJtcp2yeWBWmXuYzQuPeruicuy2xM/C7/KiJ7u6BU7xVyULB8J7JE2rwTFuIzaO0AVUy8AAA=="],
+["400","italic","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"]];
+  if (!window.FontFace || !document.fonts) return;
+  F.forEach(f => { try { new FontFace('Schola', 'url(data:font/woff;base64,' + f[2] + ')', { weight: f[0], style: f[1] }).load().then(x => document.fonts.add(x)).catch(() => {}); } catch (_) {} });
+})();
+</script>
+</body>
+</html>

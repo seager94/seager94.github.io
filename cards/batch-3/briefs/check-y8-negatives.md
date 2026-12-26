@@ -7,6 +7,7 @@
 | Curriculum | AC9M8N04, AC9M8N05 |
 | Unit | Calculating with negatives. Lessons: `multiplying-integers`, `adding-negative-fractions`, `multiplying-negative-fractions`, `negatives-in-context`. |
 | Copy from | `check-year8` for the Level Check shape (BUILD-RULES section 8); take helpers and components from the four lessons above. |
+| Terms | None. A Level Check has no tappable definitions (no `TERMS` line). |
 
 Ten new questions, interleaved (Rohrer and Taylor 2007). Mixing additions with multiplications matters here: each sign rule is easy alone, and the errors come from using the wrong one. Questions 2, 5, 7 and 8 surface the target misconceptions.
 

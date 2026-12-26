@@ -10,6 +10,7 @@
 | Also read | `makeRect` overlap mode in `multiplying-fractions`; `makeMoney` in `percentage-of-an-amount`; the "how many fit" line in `dividing-fractions` |
 | New components | A rectangle mode for `makeHundred`: the student shades a block so many columns wide and so many rows high on the 10 by 10 grid, and the cells are counted. |
 | Target misconception | Placing the decimal point by a rule copied from addition: 0.3 × 0.2 = 0.6 (Hiebert and Wearne 1985). Also "multiplication makes bigger" for decimals less than 1 (Fischbein et al. 1985). |
+| Terms | `estimate` |
 | Model | The hundred grid as a 1 by 1 square: tenths times tenths are hundredths. Then estimate first to place the decimal point. Division as "how many fit", and by making both numbers 10 or 100 times bigger. |
 | Not in this lesson | Long multiplication or long division layouts. Negative decimals (Year 8). Year 6 already covers multiplying and dividing decimals by powers of 10. |
 

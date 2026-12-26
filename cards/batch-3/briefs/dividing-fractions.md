@@ -10,6 +10,7 @@
 | Also read | `makeWall` in `equivalent-fractions`; `makeRL` in `fractions-on-the-number-line` (jumps of a fraction along a line) |
 | New components | A "how many fit" view of `makeRL`: equal jumps of a given fraction drawn from 0, counted as the student taps. |
 | Target misconception | "Division makes smaller" (Fischbein et al. 1985), and using invert-and-multiply with no sense of the size of the answer (Tirosh 2000). Card 1 asks for a prediction before any calculation. |
+| Terms | `reciprocal`, `mixed numeral` |
 | Model | Division as "how many of these fit", on a number line and strips. Then the inverse: a ÷ b = ? means ? × b = a. The reciprocal rule comes last, from the model. |
 | Not in this lesson | Decimals (next lesson). Negative fractions (Year 8). |
 

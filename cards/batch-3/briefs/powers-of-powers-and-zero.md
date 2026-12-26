@@ -10,6 +10,7 @@
 | Also read | the pattern ladder (`ladHTML`) and cards 1 to 7 of `zero-and-negative-indices` (the Year 9 lesson). Stop at the zero index: nothing below it. |
 | New components | None. |
 | Target misconception | Any number to the power 0 is 0. Also adding the indices for a power of a power: (7⁴)³ = 7⁷. No source claimed. |
+| Terms | `power`, `base`, `index` |
 | Model | Groups of repeated-factor strips for a power of a power. A ladder of powers stepping down for the zero index, then the dividing law giving the same result. |
 | Not in this lesson | Negative indices and letter bases (Year 9). A general (ab)ⁿ rule: card 12 builds 6³ = 2³ × 3³ from expanded form for this one case only. |
 

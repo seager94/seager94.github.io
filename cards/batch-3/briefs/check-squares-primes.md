@@ -7,6 +7,7 @@
 | Curriculum | AC9M7N01, AC9M7N02, AC9M7N03 |
 | Unit | Squares, primes and powers. Lessons: `square-numbers`, `squaring-with-area`, `prime-factors`, `hcf-and-lcm`, `powers-of-ten`. |
 | Copy from | `check-year8` for the Level Check shape (BUILD-RULES section 8); take helpers and components from the five lessons above. |
+| Terms | None. A Level Check has no tappable definitions (no `TERMS` line). |
 
 Ten new questions, interleaved (Rohrer and Taylor 2007). Questions 6, 7, 9 and 10 surface the target misconceptions.
 

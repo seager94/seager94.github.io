@@ -9,6 +9,7 @@
 | Copy from | `equivalent-fractions` (strips, fraction boxes, `gradeFrac`) |
 | New components | `makeRect`: a rectangle cut into columns by one denominator and rows by the other. Options: `cols`, `rows`, which columns and which rows are shaded, whether the student taps to shade, and a "slide together" state that shows both shaded amounts as small cells side by side. A still version for Why? panels. `multiplying-fractions` copies it. |
 | Target misconception | Adding numerators and adding denominators: 1/2 + 1/3 = 2/5 (whole number bias, Ni and Zhou 2005). The model has to show why parts must be the same size first (Siegler et al. 2010, recommendation 3). |
+| Terms | `common denominator`, `simplest form`, `mixed numeral`, `denominator` |
 | Model | Rectangle cut both ways (the curriculum's own model), then strips for subtraction, then symbols. |
 | Not in this lesson | Decimals (lesson 4 of this unit). Negative fractions (Year 8). Multiplying or dividing fractions. |
 

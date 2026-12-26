@@ -10,6 +10,7 @@
 | Also read | `makeTable` in `tables-to-rules`; `percentage-of-an-amount` for `dollars` and `commas` |
 | New components | `makeBrackets`: an income bar cut at the tax thresholds. Each piece shows how many dollars of the income fall in that bracket and the rate on those dollars; the tax on each piece can be shown or left as a `?`. A still version for Why? panels. The tax table itself is a small DOM table shown on every card that needs it. |
 | Target misconception | Moving into a higher bracket means all of the income is taxed at the higher rate, so a pay rise can leave a person worse off. A common public misunderstanding; no source claimed. |
+| Terms | `tax bracket`, `income tax` |
 | Model | The bracket bar: each rate applies only to the dollars inside its bracket. |
 | Not in this lesson | The Medicare levy, offsets, deductions, HELP repayments, tax withheld from pay. Taxable income is given. |
 

@@ -1,0 +1,76 @@
+/* stacked fractions in text */
+.ra-fr{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;font-family:var(--maths);font-weight:400;font-size:.9em;line-height:1.1;margin:0 .14em;font-variant-numeric:lining-nums;white-space:nowrap}
+.ra-fr span{padding:0 .22em}
+.ra-fr span+span{border-top:.09em solid currentColor}
+.ra-nw{white-space:nowrap}
+.prompt .ra-fr{font-size:.82em}
+.choice .ra-fr{font-size:1.05em}
+.claim .ra-fr{font-size:.85em}
+.recap .art .ra-fr{font-size:.95rem}
+.recap .art .m{font-size:1.05rem;white-space:nowrap}
+
+/* counters: yellow is the first group, purple the second; white and grey are plain groups with no colour meaning */
+.ra-box{width:min(100%,37rem);display:flex;justify-content:center;flex-wrap:wrap;gap:.5rem 2.2rem}
+.ra-pic{display:flex;flex-direction:column;align-items:center;gap:.3rem;max-width:100%}
+.ra-tt{margin:0;font:600 .95rem var(--body);color:var(--ink)}
+.ra-cap{margin:0;font:500 .9rem var(--body);color:var(--ink-2);text-align:center}
+.ra-cnt{display:grid;grid-template-columns:auto auto auto;column-gap:.5rem;row-gap:.35rem;align-items:center;justify-content:center;max-width:100%}
+.ra-nm{font:600 .95rem var(--body);color:var(--ink);text-align:right}
+.ra-dots{display:flex;flex-wrap:wrap;gap:.2rem;min-width:0}
+.ra-d{display:block;flex:none;width:1.35rem;height:1.35rem;border-radius:50%;border:2px solid var(--ink);background:#fff}
+.ra-d.y{background:var(--num);border-color:var(--num-deep)}
+.ra-d.p{background:var(--var2);border-color:var(--var2-deep)}
+.ra-d.g{background:var(--line);border-color:var(--ink-2)}
+.ra-n{font:700 1.05rem var(--body);color:var(--ink);min-width:1.3rem;text-align:left;font-variant-numeric:lining-nums}
+.ra-box.bad .ra-n{color:var(--no-ink)}
+.ra-box.good .ra-n{color:var(--go-deep)}
+/* the counters a student sets with the + and - buttons */
+.ra-live{grid-template-columns:auto auto minmax(0,calc(var(--mx) * 1.55rem)) auto auto;width:100%;column-gap:.4rem}
+.ra-live .ra-dots{flex-wrap:nowrap}
+.ra-live .ra-d{width:calc((100% - (var(--mx) - 1) * .2rem) / var(--mx));height:auto;aspect-ratio:1}
+.ra-pm{width:2.5rem;height:2.5rem;border:0;border-radius:.7rem;background:var(--paper);box-shadow:0 .18rem 0 var(--line),inset 0 0 0 2px var(--line);font:700 1.35rem/1 var(--body);color:var(--ink);cursor:pointer;margin-bottom:.18rem}
+.ra-pm:hover:not(:disabled){background:var(--var-soft)}
+.ra-pm:disabled{opacity:.4;cursor:default}
+/* counters drawn in equal sets */
+.ra-sets{display:flex;flex-wrap:wrap;justify-content:center;gap:.5rem}
+.ra-set{display:flex;flex-direction:column;gap:.25rem;padding:.35rem;border:2px solid var(--ink-2);border-radius:.6rem;background:var(--paper)}
+.ra-sr{display:flex;gap:.2rem;justify-content:center;align-items:center;min-height:1.2rem}
+.ra-set .ra-d{width:1.2rem;height:1.2rem}
+.ra-q{font:700 1.15rem/1.2rem var(--body);color:var(--var)}
+
+/* part bar */
+.ra-pbox{width:min(100%,30rem);display:flex;justify-content:center}
+.ra-parts{display:block;width:100%;height:auto;overflow:visible}
+.ra-pt{fill:#fff}
+.ra-pt.y{fill:var(--num)}
+.ra-pt.p{fill:var(--var2)}
+.ra-pt.g{fill:var(--line)}
+.ra-po{fill:none;stroke:var(--ink);stroke-width:2}
+.ra-pl{stroke:var(--ink);stroke-width:1.4}
+.ra-pl.grp{stroke-width:3.2}
+.ra-pa{font:600 15px var(--body);fill:var(--ink)}
+.ra-pa.p{fill:#fff}
+.ra-pa.q{font-weight:700;font-size:19px;fill:var(--var)}
+.ra-br{fill:none;stroke:var(--ink-2);stroke-width:1.5}
+.ra-pn{font:600 14px var(--body);fill:var(--ink)}
+.ra-ptot{font:600 14px var(--body);fill:var(--ink)}
+.ra-pbox.bad .ra-po{stroke:var(--no);stroke-width:3}
+.ra-pbox.good .ra-po{stroke:var(--go-deep);stroke-width:2.6}
+
+/* answers: boxes in a line, and fraction boxes */
+.ra-blanks{gap:.4rem .55rem}
+.ra-blanks .m{font-size:1.4rem}
+.answer.ra-blanks input{width:4.2rem;padding:.08rem .3rem;font-size:1.3rem}
+.ra-fbx{display:inline-flex;flex-direction:column;align-items:center;gap:.2rem}
+.ra-fbx i{display:block;width:100%;min-width:2.4rem;height:.16rem;background:var(--ink);border-radius:.1rem}
+.choices.ra-four .choice{text-align:center}
+@media (min-width:34.01rem){.choices.ra-four{grid-template-columns:repeat(4,1fr)}}
+@media (max-width:34rem){.choices.ra-four{grid-template-columns:1fr 1fr}}
+
+/* Why? panels and bridge pictures */
+.wy{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:.5rem 2rem}
+.wy-pic{flex:0 1 auto;min-width:0;max-width:100%;display:flex;justify-content:center}
+.wy-t{flex:1 1 17rem;min-width:0}
+.wy-t p{margin:.3rem 0}
+.card.bridge .ra-box{margin-top:.4rem}
+.wy-pic .ra-box,.wy-pic .ra-pbox{width:100%}

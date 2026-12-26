@@ -1,0 +1,60 @@
+/* stacked fractions in text */
+.cf-fr{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;font-family:var(--maths);font-weight:400;font-size:.9em;line-height:1.1;margin:0 .14em;font-variant-numeric:lining-nums;white-space:nowrap}
+.cf-fr span{padding:0 .22em}
+.cf-fr span+span{border-top:.09em solid currentColor}
+.cf-nw{white-space:nowrap}
+.prompt .cf-fr{font-size:.82em}
+.prompt .m,.sub .m{white-space:nowrap}
+.choice .cf-fr{font-size:1.3em}
+.claim .cf-fr{font-size:.85em}
+.recap .art .cf-fr{font-size:1.05rem}
+.recap .art .m{font-size:1.1rem;white-space:nowrap}
+
+/* percent bar: yellow is a known amount, a blue ? is the amount to find */
+.cf-barbox{width:min(100%,37rem);display:flex;justify-content:center}
+.cf-bar{display:block;width:100%;height:auto;overflow:visible}
+.cf-bg{fill:#fff}
+.cf-on{fill:var(--num)}
+.cf-o{fill:none;stroke:var(--ink);stroke-width:2}
+.cf-t{stroke:#9AA1AC;stroke-width:1}
+.cf-pb{stroke:var(--num-deep);stroke-width:1.6}
+.cf-in{font:600 12.5px var(--body);fill:var(--ink)}
+.cf-in.off{fill:var(--ink-2);font-weight:500}
+.cf-tk{stroke:var(--ink);stroke-width:1.6}
+.cf-pl{font:500 13px var(--body);fill:var(--ink-2)}
+.cf-pl.b{font-weight:700;fill:var(--ink)}
+.cf-al{font:400 16px var(--maths);fill:var(--ink);font-variant-numeric:lining-nums}
+.cf-al.g{fill:var(--ink-2)}
+.cf-al.q{font:700 19px var(--body);fill:var(--var)}
+.cf-br{fill:none;stroke:var(--ink-2);stroke-width:1.3}
+.cf-barbox.good .cf-o{stroke:var(--go-deep);stroke-width:2.6}
+.cf-two{display:flex;flex-direction:column;gap:.2rem;width:100%}
+
+/* answers */
+.cf-box{display:inline-flex;align-items:center;gap:.3rem}
+.cf-box .m{font-size:1.5rem}
+.choices.cf-four .choice,.choices.cf-three .choice{text-align:center}
+@media (min-width:34.01rem){.choices.cf-four{grid-template-columns:repeat(4,1fr)}.choices.cf-three{grid-template-columns:repeat(3,1fr)}}
+@media (max-width:34rem){.choices.cf-four{grid-template-columns:1fr 1fr}}
+
+/* match each percentage to a fraction: one row for each percentage */
+.cf-match{display:grid;gap:.4rem;width:min(100%,26rem);margin:0 auto}
+.cf-mr{display:grid;grid-template-columns:4.4rem 1fr;align-items:center;gap:.5rem;background:var(--paper);border:2px solid var(--line);border-radius:1rem;padding:.3rem .5rem .3rem .7rem}
+.cf-mr.bad{border-color:var(--no);background:var(--no-soft)}
+.cf-mr.good{border-color:var(--go);background:var(--go-soft)}
+.cf-mn{font-size:1.25rem;white-space:nowrap}
+.cf-opts{display:grid;grid-template-columns:repeat(4,1fr);gap:.35rem}
+.cf-opt{border:0;background:#fff;color:var(--ink);border-radius:.7rem;padding:.15rem .2rem;cursor:pointer;box-shadow:inset 0 0 0 2px var(--line);min-height:2.9rem;font-size:1.15rem}
+.cf-opt[aria-pressed=true]{box-shadow:inset 0 0 0 3px var(--var);background:var(--var-soft)}
+.cf-opt:disabled{cursor:default;color:var(--ink)}
+.cf-opt:focus-visible{outline:3px solid var(--var);outline-offset:2px}
+
+/* Why? panels and bridge pictures */
+.cf-wy{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:.5rem 2rem}
+.cf-wy-pic{flex:0 1 auto;min-width:0;max-width:100%;display:flex;justify-content:center}
+.cf-wy-pic .cf-barbox{width:100%}
+.cf-wy-t{flex:1 1 17rem;min-width:0}
+.cf-wy-t p{margin:.3rem 0}
+.cf-eqs{display:grid;gap:.35rem;font-size:1.05rem}
+.cf-eqs p{margin:0;white-space:nowrap}
+.card.bridge .cf-barbox{margin-top:.4rem}

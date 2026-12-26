@@ -5,15 +5,33 @@
 
 Each brief ends with a ```python block of assert lines that recompute the brief's own numbers.
 This runs every block and stops at the first line that is wrong. It also checks that each brief
-states how many scored cards, bridges and two-part cards it has, and that the card list agrees.
+states how many scored cards, bridges and two-part cards it has, that the card list agrees, and
+that the words in its Terms row are in cards/src/glossary.json.
 """
 import pathlib
 import re
 import sys
 import traceback
 
+import json
+
 HERE = pathlib.Path(__file__).resolve().parent
 BRIEFS = HERE / 'briefs'
+GLOSSARY = json.loads((HERE.parent / 'src' / 'glossary.json').read_text(encoding='utf-8'))['terms']
+NEED_BLOCK = True      # batch 4 briefs get their python block from the run: cards/batch-4/check_briefs.py turns this off
+
+
+def terms(slug, text):
+    """The Terms row must list words that are in cards/src/glossary.json (a Level Check lists none)."""
+    m = re.search(r'^\| Terms \| (.*?) \|$', text, flags=re.M)
+    if not m:
+        return ['no Terms row']
+    words = re.findall(r'`([^`]+)`', m.group(1))
+    if slug.startswith('check-'):
+        return []
+    if not words:
+        return ['the Terms row lists no words']
+    return ['Terms word not in the glossary: ' + w for w in words if w not in GLOSSARY]
 
 
 def blocks(text):
@@ -60,9 +78,9 @@ def main():
     failed = 0
     for f in files:
         text = f.read_text(encoding='utf-8')
-        problems = shape(f.stem, text)
+        problems = shape(f.stem, text) + terms(f.stem, text)
         bl = blocks(text)
-        if not bl:
+        if not bl and NEED_BLOCK:
             problems.append('no python block')
         n = 0
         for code in bl:

@@ -1,0 +1,92 @@
+/* numbers and sums kept on one line */
+.mn-nw{white-space:nowrap}
+.prompt .m,.sub .m{white-space:nowrap}
+.recap .art .m{font-size:.95rem;white-space:nowrap}
+.recap li{grid-template-columns:8.6rem 1fr}
+
+/* stacked fractions and mixed numerals in text */
+.mn-fr{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;font-family:var(--maths);font-weight:400;font-size:.9em;line-height:1.1;margin:0 .14em;font-variant-numeric:lining-nums;white-space:nowrap}
+.mn-fr span{padding:0 .22em}
+.mn-fr span+span{border-top:.09em solid currentColor}
+.mn-ld{font-family:var(--maths);font-weight:400;font-variant-numeric:lining-nums}
+.prompt .mn-fr{font-size:.82em}
+.claim .mn-fr{font-size:.85em}
+.claim .mn-ld{font-size:1.05em}
+.recap .art .mn-fr{font-size:.9rem}
+
+/* jumps on a number line with steps smaller than 1: yellow is a known number, blue is the student's own jump */
+.mn-box{width:min(100%,40rem);display:flex;justify-content:center}
+.mn-svg{display:block;width:100%;height:auto;overflow:visible}
+.mn-ax{stroke:var(--ink);stroke-width:2.5;stroke-linecap:round}
+.mn-ar{fill:none;stroke:var(--ink);stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
+.mn-tk{stroke:var(--ink);stroke-width:2.2}
+.mn-tk.s{stroke-width:1.6}
+.mn-fx{fill:var(--num);stroke:var(--num-deep);stroke-width:2}
+.mn-lb{font:400 17px var(--maths);fill:var(--ink)}
+.mn-lb.sm{font-size:15px}
+.mn-sf text{font:400 17px var(--maths);fill:var(--ink)}
+.mn-sf line{stroke:var(--ink);stroke-width:1.4}
+.mn-arc{fill:none;stroke:var(--num-deep);stroke-width:2.6;stroke-linecap:round}
+.mn-hd{fill:var(--num-deep)}
+.mn-arc.me{stroke:var(--var)}
+.mn-hd.me{fill:var(--var)}
+.mn-jl{font:400 17px var(--maths);fill:var(--ink)}
+/* a number on an arrow keeps a white edge, so that a second arrow passing behind it does not hide it */
+.mn-jl,.mn-sf.j text{paint-order:stroke;stroke:#fff;stroke-width:5px;stroke-linejoin:round}
+.mn-mk{outline:none}
+.mn-mhit{fill:transparent;cursor:pointer}
+.mn-pin{fill:var(--var);opacity:0}
+.mn-mk[data-k]:hover .mn-pin{opacity:.3}
+.mn-mk.on .mn-pin{opacity:1}
+.mn-mk.on.bad .mn-pin{fill:var(--no)}
+.mn-mk.on.good .mn-pin{fill:var(--go)}
+.mn-mk:focus-visible .mn-mhit{stroke:var(--var);stroke-width:2.5}
+
+/* answers: fraction boxes and a decimal box, each of which takes a negative sign */
+.mn-blanks{gap:.4rem .7rem}
+.mn-blanks .m{font-size:1.4rem;white-space:nowrap}
+.answer.mn-blanks input{width:4.4rem;padding:.08rem .3rem;font-size:1.3rem}
+.mn-fbx{display:inline-flex;flex-direction:column;align-items:center;gap:.2rem}
+.mn-fbx i{display:block;width:100%;min-width:2.4rem;height:.16rem;background:var(--ink);border-radius:.1rem}
+.mn-dbox{display:inline-flex;align-items:center;gap:.3rem}
+.mn-dbox .m{font-size:1.5rem}
+.answer .mn-dbox input{width:7rem}
+.answer.mn-dec label .m{font-size:1.4rem}
+.choices.mn-three .choice{text-align:center}
+@media (min-width:34.01rem){.choices.mn-three{grid-template-columns:repeat(3,1fr)}}
+
+/* Why? panels and bridge pictures */
+.mn-wy{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:.5rem 2rem}
+.mn-wy-pic{flex:0 1 auto;min-width:0;max-width:100%;display:flex;justify-content:center}
+.mn-wy-t{flex:1 1 17rem;min-width:0}
+.mn-wy-t p{margin:.3rem 0}
+.mn-wy-pic .mn-box{width:100%}
+.card.bridge .mn-box{margin-top:.4rem}
+
+/* pick one option per row */
+.mn-pr{display:grid;gap:.45rem}
+.mn-prow{background:var(--paper);border:2px solid var(--line);border-radius:1rem;padding:.45rem .8rem;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.4rem .8rem}
+.mn-prow p{margin:0}
+.mn-prow .m{font-size:1.25rem;white-space:nowrap}
+.mn-prow.bad{border-color:var(--no);background:var(--no-soft)}
+.mn-prow.good{border-color:var(--go);background:var(--go-soft)}
+.mn-prow .yn button{padding:.5rem .65rem}
+@media (max-width:34rem){.mn-prow .yn{display:grid;grid-template-columns:repeat(2,1fr);width:100%}}
+.choices.mn-two .choice{text-align:center}
+
+/* sign first, then size: a table with one row for each step */
+.mn-st{border-collapse:collapse;margin:0 auto}
+.mn-st th{font:600 .95rem var(--body);color:var(--ink-2);text-align:right;padding:.3rem .8rem .3rem 0;white-space:nowrap;vertical-align:middle}
+.mn-st td{padding:.3rem 0 .3rem .8rem;border-left:2px solid var(--line);text-align:left}
+.mn-st .m{font-size:1.2rem}
+.card.bridge .mn-st{margin-top:.5rem}
+.card.bridge .mn-st .m{font-size:1.35rem}
+
+/* lines of working: the step being worked out has a line under it */
+.mn-wk{display:grid;gap:.35rem;justify-items:center}
+.mn-wk .m{font-size:1.3rem}
+.mn-do{border-bottom:.12em solid var(--ink);padding-bottom:.08em}
+.card.bridge .mn-wk{margin-top:.5rem}
+
+/* two short sums to finish, side by side */
+.mn-ln{display:inline-flex;align-items:center;gap:.4rem .6rem;margin:0 .8rem}

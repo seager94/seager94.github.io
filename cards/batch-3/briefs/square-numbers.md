@@ -10,6 +10,7 @@
 | Also read | `makeArray` in `properties-with-letters`; `makeRL` in `fractions-on-the-number-line`; `makeMatch` in `factorised-form` |
 | New components | `makeSquare`: an n by n array of square tiles drawn in SVG, with the side length labelled on two edges and the count hidden until the card is answered. A "grow" state adds one row and one column in blue (the L-shaped border), for the differences pattern. A still version for Why? panels. Draw tiles as a grid, not individual DOM nodes, so 20 by 20 stays light. |
 | Target misconception | Squaring as doubling (7² = 14) and square root as halving (√36 = 18). No source claimed. |
+| Terms | `square number`, `square root` |
 | Model | A square of tiles: the number of tiles is the square number and the side length is the square root. |
 | Not in this lesson | Squaring two-digit numbers with an area model (next lesson). Decimal values of square roots and the word "irrational" (Year 8). Square roots of numbers that are not perfect squares are only placed between two whole numbers. |
 
