@@ -1,0 +1,96 @@
+/* Why? panels */
+.pc-wy{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:.5rem 2rem}
+.pc-wy-pic{flex:0 1 auto;min-width:0;max-width:100%;display:flex;justify-content:center}
+.pc-wy-t{flex:1 1 13rem;min-width:0}
+.pc-wy-t p{margin:.3rem 0}
+.pc-wy-pic .pc-pic{width:100% !important}
+.pc-wy-pic .pc-row{width:100%;flex-wrap:nowrap;gap:.4rem}
+.pc-wy-pic .pc-row .pc-pic{width:auto !important;flex:1 1 0}
+
+/* answers */
+.pc-box{display:inline-flex;align-items:center;gap:.3rem}
+.answer .pc-box .m{font-size:1.25rem}
+.answer .pc-box input{width:6.4rem}
+
+/* choices */
+.choices.pc-three .choice{text-align:center}
+@media (min-width:34.01rem){.choices.pc-three{grid-template-columns:repeat(3,1fr)}}
+
+/* pictures: yellow is a known circle or length, blue is the thing to find or the student's own mark */
+.pc-svg{display:block;width:100%;height:auto;overflow:visible}
+.pc-pic{max-width:100%;margin:0 auto}
+.pc-row{display:flex;flex-wrap:wrap;justify-content:center;align-items:flex-end;gap:.6rem 1.4rem;width:100%}
+.pc-row .pc-pic{flex:0 1 auto;min-width:0;margin:0}
+.pc-c{stroke-width:2}
+.pc-c.known{fill:var(--num-soft);stroke:var(--num-deep)}
+.pc-c.plain{fill:rgba(255,255,255,.6);stroke:var(--ink)}
+.pc-rect{fill:none;stroke:var(--ink);stroke-width:2}
+.pc-ln{stroke:var(--ink);stroke-width:2.2;stroke-linecap:round}
+.pc-ln.dash{stroke-dasharray:5 4;stroke-linecap:butt}
+.pc-ln.q,.pc-ln.sel{stroke:var(--var)}
+.pc-ln.sel{stroke-width:4.5}
+.pc-spoke{stroke:var(--ink-2);stroke-width:1.3}
+.pc-dot{fill:var(--ink)}
+.pc-pt{fill:var(--ink)}
+.pc-pt.sel{fill:var(--var)}
+.pc-ring{fill:none;stroke:var(--ink-2);stroke-width:2}
+.pc-head{fill:var(--ink-2);stroke:none}
+.pc-un{fill:none;stroke:var(--ink-2);stroke-width:1.3}
+.pc-l{font:400 16px var(--maths);fill:var(--ink);font-variant-numeric:lining-nums}
+.pc-l.q,.pc-l.sel{fill:var(--var-deep);font-weight:700}
+.pc-hit{stroke:transparent;stroke-width:30;stroke-linecap:round;fill:none;cursor:pointer;outline:none}
+.pc-hit.pt{stroke:none;fill:transparent}
+.pc-hit:hover{stroke:rgba(47,111,237,.12)}
+.pc-hit.pt:hover{stroke:none;fill:rgba(47,111,237,.12)}
+.pc-hit:focus-visible{stroke:rgba(47,111,237,.25)}
+.pc-hit.pt:focus-visible{stroke:none;fill:rgba(47,111,237,.25)}
+.pc-pic.bad .pc-ln.sel{stroke:var(--no)}
+.pc-pic.bad .pc-pt.sel{fill:var(--no)}
+.pc-pic.bad .pc-l.sel{fill:var(--no-ink)}
+.pc-pic.good .pc-ln.sel{stroke:var(--go)}
+.pc-pic.good .pc-pt.sel{fill:var(--go)}
+.pc-pic.good .pc-l.sel{fill:var(--go-deep)}
+
+/* the compass */
+.pc-compass,.pc-chord{display:flex;flex-direction:column;align-items:center;gap:.4rem;width:100%}
+.pc-rule{stroke:var(--ink-2);stroke-width:1.3;fill:none}
+.pc-tick{font:400 15px var(--maths);fill:var(--ink-2);font-variant-numeric:lining-nums}
+.pc-arm{stroke:var(--ink);stroke-width:3;stroke-linecap:round}
+.pc-knob{fill:var(--var);stroke:#fff;stroke-width:2}
+.pc-grab{fill:transparent;cursor:grab;touch-action:none;outline:none}
+.pc-grab:hover{fill:rgba(47,111,237,.12)}
+.pc-grab:focus-visible{stroke:var(--var);stroke-width:2.5}
+.pc-bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:.4rem .8rem}
+.pc-btn{border:0;border-radius:999px;background:var(--paper);box-shadow:0 .2rem 0 var(--line),inset 0 0 0 2px var(--line);padding:.45rem 1.1rem;font-size:.98rem;color:var(--var-deep);cursor:pointer;margin-bottom:.2rem}
+.pc-btn:disabled{opacity:.45;cursor:default}
+
+/* the sliding line */
+.pc-sl{width:min(100%,24rem);padding:.15rem .9rem}
+
+/* match each word to a letter */
+.pc-match{display:grid;gap:.35rem;width:100%;margin:0 auto}
+@media (min-width:34.01rem){.pc-match{grid-template-columns:1fr 1fr}}
+.pc-mr{display:flex;align-items:center;justify-content:space-between;gap:.6rem;background:var(--paper);border:2px solid var(--line);border-radius:.9rem;padding:.25rem .5rem .25rem .8rem}
+.pc-mr.bad{border-color:var(--no);background:var(--no-soft)}
+.pc-mr.good{border-color:var(--go);background:var(--go-soft)}
+.pc-mo{display:flex;gap:.3rem}
+.pc-opt{border:0;background:var(--paper);color:var(--ink);border-radius:.7rem;width:2.5rem;height:2.2rem;font:400 1.15rem var(--maths);cursor:pointer;box-shadow:inset 0 0 0 2px var(--line)}
+.pc-opt[aria-pressed=true]{box-shadow:inset 0 0 0 3px var(--var);background:var(--var-soft)}
+.pc-opt:disabled{cursor:default;color:var(--ink)}
+
+/* put the names in order */
+.pc-order{display:flex;flex-direction:column;align-items:center;gap:.5rem;width:100%}
+.pc-slots,.pc-tray{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:.4rem}
+.pc-tray{min-height:2.6rem}
+.pc-end{font-size:.85rem;color:var(--ink-2)}
+.pc-slot{display:grid;place-items:center;min-width:8.4rem;height:2.9rem;border:2px dashed var(--ink-2);border-radius:.9rem;background:rgba(255,255,255,.85)}
+.pc-slot.bad{border-color:var(--no);background:var(--no-soft)}
+.pc-slot.good{border-style:solid;border-color:var(--go);background:var(--go-soft)}
+.pc-tile{border:0;border-radius:.75rem;background:var(--paper);color:var(--ink);box-shadow:0 .2rem 0 var(--line),inset 0 0 0 2px var(--line);padding:.4rem .8rem;font-size:1rem;cursor:pointer;margin-bottom:.2rem}
+.pc-tile:disabled{cursor:default}
+.pc-tray .pc-tile:disabled{opacity:.35}
+.pc-slot .pc-tile:disabled{color:var(--ink)}
+@media (max-width:34rem){.pc-slot{min-width:6.6rem}.pc-end{flex-basis:100%;text-align:center}}
+
+/* finish screen */
+.recap .art .pc-svg{width:auto}

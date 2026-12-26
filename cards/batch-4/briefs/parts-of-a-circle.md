@@ -46,3 +46,33 @@ Section "Circles in use"
 
 ## Numbers
 The run chooses the numbers and writes this section (cards/batch-4/README.md): one line per scored card, then a python block of asserts.
+
+1. Centre O and five points: A, B, C and E are 5 units from O, D is 3.8 units from O. Answer: D. No numbers are shown.
+2. Part 1: a compass set to a radius of 4 cm (the pencil moves from 1 cm to 6 cm). Answer 4. Wrong: 2 (a circle 4 cm wide). Part 2: the line across through the centre. Answer 8 cm. Wrong: 4 (the radius itself), 16 and 12 (too long), 2 (halved), 6 (the end of the ruler).
+3. A circle of radius 5 units with a radius, a diameter and a line across that misses the centre by 3.2 units. Answer: the radius. No numbers are shown.
+5. Radius 7 cm. Answer: diameter 14 cm. Wrong: 7 (the radius itself), 3.5 (halved), 21 and 28 (too many radii), 49 (7 × 7).
+6. Diameter 18 cm. Answer: radius 9 cm. Wrong: 36 (doubled), 18 (the diameter itself), 4.5 (halved twice), 6 (a third).
+7. Lines A and B miss the centre (by 1.2 and 3.6 units on a circle of radius 5 units); line C passes through it. Answer: line C, the third choice.
+8. A circle in a square with sides of 12 cm. Part 1: diameter 12 cm (the side of the square: the idea of the card is that they are equal, so the answer is a number in the prompt). Wrong: 6 (the radius), 24, 48 (the distance around the square), 144 (its area). Part 2: radius 6 cm. Wrong: 12 (the diameter), 24 (doubled), 3 (halved twice).
+9. A circle of radius 5 cm; the line slides in steps of 0.5 cm from 4.5 cm left of the centre to 4.5 cm right of it. Its length is 4.4 cm at each end and 10.0 cm through the centre. Answer: longest when it passes through the centre, the second choice. The Why? shows 6.0 cm, 10.0 cm and 8.0 cm (4 cm left, through the centre, 3 cm right).
+11. Two touching circles of radius 11 cm. Answer 22 cm. Wrong: 11 (one radius), 44 (four radii), 5.5 (halved), 33 (three radii).
+12. A wheel of diameter 66 cm. Answer: a spoke is 33 cm. Wrong: 66 (the diameter), 132 (doubled), 16.5 (halved twice), 22 (a third).
+13. Three tins fill a box 30 cm long. Answer: radius 5 cm. Wrong: 10 (the diameter of one tin), 15 (30 ÷ 2), 2.5 (halved twice), 20 (two tins), 30 (the box).
+14. Letters on the picture: P the diameter, Q the centre, R the circumference, S the radius (no part has its own initial).
+15. Answer: radius, diameter, circumference. The tiles are offered as Diameter, Circumference, Radius and the prompt names them as circumference, radius, diameter, so neither is in the answer's order.
+16. Claims as briefed: disagree, agree, disagree (a radius of 5 cm gives a diameter of 10 cm, not 2.5 cm).
+
+```python
+from math import sqrt
+assert 2 * 4 == 8 and 8 not in (4, 16, 2, 6, 12) and 4 / 2 == 2
+assert 2 * 7 == 14 and 14 not in (7, 7 / 2, 3 * 7, 4 * 7, 7 * 7)
+assert 18 / 2 == 9 and 9 not in (18 * 2, 18, 18 / 4, 18 / 3)
+assert 1.2 > 0 and 3.6 > 0 and 3.2 > 0 and 3.8 < 5
+assert 12 / 2 == 6 and 6 not in (12, 24, 3) and 12 not in (6, 24, 4 * 12, 12 * 12)
+assert round(2 * sqrt(25 - 4.5 ** 2), 1) == 4.4 and 2 * sqrt(25 - 0) == 10 and 2 * sqrt(25 - 16) == 6 and 2 * sqrt(25 - 9) == 8
+assert all(2 * sqrt(25 - (k / 2) ** 2) < 10 for k in range(-9, 10) if k != 0)
+assert 11 + 11 == 22 and 22 not in (11, 4 * 11, 11 / 2, 3 * 11)
+assert 66 / 2 == 33 and 33 not in (66, 132, 66 / 4, 66 / 3)
+assert 30 / 3 == 10 and 10 / 2 == 5 and 5 not in (10, 30 / 2, 10 / 4, 20, 30)
+assert 2 * 5 == 10 and 5 / 2 == 2.5
+```
