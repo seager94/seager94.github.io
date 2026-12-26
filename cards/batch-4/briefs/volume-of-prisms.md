@@ -44,4 +44,46 @@ Section "Other prisms"
 - A pyramid or a cone is not a prism: its slices change size.
 
 ## Numbers
-The run chooses the numbers and writes this section (cards/batch-4/README.md): one line per scored card, then a python block of asserts.
+Chosen by the build run. Every solid is drawn from its numbers in one oblique view (lengths going back are drawn at half length), so the pictures are to scale. Every labelled slanted side is a whole number.
+
+1. A box 8 cm by 3 cm by 4 cm (96 cm³; its edges are not labelled) cut along a diagonal of its front into two wedges. Answer 48. Wrong: 96 (the whole box), 192 (doubled), 32 (a third).
+2. A ramp: a right-angled triangle 8 by 3, length 5 (no labels). Answer: the triangle. Wrong: the sloping rectangle, the upright rectangle.
+3. A: a rectangular prism (end 4 by 3, length 8): always the same rectangle. B: a square pyramid (base 4 by 4, height 5): squares that change size. C: a triangular prism (base 4, height 3, length 8): always the same triangle.
+5. Triangle base 10 cm, height 7 cm; length 6 cm. Part 1 answer 35. Wrong: 70 (no half), 17 (10 + 7). Part 2 answer 210. Wrong: 420 (no half), 41 (35 + 6), 35 (the area), 105 (halved twice).
+6. Triangle base 6 cm, height 4 cm, slanted sides 5 cm; length 11 cm. Answer 132. Wrong: 264 (no half), 165 (the slanted side as the height), 330 (slanted side and no half), 12 (the area), 26 (the four lengths added), 23 (12 + 11).
+7. Standing on its end: a right-angled triangle with sides of 6 cm and 8 cm about the right angle; the prism is 9 cm high. Answer 216. Wrong: 432 (no half), 27 and 36 (the prism's height used as the triangle's height), 24 (the area), 48 (6 × 8), 23 (added), 33 (24 + 9).
+8. A tent: front 8 m wide and 3 m high, slanted sides 5 m; 6 m long. Part 1 answer 12. Wrong: 24 (no half), 20 (the slanted side as the height), 40 (8 × 5), 11 (8 + 3). Part 2 answer 72. Wrong: 144 (no half), 120 (20 × 6), 18 (12 + 6), 12 (the area).
+10. A shed: cross-section 14 m² (drawn 4 m wide, walls 3 m, ridge 4 m), 6 m long. Answer 84. Wrong: 42 (halved), 20 (14 + 6), 14 (the area).
+11. Volume 150 cm³, cross-section 25 cm² (drawn as a trapezium with parallel sides 6 cm and 4 cm, 5 cm apart). Answer 6. Wrong: 125 (150 − 25), 3 (halved), 12 (doubled), 3750 (150 × 25), 175 (150 + 25).
+12. A box and a triangular prism, each with base 8 cm, height 5 cm and length 7 cm (280 cm³ and 140 cm³). Answer: twice as much. Wrong: the same; three times as much.
+13. Right: triangular prism, cube, hexagonal prism. Wrong: square pyramid, cone.
+14. A trough: triangular end 4 m wide and 3 m deep; 5 m long. Answer 30. Wrong: 60 (no half), 12 (4 × 3, or 4 + 3 + 5), 6 (the area of the end), 20 (width × length), 15 (depth × length). (First chosen as 3 m, 2 m and 7 m, answer 21; changed after the independent check, because the end's area, 3 m², equalled its width, so width × length also gave 21.)
+15. Triangle base 12 cm, height 8 cm, slanted sides 10 cm; length 5 cm. Ava: 12 × 8 × 5 = 480 (disagree). Ben: ½ × 12 × 8 = 48, then 48 × 5 = 240 (agree). Cam: any face can be the cross-section (disagree).
+
+```python
+from math import hypot
+# 1
+assert 8 * 3 * 4 == 96 and 96 / 2 == 48 and 48 not in (96, 2 * 96, 96 / 3)
+# 5
+assert 10 * 7 / 2 == 35 and 35 not in (10 * 7, 10 + 7, 10, 7)
+assert 35 * 6 == 210 and 210 not in (10 * 7 * 6, 35 + 6, 35, 35 * 6 / 2, 10, 7, 6)
+# 6: half the base is 3
+assert hypot(3, 4) == 5 and 6 * 4 / 2 == 12 and 12 * 11 == 132
+assert 132 not in (6 * 4 * 11, 6 * 5 / 2 * 11, 6 * 5 * 11, 12, 6 + 4 + 5 + 11, 12 + 11, 6, 4, 5, 11)
+# 7
+assert 6 * 8 / 2 == 24 and 24 * 9 == 216
+assert 216 not in (6 * 8 * 9, 6 * 9 / 2, 8 * 9 / 2, 24, 6 * 8, 6 + 8 + 9, 24 + 9, 6, 8, 9)
+# 8: half the base is 4
+assert hypot(4, 3) == 5 and 8 * 3 / 2 == 12 and 12 not in (8 * 3, 8 * 5 / 2, 8 * 5, 8 + 3, 8, 3, 5)
+assert 12 * 6 == 72 and 72 not in (24 * 6, 20 * 6, 8 * 3 * 5, 12 * 6 / 2, 12 + 6, 12, 6)
+# 10: the end is a 4 by 3 rectangle with a triangle 4 wide and 1 high on top
+assert 4 * 3 + 4 * 1 / 2 == 14 and 14 * 6 == 84 and 84 not in (14 * 6 / 2, 14 + 6, 14, 6)
+# 11
+assert (6 + 4) / 2 * 5 == 25 and 150 / 25 == 6 and 6 not in (150 - 25, 150 / 25 / 2, 2 * 150 / 25, 150 * 25, 150 + 25, 150, 25)
+# 12
+assert 8 * 5 * 7 == 280 and 8 * 5 / 2 * 7 == 140 and 280 == 2 * 140
+# 14
+assert 4 * 3 / 2 == 6 and 6 * 5 == 30 and 30 not in (4 * 3 * 5, 4 + 3 + 5, 4 * 3, 6, 4 * 5, 3 * 5, 4 * 5 / 2, 3 * 5 / 2, 4, 3, 5)
+# 15: half the base is 6
+assert hypot(6, 8) == 10 and 12 * 8 * 5 == 480 and 12 * 8 / 2 == 48 and 48 * 5 == 240 != 480
+```
