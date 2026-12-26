@@ -45,3 +45,36 @@ Section "Name it, then use it"
 
 ## Numbers
 The run chooses the numbers and writes this section (cards/batch-4/README.md): one line per scored card, then a python block of asserts. Avoid 90° and 45° as given angles, and avoid pairs where the wrong rule gives the right size.
+
+In each picture the two lines are level and the transversal's angle is measured from them. "Top" and "bottom" are the two crossings.
+
+1. One crossing; the angle on the upper right is 65°. Answer: the angle beside it (upper left) is 115°. Wrong: 65 (the same), 25 (to make 90°), 295 (to make 360°), 180 (the whole line).
+2. Another crossing; the angle on the upper left is 130°. Part 1: its vertically opposite angle is 130° (equal angles are the idea of the card, so the answer is the number in the prompt). Wrong: 50 (the angle beside it), 230 (to make 360°). Part 2: of the other three angles, only the vertically opposite one (lower right) is 130°; the two beside it are 50°.
+3. Transversal at 70°; the marked angle is at the top crossing, upper left, 110°. Answer: the upper left angle at the bottom crossing. Wrong: lower right (same size, other position), upper right and lower left (70°).
+5. Transversal at 55°; the marked angle is at the top crossing, lower left. No sizes are shown. Answer: the upper right angle at the bottom crossing. Wrong: upper left at the bottom crossing (co-interior), lower left (corresponding), lower right (outside the lines), and the three angles at the same crossing.
+6. Transversal at 128°; the angle at the top crossing, lower right, is 52°. Answer: its alternate angle (bottom crossing, upper left) is 52° (equal angles again, so the answer is the number in the prompt). Wrong: 128 (to make 180°), 38 (to make 90°), 308 (to make 360°).
+7. Transversal at 112°; the angle at the top crossing, lower right, is 68°. Answer: its co-interior angle (bottom crossing, upper right) is 112°. Wrong: 68 (the same: the target misconception), 22 (to make 90°), 292 (to make 360°).
+8. Part 1: the transversal starts at 75° (the pair reads 105° and 75°) and turns from 35° to 145°. Answer: they always add to 180°, the second choice. The Why? shows 120° and 60°, then 50° and 130°. Part 2: the transversal is at 124°; one angle is 56°. Answer 124°. Wrong: 56 (the same), 34 (to make 90°), 304 (to make 360°).
+10. Three pictures with no sizes: A marks an alternate pair (transversal at 65°), B a co-interior pair (115°), C a corresponding pair (75°). Answer: corresponding C, alternate A, co-interior B.
+11. Transversal at 77°; the angle at the bottom crossing, lower right, is 103°. Answer: the corresponding angle (top crossing, lower right) is 103° (equal angles, so the answer is the number in the prompt). Wrong: 77 (to make 180°, the co-interior rule used on the wrong pair), 257 (to make 360°), 13 (103 − 90).
+12. Transversal at 62°; the angle at the top crossing, lower left, is 62°. Answer: three of the other seven are 62° (vertically opposite, alternate, corresponding). The other four are 118°. Wrong: tapping the co-interior angle or an angle beside it.
+13. Not parallel: the top line is level and the bottom line slopes down to the right by 13°. Transversal at 72°; the angle at the top crossing, upper right, is 72°, and its corresponding angle measures 85°. Answer: the rules cannot give its size, the third choice. Wrong: 72° (the same), 108° (180° − 72°).
+14. Ladder: the brace makes 64° with the lower rung. Answer: its co-interior angle at the upper rung is 116°. Wrong: 64 (the same: the target misconception), 26 (to make 90°), 296 (to make 360°).
+15. Claims as briefed: disagree, agree, disagree. The Why? picture has the transversal at 75°: a co-interior pair of 105° and 75°, and an alternate pair of 105° and 105°.
+
+```python
+assert 180 - 65 == 115 and 115 not in (65, 90 - 65, 360 - 65, 180)
+assert 180 - 130 == 50 and 130 not in (50, 360 - 130) and 130 != 90
+assert 180 - 70 == 110 and 110 != 70
+assert 180 - 128 == 52 and 52 not in (128, 90 - 52, 360 - 52)
+assert 180 - 68 == 112 and 112 not in (68, 90 - 68, 360 - 68)
+assert 180 - 75 == 105 and 105 + 75 == 180 and 120 + 60 == 180 and 50 + 130 == 180
+assert all(a != 180 - a for a in range(35, 146) if a != 90)
+assert 180 - 56 == 124 and 124 not in (56, 90 - 56, 360 - 56)
+assert 180 - 77 == 103 and 103 not in (77, 360 - 103, 103 - 90)
+assert 180 - 62 == 118 and 62 != 118
+assert 72 - (-13) == 85 and 85 not in (72, 180 - 72) and 180 - 72 == 108
+assert 180 - 64 == 116 and 116 not in (64, 90 - 64, 360 - 64)
+assert len({65, 130, 110, 52, 68, 56, 103, 62, 72, 64}) == 10 and not {90, 45} & {65, 130, 110, 52, 68, 56, 103, 62, 72, 64}
+assert [115, 130, 52, 112, 124, 103, 116] == [180 - 65, 130, 52, 180 - 68, 180 - 56, 103, 180 - 64]
+```

@@ -1,0 +1,78 @@
+/* Why? panels */
+.ap-wy{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:.5rem 2rem}
+.ap-wy-pic{flex:0 1 auto;min-width:0;max-width:100%;display:flex;justify-content:center}
+.ap-wy-t{flex:1 1 13rem;min-width:0}
+.ap-wy-t p{margin:.3rem 0}
+.ap-wy-pic .ap-pic{width:100% !important}
+.ap-wy-pic .ap-row{width:100%;flex-wrap:nowrap;gap:.4rem}
+.ap-wy-pic .ap-row .ap-pic{width:auto !important;flex:1 1 0}
+
+/* answers */
+.ap-box{display:inline-flex;align-items:center;gap:.2rem}
+.answer .ap-box .m{font-size:1.4rem}
+.answer .ap-box input{width:6.4rem}
+
+/* choices */
+.choices.ap-three .choice{text-align:center}
+@media (min-width:34.01rem){.choices.ap-three{grid-template-columns:repeat(3,1fr)}}
+
+/* pictures: yellow is a known angle, blue is the angle to find or the student's own choice, purple is a copy */
+.ap-svg{display:block;width:100%;height:auto;overflow:visible}
+.ap-pic{max-width:100%;margin:0 auto}
+.ap-wrap{display:flex;flex-direction:column;align-items:center;gap:.35rem;width:100%}
+.ap-row{display:flex;flex-wrap:nowrap;justify-content:center;align-items:flex-start;gap:.4rem 1.2rem;width:100%}
+.ap-row .ap-pic{flex:0 1 auto;min-width:0;margin:0}
+@media (max-width:34rem){.ap-row.big,.ap-wy-pic .ap-row.big{flex-wrap:wrap}.ap-wy-pic .ap-row.big .ap-pic{flex:0 0 auto;width:min(100%,15rem) !important}}
+.ap-cap{margin:.1rem 0 0;text-align:center;font-size:.95rem;line-height:1.3}
+.ap-ln{stroke:var(--ink);stroke-width:2;stroke-linecap:round}
+.ap-rail{stroke:var(--ink);stroke-width:4;stroke-linecap:round}
+.ap-arrow{fill:none;stroke:var(--ink);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.ap-w{stroke:none}
+.ap-w.known{fill:var(--num)}
+.ap-w.find,.ap-w.sel{fill:#BCD0FA}
+.ap-w.second{fill:#DDB8EE}
+.ap-w.tapf{fill:#E4E8EE}
+.ap-arc{fill:none;stroke-width:2}
+.ap-arc.known{stroke:var(--num-deep)}
+.ap-arc.find,.ap-arc.sel{stroke:var(--var)}
+.ap-arc.second{stroke:var(--var2)}
+.ap-arc.tapf{stroke:#A3ABB8;stroke-width:1.5}
+.ap-w.sel.no{fill:var(--no-soft)}
+.ap-arc.sel.no{stroke:var(--no)}
+.ap-pic.good .ap-w.sel{fill:#BFE8CD}
+.ap-pic.good .ap-arc.sel{stroke:var(--go)}
+.ap-l{font:400 17px var(--maths);fill:var(--ink);font-variant-numeric:lining-nums;paint-order:stroke;stroke:#fff;stroke-width:3px;stroke-linejoin:round}
+.ap-l.q{fill:var(--var-deep);font-weight:700}
+.ap-hit{fill:transparent;stroke:none;cursor:pointer;outline:none}
+.ap-hit:hover{fill:rgba(47,111,237,.1)}
+.ap-hit:focus-visible{fill:rgba(47,111,237,.22)}
+
+/* the copy of the first crossing that slides onto the second */
+.ap-ghost{transition:transform .9s ease-in-out}
+.ap-pic.slid .ap-ghost{transform:translate(var(--dx),var(--dy))}
+.ap-gl{stroke:var(--var2);stroke-width:3.5;stroke-linecap:round}
+@media (prefers-reduced-motion:reduce){.ap-ghost{transition:none}}
+
+/* turning the transversal */
+.ap-knob{fill:var(--var);stroke:#fff;stroke-width:2}
+.ap-grab{fill:transparent;cursor:grab;touch-action:none;outline:none}
+.ap-grab:hover{fill:rgba(47,111,237,.12)}
+.ap-grab:focus-visible{stroke:var(--var);stroke-width:2.5}
+.ap-bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:.4rem .8rem}
+.ap-btn{border:0;border-radius:999px;background:var(--paper);box-shadow:0 .2rem 0 var(--line),inset 0 0 0 2px var(--line);padding:.4rem 1.1rem;font-size:.98rem;color:var(--var-deep);cursor:pointer;margin-bottom:.2rem}
+.ap-btn:disabled{opacity:.45;cursor:default}
+
+/* match each name to a picture */
+.ap-match{display:grid;gap:.35rem;width:100%;max-width:26rem;margin:0 auto}
+.ap-mr{display:flex;align-items:center;justify-content:space-between;gap:.6rem;background:var(--paper);border:2px solid var(--line);border-radius:.9rem;padding:.25rem .5rem .25rem .8rem}
+.ap-mr.bad{border-color:var(--no);background:var(--no-soft)}
+.ap-mr.good{border-color:var(--go);background:var(--go-soft)}
+.ap-mo{display:flex;gap:.3rem}
+.ap-opt{border:0;background:var(--paper);color:var(--ink);border-radius:.7rem;width:2.5rem;height:2.2rem;font:400 1.15rem var(--maths);cursor:pointer;box-shadow:inset 0 0 0 2px var(--line)}
+.ap-opt[aria-pressed=true]{box-shadow:inset 0 0 0 3px var(--var);background:var(--var-soft)}
+.ap-opt:disabled{cursor:default;color:var(--ink)}
+
+/* finish screen */
+.recap .art .ap-svg{width:auto}
+.recap .art .ap-ln,.recap .art .ap-arrow{vector-effect:non-scaling-stroke;stroke-width:1.6}
+.recap .art .ap-arc{vector-effect:non-scaling-stroke;stroke-width:1.2}
