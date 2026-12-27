@@ -53,7 +53,11 @@ Choosing numbers:
    sides carry matching tick marks; parallel sides carry matching arrowheads; equal angles carry
    matching arcs. A perpendicular height is a dashed line with a right-angle mark at its foot. A
    length label sits outside the shape beside its side, with its unit. An unknown is a blue `?` or a
-   blue letter (batch 3 convention 1: blue is the thing to find).
+   blue letter (batch 3 convention 1: blue is the thing to find). No label may touch or cross a line,
+   an outline or another label, before the card is answered or after it: when a `?` is replaced by its
+   value ("33 cm"), the value is longer, so place the label where the longer text fits. A mark on a
+   face drawn in perspective keeps arms of the same length on the page (`sceneSvg` in
+   `volume-of-prisms`).
 3. **Colour.** Yellow is the known shape or amount, blue the thing to find or the student's own mark,
    purple a second shape or group shown beside the first (the image under a transformation, the second
    data set, the other triangle in a congruent pair). Nothing else is coloured.

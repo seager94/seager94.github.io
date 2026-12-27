@@ -261,8 +261,8 @@ const one = r => [{ c: [0, 0], r }];
 const qm = q => q === '?' ? 'with a question mark' : q;
 
 // the pictures, each drawn to scale from its numbers
-const P1 = extra => ({ k: 5, s: 1.4, pad: [14, 14, 14, 14], circles: one(13), dots: [more(O, { lab: 'O', dx: -11, dy: 19 })],
-  lines: (extra ? [more(radiusLine(13, 290), { lab: '13 cm', dash: true, side: -1 })] : []).concat([more(diameterLine(13, 25), { lab: '26 cm', side: -1, t: 0.72 })]),
+const P1 = extra => ({ k: 6.1, s: 1.15, pad: [14, 14, 14, 14], circles: one(13), dots: [more(O, { lab: 'O', dx: -11, dy: 19 })],
+  lines: (extra ? [more(radiusLine(13, 290), { lab: '13 cm', dash: true, side: -1, t: 0.35 })] : []).concat([more(diameterLine(13, 25), { lab: '26 cm', side: -1, t: 0.72 })]),
   say: 'A circle with centre O. A line from edge to edge through the centre is labelled 26 centimetres' + (extra ? '. A dashed line from the centre to the edge is labelled 13 centimetres' : '') });
 const P2 = q => ({ k: 4.2, s: 1.4, pad: [q.length > 2 ? 36 : 22, 24, 12, 24], circles: one(15), dots: [O], ring: { c: [0, 0], r: 15, lab: q },
   lines: (q === '?' ? [] : [more(diameterLine(15, 325), { lab: '30 cm', dash: true, t: 0.72 })]).concat([more(radiusLine(15, 35), { lab: '15 cm', side: -1 })]),
@@ -286,7 +286,7 @@ const R7 = q => ({ w: 68, s: 1.4, span: 3.72, marks: false, dia: '40 cm', under:
 const XS = [17, 51, 85, 119];
 const P8 = extra => ({ k: 2.3, s: 1.2, pad: [12, 12, 30, 12], rects: [{ x: 0, y: 0, w: 136, h: 34 }], circles: XS.map(x => ({ c: [x, 17], r: 17 })), dots: XS.map(x => ({ at: [x, 17] })),
   measure: [{ p: [0, -3], q: [136, -3], lab: '136 cm' }],
-  lines: extra ? [{ p: [0, 17], q: [34, 17], dash: true, lab: '34 cm', side: -1 }, { p: [51, 17], q: [68, 17], lab: '17 cm', side: -1 }] : [],
+  lines: extra ? [{ p: [0, 17], q: [34, 17], dash: true, lab: '34 cm', side: -1 }, { p: [51, 17], q: [68, 17], lab: '17 cm', side: -1, t: 0.15 }] : [],
   say: 'A strip 136 centimetres long with four circles of the same size side by side along it. The circles touch each other and the ends of the strip' +
     (extra ? '. The first circle is 34 centimetres across, and a radius of 17 centimetres is marked on the second' : '') });
 

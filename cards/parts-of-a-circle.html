@@ -952,13 +952,16 @@ const C9 = { r: 5, k: 20, s: 1.05, step: 0.5, unit: 'cm' };
 const C10 = { k: 20, s: 1.1, pad: [14, 14, 14, 14], circles: one(5), dots: [O],
   lines: [more(radiusLine(5, 115), { lab: '5 cm', t: 0.6 }), more(radiusLine(5, 40), { lab: '5 cm', t: 0.65 }), more(diameterLine(5, -30), { lab: '10 cm', t: 0.25 })],
   say: 'A circle with two radii, each 5 centimetres, and a diameter of 10 centimetres' };
-const C11 = q => ({ k: 6, s: 1.1, pad: [12, 12, 12, 12], circles: [{ c: [-11, 0], r: 11 }, { c: [11, 0], r: 11 }], dots: [{ at: [-11, 0] }, { at: [11, 0] }],
+// The distance is labelled on a measuring line under the circles: a label on the dashed line itself sits on the
+// point where the two outlines touch.
+const C11 = q => ({ k: 6, s: 1.1, pad: [12, 12, 34, 12], circles: [{ c: [-11, 0], r: 11 }, { c: [11, 0], r: 11 }], dots: [{ at: [-11, 0] }, { at: [11, 0] }],
   lines: [{ p: [-11, 0], q: [-11 + pol(11, 125)[0], pol(11, 125)[1]], lab: '11 cm' }, { p: [11, 0], q: [11 + pol(11, 55)[0], pol(11, 55)[1]], lab: '11 cm', side: -1 },
-    { p: [-11, 0], q: [11, 0], lab: q, dash: true, find: true, side: -1 }],
-  say: 'Two circles of the same size that touch at one point. A radius of 11 centimetres is marked in each. A dashed line joins the two centres and is labelled ' + (q === '?' ? 'with a question mark' : q) });
+    { p: [-11, 0], q: [11, 0], dash: true, find: true }],
+  measure: [{ p: [-11, -13], q: [11, -13], lab: q }],
+  say: 'Two circles of the same size that touch at one point. A radius of 11 centimetres is marked in each. A dashed line joins the two centres. A measuring line under the circles, from one centre to the other, is labelled ' + (q === '?' ? 'with a question mark' : q) });
 const SPOKES = [0, 45, 90, 135, 180, 225, 270, 315];
 const C12 = q => ({ k: 3, s: 1.15, pad: [12, 12, 34, 12], circles: [{ c: [0, 0], r: 33, fill: 'plain' }], dots: [{ at: [0, 0] }], spokes: SPOKES.filter(a => a !== 45).map(a => radiusLine(33, a)),
-  lines: [more(radiusLine(33, 45), { lab: q, find: true, t: 0.78 })], measure: [{ p: [-33, -36], q: [33, -36], lab: '66 cm' }],
+  lines: [more(radiusLine(33, 45), { lab: q, find: true, t: 0.55 })], measure: [{ p: [-33, -36], q: [33, -36], lab: '66 cm' }],
   say: 'A bike wheel with eight spokes from its centre to its rim. A measuring line under the wheel shows that it is 66 centimetres across. One spoke is labelled ' + (q === '?' ? 'with a question mark' : q) });
 const C13 = { k: 10, s: 1.1, pad: [12, 12, 30, 12], rects: [{ x: 0, y: 0, w: 30, h: 10 }], circles: [5, 15, 25].map(x => ({ c: [x, 5], r: 5 })), dots: [5, 15, 25].map(x => ({ at: [x, 5] })), measure: [{ p: [0, -0.8], q: [30, -0.8], lab: '30 cm' }],
   say: 'A box seen from above, 30 centimetres long, with three round tins of the same size side by side. The tins touch each other and the ends of the box' };

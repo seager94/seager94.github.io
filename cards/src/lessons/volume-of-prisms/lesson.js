@@ -171,8 +171,10 @@ function sceneSvg(o, live) {
   });
   (o.lines || []).forEach(l => { const p = P(l.p), q = P(l.q); s += '<line class="vp-dash" x1="' + n1(p[0]) + '" y1="' + n1(p[1]) + '" x2="' + n1(q[0]) + '" y2="' + n1(q[1]) + '"/>'; });
   (o.marks || []).forEach(m => {
-    const d = 9 / k, add = (p, v, w) => [p[0] + (v[0] + w[0]) * d, p[1] + (v[1] + w[1]) * d, p[2] + (v[2] + w[2]) * d], z = [0, 0, 0];
-    const a = P(add(m.at, m.u, z)), b = P(add(m.at, m.u, m.v)), c = P(add(m.at, z, m.v));
+    // each arm is 9 px long on the page, so a mark on a face that goes back (drawn shorter) is as easy to see as one on the front
+    const px = w => Math.hypot(w[0] + DX * w[1], w[2] + DY * w[1]) || 1, du = 9 / k / px(m.u), dv = 9 / k / px(m.v);
+    const at = (i, j) => P([0, 1, 2].map(n => m.at[n] + m.u[n] * du * i + m.v[n] * dv * j));
+    const a = at(1, 0), b = at(1, 1), c = at(0, 1);
     s += '<path class="vp-ra" d="M' + n1(a[0]) + ' ' + n1(a[1]) + 'L' + n1(b[0]) + ' ' + n1(b[1]) + 'L' + n1(c[0]) + ' ' + n1(c[1]) + '"/>';
   });
   (o.labs || []).forEach(l => { const p = P(l.at); s += txt(p[0] + (l.dx || 0), p[1] + (l.dy || 0), l.a || 'middle', l.t); });
