@@ -1,0 +1,193 @@
+/* Why? panels */
+.kn-wy{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:.5rem 2rem}
+.kn-wy-pic{flex:0 1 auto;min-width:0;max-width:100%;display:flex;justify-content:center}
+.kn-wy-t{flex:1 1 13rem;min-width:0}
+.kn-wy-t p{margin:.3rem 0}
+.kn-wy-pic .kn-pic{width:100% !important}
+.kn-wy-pic .kn-row{width:100%;flex-wrap:nowrap;gap:.6rem;align-items:center}
+.kn-wy-pic .kn-row .kn-pic{flex:var(--w,1) 1 0}
+
+/* answers */
+.kn-box{display:inline-flex;align-items:center;gap:.3rem}
+.answer .kn-box .m{fokn-size:1.25rem}
+.answer .kn-box input{width:6.4rem}
+.kn-counts{display:flex;flex-wrap:wrap;justify-content:center;gap:.5rem 1.6rem}
+.answer.kn-count input{width:4.2rem}
+
+/* choices */
+.choices.kn-three-c .choice{text-align:center}
+@media (min-width:34.01rem){.choices.kn-three-c{grid-template-columns:repeat(3,1fr)}}
+
+/* pictures: yellow is a known face or edge, blue is the one to find or the student's own choice, purple is a second
+   edge shown beside the first, amber marks faces that land on top of each other */
+.kn-svg{display:block;width:100%;height:auto;overflow:visible}
+.kn-pic{max-width:100%;margin:0 auto}
+.kn-row{display:flex;flex-wrap:wrap;justify-content:center;align-items:flex-end;gap:.6rem 1.4rem;width:100%}
+.kn-row.kn-mid{align-items:center;gap:.6rem 2.2rem}
+.kn-row .kn-pic{flex:0 1 auto;min-width:0;margin:0}
+.kn-col{display:flex;flex-direction:column;align-items:center;gap:.3rem;width:100%}
+.kn-eq{margin:0;fokn-size:1.1rem;text-align:center}
+.kn-f{stroke-width:2;stroke-linejoin:round}
+.kn-f.known{fill:var(--num-soft);stroke:var(--num-deep)}
+.kn-f.plain{fill:var(--paper);stroke:var(--ink)}
+.kn-f.find{fill:var(--var-soft);stroke:var(--var)}
+.kn-f.second{fill:var(--var2-soft);stroke:var(--var2)}
+.kn-f.clash{fill:#F6C453;stroke:#B07F00}
+.kn-pic.bad .kn-f.sel{fill:var(--no-soft);stroke:var(--no)}
+.kn-pic.good .kn-f.sel{fill:var(--go-soft);stroke:var(--go)}
+.kn-sh{fill:#000;stroke:none;pointer-events:none}
+.kn-e{stroke-width:6;stroke-linecap:round}
+.kn-e.known{stroke:var(--num-deep)}
+.kn-e.find{stroke:var(--var)}
+.kn-e.second{stroke:var(--var2)}
+.kn-pic.bad .kn-e.sel{stroke:var(--no)}
+.kn-pic.good .kn-e.sel{stroke:var(--go)}
+.kn-place{fill:rgba(47,111,237,.06);stroke:var(--var);stroke-width:2;stroke-dasharray:6 5;stroke-linejoin:round}
+.kn-un{fill:none;stroke:var(--ink-2);stroke-width:1.3}
+.kn-l{font:400 17px var(--maths);fill:var(--ink);fokn-variakn-numeric:lining-nums}
+.kn-l.q{fill:var(--var-deep);fokn-weight:700}
+.kn-l.big{font:700 19px var(--body)}
+.kn-hit{fill:transparent;stroke:none;cursor:pointer;outline:none}
+.kn-hit:hover{fill:rgba(47,111,237,.12)}
+.kn-hit:focus-visible{fill:rgba(47,111,237,.22)}
+.kn-ehit{fill:transparent;stroke:none;cursor:pointer;outline:none}
+.kn-ehit:hover{fill:rgba(47,111,237,.12)}
+.kn-ehit:focus-visible{fill:rgba(47,111,237,.26)}
+.kn-pic.folded{cursor:pointer}
+
+/* a net with its Fold button */
+.kn-net{display:flex;flex-direction:column;align-items:center;gap:.4rem;width:100%}
+.kn-btn{border:0;border-radius:999px;background:var(--paper);box-shadow:0 .2rem 0 var(--line),inset 0 0 0 2px var(--line);padding:.4rem 1.3rem;fokn-size:.98rem;color:var(--var-deep);cursor:pointer;margin-bottom:.2rem}
+
+/* choices that are pictures */
+.kn-tiles{display:flex;flex-wrap:wrap;justify-content:center;align-items:stretch;gap:.5rem .6rem;width:100%}
+.kn-tile{position:relative;flex:1 1 0;min-width:6.2rem;border:0;background:var(--paper);border-radius:1rem;padding:.35rem .35rem .2rem;cursor:pointer;box-shadow:0 .22rem 0 var(--line),inset 0 0 0 2px var(--line);margin-bottom:.22rem;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.05rem}
+.kn-tile .kn-tp{display:block;width:100%}
+.kn-cap{fokn-weight:700;fokn-size:.95rem;line-height:1.1}
+.kn-tile[aria-pressed=true]{box-shadow:0 .22rem 0 var(--var-deep),inset 0 0 0 3px var(--var);background:var(--var-soft)}
+.kn-tile.bad{box-shadow:0 .22rem 0 var(--no),inset 0 0 0 3px var(--no);background:var(--no-soft)}
+.kn-tile.good{box-shadow:0 .22rem 0 var(--go-deep),inset 0 0 0 3px var(--go);background:var(--go-soft)}
+.kn-tile:disabled{cursor:default;color:var(--ink)}
+.kn-tiles.kn-five .kn-tile{flex:0 1 calc(33.33% - .4rem)}
+@media (max-width:34rem){.kn-tiles.kn-five .kn-tile{flex-basis:calc(50% - .3rem)}}
+
+/* four nets to match, each with its letter */
+.kn-tiles.kn-four{align-items:flex-end}
+.kn-fig{flex:1 1 0;min-width:0;margin:0;display:flex;flex-direction:column;align-items:center;gap:.1rem}
+.kn-fig figcaption{fokn-weight:700;fokn-size:.95rem;line-height:1.1}
+.kn-match{display:grid;gap:.3rem;width:100%;max-width:27rem;margin:0 auto}
+.kn-mr{display:flex;align-items:center;justify-content:space-between;gap:.6rem;background:var(--paper);border:2px solid var(--line);border-radius:.9rem;padding:.2rem .5rem .2rem .6rem}
+.kn-mr.bad{border-color:var(--no);background:var(--no-soft)}
+.kn-mr.good{border-color:var(--go);background:var(--go-soft)}
+.kn-mw{display:flex;align-items:center;gap:.5rem;line-height:1.2}
+.kn-ms{display:flex;justify-content:center;width:2.6rem;flex:none}
+.kn-ms .kn-svg{width:auto;height:1.9rem}
+.kn-mo{display:flex;gap:.3rem}
+.kn-opt{border:0;background:var(--paper);color:var(--ink);border-radius:.7rem;width:2.4rem;height:2.1rem;font:700 1rem var(--body);cursor:pointer;box-shadow:inset 0 0 0 2px var(--line)}
+.kn-opt[aria-pressed=true]{box-shadow:inset 0 0 0 3px var(--var);background:var(--var-soft)}
+.kn-opt:disabled{cursor:default;color:var(--ink)}
+
+/* finish screen */
+.recap .art .kn-svg{width:auto}
+/* Why? panels */
+.kv-wy{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:.5rem 2rem}
+.kv-wy-pic{flex:0 1 auto;min-width:0;max-width:100%;display:flex;justify-content:center}
+.kv-wy-t{flex:1 1 13rem;min-width:0}
+.kv-wy-t p{margin:.3rem 0}
+.kv-wy-pic .kv-row{width:100%;flex-wrap:nowrap;gap:.8rem;align-items:center}
+.kv-wy-pic .kv-row>*{flex:0 1 auto;min-width:0}
+.kv-wy-pic .kv-views{gap:.5rem}
+
+/* answers */
+.kv-box{display:inline-flex;align-items:center;gap:.4rem}
+.answer .kv-box .m{font-size:1.05rem;font-family:var(--body)}
+.answer .kv-box input{width:5rem}
+
+/* choices */
+.choices.kv-three-c .choice{text-align:center}
+@media (min-width:34.01rem){.choices.kv-three-c{grid-template-columns:repeat(3,1fr)}}
+
+/* pictures: yellow is a known building or view, blue is the student's own drawing, purple is a second building */
+.kv-svg{display:block;width:100%;height:auto;overflow:visible}
+.kv-pic{max-width:100%;margin:0 auto;flex:none}
+.kv-row{display:flex;flex-wrap:wrap;justify-content:center;align-items:flex-end;gap:.6rem 1.8rem;width:100%}
+.kv-row.kv-mid{align-items:center}
+.kv-row>.kv-pic,.kv-row>.kv-fig{margin:0;flex:0 1 auto;min-width:0}
+.kv-n{font:400 17px var(--maths);fill:var(--ink);font-variant-numeric:lining-nums}
+.kv-c{fill:var(--paper);stroke:var(--line);stroke-width:1.3}
+.kv-c.known{fill:var(--num-soft);stroke:var(--num-deep);stroke-width:1.6}
+.kv-c.find{fill:var(--var-soft);stroke:var(--var);stroke-width:1.6}
+.kv-c.other{fill:var(--var2-soft);stroke:var(--var2);stroke-width:1.6}
+
+/* a view with its caption; three views side by side */
+.kv-views{display:flex;flex:none;flex-wrap:nowrap;justify-content:center;align-items:flex-end;gap:.5rem 1.1rem;max-width:100%}
+.kv-views .kv-fig{margin:0;flex:none}
+
+/* grids of buttons: a view the student shades, and the base of a building */
+.kv-grid{display:grid;gap:0;border:1px solid var(--line)}
+.kv-cell{width:max(2.5rem,40px);height:max(2.5rem,40px);padding:0;border:1px solid var(--line);border-radius:0;background:var(--paper);cursor:pointer;font:400 1.25rem var(--maths);color:var(--ink)}
+.kv-cell[aria-pressed=true]{background:var(--var-soft);border-color:var(--var);box-shadow:inset 0 0 0 1px var(--var)}
+.kv-cell:focus-visible{outline:3px solid var(--var);outline-offset:-3px}
+.kv-cell:disabled{cursor:default;color:var(--ink)}
+.kv-grid.bad .kv-cell[aria-pressed=true]{background:var(--no-soft);border-color:var(--no);box-shadow:inset 0 0 0 1px var(--no)}
+.kv-grid.good .kv-cell[aria-pressed=true]{background:var(--go-soft);border-color:var(--go);box-shadow:inset 0 0 0 1px var(--go)}
+
+/* choices that are pictures */
+.kv-tiles{display:flex;flex-wrap:wrap;justify-content:center;align-items:stretch;gap:.5rem .6rem;width:100%}
+.kv-tile{flex:1 1 0;min-width:5.6rem;max-width:13rem;border:0;background:var(--paper);border-radius:1rem;padding:.45rem .4rem .25rem;cursor:pointer;box-shadow:0 .22rem 0 var(--line),inset 0 0 0 2px var(--line);margin-bottom:.22rem;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:.1rem}
+.kv-tile .kv-tp{display:flex;justify-content:center;align-items:flex-end;width:100%;flex:1}
+.kv-tile .kv-pic,.kv-tile .kv-fig{margin:0}
+.kv-cap{font-weight:700;font-size:.95rem;line-height:1.1}
+.kv-tile[aria-pressed=true]{box-shadow:0 .22rem 0 var(--var-deep),inset 0 0 0 3px var(--var);background:var(--var-soft)}
+.kv-tile.bad{box-shadow:0 .22rem 0 var(--no),inset 0 0 0 3px var(--no);background:var(--no-soft)}
+.kv-tile.good{box-shadow:0 .22rem 0 var(--go-deep),inset 0 0 0 3px var(--go);background:var(--go-soft)}
+.kv-tile:disabled{cursor:default;color:var(--ink)}
+
+
+/* finish screen */
+.recap .art .kv-svg{width:auto}
+.recap .art .kv-fig{width:auto !important}
+.kv-vl{font:400 13px var(--body);fill:var(--ink-2)}
+
+/* isometric drawings: three tones for the top, the left-hand side and the right-hand side of a cube */
+.kv-f{stroke-width:1.6;stroke-linejoin:round}
+.kv-f.known{stroke:var(--num-deep)}
+.kv-t.known{fill:var(--num-soft)}
+.kv-l.known{fill:#FFE38C}
+.kv-r.known{fill:#F5C84B}
+.kv-f.other{stroke:var(--var2)}
+.kv-t.other{fill:var(--var2-soft)}
+.kv-l.other{fill:#E2C4F1}
+.kv-r.other{fill:#CDA0E4}
+.kv-f.find{stroke:var(--var)}
+.kv-t.find{fill:var(--var-soft)}
+.kv-l.find{fill:#C6D8FE}
+.kv-r.find{fill:#A4C0FA}
+.kv-dot{fill:var(--ink-2);opacity:.4}
+.kv-base{fill:rgba(255,255,255,.55);stroke:var(--line);stroke-width:1.3;stroke-linejoin:round}
+.kv-boxl{fill:none;stroke:var(--ink-2);stroke-width:1.4;stroke-dasharray:5 4;stroke-linejoin:round}
+.kv-arrow{fill:none;stroke:var(--ink-2);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.kv-lab{font:400 15px var(--body);fill:var(--ink-2)}
+.kv-fig .kv-svg{width:100%}
+
+/* the layers of a building, pulled apart */
+.kv-layers{display:flex;flex-wrap:nowrap;justify-content:center;align-items:flex-end;gap:.4rem .7rem;max-width:100%;flex:0 1 auto;min-width:0}
+.kv-layers .kv-fig{margin:0;flex:0 1 auto;min-width:0}
+.kv-row>.kv-layers{margin:0}
+
+/* pairs of drawings */
+.kv-fig{margin:0 auto;display:flex;flex-direction:column;align-items:center;gap:.15rem;max-width:100%}
+.kv-fig figcaption{font-size:.85rem;color:var(--ink-2);line-height:1.2;text-align:center;white-space:nowrap}
+.kv-foot{font-size:.8rem;color:var(--ink-2);line-height:1.1}
+.kv-shade{width:auto}
+
+/* a building in an oblique view (from top-front-and-side-views) */
+.kv-of{stroke-width:1.6;stroke-linejoin:round}
+.kv-of.known{fill:var(--num-soft);stroke:var(--num-deep)}
+.kv-of.other{fill:var(--var2-soft);stroke:var(--var2)}
+.kv-osh{fill:rgba(0,0,0,.09);stroke:none}
+.kv-obase{stroke:var(--line);stroke-width:1.3}
+.kv-oarrow{fill:none;stroke:var(--ink-2);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.kv-ol{font:400 15px var(--body);fill:var(--ink-2)}
+.kn-tiles.kn-fourt .kn-tile{flex:1 1 0}
+@media (max-width:34rem){.kn-tiles.kn-fourt .kn-tile{flex:0 1 calc(50% - .3rem)}}

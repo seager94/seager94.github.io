@@ -1,0 +1,1804 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>Level Check: Nets and views</title>
+<meta name="description" content="Level Check. Mixed questions from the Nets and views lessons: nets of prisms and pyramids, views of solids and isometric drawings.">
+<meta name="lesson-id" content="check-nets-and-views">
+<meta name="lesson-format" content="card-check">
+<meta name="lesson-version" content="1">
+<meta name="ac9-descriptor" content="AC9M7SP01">
+<meta name="sa-year" content="7">
+<meta name="sa-strand" content="Space">
+<style>
+
+:root{
+  /* Shared card frame. Approved style 17 Nov 2026: white page, sans-serif text, maths font for maths only,
+     full-width Check in a bottom bar, feedback that slides up (green right, amber not yet).
+     Colour carries meaning: blue is always the variable; yellow is always a known number;
+     purple is a second variable in the same problem and means nothing else. */
+  --ink:#1C1E21; --ink-2:#5F6670; --desk:#F3F4F6; --paper:#FFFFFF; --grid:#E6E9EE; --line:#D8DCE3;
+  --charcoal:#2B2D2F; --charcoal-deep:#121314;
+  --var:#2F6FED; --var-deep:#1F55C8; --var-soft:#E6EEFF;
+  --var2:#8A2BB8; --var2-deep:#6B1F91; --var2-soft:#F2E3FA;
+  --num:#FFCB3D; --num-deep:#D9A300; --num-soft:#FFF4D1;
+  --go:#2EAD5B; --go-deep:#1F8A45; --go-soft:#E7F7EC;
+  --no:#E0A100; --no-soft:#FFF4D6; --no-ink:#6B4E00;
+  --body:"Segoe UI Variable Text","Segoe UI",system-ui,-apple-system,Roboto,"Helvetica Neue",Arial,sans-serif;
+  --display:var(--body);
+  --maths:"Schola","Century Schoolbook","Cambria","Georgia",serif;
+  color-scheme:light;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{height:100%;font-size:clamp(15px,min(1.2vw + 6px,2.4vh + 1px),40px);-webkit-text-size-adjust:100%}
+body{height:100%;margin:0;background:var(--desk);color:var(--ink);font:400 1rem/1.5 var(--body);overflow:hidden}
+button,input{font:inherit;color:inherit}
+[hidden]{display:none !important}
+:focus-visible{outline:3px solid var(--var);outline-offset:3px}
+.app{height:100%;display:grid;grid-template-rows:auto minmax(0,1fr) auto}
+.wrap{width:100%;max-width:47rem;margin:0 auto;padding:0 1rem}
+
+/* top bar */
+.top{padding:.45rem 0 .2rem}
+.top .wrap{position:relative}
+.top-row{display:flex;align-items:center;gap:.4rem}
+.title{flex:1;margin:0;font:700 1rem/1.2 var(--display);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.count{font-size:.85rem;color:var(--ink-2);font-variant-numeric:tabular-nums;white-space:nowrap}
+.icon-btn{width:2.1rem;height:2.1rem;flex:none;border:0;border-radius:.65rem;background:transparent;display:grid;place-items:center;cursor:pointer}
+.icon-btn svg{width:1.15rem;height:1.15rem}
+.icon-btn:hover{background:#DCE1EE}
+.icon-btn:disabled{opacity:.3;cursor:default;background:transparent}
+.progress{display:flex;gap:3px;margin-top:.1rem}
+.seg{flex:1;height:1.2rem;padding:0;border:0;background:none;cursor:pointer;position:relative;min-width:0}
+.seg::after{content:"";position:absolute;left:0;right:0;top:50%;height:.45rem;margin-top:-.225rem;border-radius:.25rem;background:#D2D8E7;transition:background .25s}
+.seg.sec{margin-left:.5rem}
+.seg.done::after{background:var(--ink)}
+.seg.now::after{background:var(--var);height:.7rem;margin-top:-.35rem;border-radius:.35rem}
+.seg:disabled{cursor:default}
+.menu{position:absolute;right:1rem;top:2.6rem;z-index:20;background:var(--paper);border:1px solid var(--line);border-radius:1rem;padding:.4rem;box-shadow:0 12px 30px rgba(28,35,64,.18);display:grid;min-width:15rem}
+.menu button{border:0;background:none;text-align:left;padding:.65rem .8rem;border-radius:.7rem;cursor:pointer}
+.menu button:hover{background:var(--desk)}
+
+/* card */
+main{overflow:auto;overscroll-behavior:contain}
+.card{display:flex;flex-direction:column;gap:.65rem;padding-top:.45rem;padding-bottom:1rem}
+.prompt{margin:0;font:700 1.42rem/1.24 var(--display);text-wrap:balance}
+.sub{margin:0;color:var(--ink-2);max-width:62ch;line-height:1.4}
+.stage{position:relative;container-type:inline-size;background-color:var(--paper);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:1.5rem 1.5rem;background-position:-1px -1px;border:1px solid var(--line);border-radius:1.4rem;padding:.8rem .9rem;display:flex;flex-direction:column;align-items:center;gap:.5rem;-webkit-user-select:none;user-select:none}
+.ctl{display:flex;flex-direction:column;gap:.65rem;-webkit-user-select:none;user-select:none}
+
+/* maths */
+.m{font-family:var(--maths);white-space:nowrap;font-size:1.1em;font-variant-numeric:lining-nums}
+i.v{font-style:italic;font-weight:400;color:var(--var);font-family:var(--maths)}
+.prompt .m{font-size:1em;font-weight:400}
+
+/* drawn objects */
+.mb-b{fill:var(--num);stroke:var(--num-deep);stroke-width:1.5}
+.mb-h{fill:#fff;opacity:.8}
+.mb.rm{cursor:pointer}
+.bag-body,.bag-neck{fill:var(--var);stroke:var(--var-deep);stroke-width:2;stroke-linejoin:round}
+.bag-tie{fill:var(--var-deep)}
+.bag.xray .bag-body{fill:var(--var-soft)}
+.bag-txt{font:700 26px var(--maths);fill:#fff}
+.bag-tag rect{fill:#fff;stroke:var(--var-deep);stroke-width:1.5}
+.bag-tag line{stroke:var(--var-deep);stroke-width:1.5}
+.bag-tag text{font:italic 400 15px var(--maths);fill:var(--var)}
+
+/* balance */
+.scale-wrap{width:min(100%,36rem,calc(34vh * 2.42))}
+.scale{display:block;width:100%;height:auto;overflow:visible}
+.sc-ink{fill:var(--ink)}
+.sc-plate{fill:#8B95B4}
+.sc-beam{transform-origin:280px 214.5px;transition:transform .6s cubic-bezier(.3,1.35,.5,1)}
+.sc-pan{transition:transform .6s cubic-bezier(.3,1.35,.5,1)}
+.sc-hit{fill:transparent}
+.sc-hit.drop-hot{fill:var(--var-soft);stroke:var(--var);stroke-width:2;stroke-dasharray:6 5}
+.sc-pivot{fill:var(--paper);stroke:var(--ink);stroke-width:4;transition:fill .3s}
+.scale.level .sc-pivot{fill:var(--go)}
+.eqbar{display:grid;grid-template-columns:35.6% 28.8% 35.6%;text-align:center;align-items:start;font-size:1.2rem;line-height:1.25;margin-top:.2rem}
+.eqbar small{display:block;font-size:.85rem;color:var(--ink-2);font-family:var(--body)}
+.eq-m{font-family:var(--maths);font-size:1.5rem;color:var(--ink-2)}
+.eq-m.ok{color:var(--go);font-weight:700}
+.eq-m.word{font-family:var(--body);font-size:.95rem;padding-top:.2rem}
+
+/* slider */
+.slider{display:flex;align-items:center;gap:.8rem;background:var(--paper);border:1px solid var(--line);border-radius:1rem;padding:.35rem 1rem}
+.slider label{font-size:1.35rem;min-width:4.6rem;white-space:nowrap}
+.slider .end{font-size:.85rem;color:var(--ink-2)}
+.slider input{flex:1;min-width:0}
+input[type=range]{-webkit-appearance:none;appearance:none;height:2.2rem;background:transparent;margin:0;cursor:pointer}
+input[type=range]::-webkit-slider-runnable-track{height:.55rem;border-radius:.3rem;background:linear-gradient(90deg,var(--var) var(--fill,0%),#D2D8E7 var(--fill,0%))}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:1.8rem;height:1.8rem;border-radius:50%;background:var(--var);border:.22rem solid #fff;box-shadow:0 2px 6px rgba(28,35,64,.4);margin-top:-.63rem}
+input[type=range]::-moz-range-track{height:.55rem;border-radius:.3rem;background:#D2D8E7}
+input[type=range]::-moz-range-progress{height:.55rem;border-radius:.3rem;background:var(--var)}
+input[type=range]::-moz-range-thumb{width:1.4rem;height:1.4rem;border-radius:50%;background:var(--var);border:.22rem solid #fff;box-shadow:0 2px 6px rgba(28,35,64,.4)}
+
+/* sources and mat */
+.tray{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:.6rem 1rem}
+.src{display:flex;align-items:center;gap:.6rem;text-align:left;background:var(--paper);border:0;border-radius:1rem;padding:.4rem 1rem .4rem .6rem;cursor:grab;touch-action:none;box-shadow:0 .22rem 0 var(--line),inset 0 0 0 2px var(--line);line-height:1.25}
+.src:active{cursor:grabbing}
+.src svg{width:2.5rem;height:2.5rem;flex:none}
+.src small{display:block;color:var(--ink-2);font-size:.8rem}
+.linkbtn{border:0;background:none;color:var(--ink-2);text-decoration:underline;cursor:pointer;padding:.5rem}
+.mat{width:100%;display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:center;gap:.5rem .7rem;padding:.6rem;border-radius:1rem;border:2px dashed transparent}
+.mat.droppable{border-color:var(--line);min-height:9.6rem}
+.mat.drop-hot{border-color:var(--var);background:rgba(227,233,255,.65)}
+.it{border:0;background:none;padding:0;display:block;line-height:0}
+button.it{cursor:pointer}
+.bagit svg{width:5.4rem;height:5.9rem;display:block}
+.mbit svg{width:2.3rem;height:2.3rem;display:block}
+.mbs{display:flex;flex-wrap:wrap-reverse;gap:.25rem;max-width:8rem;justify-content:center}
+.mat-empty{align-self:center;color:var(--ink-2)}
+.live{font-size:1.2rem;text-align:center;min-height:1.9rem;line-height:1.3}
+.live .lab{font-size:.9rem;color:var(--ink-2);margin-right:.5rem}
+.live small{display:block;font-size:.95rem;color:var(--ink-2)}
+.note{background:var(--var-soft);border-radius:2rem;padding:.15rem .9rem;font-size:1.15rem}
+.pic{height:8.5rem;display:block}
+
+/* tiles */
+.tile{min-width:3rem;height:3.1rem;padding:0 .6rem;border:0;border-radius:.75rem;display:inline-grid;place-items:center;font:400 1.5rem/1 var(--maths);cursor:grab;touch-action:none;margin-bottom:.22rem}
+.tile.var{background:var(--var);color:#fff;font-style:italic;box-shadow:0 .22rem 0 var(--var-deep)}
+.tile.num{background:var(--num);color:var(--ink);box-shadow:0 .22rem 0 var(--num-deep)}
+.tile.op{background:var(--paper);color:var(--ink);box-shadow:0 .22rem 0 var(--line),inset 0 0 0 2px var(--line)}
+.tile.still{cursor:default}
+.strip{width:100%;min-height:4.3rem;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:.4rem;padding:.5rem .7rem .3rem;border:2px dashed var(--line);border-radius:1rem;background:rgba(255,255,255,.8)}
+.strip .tile{cursor:pointer}
+.strip.drop-hot{border-color:var(--var);background:var(--var-soft)}
+.strip .ph{color:var(--ink-2);font-size:.95rem;padding-bottom:.2rem}
+.tiles{display:flex;flex-wrap:wrap;justify-content:center;gap:.5rem}
+
+/* tile pattern */
+.pat{display:flex;gap:.25rem;justify-content:center;align-items:flex-start;padding:.9rem 0 0;--pt:min(3rem,calc((100cqw - 5.5rem) / 14))}
+.pt{flex:none;width:var(--pt);height:var(--pt);border-radius:.4rem}
+.pt.e{background:var(--num);box-shadow:inset 0 -.2rem 0 var(--num-deep)}
+.pt.n{background:var(--var);box-shadow:inset 0 -.2rem 0 var(--var-deep)}
+.pat-mid{display:flex;flex-direction:column;align-items:stretch}
+.pat-row{display:flex;gap:.25rem}
+.brace{height:.5rem;margin-top:.35rem;border:2px solid var(--var);border-top:0;border-radius:0 0 .4rem .4rem}
+.brace-l{text-align:center;font-size:1.15rem;white-space:nowrap;line-height:1.5}
+.readout{font-size:1.1rem;text-align:center}
+
+/* sorter */
+.bins{display:grid;grid-template-columns:1fr 1fr;gap:.7rem;width:100%}
+.bin{min-height:8.2rem;border:2px dashed var(--line);border-radius:1rem;padding:.5rem;display:flex;flex-direction:column;gap:.5rem;background:rgba(255,255,255,.8);cursor:pointer}
+.bin.drop-hot{border-color:var(--var);background:var(--var-soft)}
+.bin-h{border:0;background:none;font-weight:600;font-size:.95rem;padding:.2rem;cursor:pointer}
+.bin-c{display:flex;flex-wrap:wrap;gap:.5rem;justify-content:center}
+.chips{display:flex;flex-wrap:wrap;gap:.6rem;justify-content:center;min-height:4rem;border-radius:1rem;padding:.2rem}
+.chips.drop-hot{background:var(--var-soft)}
+.chip{border:0;background:var(--paper);border-radius:.9rem;padding:.4rem .8rem .45rem;box-shadow:0 .22rem 0 var(--line),inset 0 0 0 2px var(--line);cursor:grab;touch-action:none;text-align:center;line-height:1.25;margin-bottom:.22rem}
+.chip .m{display:block;font-size:1.3rem}
+.chip small{color:var(--ink-2);font-size:.78rem}
+.chip.sel{box-shadow:0 .22rem 0 var(--var-deep),inset 0 0 0 3px var(--var);background:var(--var-soft)}
+.chip.bad{box-shadow:0 .22rem 0 var(--no),inset 0 0 0 3px var(--no);background:var(--no-soft);animation:shake .4s}
+.chip.good{box-shadow:0 .22rem 0 var(--go),inset 0 0 0 3px var(--go);background:var(--go-soft)}
+
+/* machine */
+.mach{display:flex;align-items:center;justify-content:center;row-gap:2rem;width:100%;padding-top:1.6rem}
+.m-slot{width:4.8rem;height:4.8rem;flex:none;border-radius:1rem;border:2px dashed var(--line);display:grid;place-items:center;background:rgba(255,255,255,.85);position:relative}
+.m-slot .tile,.m-wide .tile{margin-bottom:0}
+.cap{position:absolute;top:-1.5rem;left:0;right:0;text-align:center;font-size:.82rem;color:var(--ink-2)}
+.m-in.drop-hot{border-color:var(--var);background:var(--var-soft)}
+.m-pipe{flex:0 1 2.6rem;min-width:.8rem;height:.7rem;background:var(--ink)}
+.m-body{width:8.6rem;height:6.4rem;flex:none;border-radius:1.4rem;background:var(--ink);display:grid;place-items:center}
+.m-body svg{width:3.3rem;height:3.3rem}
+.m-body.run svg{animation:spin .6s cubic-bezier(.4,0,.2,1)}
+.m-wide{flex:1 1 12rem;min-width:11rem;position:relative}
+.mach.wide{flex-wrap:wrap}
+.m-log{display:flex;flex-wrap:wrap;gap:.4rem .5rem;justify-content:center;min-height:2.2rem}
+.pair{font-family:var(--maths);font-size:1.1rem;background:var(--paper);border:1px solid var(--line);border-radius:.6rem;padding:.1rem .6rem;white-space:nowrap}
+.pop{animation:pop .22s cubic-bezier(.3,1.5,.5,1)}
+
+/* answers */
+.choices{display:grid;grid-template-columns:1fr 1fr;gap:.6rem}
+.choice{border:0;background:var(--paper);border-radius:1rem;padding:.7rem 1rem;text-align:left;cursor:pointer;box-shadow:0 .22rem 0 var(--line),inset 0 0 0 2px var(--line);min-height:3.3rem;margin-bottom:.22rem;line-height:1.3}
+.choice .m{font-size:1.35rem}
+.choice[aria-pressed=true]{box-shadow:0 .22rem 0 var(--var-deep),inset 0 0 0 3px var(--var);background:var(--var-soft)}
+.choice.bad{box-shadow:0 .22rem 0 var(--no),inset 0 0 0 3px var(--no);background:var(--no-soft)}
+.choice.good{box-shadow:0 .22rem 0 var(--go-deep),inset 0 0 0 3px var(--go);background:var(--go-soft)}
+.choice:disabled{cursor:default;color:var(--ink)}
+.answer{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:.5rem .8rem;font-size:1.05rem}
+.answer input{width:6rem;font:400 1.5rem var(--maths);text-align:center;padding:.3rem .5rem;border:2px solid var(--line);border-radius:.8rem;background:var(--paper);-webkit-user-select:text;user-select:text}
+.answer input:focus{outline:3px solid var(--var);outline-offset:2px;border-color:var(--var)}
+.answer input.bad{border-color:var(--no);background:var(--no-soft)}
+.answer input.good{border-color:var(--go);background:var(--go-soft)}
+.claims{display:grid;gap:.45rem}
+.claim{background:var(--paper);border:2px solid var(--line);border-radius:1rem;padding:.5rem .9rem;display:grid;grid-template-columns:auto 1fr auto;gap:.5rem .9rem;align-items:center}
+.av{width:2.2rem;height:2.2rem;border-radius:50%;background:#DCE1EE;display:grid;place-items:center;font:700 1.05rem var(--display)}
+.claim p{margin:0;line-height:1.4}
+.claim .who{font-weight:600}
+.claim.bad{border-color:var(--no);background:var(--no-soft)}
+.claim.good{border-color:var(--go);background:var(--go-soft)}
+.claim .why{grid-column:2 / -1;font-size:.93rem;line-height:1.35}
+.yn{display:inline-flex;border-radius:.8rem;box-shadow:inset 0 0 0 2px var(--line);background:var(--paper);overflow:hidden}
+.yn button{border:0;background:none;padding:.5rem .85rem;cursor:pointer;font-size:.93rem}
+.yn button[aria-pressed=true]{background:var(--ink);color:#fff}
+.yn button:disabled{cursor:default}
+
+/* dock */
+.dock{background:var(--paper);border-top:1px solid var(--line);transition:background .25s}
+.dock .wrap{display:flex;align-items:center;gap:1rem;min-height:4.5rem;padding-top:.65rem;padding-bottom:.8rem}
+.dock.good{background:var(--go-soft)}
+.dock.bad{background:var(--no-soft)}
+.dock.info{background:var(--var-soft)}
+.fb{flex:1;min-width:0;display:flex;gap:.7rem;align-items:flex-start;font-size:.96rem;line-height:1.4}
+.fb.in{animation:rise .22s ease-out}
+.fb .ic{flex:none;width:1.6rem;height:1.6rem;border-radius:50%;display:grid;place-items:center;color:#fff;margin-top:.1rem}
+.fb .ic svg{width:1rem;height:1rem}
+.good .ic{background:var(--go)} .bad .ic{background:var(--no)} .info .ic{background:var(--var)}
+.verdict{display:block;font-weight:700}
+.good .verdict{color:var(--go-deep)} .bad .verdict{color:var(--no)} .info .verdict{color:var(--var-deep)}
+.acts{display:flex;gap:.6rem;flex:none;align-items:center;justify-content:flex-end}
+.btn{font-weight:600;font-size:1.05rem;border:0;border-radius:.9rem;padding:.7rem 1.5rem;cursor:pointer;white-space:nowrap}
+.primary{background:var(--ink);color:#fff;box-shadow:0 .25rem 0 #080C20;margin-bottom:.25rem}
+.primary:active:not(:disabled){transform:translateY(.18rem);box-shadow:0 .07rem 0 #080C20}
+.primary:disabled{background:#C3C9DA;box-shadow:0 .25rem 0 #AAB1C6;color:#F3F5FA;cursor:not-allowed}
+.dock.good .primary{background:var(--go);box-shadow:0 .25rem 0 var(--go-deep)}
+.ghost{background:transparent;box-shadow:inset 0 0 0 2px var(--line);margin-bottom:.25rem}
+.ghost:hover{background:rgba(255,255,255,.6)}
+
+/* recap */
+.recap{display:grid;gap:.6rem;width:100%;margin:0;padding:0;list-style:none}
+.recap li{display:grid;grid-template-columns:4.6rem 1fr;gap:.9rem;align-items:center;background:rgba(255,255,255,.9);border:1px solid var(--line);border-radius:.9rem;padding:.55rem .8rem;line-height:1.4}
+.recap .art{display:flex;justify-content:center;align-items:flex-end;gap:.15rem}
+.recap .art svg{height:2.7rem;display:block}
+.recap .art .pt{width:.85rem;height:.85rem;border-radius:.2rem;box-shadow:none}
+.recap .art .tile{min-width:1.35rem;height:1.6rem;padding:0 .2rem;font-size:1rem;border-radius:.4rem;box-shadow:none;margin:0;cursor:default}
+
+.drag-ghost{position:fixed;left:0;top:0;z-index:60;pointer-events:none;margin:0 !important;animation:none !important;transform:translate(-50%,-50%) scale(1.08) !important;filter:drop-shadow(0 8px 10px rgba(28,35,64,.28))}
+.drag-ghost svg{width:2.6rem;height:2.6rem;display:block}
+.dragging{opacity:.45}
+
+@keyframes pop{from{transform:scale(.5);opacity:0}}
+@keyframes shake{20%{transform:translateX(-5px)}40%{transform:translateX(5px)}60%{transform:translateX(-3px)}80%{transform:translateX(3px)}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes rise{from{transform:translateY(.5rem);opacity:0}}
+@media (max-width:34rem){
+  .choices{grid-template-columns:1fr}
+  .dock .wrap{flex-direction:column;align-items:stretch;gap:.5rem}
+  .claim{grid-template-columns:auto 1fr}
+  .claim .yn{grid-column:2;justify-self:start}
+  .mach.wide .p2{display:none}
+  .prompt{font-size:1.25rem}
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms !important;transition-duration:.01ms !important}}
+
+
+/* ===================== approved style (17 Nov 2026) ===================== */
+body{background:#fff}
+.top{padding:.6rem 0 .3rem}
+.top-row{gap:.7rem}
+.top-row .progress{flex:1;margin:0}
+a.icon-btn{color:var(--ink-2);text-decoration:none}
+.icon-btn:hover{background:var(--desk)}
+.seg{height:1.4rem}
+.seg::after{height:.62rem;margin-top:-.31rem;border-radius:.31rem;background:#E6E9EE}
+.seg.sec{margin-left:.35rem}
+.seg.done::after{background:var(--go)}
+.seg.now::after{background:#9EDDB5;height:.62rem;margin-top:-.31rem;border-radius:.31rem;box-shadow:0 0 0 2px var(--go)}
+.count{min-width:3.2rem;text-align:right}
+.menu{top:2.9rem}
+.card{gap:.6rem;padding-top:.55rem}
+.prompt{font:650 1.42rem/1.24 var(--body);letter-spacing:-.005em}
+.prompt .m{font-size:1.12em}
+.stage{background:transparent;background-image:none;border:0;border-radius:0;padding:.3rem 0}
+.card{padding-bottom:.6rem}
+.dock .wrap{padding-top:.6rem;padding-bottom:.8rem}
+.tools{display:flex;justify-content:flex-end;margin-top:-.4rem}
+.again{border:0;background:none;color:var(--ink-2);font-size:.95rem;cursor:pointer;padding:.3rem .5rem;border-radius:.6rem;display:inline-flex;align-items:center;gap:.35rem}
+.again:hover{background:var(--desk);color:var(--ink)}
+.again svg{width:1rem;height:1rem}
+.m-body,.m-pipe{background:var(--charcoal)}
+.m-body{box-shadow:inset 0 -.3rem 0 var(--charcoal-deep),0 .5rem 1.1rem rgba(0,0,0,.12)}
+.tile.num{box-shadow:0 .22rem 0 var(--num-deep)}
+i.v2{font-style:italic;font-weight:400;color:var(--var2);font-family:var(--maths)}
+.tile.var2{background:var(--var2);color:#fff;font-style:italic;box-shadow:0 .22rem 0 var(--var2-deep)}
+
+/* bottom bar and feedback sheet */
+.dock{background:#fff;border-top:0;position:relative;z-index:5}
+.dock .wrap{flex-direction:column;align-items:stretch;gap:.65rem;min-height:0;padding-top:.75rem;padding-bottom:1rem}
+.dock.good,.dock.bad,.dock.info{border-radius:1.2rem 1.2rem 0 0;box-shadow:0 -.4rem 1.2rem rgba(0,0,0,.06);animation:sheet .25s ease-out}
+.dock.good{background:var(--go-soft)} .dock.bad{background:var(--no-soft)} .dock.info{background:var(--var-soft)}
+.fb:empty{display:none}
+.fb{font-size:1rem}
+.verdict{font-size:1.15rem;margin-bottom:.1rem}
+.bad .verdict{color:var(--no-ink)}
+.bad .ic{background:var(--no)}
+.acts{width:100%;justify-content:stretch}
+.acts .primary{flex:1}
+.btn{border-radius:999px;padding:.78rem 1.4rem}
+.primary{background:var(--charcoal);box-shadow:0 .25rem 0 var(--charcoal-deep);font-size:1.1rem}
+.primary:active:not(:disabled){box-shadow:0 .07rem 0 var(--charcoal-deep)}
+.primary:disabled{background:#E9ECEF;box-shadow:none;color:#A9B0B9}
+.dock.good .primary{background:var(--go);box-shadow:0 .25rem 0 var(--go-deep)}
+.dock.bad .primary{background:#F2B01E;color:#3A2A00;box-shadow:0 .25rem 0 #C98F00}
+.dock.info .primary{background:var(--var);box-shadow:0 .25rem 0 var(--var-deep)}
+.ghost{background:rgba(0,0,0,.06);box-shadow:none}
+.again-btn{display:inline-flex;align-items:center;gap:.4rem;color:var(--ink-2);background:none;padding-left:.6rem;padding-right:.9rem}
+.again-btn svg{width:1.05rem;height:1.05rem}
+.again-btn:hover{background:var(--desk);color:var(--ink)}
+/* With feedback showing on a wide screen, message left and buttons right, so the card keeps its height. */
+@media (min-width:34.01rem){
+  .dock.good .wrap,.dock.bad .wrap,.dock.info .wrap{flex-direction:row;align-items:center;gap:1.2rem}
+  .dock.good .acts,.dock.bad .acts,.dock.info .acts{width:auto;flex:none}
+  .dock.good .acts .primary,.dock.bad .acts .primary,.dock.info .acts .primary{flex:none;min-width:11rem}
+}
+/* Why? sits beside the verdict ("Correct!  Why?"), so the sheet's text keeps the full width. */
+.why-chip{margin-left:.6rem;font:600 .85rem/1 var(--body);padding:.34rem .8rem;border:0;border-radius:999px;background:rgba(0,0,0,.08);color:var(--ink);cursor:pointer;vertical-align:.12rem}
+.why-chip:hover{background:rgba(0,0,0,.14)}
+.why-chip:focus-visible{outline:3px solid var(--var);outline-offset:2px}
+
+/* Phones: Start over, Show me and Try again must fit side by side in 390px. */
+@media (max-width:34rem){
+  .acts{gap:.45rem}
+  .acts .btn{padding-left:1rem;padding-right:1rem}
+  .acts .again-btn{padding-left:.25rem;padding-right:.45rem}
+  /* The finish screen's button holds the next lesson's title: let it wrap, or the page grows wider than the phone. */
+  .acts .primary{min-width:0;white-space:normal;line-height:1.2;text-wrap:balance}
+}
+/* Short laptop screens: keep the answered sheet to two lines where possible, so nothing scrolls. */
+@media (min-width:34.01rem) and (max-height:760px){
+  .dock.good .wrap,.dock.bad .wrap,.dock.info .wrap{gap:1rem;padding-top:.55rem;padding-bottom:.7rem}
+  .dock.good .acts .primary,.dock.bad .acts .primary,.dock.info .acts .primary{min-width:9rem}
+  .fb{font-size:.93rem;line-height:1.36}
+}
+.ghost:hover{background:rgba(0,0,0,.1)}
+
+/* Why? panel */
+/* the overlay is .whysheet, not .why: lesson claim cards use <p class="why"> for their notes */
+.whysheet{position:fixed;inset:0;z-index:70;background:rgba(28,30,33,.35);display:flex;align-items:flex-end}
+.why-panel{width:100%;max-height:85%;overflow:auto;background:#fff;border-radius:1.3rem 1.3rem 0 0;padding:1.1rem 0 1.2rem;animation:sheet .25s ease-out}
+.why-panel h2{margin:0 0 .6rem;font:700 1.2rem/1.3 var(--body)}
+.why-body{line-height:1.5}
+.why-panel .primary{width:100%;margin-top:1rem}
+
+/* Maths words: a dotted underline on a word that has a definition; tapping it opens .termpop.
+   Lessons opt in with const TERMS = [...]; the definitions come from cards/src/glossary.json. */
+.term{all:unset;display:inline;cursor:help;text-decoration:underline dotted rgba(28,30,33,.5);text-decoration-thickness:.09em;text-underline-offset:.2em;padding:.25em 0;margin:-.25em 0;-webkit-tap-highlight-color:transparent}
+.term:hover,.term[aria-expanded="true"]{text-decoration-color:var(--var)}
+.term:focus-visible{outline:3px solid var(--var);outline-offset:2px;border-radius:.25rem}
+.termnw{white-space:nowrap}   /* keeps punctuation that touches a word on the same line as the word */
+.termpop{position:fixed;z-index:60;left:0;top:0;width:max-content;max-width:min(22rem,calc(100vw - 1rem));background:var(--paper);color:var(--ink);border:1px solid var(--line);border-radius:.9rem;padding:.6rem .85rem .7rem;box-shadow:0 12px 30px rgba(28,35,64,.18);font:400 .98rem/1.45 var(--body);text-align:left}
+.termpop[hidden]{display:none}
+.termpop p{margin:0}
+.termpop .tp-word{font-weight:700}
+.termpop .tp-eg{margin-top:.3rem;color:var(--ink-2);font-size:.92rem}
+.gfr{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;line-height:1.05;font-size:.86em;margin:0 .12em}
+.gfr span:first-child{border-bottom:.09em solid currentColor;padding:0 .2em .04em}
+.gfr span:last-child{padding:.04em .2em 0}
+
+/* two-part cards: part 1, answered, shrinks to one line above part 2 */
+.part1{display:flex;gap:.45rem;align-items:flex-start;margin:0 0 .3rem;color:var(--ink-2);font-size:.92rem;line-height:1.35}
+.part1 svg{width:1.05rem;height:1.05rem;color:var(--go);flex:none;margin-top:.1rem}
+.part1[hidden]{display:none}
+.card.part2 .prompt{animation:rise .22s ease-out}
+
+/* Level Check finish */
+.lc-score{font:700 2.6rem/1 var(--body);color:var(--ink);margin:.4rem 0 .2rem}
+.lc-list{list-style:none;margin:.6rem 0 0;padding:0;display:grid;gap:.45rem;width:100%;max-width:30rem}
+.lc-list li{display:flex;justify-content:space-between;gap:1rem;align-items:center;border:2px solid var(--line);border-radius:.9rem;padding:.55rem .9rem;background:#fff}
+.lc-list li.miss{border-color:var(--no);background:var(--no-soft)}
+.lc-list a{color:var(--var-deep);font-weight:600}
+.lc-list small{color:var(--ink-2);white-space:nowrap}
+
+/* bridge cards: text only */
+.card.bridge .prompt{font-size:1.3rem;font-weight:600;margin-top:12vh}
+.card.bridge.shows .prompt{margin-top:1.5rem}
+.card.bridge .prompt b,.card.bridge .prompt strong{font-weight:800}
+
+@keyframes sheet{from{transform:translateY(1rem);opacity:0}}
+@media (max-width:34rem){.prompt{font-size:1.25rem}}
+
+
+/* ===================== this lesson ===================== */
+/* Why? panels */
+.kn-wy{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:.5rem 2rem}
+.kn-wy-pic{flex:0 1 auto;min-width:0;max-width:100%;display:flex;justify-content:center}
+.kn-wy-t{flex:1 1 13rem;min-width:0}
+.kn-wy-t p{margin:.3rem 0}
+.kn-wy-pic .kn-pic{width:100% !important}
+.kn-wy-pic .kn-row{width:100%;flex-wrap:nowrap;gap:.6rem;align-items:center}
+.kn-wy-pic .kn-row .kn-pic{flex:var(--w,1) 1 0}
+
+/* answers */
+.kn-box{display:inline-flex;align-items:center;gap:.3rem}
+.answer .kn-box .m{fokn-size:1.25rem}
+.answer .kn-box input{width:6.4rem}
+.kn-counts{display:flex;flex-wrap:wrap;justify-content:center;gap:.5rem 1.6rem}
+.answer.kn-count input{width:4.2rem}
+
+/* choices */
+.choices.kn-three-c .choice{text-align:center}
+@media (min-width:34.01rem){.choices.kn-three-c{grid-template-columns:repeat(3,1fr)}}
+
+/* pictures: yellow is a known face or edge, blue is the one to find or the student's own choice, purple is a second
+   edge shown beside the first, amber marks faces that land on top of each other */
+.kn-svg{display:block;width:100%;height:auto;overflow:visible}
+.kn-pic{max-width:100%;margin:0 auto}
+.kn-row{display:flex;flex-wrap:wrap;justify-content:center;align-items:flex-end;gap:.6rem 1.4rem;width:100%}
+.kn-row.kn-mid{align-items:center;gap:.6rem 2.2rem}
+.kn-row .kn-pic{flex:0 1 auto;min-width:0;margin:0}
+.kn-col{display:flex;flex-direction:column;align-items:center;gap:.3rem;width:100%}
+.kn-eq{margin:0;fokn-size:1.1rem;text-align:center}
+.kn-f{stroke-width:2;stroke-linejoin:round}
+.kn-f.known{fill:var(--num-soft);stroke:var(--num-deep)}
+.kn-f.plain{fill:var(--paper);stroke:var(--ink)}
+.kn-f.find{fill:var(--var-soft);stroke:var(--var)}
+.kn-f.second{fill:var(--var2-soft);stroke:var(--var2)}
+.kn-f.clash{fill:#F6C453;stroke:#B07F00}
+.kn-pic.bad .kn-f.sel{fill:var(--no-soft);stroke:var(--no)}
+.kn-pic.good .kn-f.sel{fill:var(--go-soft);stroke:var(--go)}
+.kn-sh{fill:#000;stroke:none;pointer-events:none}
+.kn-e{stroke-width:6;stroke-linecap:round}
+.kn-e.known{stroke:var(--num-deep)}
+.kn-e.find{stroke:var(--var)}
+.kn-e.second{stroke:var(--var2)}
+.kn-pic.bad .kn-e.sel{stroke:var(--no)}
+.kn-pic.good .kn-e.sel{stroke:var(--go)}
+.kn-place{fill:rgba(47,111,237,.06);stroke:var(--var);stroke-width:2;stroke-dasharray:6 5;stroke-linejoin:round}
+.kn-un{fill:none;stroke:var(--ink-2);stroke-width:1.3}
+.kn-l{font:400 17px var(--maths);fill:var(--ink);fokn-variakn-numeric:lining-nums}
+.kn-l.q{fill:var(--var-deep);fokn-weight:700}
+.kn-l.big{font:700 19px var(--body)}
+.kn-hit{fill:transparent;stroke:none;cursor:pointer;outline:none}
+.kn-hit:hover{fill:rgba(47,111,237,.12)}
+.kn-hit:focus-visible{fill:rgba(47,111,237,.22)}
+.kn-ehit{fill:transparent;stroke:none;cursor:pointer;outline:none}
+.kn-ehit:hover{fill:rgba(47,111,237,.12)}
+.kn-ehit:focus-visible{fill:rgba(47,111,237,.26)}
+.kn-pic.folded{cursor:pointer}
+
+/* a net with its Fold button */
+.kn-net{display:flex;flex-direction:column;align-items:center;gap:.4rem;width:100%}
+.kn-btn{border:0;border-radius:999px;background:var(--paper);box-shadow:0 .2rem 0 var(--line),inset 0 0 0 2px var(--line);padding:.4rem 1.3rem;fokn-size:.98rem;color:var(--var-deep);cursor:pointer;margin-bottom:.2rem}
+
+/* choices that are pictures */
+.kn-tiles{display:flex;flex-wrap:wrap;justify-content:center;align-items:stretch;gap:.5rem .6rem;width:100%}
+.kn-tile{position:relative;flex:1 1 0;min-width:6.2rem;border:0;background:var(--paper);border-radius:1rem;padding:.35rem .35rem .2rem;cursor:pointer;box-shadow:0 .22rem 0 var(--line),inset 0 0 0 2px var(--line);margin-bottom:.22rem;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.05rem}
+.kn-tile .kn-tp{display:block;width:100%}
+.kn-cap{fokn-weight:700;fokn-size:.95rem;line-height:1.1}
+.kn-tile[aria-pressed=true]{box-shadow:0 .22rem 0 var(--var-deep),inset 0 0 0 3px var(--var);background:var(--var-soft)}
+.kn-tile.bad{box-shadow:0 .22rem 0 var(--no),inset 0 0 0 3px var(--no);background:var(--no-soft)}
+.kn-tile.good{box-shadow:0 .22rem 0 var(--go-deep),inset 0 0 0 3px var(--go);background:var(--go-soft)}
+.kn-tile:disabled{cursor:default;color:var(--ink)}
+.kn-tiles.kn-five .kn-tile{flex:0 1 calc(33.33% - .4rem)}
+@media (max-width:34rem){.kn-tiles.kn-five .kn-tile{flex-basis:calc(50% - .3rem)}}
+
+/* four nets to match, each with its letter */
+.kn-tiles.kn-four{align-items:flex-end}
+.kn-fig{flex:1 1 0;min-width:0;margin:0;display:flex;flex-direction:column;align-items:center;gap:.1rem}
+.kn-fig figcaption{fokn-weight:700;fokn-size:.95rem;line-height:1.1}
+.kn-match{display:grid;gap:.3rem;width:100%;max-width:27rem;margin:0 auto}
+.kn-mr{display:flex;align-items:center;justify-content:space-between;gap:.6rem;background:var(--paper);border:2px solid var(--line);border-radius:.9rem;padding:.2rem .5rem .2rem .6rem}
+.kn-mr.bad{border-color:var(--no);background:var(--no-soft)}
+.kn-mr.good{border-color:var(--go);background:var(--go-soft)}
+.kn-mw{display:flex;align-items:center;gap:.5rem;line-height:1.2}
+.kn-ms{display:flex;justify-content:center;width:2.6rem;flex:none}
+.kn-ms .kn-svg{width:auto;height:1.9rem}
+.kn-mo{display:flex;gap:.3rem}
+.kn-opt{border:0;background:var(--paper);color:var(--ink);border-radius:.7rem;width:2.4rem;height:2.1rem;font:700 1rem var(--body);cursor:pointer;box-shadow:inset 0 0 0 2px var(--line)}
+.kn-opt[aria-pressed=true]{box-shadow:inset 0 0 0 3px var(--var);background:var(--var-soft)}
+.kn-opt:disabled{cursor:default;color:var(--ink)}
+
+/* finish screen */
+.recap .art .kn-svg{width:auto}
+/* Why? panels */
+.kv-wy{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:.5rem 2rem}
+.kv-wy-pic{flex:0 1 auto;min-width:0;max-width:100%;display:flex;justify-content:center}
+.kv-wy-t{flex:1 1 13rem;min-width:0}
+.kv-wy-t p{margin:.3rem 0}
+.kv-wy-pic .kv-row{width:100%;flex-wrap:nowrap;gap:.8rem;align-items:center}
+.kv-wy-pic .kv-row>*{flex:0 1 auto;min-width:0}
+.kv-wy-pic .kv-views{gap:.5rem}
+
+/* answers */
+.kv-box{display:inline-flex;align-items:center;gap:.4rem}
+.answer .kv-box .m{font-size:1.05rem;font-family:var(--body)}
+.answer .kv-box input{width:5rem}
+
+/* choices */
+.choices.kv-three-c .choice{text-align:center}
+@media (min-width:34.01rem){.choices.kv-three-c{grid-template-columns:repeat(3,1fr)}}
+
+/* pictures: yellow is a known building or view, blue is the student's own drawing, purple is a second building */
+.kv-svg{display:block;width:100%;height:auto;overflow:visible}
+.kv-pic{max-width:100%;margin:0 auto;flex:none}
+.kv-row{display:flex;flex-wrap:wrap;justify-content:center;align-items:flex-end;gap:.6rem 1.8rem;width:100%}
+.kv-row.kv-mid{align-items:center}
+.kv-row>.kv-pic,.kv-row>.kv-fig{margin:0;flex:0 1 auto;min-width:0}
+.kv-n{font:400 17px var(--maths);fill:var(--ink);font-variant-numeric:lining-nums}
+.kv-c{fill:var(--paper);stroke:var(--line);stroke-width:1.3}
+.kv-c.known{fill:var(--num-soft);stroke:var(--num-deep);stroke-width:1.6}
+.kv-c.find{fill:var(--var-soft);stroke:var(--var);stroke-width:1.6}
+.kv-c.other{fill:var(--var2-soft);stroke:var(--var2);stroke-width:1.6}
+
+/* a view with its caption; three views side by side */
+.kv-views{display:flex;flex:none;flex-wrap:nowrap;justify-content:center;align-items:flex-end;gap:.5rem 1.1rem;max-width:100%}
+.kv-views .kv-fig{margin:0;flex:none}
+
+/* grids of buttons: a view the student shades, and the base of a building */
+.kv-grid{display:grid;gap:0;border:1px solid var(--line)}
+.kv-cell{width:max(2.5rem,40px);height:max(2.5rem,40px);padding:0;border:1px solid var(--line);border-radius:0;background:var(--paper);cursor:pointer;font:400 1.25rem var(--maths);color:var(--ink)}
+.kv-cell[aria-pressed=true]{background:var(--var-soft);border-color:var(--var);box-shadow:inset 0 0 0 1px var(--var)}
+.kv-cell:focus-visible{outline:3px solid var(--var);outline-offset:-3px}
+.kv-cell:disabled{cursor:default;color:var(--ink)}
+.kv-grid.bad .kv-cell[aria-pressed=true]{background:var(--no-soft);border-color:var(--no);box-shadow:inset 0 0 0 1px var(--no)}
+.kv-grid.good .kv-cell[aria-pressed=true]{background:var(--go-soft);border-color:var(--go);box-shadow:inset 0 0 0 1px var(--go)}
+
+/* choices that are pictures */
+.kv-tiles{display:flex;flex-wrap:wrap;justify-content:center;align-items:stretch;gap:.5rem .6rem;width:100%}
+.kv-tile{flex:1 1 0;min-width:5.6rem;max-width:13rem;border:0;background:var(--paper);border-radius:1rem;padding:.45rem .4rem .25rem;cursor:pointer;box-shadow:0 .22rem 0 var(--line),inset 0 0 0 2px var(--line);margin-bottom:.22rem;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:.1rem}
+.kv-tile .kv-tp{display:flex;justify-content:center;align-items:flex-end;width:100%;flex:1}
+.kv-tile .kv-pic,.kv-tile .kv-fig{margin:0}
+.kv-cap{font-weight:700;font-size:.95rem;line-height:1.1}
+.kv-tile[aria-pressed=true]{box-shadow:0 .22rem 0 var(--var-deep),inset 0 0 0 3px var(--var);background:var(--var-soft)}
+.kv-tile.bad{box-shadow:0 .22rem 0 var(--no),inset 0 0 0 3px var(--no);background:var(--no-soft)}
+.kv-tile.good{box-shadow:0 .22rem 0 var(--go-deep),inset 0 0 0 3px var(--go);background:var(--go-soft)}
+.kv-tile:disabled{cursor:default;color:var(--ink)}
+
+
+/* finish screen */
+.recap .art .kv-svg{width:auto}
+.recap .art .kv-fig{width:auto !important}
+.kv-vl{font:400 13px var(--body);fill:var(--ink-2)}
+
+/* isometric drawings: three tones for the top, the left-hand side and the right-hand side of a cube */
+.kv-f{stroke-width:1.6;stroke-linejoin:round}
+.kv-f.known{stroke:var(--num-deep)}
+.kv-t.known{fill:var(--num-soft)}
+.kv-l.known{fill:#FFE38C}
+.kv-r.known{fill:#F5C84B}
+.kv-f.other{stroke:var(--var2)}
+.kv-t.other{fill:var(--var2-soft)}
+.kv-l.other{fill:#E2C4F1}
+.kv-r.other{fill:#CDA0E4}
+.kv-f.find{stroke:var(--var)}
+.kv-t.find{fill:var(--var-soft)}
+.kv-l.find{fill:#C6D8FE}
+.kv-r.find{fill:#A4C0FA}
+.kv-dot{fill:var(--ink-2);opacity:.4}
+.kv-base{fill:rgba(255,255,255,.55);stroke:var(--line);stroke-width:1.3;stroke-linejoin:round}
+.kv-boxl{fill:none;stroke:var(--ink-2);stroke-width:1.4;stroke-dasharray:5 4;stroke-linejoin:round}
+.kv-arrow{fill:none;stroke:var(--ink-2);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.kv-lab{font:400 15px var(--body);fill:var(--ink-2)}
+.kv-fig .kv-svg{width:100%}
+
+/* the layers of a building, pulled apart */
+.kv-layers{display:flex;flex-wrap:nowrap;justify-content:center;align-items:flex-end;gap:.4rem .7rem;max-width:100%;flex:0 1 auto;min-width:0}
+.kv-layers .kv-fig{margin:0;flex:0 1 auto;min-width:0}
+.kv-row>.kv-layers{margin:0}
+
+/* pairs of drawings */
+.kv-fig{margin:0 auto;display:flex;flex-direction:column;align-items:center;gap:.15rem;max-width:100%}
+.kv-fig figcaption{font-size:.85rem;color:var(--ink-2);line-height:1.2;text-align:center;white-space:nowrap}
+.kv-foot{font-size:.8rem;color:var(--ink-2);line-height:1.1}
+.kv-shade{width:auto}
+
+/* a building in an oblique view (from top-front-and-side-views) */
+.kv-of{stroke-width:1.6;stroke-linejoin:round}
+.kv-of.known{fill:var(--num-soft);stroke:var(--num-deep)}
+.kv-of.other{fill:var(--var2-soft);stroke:var(--var2)}
+.kv-osh{fill:rgba(0,0,0,.09);stroke:none}
+.kv-obase{stroke:var(--line);stroke-width:1.3}
+.kv-oarrow{fill:none;stroke:var(--ink-2);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.kv-ol{font:400 15px var(--body);fill:var(--ink-2)}
+.kn-tiles.kn-fourt .kn-tile{flex:1 1 0}
+@media (max-width:34rem){.kn-tiles.kn-fourt .kn-tile{flex:0 1 calc(50% - .3rem)}}
+
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="top"><div class="wrap">
+    <div class="top-row">
+      <a class="icon-btn" id="close" href="index.html" aria-label="Back to the course map"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 5l10 10M15 5L5 15" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></a>
+      <div class="progress" id="progress"></div>
+      <span class="count" id="count"></span>
+      <button type="button" class="icon-btn" id="menuBtn" aria-label="Lesson menu" aria-expanded="false"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="4" cy="10" r="1.8" fill="currentColor"/><circle cx="10" cy="10" r="1.8" fill="currentColor"/><circle cx="16" cy="10" r="1.8" fill="currentColor"/></svg></button>
+    </div>
+    <div class="menu" id="menu" hidden>
+      <button type="button" id="back">Previous card</button>
+      <button type="button" id="restart">Restart the lesson</button>
+      <button type="button" id="unlock">Unlock all cards (teacher)</button>
+    </div>
+  </div></header>
+  <main id="main"><div class="wrap card" id="card">
+    <p class="part1" id="part1" hidden></p>
+    <h1 class="prompt" id="prompt"></h1>
+    <p class="sub" id="sub"></p>
+    <div class="stage" id="stage"></div>
+    <div class="ctl" id="ctl"></div>
+  </div></main>
+  <footer class="dock" id="dock"><div class="wrap">
+    <div class="fb" id="fb" role="status" aria-live="polite"></div>
+    <div class="acts">
+      <button type="button" class="btn ghost again-btn" id="startOver"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4.5 10a5.5 5.5 0 1 0 1.7-4" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><path d="M5.4 2.6v3.8h3.8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Start over</span></button>
+      <button type="button" class="why-chip" id="whyBtn" hidden>Why?</button>
+      <button type="button" class="btn ghost" id="showMe" hidden>Show me</button>
+      <button type="button" class="btn ghost" id="skip" hidden>Next</button>
+      <button type="button" class="btn ghost" id="again" hidden>Start again</button>
+      <button type="button" class="btn primary" id="primary" disabled>Check</button>
+    </div>
+  </div></footer>
+  <div class="whysheet" id="why" hidden role="dialog" aria-modal="true" aria-labelledby="whyTitle">
+    <div class="why-panel"><div class="wrap">
+      <h2 id="whyTitle">Why</h2>
+      <div class="why-body" id="whyBody"></div>
+      <button type="button" class="btn primary" id="whyOk">Got it</button>
+    </div></div>
+  </div>
+  <div class="termpop" id="termPop" hidden role="note" aria-live="polite"></div>
+</div>
+
+<script>
+(() => {
+'use strict';
+
+/* ---------- lesson settings (written by build_cards.py) ---------- */
+const LESSON = {"slug": "check-nets-and-views", "title": "Level Check: Nets and views", "version": 1, "map": "index.html", "next": {"title": "Dice experiments: predicted and actual", "href": "dice-experiments.html"}, "kind": "check", "review": {"nets": "Nets of prisms and pyramids", "top-front-and-side-views": "Top, front and side views", "isometric-drawings": "Isometric drawings"}};
+
+/* ===================== this lesson: helpers, components, cards ===================== */
+/* ---------- helpers ---------- */
+const $ = (s, r = document) => r.querySelector(s);
+const h = html => { const t = document.createElement('template'); t.innerHTML = html.trim(); return t.content.firstElementChild; };
+const mx = s => '<span class="m">' + s + '</span>';
+const plural = (n, word) => n + ' ' + word + (n === 1 ? '' : 's');
+const andList = a => a.length < 2 ? String(a[0]) : a.slice(0, -1).join(', ') + ' and ' + a[a.length - 1];
+const more = (a, b) => Object.assign({}, a, b);
+
+/* ---------- components ---------- */
+function makeChoices(host, items, ctx, multi) {
+  const wrap = h('<div class="choices" role="group"></div>');
+  const btns = items.map(html => {
+    const b = h('<button type="button" class="choice" aria-pressed="false">' + html + '</button>');
+    b.onclick = () => {
+      if (multi) b.setAttribute('aria-pressed', b.getAttribute('aria-pressed') !== 'true');
+      else btns.forEach(x => x.setAttribute('aria-pressed', x === b));
+      btns.forEach(x => x.classList.remove('bad', 'good'));
+      ctx.touch(sel().length > 0);
+    };
+    wrap.append(b);
+    return b;
+  });
+  const sel = () => btns.map((b, i) => b.getAttribute('aria-pressed') === 'true' ? i : -1).filter(i => i >= 0);
+  host.append(wrap);
+  return {
+    wrap, sel,
+    mark: (i, c) => btns[i].classList.add(c),
+    set: arr => btns.forEach((b, i) => b.setAttribute('aria-pressed', arr.includes(i))),
+    lock: () => btns.forEach(b => { b.disabled = true; })
+  };
+}
+
+// A typed whole number. post: the unit shown after the box.
+function makeAnswer(host, label, ctx, post) {
+  const row = h('<div class="answer"><label for="ans">' + label + '</label><span class="kv-box">' +
+    '<input id="ans" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" maxlength="8">' + (post ? '<span class="m">' + post + '</span>' : '') + '</span></div>');
+  const inp = $('input', row);
+  inp.addEventListener('input', () => { inp.classList.remove('bad', 'good'); ctx.touch(inp.value.trim() !== ''); });
+  inp.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); ctx.submit(); } });
+  host.append(row);
+  return {
+    value: () => { const v = inp.value.replace(/[\s,$]/g, ''); return /^\d+(\.\d+)?$/.test(v) ? +v : NaN; },
+    mark: c => { inp.classList.remove('bad', 'good'); if (c) inp.classList.add(c); },
+    set: v => { inp.value = v; },
+    lock: () => { inp.disabled = true; }
+  };
+}
+const NUM = 'Type a number, using digits only.';
+
+// Why? panels: the card's picture, width in rem, beside two short lines of working.
+const whyBox = (pic, width, lines) => '<div class="kv-wy"><div class="kv-wy-pic" style="width:' + width + 'rem">' + pic + '</div><div class="kv-wy-t">' + lines.map(l => '<p>' + l + '</p>').join('') + '</div></div>';
+const whyNet = (pic, width, lines) => '<div class="kn-wy"><div class="kn-wy-pic" style="width:' + width + 'rem">' + pic + '</div><div class="kn-wy-t">' + lines.map(l => '<p>' + l + '</p>').join('') + '</div></div>';
+
+/* ---------- buildings of cubes and their views ---------- */
+// A building is a height map: rows of numbers, the back row first, each number the cubes stacked on that square of
+// the base. Every cube sits on the ground or on another cube, so the map leaves nothing out.
+// views(heights) returns the three views of a building:
+//   top:   rows of true or false (the back row first): is there a stack on that square?
+//   front: the height of each column of the front view, from left to right (the tallest stack in that column),
+//   side:  the height of each column of the view from the right, from left to right. Seen from the right the front
+//          of the building is on the left, so this runs from the front row to the back row.
+function views(hm) {
+  const cols = hm[0].length;
+  return {
+    top: hm.map(r => r.map(v => v > 0)),
+    front: Array.from({ length: cols }, (_, c) => Math.max(...hm.map(r => r[c]))),
+    side: hm.map(r => Math.max(...r)).reverse()
+  };
+}
+const total = hm => hm.reduce((s, r) => s + r.reduce((a, b) => a + b, 0), 0);
+const sameList = (a, b) => a.length === b.length && a.every((v, i) => v === b[i]);
+const sameGrid = (a, b) => a.length === b.length && a.every((r, i) => sameList(r, b[i]));
+// the squares shaded in a view that is `rows` squares high, from the height of each of its columns
+const colCells = (hts, rows) => Array.from({ length: rows }, (_, r) => hts.map(v => rows - 1 - r < v));
+// the height of each column of a shaded grid, or null if a column has a gap under a shaded square
+const cellCols = cells => {
+  const rows = cells.length, out = [];
+  for (let c = 0; c < cells[0].length; c++) {
+    let n = 0;
+    while (n < rows && cells[rows - 1 - n][c]) n++;
+    for (let r = 0; r < rows - n; r++) if (cells[r][c]) return null;
+    out.push(n);
+  }
+  return out;
+};
+
+
+// A building drawn from its height map in an oblique view (after makeCubes in volume-of-rectangular-prisms): across
+// is across, back is drawn up and to the right at DX and DY for each cube, and up is up. The front, the top and the
+// right-hand side of each cube can be seen.
+// o: { h: the height map, k: pixels to a cube, zh: the height of the picture in cubes (default: the tallest stack),
+//      fill: 'known' (yellow, the default) or 'other' (purple: a second building),
+//      front: false leaves out the arrow and the word "front" under the front edge, s: scale on the page, say }
+const DX = 0.4, DY = 0.3;
+function buildBox(o) {
+  const R = o.h.length, C = o.h[0].length, zh = o.zh || Math.max(1, ...o.h.map(r => Math.max(...r))), k = o.k;
+  const pad = [6, 6, o.front === false ? 6 : 30, 6];
+  return { R, C, zh, pad, W: pad[3] + (C + R * DX) * k + pad[1], H: pad[0] + (zh + R * DY) * k + pad[2] };
+}
+function buildSvg(o) {
+  const { R, C, zh, pad, W, H } = buildBox(o), k = o.k, fill = o.fill || 'known';
+  const n1 = v => v.toFixed(1);
+  const P = (x, y, z) => [pad[3] + (x + y * DX) * k, pad[0] + (zh + R * DY - z - y * DY) * k];
+  const poly = (cls, a) => '<polygon class="' + cls + '" points="' + a.map(p => n1(p[0]) + ',' + n1(p[1])).join(' ') + '"/>';
+  let s = '';
+  // the base: one square for each place a stack can stand
+  for (let i = 0; i <= C; i++) { const p = P(i, 0, 0), q = P(i, R, 0); s += '<line class="kv-obase" x1="' + n1(p[0]) + '" y1="' + n1(p[1]) + '" x2="' + n1(q[0]) + '" y2="' + n1(q[1]) + '"/>'; }
+  for (let j = 0; j <= R; j++) { const p = P(0, j, 0), q = P(C, j, 0); s += '<line class="kv-obase" x1="' + n1(p[0]) + '" y1="' + n1(p[1]) + '" x2="' + n1(q[0]) + '" y2="' + n1(q[1]) + '"/>'; }
+  // cubes from the back row to the front, from the left to the right and from the ground up, so nearer cubes cover
+  for (let r = 0; r < R; r++) for (let c = 0; c < C; c++) for (let z = 0; z < o.h[r][c]; z++) {
+    const y = R - 1 - r;
+    const side = [P(c + 1, y, z), P(c + 1, y + 1, z), P(c + 1, y + 1, z + 1), P(c + 1, y, z + 1)];
+    s += poly('kv-of ' + fill, [P(c, y, z + 1), P(c + 1, y, z + 1), P(c + 1, y + 1, z + 1), P(c, y + 1, z + 1)]) +
+      poly('kv-of ' + fill, [P(c, y, z), P(c + 1, y, z), P(c + 1, y, z + 1), P(c, y, z + 1)]) + poly('kv-of ' + fill, side) + poly('kv-osh', side);
+  }
+  if (o.front !== false) {
+    const m = P(C / 2, 0, 0);
+    s += '<path class="kv-oarrow" d="M' + n1(m[0] - 34) + ' ' + n1(m[1] + 24) + 'v-14m-5 6l5 -7l5 7"/><text class="kv-ol" x="' + n1(m[0] - 24) + '" y="' + n1(m[1] + 23) + '">front</text>';
+  }
+  return '<svg class="kv-svg" viewBox="0 0 ' + n1(W) + ' ' + n1(H) + '" role="img" aria-label="' + (o.say || 'A building made of cubes') + '">' + s + '</svg>';
+}
+const buildWidth = o => 'width:min(100%,' + (buildBox(o).W / 16 * (o.s || 1)).toFixed(2) + 'rem);--w:' + buildBox(o).W.toFixed(0);
+// A still building, as HTML.
+const buildPic = o => '<div class="kv-pic" style="' + buildWidth(o) + '">' + buildSvg(o) + '</div>';
+const sayBuild = hm => 'A building of cubes on a base ' + hm[0].length + ' squares wide and ' + hm.length + ' deep. Heights of the stacks, ' + hm.map((r, i) => (i === 0 ? 'back row' : i === hm.length - 1 ? 'front row' : 'next row') + ' from the left: ' + r.join(', ')).join('; ');
+
+// One view on a square grid, as HTML: a caption above a grid with the squares of the view shaded.
+// o: { cells: rows of true or false (the top row first), or cols: the height of each column with rows: the height of
+//      the grid in squares (default: the tallest column), labs: rows of numbers written in the squares (a top view
+//      with its heights; 0 is left blank), cap: the caption ('Front view'), u: pixels to a square (26),
+//      fill: 'known' (yellow, the default), 'find' (blue) or 'other' (purple), foot: a word under the grid ('front'),
+//      s: scale on the page, say }
+function viewGrid(o) {
+  const cells = o.cells || colCells(o.cols, o.rows || Math.max(1, ...o.cols)), R = cells.length, C = cells[0].length, u = o.u || 26, fill = o.fill || 'known';
+  const foot = o.foot ? 17 : 0, W = C * u + 4, H = R * u + 4 + foot;
+  let s = '';
+  cells.forEach((row, r) => row.forEach((on, c) => {
+    s += '<rect class="kv-c' + (on ? ' ' + fill : '') + '" x="' + (2 + c * u) + '" y="' + (2 + r * u) + '" width="' + u + '" height="' + u + '"/>';
+    if (o.labs && o.labs[r][c]) s += '<text class="kv-n" x="' + (2 + c * u + u / 2) + '" y="' + (2 + r * u + u / 2 + 6) + '" text-anchor="middle">' + o.labs[r][c] + '</text>';
+  }));
+  if (o.foot) s += '<text class="kv-vl" x="' + W / 2 + '" y="' + (H - 3) + '" text-anchor="middle">' + o.foot + '</text>';
+  const say = o.say || ((o.cap || 'A view') + ': ' + (o.cols ? 'columns ' + o.cols.join(', ') + ' squares tall, from the left' : cells.map((row, r) => 'row ' + (r + 1) + ' ' + row.map((on, c) => o.labs ? o.labs[r][c] : on ? 'shaded' : 'blank').join(', ')).join('; ')));
+  return '<figure class="kv-fig" style="width:' + (W / 16 * (o.s || 1)).toFixed(2) + 'rem">' + (o.cap ? '<figcaption>' + o.cap + '</figcaption>' : '') +
+    '<svg class="kv-svg" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="' + say + '">' + s + '</svg></figure>';
+}
+// the three views of a building side by side, as HTML (side: the view from the right)
+const threeViews = (hm, o) => { const v = views(hm), rows = Math.max(...v.front); return '<div class="kv-views">' + viewGrid(more({ cells: v.top, cap: 'Top view', foot: 'front' }, o)) + viewGrid(more({ cols: v.front, rows, cap: 'Front view' }, o)) + viewGrid(more({ cols: v.side, rows, cap: 'Side view' }, o)) + '</div>'; };
+
+// A grid the student shades, to draw a view. o: { rows, cols, cap: the caption, foot: a word under the grid }.
+// Every square is a button at least 40 px wide; tapping it shades it blue or clears it. cells() gives rows of true
+// or false (the top row first), set(cells) shades, mark('bad' or 'good') colours the grid, lock() ends tapping.
+function makeView(host, o, ctx) {
+  const wrap = h('<figure class="kv-fig kv-shade">' + (o.cap ? '<figcaption>' + o.cap + '</figcaption>' : '') + '<div class="kv-grid" role="group" aria-label="' + (o.cap || 'Your drawing') + '" style="grid-template-columns:repeat(' + o.cols + ',auto)"></div>' + (o.foot ? '<span class="kv-foot">' + o.foot + '</span>' : '') + '</figure>');
+  const grid = $('.kv-grid', wrap), btns = [];
+  for (let r = 0; r < o.rows; r++) for (let c = 0; c < o.cols; c++) {
+    const b = h('<button type="button" class="kv-cell" aria-pressed="false" aria-label="Row ' + (r + 1) + ', column ' + (c + 1) + '"></button>');
+    b.onclick = () => { b.setAttribute('aria-pressed', b.getAttribute('aria-pressed') !== 'true'); grid.classList.remove('bad', 'good'); ctx.touch(btns.some(x => x.getAttribute('aria-pressed') === 'true')); };
+    btns.push(b); grid.append(b);
+  }
+  host.append(wrap);
+  return {
+    cells: () => Array.from({ length: o.rows }, (_, r) => Array.from({ length: o.cols }, (_, c) => btns[r * o.cols + c].getAttribute('aria-pressed') === 'true')),
+    set: cells => btns.forEach((b, i) => b.setAttribute('aria-pressed', !!cells[Math.floor(i / o.cols)][i % o.cols])),
+    mark: cls => { grid.classList.remove('bad', 'good'); if (cls) grid.classList.add(cls); },
+    lock: () => btns.forEach(b => { b.disabled = true; })
+  };
+}
+
+/* ---------- isometric drawings ---------- */
+// turnMap(heights, corner): the height map turned so that the corner of the building nearest the viewer becomes its
+// front right corner. corner: 'FR' (front right, no turn), 'FL' (front left), 'BL' (back left) or 'BR' (back right).
+function turnMap(hm, corner) {
+  const R = hm.length, C = hm[0].length;
+  if (corner === 'BL') return hm.map((r, i) => r.map((_, j) => hm[R - 1 - i][C - 1 - j]));
+  if (corner === 'FL') return Array.from({ length: C }, (_, i) => Array.from({ length: R }, (_, j) => hm[j][C - 1 - i]));
+  if (corner === 'BR') return Array.from({ length: C }, (_, i) => Array.from({ length: R }, (_, j) => hm[R - 1 - j][i]));
+  return hm;
+}
+// isoPic(o): an isometric drawing of a cube building, as HTML, made from its height map and a viewing corner, on a
+// grid of dots. The viewer stands at one corner of the building and looks down on it, so the top of each cube and
+// two of its sides can be seen: the top is the lightest tone, the side on the left is darker and the side on the
+// right is the darkest. Every corner of every cube lands on a dot. Cubes are drawn from the furthest to the nearest,
+// and a face that touches another cube is left out, so a hidden cube is not drawn.
+// o: { h: the height map (rows of stack heights, the back row first), corner: the corner nearest the viewer, 'FR'
+//      (front right, the default), 'FL', 'BL' or 'BR', k: pixels to a cube edge, zh: the height of the picture in
+//      cubes (default: the tallest stack), fill: 'known' (yellow, the default), 'other' (purple) or 'find' (blue),
+//      front: false leaves out the arrow and the word "front" (they are drawn only from 'FR' and 'FL', where the
+//      front of the building can be seen), base: true draws the squares of the base on the ground,
+//      box: n draws the dashed outline of a full box n cubes high on the same base, dots: false leaves out the dots,
+//      cap: a caption above the drawing, s: scale on the page, say: the description for a screen reader }
+const ISO = Math.sqrt(3) / 2;
+function isoGeo(o) {
+  const corner = o.corner || 'FR', m = turnMap(o.h, corner), R = m.length, C = m[0].length, k = o.k;
+  const zh = Math.max(o.zh || 0, o.box || 0) || Math.max(1, ...m.map(r => Math.max(...r)));
+  // across (x) is drawn down and to the right, back (y) up and to the right, and up (z) straight up
+  const raw = (x, y, z) => [(x + y) * ISO * k, ((x - y) / 2 - z) * k];
+  let x0 = 0, x1 = (C + R) * ISO * k, y1 = C / 2 * k, tail = null, tip = null;
+  const y0 = (-R / 2 - zh) * k;
+  if (o.front !== false && (corner === 'FR' || corner === 'FL')) {
+    tail = corner === 'FR' ? raw(C / 2, -1.5, 0) : raw(C + 1.5, R / 2, 0);
+    tip = corner === 'FR' ? raw(C / 2, -0.4, 0) : raw(C + 0.4, R / 2, 0);
+    x0 = Math.min(x0, tail[0] - 22); x1 = Math.max(x1, tail[0] + 22); y1 = Math.max(y1, tail[1] + 20);
+  }
+  const pad = 7;
+  return { m, R, C, k, zh, raw, tail, tip, x0, x1, y0, y1, ox: pad - x0, oy: pad - y0, W: x1 - x0 + 2 * pad, H: y1 - y0 + 2 * pad };
+}
+function isoSvg(o) {
+  const g = isoGeo(o), { m, R, C, k, zh } = g, fill = o.fill || 'known';
+  const n1 = v => v.toFixed(1);
+  const xy = (x, y, z) => { const p = g.raw(x, y, z); return [p[0] + g.ox, p[1] + g.oy]; };
+  const pt = (x, y, z) => { const p = xy(x, y, z); return n1(p[0]) + ',' + n1(p[1]); };
+  const quad = (cls, a) => '<polygon class="' + cls + '" points="' + a.join(' ') + '"/>';
+  const ht = (x, y) => x < 0 || x >= C || y < 0 || y >= R ? 0 : m[R - 1 - y][x];
+  let s = '';
+  // the dot paper: one dot wherever a corner of a cube could be
+  if (o.dots !== false) {
+    const sx = ISO * k, sy = k / 2;
+    for (let i = Math.ceil((g.x0 - 3) / sx); i <= Math.floor((g.x1 + 3) / sx); i++)
+      for (let j = Math.ceil((g.y0 - 3) / sy); j <= Math.floor((g.y1 + 3) / sy); j++)
+        if ((i + j) % 2 === 0) s += '<circle class="kv-dot" cx="' + n1(i * sx + g.ox) + '" cy="' + n1(j * sy + g.oy) + '" r="1.3"/>';
+  }
+  if (o.base) for (let y = 0; y < R; y++) for (let x = 0; x < C; x++) s += quad('kv-base', [pt(x, y, 0), pt(x + 1, y, 0), pt(x + 1, y + 1, 0), pt(x, y + 1, 0)]);
+  // cubes from the back to the front, from the left to the right and from the ground up, so nearer cubes cover
+  for (let y = R - 1; y >= 0; y--) for (let x = 0; x < C; x++) for (let z = 0, n = ht(x, y); z < n; z++) {
+    if (ht(x, y - 1) <= z) s += quad('kv-f kv-l ' + fill, [pt(x, y, z), pt(x + 1, y, z), pt(x + 1, y, z + 1), pt(x, y, z + 1)]);
+    if (ht(x + 1, y) <= z) s += quad('kv-f kv-r ' + fill, [pt(x + 1, y, z), pt(x + 1, y + 1, z), pt(x + 1, y + 1, z + 1), pt(x + 1, y, z + 1)]);
+    if (z === n - 1) s += quad('kv-f kv-t ' + fill, [pt(x, y, z + 1), pt(x + 1, y, z + 1), pt(x + 1, y + 1, z + 1), pt(x, y + 1, z + 1)]);
+  }
+  if (o.box) {
+    const H = o.box;
+    s += quad('kv-boxl', [pt(0, 0, H), pt(C, 0, H), pt(C, R, H), pt(0, R, H)]) + quad('kv-boxl', [pt(0, 0, 0), pt(C, 0, 0), pt(C, 0, H), pt(0, 0, H)]) +
+      quad('kv-boxl', [pt(C, 0, 0), pt(C, R, 0), pt(C, R, H), pt(C, 0, H)]);
+  }
+  if (g.tail) {
+    const a = [g.tail[0] + g.ox, g.tail[1] + g.oy], b = [g.tip[0] + g.ox, g.tip[1] + g.oy];
+    const len = Math.hypot(b[0] - a[0], b[1] - a[1]), ux = (b[0] - a[0]) / len, uy = (b[1] - a[1]) / len;
+    const barb = sgn => n1(b[0] - 8 * ux + sgn * 5 * uy) + ' ' + n1(b[1] - 8 * uy - sgn * 5 * ux);
+    s += '<path class="kv-arrow" d="M' + n1(a[0]) + ' ' + n1(a[1]) + 'L' + n1(b[0]) + ' ' + n1(b[1]) + 'M' + barb(1) + 'L' + n1(b[0]) + ' ' + n1(b[1]) + 'L' + barb(-1) + '"/>' +
+      '<text class="kv-lab" x="' + n1(a[0]) + '" y="' + n1(a[1] + 16) + '" text-anchor="middle">front</text>';
+  }
+  return '<svg class="kv-svg" viewBox="0 0 ' + n1(g.W) + ' ' + n1(g.H) + '" role="img" aria-label="' + (o.say || 'An isometric drawing of a building made of cubes') + '">' + s + '</svg>';
+}
+const isoRem = o => (isoGeo(o).W / 16 * (o.s || 1)).toFixed(2) + 'rem';
+const isoPic = o => o.cap ? '<figure class="kv-fig" style="width:' + isoRem(o) + '"><figcaption>' + o.cap + '</figcaption>' + isoSvg(o) + '</figure>'
+  : '<div class="kv-pic" style="width:min(100%,' + isoRem(o) + ')">' + isoSvg(o) + '</div>';
+// The layers of a building pulled apart, as HTML: one isometric drawing for each layer, the bottom layer first, each
+// on the squares of the base. o: { k, count: true writes the number of cubes in each caption }.
+const layerMaps = hm => Array.from({ length: Math.max(...hm.map(r => Math.max(...r))) }, (_, z) => hm.map(r => r.map(v => v > z ? 1 : 0)));
+function layers(hm, o) {
+  const ls = layerMaps(hm), name = i => i === 0 ? 'Bottom layer' : i === ls.length - 1 ? 'Top layer' : ls.length === 3 ? 'Middle layer' : 'Layer ' + (i + 1);
+  return '<div class="kv-layers">' + ls.map((l, i) => isoPic({ h: l, k: o.k, base: true, front: false, cap: name(i) + (o.count ? ': ' + total(l) : ''), say: name(i) + ' of the building, pulled out' + (o.count ? ': ' + plural(total(l), 'cube') : '') })).join('') + '</div>';
+}
+
+// Choices that are pictures. items: [{ pic: HTML, cap: the letter under it, say: the description }]. sel(), set([...]),
+// mark(i, 'bad' or 'good') and lock() are as for makeChoices.
+function makePicTiles(host, items, ctx, cls) {
+  const wrap = h('<div class="kv-tiles ' + (cls || '') + '" role="group"></div>');
+  const btns = items.map(it => {
+    const b = h('<button type="button" class="kv-tile" aria-pressed="false" aria-label="' + it.say + '"><span class="kv-tp" aria-hidden="true">' + it.pic + '</span><span class="kv-cap">' + it.cap + '</span></button>');
+    b.onclick = () => { btns.forEach(x => { x.setAttribute('aria-pressed', x === b); x.classList.remove('bad', 'good'); }); ctx.touch(true); };
+    wrap.append(b);
+    return b;
+  });
+  host.append(wrap);
+  return {
+    wrap,
+    sel: () => btns.map((b, i) => b.getAttribute('aria-pressed') === 'true' ? i : -1).filter(i => i >= 0),
+    mark: (i, c) => btns[i].classList.add(c),
+    set: arr => btns.forEach((b, i) => b.setAttribute('aria-pressed', arr.includes(i))),
+    lock: () => btns.forEach(b => { b.disabled = true; })
+  };
+}
+
+
+/* ---------- nets that fold (from nets) ---------- */
+const vSub = (a, b) => [a[0] - b[0], a[1] - b[1], a[2] - b[2]];
+const vCross = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]];
+const vDot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
+const vMid = pts => pts.reduce((c, p) => [c[0] + p[0] / pts.length, c[1] + p[1] / pts.length, c[2] + p[2] / pts.length], [0, 0, 0]);
+// A net is a list of faces: { pts: the corners of the face lying flat, as [across, down] pairs in units,
+//   par: the index of the face it is hinged to (an earlier face in the list; the first face has none and stays on
+//        the table), ang: how many degrees it turns about that hinge when the net is folded (default 90) }.
+// prepNet finds each hinge (the edge a face shares with its parent) and then folds the net once to work out:
+//   net.free: the edges that are not hinges, as keys 'face:edge' (edge e of a face runs from corner e to the next),
+//   net.pair: the pairing table, { 'face:edge': 'face:edge' }: the two edges that meet when the net is folded,
+//   net.clash: the faces that land on top of another face (none for a true net).
+const RAD = Math.PI / 180;
+const near2 = (p, q) => Math.abs(p[0] - q[0]) < 1e-6 && Math.abs(p[1] - q[1]) < 1e-6;
+const near3 = (p, q) => Math.abs(p[0] - q[0]) < 1e-4 && Math.abs(p[1] - q[1]) < 1e-4 && Math.abs(p[2] - q[2]) < 1e-4;
+// the point p turned by th about the line through a in the direction u (a and u lie in the table)
+function turn(p, a, u, th) {
+  const v = [p[0] - a[0], p[1] - a[1], p[2]], c = Math.cos(th), s = Math.sin(th), d = u[0] * v[0] + u[1] * v[1];
+  return [a[0] + v[0] * c + u[1] * v[2] * s + u[0] * d * (1 - c), a[1] + v[1] * c - u[0] * v[2] * s + u[1] * d * (1 - c), v[2] * c + (u[0] * v[1] - u[1] * v[0]) * s];
+}
+// every face of the net in space when it is folded t of the way (0 flat, 1 folded); up from the table is positive
+function fold3(net, t) {
+  return net.faces.map((f, i) => {
+    let pts = f.pts.map(p => [p[0], p[1], 0]);
+    for (let j = i; net.faces[j].par != null; j = net.faces[j].par) {
+      const g = net.faces[j];
+      pts = pts.map(p => turn(p, g.a, g.u, g.s * (g.ang == null ? 90 : g.ang) * RAD * t));
+    }
+    return pts;
+  });
+}
+function prepNet(faces) {
+  const net = { faces, free: [], pair: {}, clash: [] }, hinge = {};
+  faces.forEach((f, i) => {
+    if (f.par == null) return;
+    const p = faces[f.par], n = f.pts.length, m = p.pts.length;
+    for (let e = 0; e < n; e++) for (let j = 0; j < m; j++) {
+      const a = f.pts[e], b = f.pts[(e + 1) % n], c = p.pts[j], d = p.pts[(j + 1) % m];
+      if ((near2(a, c) && near2(b, d)) || (near2(a, d) && near2(b, c))) {
+        const len = Math.hypot(b[0] - a[0], b[1] - a[1]), mid = f.pts.reduce((q, r) => [q[0] + r[0] / n, q[1] + r[1] / n], [0, 0]);
+        f.a = a; f.u = [(b[0] - a[0]) / len, (b[1] - a[1]) / len];
+        f.s = f.u[0] * (mid[1] - a[1]) - f.u[1] * (mid[0] - a[0]) > 0 ? 1 : -1;
+        hinge[i + ':' + e] = hinge[f.par + ':' + j] = true;
+      }
+    }
+  });
+  const b0 = faces.find(f => f.par == null).pts;
+  net.c = b0.reduce((q, r) => [q[0] + r[0] / b0.length, q[1] + r[1] / b0.length], [0, 0]);
+  const F = fold3(net, 1), mids = F.map(vMid);
+  faces.forEach((f, i) => f.pts.forEach((_, e) => { if (!hinge[i + ':' + e]) net.free.push(i + ':' + e); }));
+  const ends = k => { const q = k.split(':'), pts = F[+q[0]]; return [pts[+q[1]], pts[(+q[1] + 1) % pts.length]]; };
+  net.free.forEach(k => {
+    const a = ends(k), same = net.free.filter(k2 => { if (k2 === k) return false; const b = ends(k2); return (near3(a[0], b[0]) && near3(a[1], b[1])) || (near3(a[0], b[1]) && near3(a[1], b[0])); });
+    if (same.length === 1) net.pair[k] = same[0];
+  });
+  mids.forEach((c, i) => { if (mids.some((d, j) => j !== i && near3(c, d))) net.clash.push(i); });
+  return net;
+}
+// A net of unit squares. cells: [[column, row] or [column, row, parent]], the base first; a cell is hinged to the
+// first earlier cell beside it unless a parent is given (needed where the squares make a ring).
+const gridNet = cells => prepNet(cells.map((c, i) => ({ pts: [[c[0], c[1]], [c[0] + 1, c[1]], [c[0] + 1, c[1] + 1], [c[0], c[1] + 1]],
+  par: !i ? null : c[2] != null ? c[2] : cells.findIndex((d, j) => j < i && Math.abs(d[0] - c[0]) + Math.abs(d[1] - c[1]) === 1) })));
+// A net of rectangles. rs: [[x, y, width, height, parent]], the base first (no parent).
+const rectFace = r => ({ pts: [[r[0], r[1]], [r[0] + r[2], r[1]], [r[0] + r[2], r[1] + r[3]], [r[0], r[1] + r[3]]], par: r[4] == null ? null : r[4] });
+const rectNet = rs => prepNet(rs.map(rectFace));
+// A net of a prism with equilateral ends: n rectangles side by side (each s wide and len long, hinged in a chain
+// from the first, or from the one numbered base, which stays on the table) and triangles on them. tris: [[rectangle, 'top' or 'bottom']]. flip: true lays the strip on its side.
+function triStrip(s, len, n, tris, flip, base) {
+  const th = s * Math.sqrt(3) / 2, faces = [];
+  for (let i = 0; i < n; i++) faces.push({ pts: [[i * s, th], [i * s + s, th], [i * s + s, th + len], [i * s, th + len]], par: i === (base || 0) ? null : i < (base || 0) ? i + 1 : i - 1, ang: 120 });
+  tris.forEach(t => { const x = t[0] * s; faces.push({ pts: t[1] === 'top' ? [[x, th], [x + s / 2, 0], [x + s, th]] : [[x, th + len], [x + s, th + len], [x + s / 2, 2 * th + len]], par: t[0] }); });
+  if (flip) faces.forEach(f => { f.pts = f.pts.map(p => [p[1], p[0]]); });
+  return prepNet(faces);
+}
+
+// The view. A flat net is seen from straight above. As it folds the view tips over and turns a little, so that
+// the folded solid is seen from the front and above (net.yaw, in degrees, sets another turn for one net, so that an
+// open side faces the front). Each point comes back as [across, down, how near it is].
+const TILT = 58 * RAD, YAW = -24 * RAD;
+function project(net, t) {
+  const c = net.c, ti = TILT * t, ya = (net.yaw == null ? YAW : net.yaw * RAD) * t, cy = Math.cos(ya), sy = Math.sin(ya), ct = Math.cos(ti), st = Math.sin(ti);
+  return fold3(net, t).map(pts => pts.map(p => {
+    const x = p[0] - c[0], y = p[1] - c[1], x2 = x * cy - y * sy, y2 = x * sy + y * cy;
+    return [c[0] + x2, c[1] + y2 * ct - p[2] * st, y2 * st + p[2] * ct];
+  }));
+}
+const extent = polys => {
+  const xs = [], ys = [];
+  polys.forEach(a => a.forEach(p => { xs.push(p[0]); ys.push(p[1]); }));
+  const x0 = Math.min(...xs), x1 = Math.max(...xs), y0 = Math.min(...ys), y1 = Math.max(...ys);
+  return { x0, y0, w: x1 - x0, h: y1 - y0, cx: (x0 + x1) / 2, cy: (y0 + y1) / 2 };
+};
+
+// A net as SVG, flat or part folded. o: { net, t: how far it is folded (0 flat, the default, to 1),
+//   u: pixels to a unit (40), pad: [top, right, bottom, left] in pixels,
+//   plain: true leaves the faces white, so that a marked face stands out (otherwise every face is yellow),
+//   fill: { face: 'known' (yellow), 'find' (blue) or 'second' (purple) },
+//   labs: { face: a label written on the face; one that starts with ? is blue },
+//   edges: [{ k: 'face:edge', cls: 'known', 'find' or 'second' }] edges drawn thick in a colour,
+//   tap: 'face' or 'edge' makes the faces, or the edges that are not folds, into buttons (flat net only; every
+//        target is at least 32 px), can: the faces that can be tapped (default all), skip: the edges that cannot
+//        (a marked edge), sel: the one chosen (blue),
+//   clash: true colours the faces that land on another face amber once the net is folded,
+//   places: [{ pts, lab }] dashed outlines where one more face could go (flat net only),
+//   meas: { x, y0, y1, lab } a measuring line down the page at x, labelled on its left (flat net only),
+//   room: true keeps room for the folded solid, so the picture is the same size at every stage of the fold,
+//   box: [width, height] in units makes the picture at least that large (rows of pictures at one scale),
+//   s: scale on the page, say: the description }
+// netDraw returns { svg, W, H, segs: where each edge that can be tapped is, in pixels }.
+function netDraw(o, live) {
+  const net = o.net, t = o.t || 0, u = o.u || 40, pad = o.pad || [5, 5, 5, 5], flat = t === 0;
+  const pr = project(net, t), places = flat ? (o.places || []) : [];
+  let bx, sh = [0, 0];
+  if (o.room || o.box) {
+    const fl = extent(net.faces.map(f => f.pts).concat((o.places || []).map(p => p.pts)));
+    const fo = net.fo || (net.fo = extent(project(net, 1)));
+    const w = Math.max(fl.w, o.room ? fo.w : 0, o.box ? o.box[0] : 0), hh = Math.max(fl.h, o.room ? fo.h : 0, o.box ? o.box[1] : 0);
+    bx = { x0: fl.cx - w / 2, y0: fl.cy - hh / 2, w, h: hh };
+    sh = [t * (fl.cx - fo.cx), t * (fl.cy - fo.cy)];
+  } else bx = extent(pr.concat(places.map(p => p.pts)));
+  const X = p => [pad[3] + (p[0] + sh[0] - bx.x0) * u, pad[0] + (p[1] + sh[1] - bx.y0) * u];
+  const W = pad[3] + bx.w * u + pad[1], H = pad[0] + bx.h * u + pad[2];
+  const n1 = v => v.toFixed(1), ptsOf = a => a.map(p => n1(X(p)[0]) + ',' + n1(X(p)[1])).join(' ');
+  const mid = a => a.reduce((c, p) => [c[0] + p[0] / a.length, c[1] + p[1] / a.length, c[2] + (p[2] || 0) / a.length], [0, 0, 0]);
+  const txt = (p, t2, cls) => '<text class="kn-l' + (String(t2)[0] === '?' ? ' q' : '') + (cls ? ' ' + cls : '') + '" x="' + n1(p[0]) + '" y="' + n1(p[1] + 5.5) + '" text-anchor="middle">' + t2 + '</text>';
+  const fills = o.fill || {}, labs = o.labs || {}, selFace = o.tap === 'face' && o.sel != null ? +o.sel : -1;
+  const order = pr.map((a, i) => i).sort((i, j) => mid(pr[i])[2] - mid(pr[j])[2] || i - j);
+  let s = '', hits = '';
+  const segs = {};
+  order.forEach(i => {
+    const a = pr[i], pts = ptsOf(a);
+    const cls = o.clash && t > 0.97 && net.clash.includes(i) ? 'clash' : i === selFace ? 'find sel' : fills[i] || (o.plain ? 'plain' : 'known');
+    s += '<polygon class="kn-f ' + cls + '" points="' + pts + '"/>';
+    if (!flat) {
+      const n = vCross(vSub(a[1], a[0]), vSub(a[2], a[0])), facing = Math.abs(n[2]) / (Math.hypot(n[0], n[1], n[2]) || 1);
+      s += '<polygon class="kn-sh" fill-opacity="' + (0.2 * (1 - facing)).toFixed(3) + '" points="' + pts + '"/>';
+    }
+    if (labs[i] != null) s += txt(X(mid(a)), labs[i]);
+  });
+  const seg = k => { const q = k.split(':'), a = pr[+q[0]]; return X(a[+q[1]]).concat(X(a[(+q[1] + 1) % a.length])); };
+  const edges = (o.edges || []).concat(o.tap === 'edge' && o.sel ? [{ k: o.sel, cls: 'find sel' }] : []);
+  edges.forEach(e => { const g = seg(e.k); s += '<line class="kn-e ' + e.cls + '" x1="' + n1(g[0]) + '" y1="' + n1(g[1]) + '" x2="' + n1(g[2]) + '" y2="' + n1(g[3]) + '"/>'; });
+  places.forEach(p => { s += '<polygon class="kn-place" points="' + ptsOf(p.pts) + '"/>' + txt(X(mid(p.pts)), p.lab, 'q big'); });
+  if (flat && o.meas) {
+    const m = o.meas, p = X([m.x, m.y0]), q = X([m.x, m.y1]);
+    s += '<path class="kn-un" d="M' + n1(p[0] - 5) + ' ' + n1(p[1]) + 'h10M' + n1(p[0]) + ' ' + n1(p[1]) + 'V' + n1(q[1]) + 'M' + n1(q[0] - 5) + ' ' + n1(q[1]) + 'h10"/>' +
+      '<text class="kn-l' + (m.lab[0] === '?' ? ' q' : '') + '" x="' + n1(p[0] - 10) + '" y="' + n1((p[1] + q[1]) / 2 + 5.5) + '" text-anchor="end">' + m.lab + '</text>';
+  }
+  if (live && flat && o.tap === 'face') net.faces.forEach((f, i) => {
+    if (o.can && !o.can.includes(i)) return;
+    hits += '<polygon class="kn-hit" points="' + ptsOf(pr[i]) + '" data-k="' + i + '" tabindex="0" role="button" aria-pressed="' + (i === selFace) + '" aria-label="Square ' + (i + 1) + '"/>';
+  });
+  if (live && flat && o.tap === 'edge') net.free.forEach((k, n) => {
+    if (o.skip && o.skip.includes(k)) return;
+    const g = segs[k] = seg(k), len = Math.hypot(g[2] - g[0], g[3] - g[1]) || 1, cut = Math.min(5, len / 5), ux = (g[2] - g[0]) / len, uy = (g[3] - g[1]) / len;
+    const a = [g[0] + ux * cut, g[1] + uy * cut], b = [g[2] - ux * cut, g[3] - uy * cut], nx = -uy * 18, ny = ux * 18;
+    hits += '<polygon class="kn-ehit" points="' + [[a[0] + nx, a[1] + ny], [b[0] + nx, b[1] + ny], [b[0] - nx, b[1] - ny], [a[0] - nx, a[1] - ny]].map(q => n1(q[0]) + ',' + n1(q[1])).join(' ') + '" data-k="' + k + '" tabindex="0" role="button" aria-pressed="' + (k === o.sel) + '" aria-label="Edge ' + (n + 1) + '"/>';
+  });
+  return { W, H, segs, svg: '<svg class="kn-svg" viewBox="0 0 ' + n1(W) + ' ' + n1(H) + '" role="' + (hits ? 'group' : 'img') + '" aria-label="' + (o.say || 'A net') + '">' + s + hits + '</svg>' };
+}
+const netSvg = o => netDraw(o, false).svg;
+const netWidth = o => { const W = netDraw(o, false).W; return 'width:min(100%,' + (W / 16 * (o.s || 1)).toFixed(2) + 'rem);--w:' + W.toFixed(0); };
+// A still net (flat, part folded or folded), to scale, as HTML.
+const netPic = o => '<div class="kn-pic" style="' + netWidth(o) + '">' + netSvg(o) + '</div>';
+
+// Runs draw(t) from one stage of the fold to another over about a second (at once with reduced motion).
+function tween(el, from, to, draw) {
+  const id = el.ntRun = (el.ntRun || 0) + 1;
+  const still = !window.requestAnimationFrame || (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+  if (still || from === to) { draw(to); return; }
+  const t0 = performance.now(), ms = 1300 * Math.abs(to - from);
+  const step = now => {
+    if (el.ntRun !== id || !el.isConnected) return;
+    const k = Math.min(1, (now - t0) / ms), e = k < 0.5 ? 2 * k * k : 1 - 2 * (1 - k) * (1 - k);
+    draw(k === 1 ? to : from + (to - from) * e);
+    if (k < 1) requestAnimationFrame(step);
+  };
+  requestAnimationFrame(step);
+}
+
+// A net on a card. o is as for netDraw, and also btn: true for a Fold button under the picture (shown once
+// allowFold() is called). With o.tap the student taps a face or an edge: sel() is its key (a face index, or
+// 'face:edge'), and ctx.touch(true) is called. An edge is chosen by the nearest edge to the tap, so two edges that
+// meet at a corner cannot be confused. While the net is folded nothing can be chosen; tapping the picture unfolds it.
+// update(more) changes the picture, set(key) chooses, mark('bad' or 'good') colours the choice, fold(to, now) folds
+// (1) or unfolds (0), lock() ends tapping.
+function makeNet(host, o, ctx) {
+  o = more({ room: true }, o);
+  const wrap = h('<div class="kn-net"><div class="kn-pic"></div>' + (o.btn ? '<button type="button" class="kn-btn" hidden></button>' : '') + '</div>');
+  const pic = $('.kn-pic', wrap), btn = $('.kn-btn', wrap);
+  let locked = false, t = 0, can = false, segs = {};
+  function draw(focus) {
+    const d = netDraw(more(o, { t }), !locked);
+    segs = d.segs;
+    pic.setAttribute('style', netWidth(o)); pic.innerHTML = d.svg;
+    pic.classList.toggle('folded', t > 0);
+    if (btn) { btn.hidden = !can; btn.textContent = t > 0.5 ? 'Unfold' : 'Fold'; }
+    if (focus != null) { const el = pic.querySelector('[data-k="' + focus + '"]'); if (el) el.focus({ preventScroll: true }); }
+  }
+  function fold(to, now) { const from = t; if (now) { pic.ntRun = (pic.ntRun || 0) + 1; t = to; draw(); } else tween(pic, from, to, v => { t = v; draw(); }); }
+  function choose(k, focus) {
+    if (locked) return;
+    o.sel = k; o.edges = (o.edges || []).filter(e => !e.tmp); pic.classList.remove('bad', 'good');
+    draw(focus ? k : null);
+    if (ctx) ctx.touch(true);
+  }
+  pic.addEventListener('click', e => {
+    if (t > 0) { if (!locked) fold(0); return; }
+    const el = e.target.closest('[data-k]');
+    if (!el) return;
+    let k = el.dataset.k;
+    if (o.tap === 'edge' && e.detail) {                    // a tap or click: take the edge nearest to it
+      const svg = $('svg', pic), r = svg.getBoundingClientRect(), vb = svg.viewBox.baseVal;
+      const x = (e.clientX - r.left) * vb.width / r.width, y = (e.clientY - r.top) * vb.height / r.height;
+      let best = Infinity;
+      Object.keys(segs).forEach(k2 => {
+        const g = segs[k2], dx = g[2] - g[0], dy = g[3] - g[1], f = Math.max(0, Math.min(1, ((x - g[0]) * dx + (y - g[1]) * dy) / (dx * dx + dy * dy)));
+        const d = Math.hypot(x - g[0] - f * dx, y - g[1] - f * dy);
+        if (d < best) { best = d; k = k2; }
+      });
+    }
+    choose(k, true);
+  });
+  pic.addEventListener('keydown', e => {
+    const el = e.target.closest('[data-k]');
+    if (el && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); e.stopPropagation(); choose(el.dataset.k, true); }
+  });
+  if (btn) btn.onclick = () => fold(t > 0.5 ? 0 : 1);
+  draw();
+  host.append(wrap);
+  return {
+    sel: () => o.sel,
+    set(k) { o.sel = k; draw(); },
+    update(m) { Object.assign(o, m); draw(); },
+    mark(cls) { pic.classList.remove('bad', 'good'); if (cls) pic.classList.add(cls); },
+    fold, folded: () => t > 0,
+    allowFold() { can = true; draw(); },
+    lock() { locked = true; draw(); }
+  };
+}
+
+// Choices that are pictures of nets. items: [{ o: a net as for netDraw, cap: the letter under it, say: the
+// description }]; multi: true lets more than one be chosen. A tile can fold where it stands: fold(i, 1). Choosing
+// a tile lays every tile flat again. sel(), set([...]), mark(i, 'bad' or 'good') and lock() are as for makeChoices.
+function makeTiles(host, items, ctx, multi, cls) {
+  const wrap = h('<div class="kn-tiles ' + (cls || '') + '" role="group"></div>');
+  const ts = items.map(() => 0);
+  let locked = false;
+  const btns = items.map((it, i) => {
+    const o = more({ room: true, clash: true }, it.o);
+    const b = h('<button type="button" class="kn-tile" aria-pressed="false" aria-label="' + it.say + '" style="max-width:' + (netDraw(o, false).W / 16 * (o.s || 1)).toFixed(2) + 'rem"><span class="kn-tp"></span><span class="kn-cap">' + it.cap + '</span></button>');
+    const tp = $('.kn-tp', b);
+    b.ntDraw = () => { tp.innerHTML = netSvg(more(o, { t: ts[i], say: '' })); };
+    b.ntFold = (to, now) => { const from = ts[i]; if (now) { tp.ntRun = (tp.ntRun || 0) + 1; ts[i] = to; b.ntDraw(); } else tween(tp, from, to, v => { ts[i] = v; b.ntDraw(); }); };
+    b.onclick = () => {
+      if (locked) return;
+      if (multi) b.setAttribute('aria-pressed', b.getAttribute('aria-pressed') !== 'true');
+      else btns.forEach(x => x.setAttribute('aria-pressed', x === b));
+      btns.forEach(x => { x.classList.remove('bad', 'good'); x.ntFold(0, true); });
+      ctx.touch(sel().length > 0);
+    };
+    b.ntDraw();
+    wrap.append(b);
+    return b;
+  });
+  const sel = () => btns.map((b, i) => b.getAttribute('aria-pressed') === 'true' ? i : -1).filter(i => i >= 0);
+  host.append(wrap);
+  return {
+    wrap, sel,
+    mark: (i, c) => btns[i].classList.add(c),
+    set: arr => btns.forEach((b, i) => b.setAttribute('aria-pressed', arr.includes(i))),
+    fold: (i, to, now) => btns[i].ntFold(to, now),
+    lock: () => { locked = true; btns.forEach(b => { b.disabled = true; }); }
+  };
+}
+
+/* ---------- questions ---------- */
+const NT = 'nets', TV = 'top-front-and-side-views', IS = 'isometric-drawings';
+const row = pics => '<div class="kv-row kv-mid">' + pics.join('') + '</div>';
+const nrow = pics => '<div class="kn-row">' + pics.join('') + '</div>';
+const tile = (net, cap, say, o) => ({ o: more({ net }, o), cap, say });
+const net = (n, o) => netPic(more({ net: n }, o));
+const iso = (hm, o) => isoPic(more({ h: hm, k: 30, say: 'An isometric drawing. ' + sayBuild(hm) }, o));
+const topOf = (hm, o) => viewGrid(more({ cells: views(hm).top, cap: 'Top view', foot: 'front' }, o));
+const mirror = hm => hm.map(r => r.slice().reverse());
+// A typed whole number under a picture. q: { pic: HTML, label, post, ans, fb: v => feedback or '', hint, win }
+const typed = q => (stage, ctl, ctx) => {
+  stage.append(h(q.pic));
+  const ans = makeAnswer(ctl, q.label, ctx, q.post);
+  return {
+    check() {
+      const v = ans.value();
+      if (v === q.ans) return true;
+      ans.mark('bad');
+      if (isNaN(v)) return NUM;
+      return q.fb(v) || q.hint;
+    },
+    win: () => q.win,
+    won() { ans.mark('good'); ans.lock(); },
+    solve() { ans.set(String(q.ans)); }
+  };
+};
+// Text choices under a picture. q: { pic, items, right, fb: [feedback for each wrong choice], win }
+const pick = q => (stage, ctl, ctx) => {
+  stage.append(h(q.pic));
+  const ch = makeChoices(ctl, q.items, ctx);
+  ch.wrap.classList.add('kv-three-c');
+  return {
+    check() { const s = ch.sel()[0]; if (s === q.right) return true; ch.mark(s, 'bad'); return q.fb[s]; },
+    win: () => q.win,
+    won() { ch.mark(q.right, 'good'); ch.lock(); },
+    solve() { ch.set([q.right]); }
+  };
+};
+
+// the nets: none of them is a net from the lesson, apart from the straight row
+const N = {
+  a13: gridNet([[1, 1], [0, 1], [2, 1], [3, 1], [0, 0], [2, 2]]),
+  row6: gridNet([[2, 0], [1, 0], [3, 0], [0, 0], [4, 0], [5, 0]]),
+  c231: gridNet([[2, 1], [1, 1], [3, 1], [1, 0], [0, 0], [2, 2]]),
+  same: gridNet([[1, 1], [0, 1], [2, 1], [3, 1], [0, 0], [2, 0]]),
+  a12: gridNet([[1, 1], [0, 1], [2, 1], [3, 1], [0, 0], [1, 2]]),
+  triOK: triStrip(3, 4, 3, [[0, 'top'], [1, 'bottom']]),
+  tri2: triStrip(3, 4, 2, [[0, 'top'], [1, 'bottom']]),
+  tri1: triStrip(3, 4, 3, [[1, 'top']])
+};
+N.tri2.yaw = 200; N.tri1.yaw = 60;
+// the buildings, each a height map with the back row first
+const B2 = [[3, 2, 1], [1, 1, 2]];
+const B3 = [[1, 3, 2], [1, 1, 3]];
+const B4 = [[2, 1], [1, 2]];
+const B6 = [[1, 2, 3], [1, 1, 1]], SEEN6 = [[1, 1, 3], [1, 1, 1]];
+const B8 = [[2, 1, 1], [3, 0, 1], [1, 2, 1]];
+const B9 = [[3, 2], [2, 1]];
+const T1 = { u: 30, box: [6, 3] }, T5 = { u: 17, box: [9, 9.3] };
+const P7 = { net: N.a12, u: 52, plain: true, fill: { 4: 'known' }, say: 'Six squares: a row of four, with one square above the first square of the row and one below the second. The square above the row is yellow' };
+
+const cards = [
+
+/* intro */ {
+  bridge: true,
+  prompt: 'Level Check: Nets and views',
+  sub: 'There are 9 questions, mixed from the three lessons: nets, top, front and side views, and isometric drawings. After two tries, the check shows the answer and moves on.'
+},
+
+/* 1: six squares are not always a net of a cube */ {
+  from: NT,
+  prompt: 'Each of these shapes is made of six squares. Which ones fold into a closed cube? Choose every one that does.',
+  why: () => whyNet(nrow([net(N.row6, { u: 15, t: 1, clash: true }), net(N.same, { u: 15, t: 1, clash: true }), net(N.a13, { u: 15, t: 0.55 })]), 17, [
+    'B and D folded, with the squares that land on another square in amber. In B the row wraps round and covers four faces. In D the two squares above the row both fold onto the same face.',
+    'In A (shown part folded) and C, each of the six squares lands on a face of its own, so the cube closes.'
+  ]),
+  build(stage, ctl, ctx) {
+    const ts = makeTiles(stage, [tile(N.a13, 'A', 'Shape A: a row of four squares, with one square above the first square of the row and one below the third', T1),
+      tile(N.row6, 'B', 'Shape B: six squares in a straight row', T1),
+      tile(N.c231, 'C', 'Shape C: a row of two, then a row of three that starts under the second square, then one square under the middle of the three', T1),
+      tile(N.same, 'D', 'Shape D: a row of four squares, with a square above the first and a square above the third', T1)], ctx, true, 'kn-fourt');
+    const good = [0, 2];
+    return {
+      check() {
+        const s = ts.sel(), bad = s.filter(i => !good.includes(i)), left = good.filter(i => !s.includes(i)).length;
+        if (!bad.length && !left) return true;
+        if (bad.length) {
+          bad.forEach(i => { ts.mark(i, 'bad'); ts.fold(i, 1); });
+          if (bad.length === 2) return 'B and D have six squares each, but counting to six is not enough. Watch them fold: the squares in amber land on top of other squares, so some faces of the cube stay open.';
+          if (bad[0] === 1) return 'Shape B has six squares, but counting to six is not enough. Watch it fold: the row wraps round, and the squares in amber land on top of other squares.';
+          return 'Shape D has six squares, but counting to six is not enough. Watch it fold: the two squares above the row are on the same side of it. Where does each one land?';
+        }
+        return 'Every shape you chose folds into a cube, but there is one more. Pick one square as the base and picture the others folding up around it: does each one land on a face of its own?';
+      },
+      win: () => 'A and C. In each one the six squares land on six different faces. B and D have six squares too, but some of them land on top of each other.',
+      won() { good.forEach(i => ts.mark(i, 'good')); ts.lock(); },
+      solve() { ts.set(good); }
+    };
+  }
+},
+
+/* 2: the tallest stack in a column is at the back */ {
+  from: TV,
+  prompt: 'Shade the front view of this building: what you see when you look straight at it from the front.',
+  why: () => whyBox(row([buildPic({ h: B2, k: 22, say: sayBuild(B2) }), viewGrid({ cols: [3, 2, 2], cap: 'Front view', u: 24 })]), 15, [
+    'Left column: 1 cube in front and 3 behind, so 3 squares. Middle: 1 in front and 2 behind, so 2 squares. Right: 2 in front and 1 behind, so 2 squares.',
+    'Each column of a view is as tall as the tallest stack in that line, whether that stack is at the front or the back.'
+  ]),
+  build(stage, ctl, ctx) {
+    stage.append(h('<div class="kv-row kv-mid">' + buildPic({ h: B2, k: 34, say: sayBuild(B2) }) + '</div>'));
+    const g = makeView($('.kv-row', stage), { rows: 4, cols: 3, cap: 'Front view' }, ctx);
+    const want = colCells([3, 2, 2], 4);
+    return {
+      check() {
+        const c = g.cells(), cols = cellCols(c);
+        if (sameGrid(c, want)) return true;
+        g.mark('bad');
+        if (!cols) return 'One of your columns has a gap under a shaded square. Every stack stands on the ground, so shade each column from the bottom up.';
+        if (sameList(cols, [1, 1, 2])) return 'That is the front row of stacks alone. A taller stack behind shows above the cubes in front of it, so it is part of the front view too.';
+        if (sameList(cols, [3, 2, 1])) return 'That is the back row of stacks alone. In one column the taller stack is the one at the front.';
+        if (sameList(cols, [4, 3, 3])) return 'Those columns add the two stacks in each line. From the front, one stack stands behind the other, so they overlap.';
+        if (sameList(cols, [2, 2, 2])) return 'That looks like the top view: 2 rows of 3 squares. From the front you see heights. How tall is the tallest stack in each column?';
+        if (sameList(cols, [2, 2, 3])) return 'That is what you would see from behind the building. The question asks for the view from the front.';
+        return 'Go column by column, and in each one find the tallest stack from front to back.';
+      },
+      win: () => 'The columns are 3, 2 and 2 squares tall: the tallest stack in each line, wherever it stands.',
+      won() { g.mark('good'); g.lock(); },
+      solve() { g.set(want); }
+    };
+  }
+},
+
+/* 3: cubes that an isometric drawing hides */ {
+  from: IS,
+  prompt: 'This isometric drawing shows a building made of cubes. How many cubes are in the building?',
+  why: () => whyBox(layers(B3, { k: 20, count: true }), 21, [
+    'Layer by layer: ' + mx('6 + 3 + 2 = 11') + ' cubes.',
+    'The drawing shows only 9 of them. The stack of 3 in the back row has two cubes under its top cube that are hidden by the stacks in front of it and beside it.'
+  ]),
+  build: typed({
+    pic: row([iso(B3, { k: 34 })]),
+    label: 'Number of cubes =', ans: 11,
+    fb: v => v === 9 ? 'You can see 9 cubes in the drawing, but more are hidden. A cube above the ground has to rest on another cube, even when that cube cannot be seen.'
+      : v === 6 ? '6 is the number of stacks. Some of the stacks are more than 1 cube tall.'
+      : v === 18 ? '18 is the number of faces you can see. One cube can show up to three faces, and some cubes show none.'
+      : v === 10 ? 'One stack is taller than you have counted. Look at how high each top face sits above the cubes around it.' : '',
+    hint: 'Some cubes are hidden under and behind others. Work out how tall each stack is from the height of its top face, then add the stacks.',
+    win: '11 cubes: 6 in the bottom layer, 3 in the middle layer and 2 in the top layer. Two of them cannot be seen in the drawing.'
+  })
+},
+
+/* 4: views do not always fix the building */ {
+  from: TV,
+  prompt: 'Here are the top, front and side views of a building made of cubes. Do the three views of a building always fix exactly one building?',
+  why: () => whyBox(row([buildPic({ h: B4, k: 24, front: false, say: sayBuild(B4) }), buildPic({ h: [[2, 2], [1, 2]], k: 24, front: false, fill: 'other', say: sayBuild([[2, 2], [1, 2]]) })]), 11, [
+    'These two buildings are different: the purple one has an extra cube on its back right stack. Their top, front and side views are the same.',
+    'A view shows only the tallest stack in each line. A shorter stack in the same line can sometimes gain or lose a cube, and no view changes.'
+  ]),
+  build: pick({
+    pic: threeViews(B4, { u: 30 }),
+    items: ['Yes', 'No', 'Yes, as long as the top view has no gaps'],
+    right: 1,
+    fb: ['A view shows the tallest stack in each line. Look at these views: is there a stack that could be 1 cube tall or 2 cubes tall without changing any of them?', '',
+      'This top view has no gaps. Look at the back right square: its column and its row are both 2 squares tall in the views. Does that stack have to be 2 cubes tall?'],
+    win: 'No. A view shows only the tallest stack in each line, so a shorter stack in that line can change without changing any view. More than one building has these three views.'
+  })
+},
+
+/* 5: the net of a triangular prism */ {
+  from: NT,
+  prompt: 'Which of these folds into a closed triangular prism?',
+  why: () => whyNet(nrow([net(N.triOK, { u: 12 }), net(N.triOK, { u: 12, t: 0.55 }), net(N.triOK, { u: 12, t: 1 })]), 18, [
+    'A triangular prism has 5 faces: 3 rectangles round its sides and a triangle at each end.',
+    'In A the three rectangles fold round, and the two triangles close the two ends. B has only 2 rectangles and C has only 1 triangle, so each leaves a face open.'
+  ]),
+  build(stage, ctl, ctx) {
+    const ts = makeTiles(stage, [tile(N.triOK, 'A', 'Net A: three rectangles side by side, with a triangle above the first and a triangle below the second', T5),
+      tile(N.tri2, 'B', 'Net B: two rectangles side by side, with a triangle above the first and a triangle below the second', T5),
+      tile(N.tri1, 'C', 'Net C: three rectangles side by side, with one triangle above the middle one', T5)], ctx, false, 'kn-three');
+    const fb = ['', 'Count the rectangles in B, and count the sides of a triangle. Watch it fold: how many rectangles does a triangular prism need round its sides?',
+      'Count the triangles in C. Watch it fold: a triangular prism has two ends. Is each one closed?'];
+    return {
+      check() { const s = ts.sel()[0]; if (s === 0) return true; ts.mark(s, 'bad'); ts.fold(s, 1); return fb[s]; },
+      win: () => 'Net A: 3 rectangles for the sides and 2 triangles, one for each end. The triangles are on opposite ends of the rectangles.',
+      won() { ts.mark(0, 'good'); ts.lock(); ts.fold(0, 1); },
+      solve() { ts.set([0]); }
+    };
+  }
+},
+
+/* 6: a stack that is partly hidden */ {
+  from: IS,
+  prompt: 'Which top view, with the height of each stack written in, matches this isometric drawing?',
+  sub: 'The arrow marks the front of the building. The front goes at the bottom of each top view.',
+  why: () => whyBox(row([iso(B6, { k: 24 }), topOf(B6, { labs: B6, u: 28 })]), 17, [
+    'The back row has stacks of 1, 2 and 3 cubes, from left to right. The front row has three stacks of 1 cube.',
+    'Only the top cube of the stack of 2 can be seen. Its bottom cube is hidden by the cube in front of it and the stack of 3 beside it.'
+  ]),
+  build(stage, ctl, ctx) {
+    stage.append(h(iso(B6, { k: 28 })));
+    const maps = [mirror(B6), SEEN6, B6];
+    const ts = makePicTiles(stage, maps.map((hm, i) => ({ pic: viewGrid({ cells: views(hm).top, labs: hm, foot: 'front', u: 26 }), cap: 'ABC'[i], say: 'Top view ' + 'ABC'[i] + '. Heights, ' + hm.map((r, k) => (k === 0 ? 'back row: ' : 'front row: ') + r.join(', ')).join('; ') })), ctx, 'kv-three');
+    const fb = ['Top view A is a mirror image of the building. Stand where the arrow is and face the building. Is the tallest stack on your left or on your right?',
+      'Top view B has every stack in the right place. Check the middle stack of the back row: B gives the number of its cubes that you can see. Is there a cube under it?', ''];
+    return {
+      check() { const s = ts.sel()[0]; if (s === 2) return true; ts.mark(s, 'bad'); return fb[s]; },
+      win: () => 'Top view C. The middle stack of the back row is 2 cubes tall: you can see its top cube, and the bottom one is hidden.',
+      won() { ts.mark(2, 'good'); ts.lock(); },
+      solve() { ts.set([2]); }
+    };
+  }
+},
+
+/* 7: opposite faces on a net */ {
+  from: NT,
+  prompt: 'These six squares fold into a cube. Tap the square that will be opposite the yellow face.',
+  why: () => whyNet(nrow([net(N.a12, { u: 24, plain: true, fill: { 4: 'known', 5: 'find' } }), net(N.a12, { u: 24, plain: true, fill: { 4: 'known', 5: 'find' }, t: 0.5 })]), 15, [
+    'The row of four squares wraps round the cube like a belt. That leaves two open ends.',
+    'The yellow square folds over one end and the square below the row folds over the other, so those two are opposite. Every square of the belt touches the yellow one.'
+  ]),
+  build(stage, ctl, ctx) {
+    const pic = makeNet(stage, more(P7, { tap: 'face', can: [0, 1, 2, 3, 5], btn: true }), ctx);
+    return {
+      check() {
+        const k = +pic.sel();
+        if (k === 5) return true;
+        pic.mark('bad');
+        if (k === 3) return 'Far apart on the flat shape is not the same as opposite on the cube. The row of four wraps round like a belt. Which faces of the cube does the belt leave open?';
+        if (k === 1) return 'That square is joined to the yellow one, so on the cube the two share an edge. Opposite faces do not touch.';
+        return 'That square is in the row of four, which wraps round the cube like a belt. The yellow square folds over one open end, where it touches every square of the belt.';
+      },
+      win: () => 'The square below the row. The row of four wraps round like a belt, and the two other squares close its two ends, opposite each other.',
+      won() { pic.mark('good'); pic.lock(); pic.allowFold(); },
+      solve() { pic.set(5); }
+    };
+  }
+},
+
+/* 8: a top view with heights shows every cube */ {
+  from: TV,
+  prompt: 'This top view has the height of each stack written on it. How many cubes are in the building?',
+  why: () => whyBox(row([topOf(B8, { labs: B8, u: 28 }), buildPic({ h: B8, k: 19, say: sayBuild(B8) })]), 17, [
+    'Each number is the number of cubes in that stack, so add the numbers: ' + mx('2 + 1 + 1 + 3 + 1 + 1 + 2 + 1 = 12') + '.',
+    'Nothing is hidden: every stack has its own square, and its height is written on it.'
+  ]),
+  build: typed({
+    pic: topOf(B8, { labs: B8, u: 44 }),
+    label: 'Number of cubes =', ans: 12,
+    fb: v => v === 8 ? '8 is the number of stacks. Some of the stacks have more than one cube: the number in a square says how many.'
+      : v === 6 ? '6 is ' + mx('3 + 2 + 1') + ', the tallest stack in each column. That is the number of squares in the front view. The shorter stacks are made of cubes too.'
+      : v === 3 ? '3 is the tallest stack. The question asks for all the cubes in the building.'
+      : v === 9 ? '9 is the number of squares in the grid. One square is empty, and the number in each of the others says how many cubes stand there.' : '',
+    hint: 'Each number is the number of cubes in that stack. Add all eight numbers.',
+    win: mx('2 + 1 + 1 + 3 + 1 + 1 + 2 + 1 = 12') + ' cubes. With the heights written in, the top view shows every cube.'
+  })
+},
+
+/* 9: which drawing cannot hide a cube */ {
+  from: IS,
+  prompt: 'Here are three drawings of one building. Which kind of drawing cannot hide a cube?',
+  why: () => whyBox(row([iso(B9, { k: 22 }), topOf(B9, { labs: B9, u: 28 })]), 14, [
+    'Every stack has its own square in the top view, and the number in it counts all of that stack’s cubes: ' + mx('3 + 2 + 2 + 1 = 8') + '.',
+    'The isometric drawing shows 6 of the 8 cubes, and the side view shows only 5 squares.'
+  ]),
+  build: pick({
+    pic: '<div class="kv-row">' + iso(B9, { k: 26, cap: 'Isometric drawing' }) + viewGrid({ cols: views(B9).side, cap: 'Side view', u: 30 }) + topOf(B9, { labs: B9, u: 32 }) + '</div>',
+    items: ['An isometric drawing', 'A side view', 'A top view with the heights written in'],
+    right: 2,
+    fb: ['Count the cubes you can see in the isometric drawing. The stack at the back left is 3 cubes tall, and only its top cube shows. So this drawing hides cubes.',
+      'The side view has 5 squares, and each square can have more than one cube in line with it. Compare that with the number of cubes in the building.', ''],
+    win: 'A top view with the heights written in. Every stack has its own square, and the number in it counts all of that stack’s cubes.'
+  })
+}
+];
+
+const SECTIONS = [[0, 'Level Check']];
+
+
+/* ===================== shared card engine ===================== */
+// A card is { prompt, sub, build(stage, ctl, ctx) } and build returns { check(attempt), win(), won(), solve() }.
+// Optional on a card: why (string or function: the Why? panel), reset: false (hide Start over),
+// bridge: true (a screen between groups of cards that names the idea just met; no check, not scored; optional
+// show(stage) draws a still diagram under the text),
+// then: { prompt, sub, why, reset, build(stage, ctl, ctx, part1) } (a second question on the same card, shown once
+// part 1 is right: part 1's prompt shrinks to a recap line, the stage stays, and build gets part 1's controller;
+// part 1's controller may add recap() returning HTML for that line), from: '<lesson slug>' (Level Checks: the lesson
+// the question comes from, for the review list at the end).
+// LESSON.kind === 'check' makes a Level Check: no Show me; a second wrong answer shows the answer and moves on.
+const sectionOf = i => SECTIONS.filter(s => s[0] <= i).pop() || [0, ''];
+const KEY = 'card-lesson:' + LESSON.slug + ':v' + LESSON.version;
+const DONE_KEY = 'card-lesson:' + LESSON.slug + ':done';
+const fresh = () => ({ i: 0, done: [], first: [], unlocked: false });
+let S = fresh();
+try { const saved = JSON.parse(localStorage.getItem(KEY)); if (saved && typeof saved.i === 'number' && Array.isArray(saved.done)) S = Object.assign(fresh(), saved); } catch (_) {}
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (_) {} };
+
+const part1El = $('#part1'), cardEl = $('#card'), promptEl = $('#prompt'), subEl = $('#sub'), stage = $('#stage'), ctl = $('#ctl'), dock = $('#dock'), fb = $('#fb');
+const primary = $('#primary'), showMe = $('#showMe'), skip = $('#skip'), back = $('#back'), progress = $('#progress'), count = $('#count');
+const tools = $('#startOver'), startOver = $('#startOver'), whyBtn = $('#whyBtn'), whyWrap = $('#why'), whyBody = $('#whyBody'), whyOk = $('#whyOk'), againBtn = $('#again');
+const menu = $('#menu'), menuBtn = $('#menuBtn');
+$('#close').href = LESSON.map;
+const ICON = {
+  good: '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4.5 10.5l3.5 3.5 7.5-8" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+  bad: '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M15.5 10a5.5 5.5 0 1 1-1.7-4" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><path d="M14.6 2.6v3.8h-3.8" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+  info: '<svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="5" r="1.6" fill="currentColor"/><path d="M10 9v7" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"/></svg>'
+};
+const VERDICT = { good: 'Correct!', bad: 'Not yet.', info: 'Here’s how it works.' };
+let ctrl = null, attempts = 0, mode = 'check', fbKind = null, part = 0, partFirst = true;
+const IS_CHECK = LESSON.kind === 'check';
+const partSpec = () => { const c = cards[S.i]; return part ? c.then : c; };
+const scored = () => cards.map((_, k) => k).filter(k => !cards[k].bridge);
+
+function setFb(kind, html, verdict) {
+  fbKind = kind;
+  dock.className = 'dock' + (kind ? ' ' + kind : '');
+  fb.className = 'fb' + (kind ? ' in' : '');
+  fb.innerHTML = kind ? '<span class="ic">' + ICON[kind] + '</span><div><span class="verdict">' + (verdict || VERDICT[kind]) + '</span>' + html + '</div>' : '';
+}
+// After the sheet opens, move focus to the main button, late enough that the key which opened it can't press it.
+function focusPrimary() { setTimeout(() => { if (!primary.disabled && whyWrap.hidden) primary.focus({ preventScroll: true }); }, 200); }
+function focusCard() { const el = cardEl.querySelector('input:not([disabled]), [tabindex="0"]'); if (el) el.focus({ preventScroll: true }); }
+const ctx = {
+  // A card calls touch() whenever its state changes. ready = there is something to check.
+  touch(ready) {
+    if (mode === 'retry') { mode = 'check'; setFb(null); primary.textContent = 'Check'; }
+    if (mode !== 'check') return;
+    primary.disabled = !ready;
+    if (fbKind === 'bad') setFb(null);
+  },
+  submit() { if (!primary.disabled && mode === 'check') primary.click(); }
+};
+const cardWhy = () => { const c = cards[S.i] && partSpec(); if (!c || !c.why) return ''; return typeof c.why === 'function' ? c.why() : c.why; };
+
+function drawProgress() {
+  const firstOpen = cards.findIndex((_, k) => !S.done[k]);
+  const reach = firstOpen < 0 ? cards.length : firstOpen;
+  [...progress.children].forEach((b, k) => {
+    b.className = 'seg' + (k && SECTIONS.some(s => s[0] === k) ? ' sec' : '') + (S.done[k] ? ' done' : '') + (k === S.i ? ' now' : '');
+    b.disabled = !(S.unlocked || k <= reach);
+    if (k === S.i) b.setAttribute('aria-current', 'step'); else b.removeAttribute('aria-current');
+  });
+  count.textContent = S.i < cards.length ? (S.i + 1) + ' / ' + cards.length : 'Finished';
+  back.disabled = S.i === 0;
+}
+
+// ---- Maths words ----
+// A lesson lists the words it wants defined: const TERMS = ['numerator', 'denominator']. The build puts their
+// definitions (from cards/src/glossary.json) in LESSON.terms. On each card the first use of each word in the
+// prompt or the line under it becomes a button with a dotted underline; tapping it opens the definition.
+// Bridge screens are skipped.
+// Words in bold are left alone (a bridge is already defining them), and so is anything inside a button or a picture.
+const TERM_DEFS = LESSON.terms || {};
+// The order a card's choices are shown in, where the lesson sets one (CHOICE_ORDER in lesson.js, keyed by card
+// number, with b for part 2). Only the order on screen changes: the card's own code still numbers its choices
+// as it wrote them, so marking and feedback are untouched.
+const CHOICE_ORD = LESSON.choiceOrder || {};
+function orderChoices() {
+  const ord = CHOICE_ORD[(S.i + 1) + (part === 1 ? 'b' : '')];
+  if (!ord) return;
+  const groups = cardEl.querySelectorAll('.choices');
+  if (groups.length !== 1) return;
+  const g = groups[0], bs = [...g.children].filter(b => b.classList.contains('choice'));
+  if (bs.length !== ord.length || bs.length !== g.children.length) return;
+  ord.forEach(i => g.appendChild(bs[i]));
+  g.dataset.ordered = '1';
+}
+const TERM_FORMS = Object.keys(TERM_DEFS).flatMap(k => (TERM_DEFS[k].forms || [k]).map(f => [f, k])).sort((a, b) => b[0].length - a[0].length)
+  .map(([f, k]) => [new RegExp('(^|[^A-Za-z])(' + f.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + ')(?![A-Za-z])', 'i'), k]);
+const termPop = $('#termPop');
+let termBtn = null;
+const termText = t => String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;')
+  .replace(/\{(-?\d+)\/(\d+)\}/g, '<span class="gfr"><span>$1</span><span>$2</span></span>').replace(/\^(\d+)/g, '<sup>$1</sup>');
+function closeTerm() {
+  if (termBtn) termBtn.setAttribute('aria-expanded', 'false');
+  termBtn = null; termPop.hidden = true;
+}
+function openTerm(btn) {
+  const d = TERM_DEFS[btn.dataset.term];
+  if (!d) return;
+  closeTerm();
+  termPop.innerHTML = '<p class="tp-word">' + termText(btn.dataset.term) + '</p><p>' + termText(d.def) + '</p>' + (d.eg ? '<p class="tp-eg">' + termText(d.eg) + '</p>' : '');
+  termPop.hidden = false; termBtn = btn; btn.setAttribute('aria-expanded', 'true');
+  // under the word if there is room above the bottom bar, otherwise over it; never off the side of the window
+  const r = btn.getBoundingClientRect(), w = termPop.offsetWidth, ht = termPop.offsetHeight;
+  const floor = Math.min(window.innerHeight, dock.getBoundingClientRect().top) - 6;
+  const top = r.bottom + 6 + ht <= floor || r.top - 6 - ht < 6 ? r.bottom + 6 : r.top - 6 - ht;
+  termPop.style.left = Math.max(6, Math.min(r.left, window.innerWidth - w - 6)) + 'px';
+  termPop.style.top = Math.max(6, Math.min(top, window.innerHeight - ht - 6)) + 'px';
+}
+function gloss(...els) {
+  closeTerm();
+  if (!TERM_FORMS.length) return;
+  const used = new Set();
+  els.forEach(el => {
+    const walk = document.createTreeWalker(el, NodeFilter.SHOW_TEXT, { acceptNode: n => n.parentElement.closest('b, strong, button, a, svg, input, .term') ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT });
+    const nodes = [];
+    while (walk.nextNode()) nodes.push(walk.currentNode);
+    nodes.forEach(node => {
+      const text = node.nodeValue;
+      let pos = 0, frag = null;
+      for (;;) {
+        let best = null;                                   // the earliest word not yet used on this card
+        for (const [re, k] of TERM_FORMS) {
+          if (used.has(k)) continue;
+          const m = re.exec(text.slice(pos));
+          if (m && (!best || pos + m.index + m[1].length < best.at)) best = { at: pos + m.index + m[1].length, len: m[2].length, k };
+        }
+        if (!best) break;
+        frag = frag || document.createDocumentFragment();
+        const b = document.createElement('button');
+        b.type = 'button'; b.className = 'term'; b.dataset.term = best.k; b.setAttribute('aria-expanded', 'false');
+        b.textContent = text.slice(best.at, best.at + best.len);
+        // A button cannot share a line box the way a word does, so a full stop or bracket touching the word
+        // could wrap onto the next line by itself. Tie that punctuation to the word.
+        let before = text.slice(pos, best.at), end = best.at + best.len;
+        const lead = /[(\[\u201c"']$/.exec(before), trail = /^[.,;:?!)\]\u201d"'%]+/.exec(text.slice(end));
+        if (lead || trail) {
+          const nw = document.createElement('span');
+          nw.className = 'termnw';
+          if (lead) { before = before.slice(0, -1); nw.append(lead[0]); }
+          nw.append(b);
+          if (trail) { nw.append(trail[0]); end += trail[0].length; }
+          frag.append(before, nw);
+        } else frag.append(before, b);
+        used.add(best.k); pos = end;
+      }
+      if (frag) { frag.append(text.slice(pos)); node.replaceWith(frag); }
+    });
+  });
+}
+document.addEventListener('click', e => {
+  const b = e.target.closest('.term');
+  if (b) { if (b === termBtn) closeTerm(); else openTerm(b); }
+  else if (!termPop.hidden && !e.target.closest('#termPop')) closeTerm();
+});
+$('#main').addEventListener('scroll', closeTerm, { passive: true });
+window.addEventListener('resize', closeTerm);
+
+function render() {
+  if (S.i >= cards.length) return renderFinish();
+  const c = cards[S.i];
+  attempts = 0; mode = 'check'; part = 0; partFirst = true;
+  part1El.hidden = true; part1El.replaceChildren(); cardEl.classList.remove('part2');
+  cardEl.classList.toggle('bridge', !!c.bridge);
+  promptEl.innerHTML = c.prompt;
+  subEl.innerHTML = c.sub || ''; subEl.hidden = !c.sub;
+  if (c.bridge) closeTerm(); else gloss(promptEl, subEl);   // a bridge is itself defining words, so none are underlined there
+  stage.hidden = false; stage.replaceChildren(); ctl.replaceChildren();
+  setFb(null);
+  primary.textContent = 'Check'; primary.disabled = true;
+  showMe.hidden = true; whyBtn.hidden = true; againBtn.hidden = true;
+  skip.hidden = !(S.done[S.i] || S.unlocked);
+  if (c.bridge) {
+    ctrl = null; mode = 'done'; tools.hidden = true;
+    stage.hidden = !c.show; if (c.show) c.show(stage);
+    cardEl.classList.toggle('shows', !!c.show);
+    S.done[S.i] = true; S.first[S.i] = true;
+    primary.textContent = S.i === cards.length - 1 ? 'Finish' : 'Continue'; primary.disabled = false; skip.hidden = true;
+  } else {
+    tools.hidden = c.reset === false;
+    ctrl = c.build(stage, ctl, ctx);
+    orderChoices();
+  }
+  drawProgress(); save();
+  $('#main').scrollTop = 0;
+}
+
+function finishCard(kind, first, verdict) {
+  mode = 'done';
+  const c = cards[S.i], more = !!c.then && part === 0;
+  if (more) partFirst = first;
+  else if (!S.done[S.i]) { S.done[S.i] = true; S.first[S.i] = !!(first && partFirst); }
+  if (ctrl.won) ctrl.won();
+  setFb(kind, ctrl.win(), verdict);
+  primary.textContent = more || S.i < cards.length - 1 ? 'Continue' : 'Finish';
+  primary.disabled = false;
+  showMe.hidden = true; skip.hidden = true; tools.hidden = true;
+  whyBtn.hidden = !cardWhy();
+  if (!whyBtn.hidden) { const v = fb.querySelector('.verdict'); if (v) v.append(whyBtn); }
+  drawProgress(); save();
+  focusPrimary();
+}
+
+// Part 2 of a two-part card: part 1 shrinks to a recap line, the stage stays, new controls replace the old.
+function toPart2() {
+  const c = cards[S.i], p1 = ctrl;
+  part = 1; attempts = 0; mode = 'check';
+  part1El.innerHTML = ICON.good + '<span>' + (p1 && p1.recap ? p1.recap() : c.prompt) + '</span>';
+  part1El.hidden = false; cardEl.classList.add('part2');
+  promptEl.innerHTML = c.then.prompt;
+  subEl.innerHTML = c.then.sub || ''; subEl.hidden = !c.then.sub;
+  gloss(promptEl, subEl);
+  ctl.replaceChildren(); setFb(null);
+  primary.textContent = 'Check'; primary.disabled = true;
+  showMe.hidden = true; whyBtn.hidden = true; skip.hidden = true;
+  tools.hidden = c.then.reset === false;
+  ctrl = c.then.build(stage, ctl, ctx, p1);
+  orderChoices();
+  save();
+  $('#main').scrollTop = 0;
+  focusCard();
+}
+
+function renderFinish() {
+  ctrl = null; mode = 'finish';
+  cardEl.classList.remove('bridge'); tools.hidden = true; whyBtn.hidden = true;
+  const ks = scored();
+  const done = ks.filter(k => S.done[k]).length, firsts = ks.filter(k => S.first[k]).length;
+  if (IS_CHECK) {
+    checkFinish(ks, firsts);
+    setFb('good', done === ks.length ? 'Your result shows on the course map with a tick.' : 'Answer every question to get the tick on the course map.', 'Level Check finished.');
+  } else {
+    drawFinish();
+    setFb('good', 'You completed ' + done + ' of ' + ks.length + ' cards and got ' + firsts + ' right on the first try.', 'Lesson finished.');
+  }
+  if (done === ks.length) {
+    try { localStorage.setItem(DONE_KEY, JSON.stringify({ date: new Date().toISOString().slice(0, 10), first: firsts, total: ks.length, version: LESSON.version })); } catch (_) {}
+  }
+  primary.textContent = LESSON.next ? 'Next lesson: ' + LESSON.next.title : 'Back to the course map';
+  primary.disabled = false;
+  showMe.hidden = true; skip.hidden = true; againBtn.hidden = false;
+  drawProgress(); save();
+  $('#main').scrollTop = 0;
+}
+
+// Level Check finish: score, then each lesson the questions came from, with the ones to revisit highlighted.
+function checkFinish(ks, firsts) {
+  promptEl.innerHTML = 'You got ' + firsts + ' of ' + ks.length + ' right first time.';
+  subEl.innerHTML = 'Questions you missed point back to the lesson they came from.'; subEl.hidden = false;
+  stage.hidden = false; stage.replaceChildren(); ctl.replaceChildren();
+  const by = {};
+  ks.forEach(k => { const f = cards[k].from || ''; (by[f] = by[f] || { n: 0, ok: 0 }).n++; if (S.first[k]) by[f].ok++; });
+  const titles = LESSON.review || {};
+  const rows = Object.keys(by).filter(f => f).map(f => {
+    const r = by[f], miss = r.ok < r.n, t = titles[f] || f;
+    return '<li class="' + (miss ? 'miss' : '') + '">' + (miss ? '<a href="' + f + '.html">' + t + '</a>' : '<span>' + t + '</span>') +
+      '<small>' + r.ok + ' of ' + r.n + (miss ? ' · revisit' : '') + '</small></li>';
+  }).join('');
+  stage.append(h('<div class="lc-score" aria-hidden="true">' + firsts + ' / ' + ks.length + '</div>'));
+  if (rows) stage.append(h('<ul class="lc-list">' + rows + '</ul>'));
+}
+
+function go(i) { S.i = Math.max(0, Math.min(cards.length, i)); render(); }
+function restart() { S = fresh(); render(); }
+
+primary.addEventListener('click', () => {
+  if (mode === 'finish') { location.href = LESSON.next ? LESSON.next.href : LESSON.map; return; }
+  if (mode === 'done') { if (cards[S.i] && cards[S.i].then && part === 0) return toPart2(); return go(S.i + 1); }
+  if (mode === 'retry') { mode = 'check'; setFb(null); primary.textContent = 'Check'; primary.disabled = true; focusCard(); return; }
+  attempts++;
+  const r = ctrl.check(attempts);
+  if (r === true) return finishCard('good', attempts === 1);
+  if (IS_CHECK && attempts >= 2) { ctrl.solve(); return finishCard('info', false, 'Here’s the answer.'); }
+  setFb('bad', r);
+  mode = 'retry'; primary.textContent = 'Try again'; primary.disabled = false;
+  if (attempts >= 2 && !IS_CHECK) showMe.hidden = false;
+  focusPrimary();
+});
+showMe.addEventListener('click', () => { ctrl.solve(); finishCard('info', false); });
+skip.addEventListener('click', () => go(S.i + 1));
+back.addEventListener('click', () => { closeMenu(); go(S.i - 1); });
+againBtn.addEventListener('click', () => restart());
+// Start over redraws the card. Tries already used still count, so it can't reset "Show me" or the first-try score.
+startOver.addEventListener('click', () => {
+  if (mode !== 'check' && mode !== 'retry') return;
+  const used = attempts, inPart2 = part === 1, pf = partFirst;
+  render();
+  if (inPart2) { ctrl.solve(); if (ctrl.won) ctrl.won(); toPart2(); partFirst = pf; }
+  attempts = used; showMe.hidden = !(used >= 2) || IS_CHECK;
+});
+whyBtn.addEventListener('click', () => { whyBody.innerHTML = cardWhy(); whyWrap.hidden = false; whyOk.focus(); });
+whyOk.addEventListener('click', () => { whyWrap.hidden = true; primary.focus({ preventScroll: true }); });
+
+cards.forEach((_, k) => {
+  const b = h('<button type="button" class="seg" aria-label="Card ' + (k + 1) + ' of ' + cards.length + ', ' + sectionOf(k)[1] + '"></button>');
+  b.addEventListener('click', () => go(k));
+  progress.append(b);
+});
+
+const closeMenu = () => { menu.hidden = true; menuBtn.setAttribute('aria-expanded', 'false'); };
+menuBtn.addEventListener('click', e => {
+  e.stopPropagation();
+  menu.hidden = !menu.hidden;
+  menuBtn.setAttribute('aria-expanded', String(!menu.hidden));
+  $('#unlock').textContent = S.unlocked ? 'Lock cards again' : 'Unlock all cards (teacher)';
+});
+document.addEventListener('click', e => { if (!menu.hidden && !e.target.closest('#menu')) closeMenu(); });
+$('#restart').addEventListener('click', () => { closeMenu(); restart(); });
+$('#unlock').addEventListener('click', () => { S.unlocked = !S.unlocked; closeMenu(); render(); });
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') { closeMenu(); closeTerm(); if (!whyWrap.hidden) whyOk.click(); }
+  if (e.key === 'Enter' && !e.target.closest('button, input, a, textarea, select') && !primary.disabled && whyWrap.hidden) primary.click();
+});
+
+// Test hook for cards/check_cards.py: only when the page is opened with ?test.
+if (/[?&]test\b/.test(location.search)) window.__T = { get cards() { return cards; }, go, get ctrl() { return ctrl; }, finishCard, get mode() { return mode; }, nextPart: toPart2, get part() { return part; }, kind: LESSON.kind || 'lesson', terms: TERM_DEFS, choiceOrder: CHOICE_ORD };
+
+render();
+})();
+</script>
+<script id="fonts">
+/* Embedded type: TeX Gyre Schola (a Century Schoolbook revival), subset. GUST Font License. Falls back to Georgia if it cannot load. */
+(() => {
+  const F = [["400","normal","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"],
+["700","normal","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"],
+["400","italic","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"]];
+  if (!window.FontFace || !document.fonts) return;
+  F.forEach(f => { try { new FontFace('Schola', 'url(data:font/woff;base64,' + f[2] + ')', { weight: f[0], style: f[1] }).load().then(x => document.fonts.add(x)).catch(() => {}); } catch (_) {} });
+})();
+</script>
+</body>
+</html>
