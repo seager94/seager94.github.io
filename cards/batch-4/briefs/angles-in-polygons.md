@@ -45,3 +45,59 @@ Section "Using the sum"
 
 ## Numbers
 The run chooses the numbers and writes this section (cards/batch-4/README.md): one line per scored card, then a python block of asserts.
+
+Each polygon is drawn to scale from its interior angles, listed anticlockwise. A polygon that shows no sizes is still drawn from the angles given here.
+
+1. A quadrilateral (88°, 97°, 81°, 94°, not labelled) cut by one diagonal into two triangles. Answer 360. Wrong: 180 (one triangle), 720 (4 × 180), 540 (3 × 180).
+2. 78°, 104° and 95°. Answer 83. Wrong: 277 (the three added), 263 (540 − 277), 97 (277 − 180).
+3. An arrowhead with angles 50°, 30°, 250° (reflex) and 30°, not labelled, and the diagonal from the reflex corner to the tip. Answer: 360° (the second choice). Wrong: 180°; more than 360°.
+5. A pentagon (100°, 115°, 95°, 125°, 105°, not labelled). 2 diagonals from one vertex make 3 triangles. Answer 3. Wrong: 2 (the diagonals), 5 (the sides), 4.
+6. The same pentagon, cut into 3 triangles. Answer 540. Wrong: 900 (5 × 180), 360, 180, 720 (4 × 180).
+7. A hexagon (120°, 110°, 135°, 125°, 100°, 130°, not labelled). Part 1: 3 diagonals make 4 triangles. Answer 4. Wrong: 3 (the diagonals), 6 (the sides). Part 2: 720. Wrong: 1080 (6 × 180), 540 (3 × 180), 360.
+8. Table rows: 3 sides, 1 triangle, 180°; 4, 2, 360°; 5, 3, 540°; 6, 4, 720°; then 8 sides. Answers 6 and 1080. Wrong: 5 triangles and 900° (the next row on, which is 7 sides), 8 triangles and 1440° (8 × 180).
+10. A pentagon with 105°, 92°, 130° and 86°. Answer 127. Wrong: 413 (the four added), 53 (413 − 360), 307 (720 − 413), 487 (900 − 413).
+11. A regular hexagon. Answer 120. Wrong: 60 (360 ÷ 6), 180 (1080 ÷ 6), 720 (the sum), 144 (720 ÷ 5), 90 (540 ÷ 6).
+12. Angle sum 1260°. Answer 9 sides. Wrong: 7 (the triangles), 5 (7 − 2), 8.
+13. A pentagon (110°, 98°, 122°, 104°, 106°, not labelled) cut into 5 triangles from a point inside. Part 1: the angles around the point are not angles of the pentagon (the third choice). Part 2: 5 × 180° − 360° = 540. Wrong: 900 (nothing taken away), 720 (900 − 180), 1260 (added).
+14. One more side: the angle sum goes up by 180° (the first choice; the only card with the right choice first).
+15. Claims: disagree, agree, agree.
+
+The second bridge (not scored) uses the hexagon: 6 sides, 4 triangles, 720°. The Why? panels of cards 12 and 15 draw a regular 9-sided and a regular 10-sided polygon (7 and 8 triangles).
+
+```python
+tri = lambda n: n - 2
+total = lambda n: (n - 2) * 180
+# 1
+assert 2 * 180 == 360 == total(4) and 88 + 97 + 81 + 94 == 360
+assert all(w != 360 for w in (180, 4 * 180, 3 * 180))
+# 2
+assert 360 - 78 - 104 - 95 == 83 and 83 not in (78, 104, 95)
+assert all(w != 83 for w in (78 + 104 + 95, 540 - 277, 277 - 180, 180 - 78, 180 - 95, 180 - 104))
+# 3
+assert 50 + 30 + 250 + 30 == 360 and 250 > 180
+# 5 and 6
+assert 100 + 115 + 95 + 125 + 105 == 540 == total(5) and tri(5) == 3 and 5 - 3 == 2
+assert all(w != 3 for w in (2, 5, 4)) and all(w != 540 for w in (5 * 180, 360, 180, 720))
+# 7
+assert 120 + 110 + 135 + 125 + 100 + 130 == 720 == total(6) and tri(6) == 4 and 6 - 3 == 3
+assert all(w != 4 for w in (3, 6)) and all(w != 720 for w in (6 * 180, 540, 360))
+# 8
+assert [(n, tri(n), total(n)) for n in (3, 4, 5, 6)] == [(3, 1, 180), (4, 2, 360), (5, 3, 540), (6, 4, 720)]
+assert tri(8) == 6 and total(8) == 1080 and tri(7) == 5 and total(7) == 900 and 8 * 180 == 1440
+# 10
+assert 105 + 92 + 130 + 86 == 413 and 540 - 413 == 127 and 127 not in (105, 92, 130, 86)
+assert all(w != 127 for w in (413, 413 - 360, 720 - 413, 900 - 413))
+# 11
+assert total(6) / 6 == 120 and all(w != 120 for w in (360 / 6, 1080 / 6, 720, 720 / 5, 540 / 6))
+# 12
+assert 1260 / 180 == 7 and 7 + 2 == 9 and total(9) == 1260 and all(w != 9 for w in (7, 5, 8))
+# 13
+assert 110 + 98 + 122 + 104 + 106 == 540 and 5 * 180 - 360 == 540 == total(5)
+assert all(w != 540 for w in (900, 900 - 180, 900 + 360))
+# 14
+assert all(total(n + 1) - total(n) == 180 for n in range(3, 12))
+# 15
+assert 5 * 180 != total(5) and tri(10) == 8
+# Why? pictures
+assert total(9) / 9 == 140 and total(10) / 10 == 144
+```
