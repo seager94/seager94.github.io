@@ -44,4 +44,80 @@ Section "Which one, and one after another"
 - Neither changes the size or shape.
 
 ## Numbers
-The run chooses the shapes and coordinates and writes this section (cards/batch-4/README.md): one line per scored card, then a python block of asserts. Avoid points where two different transformations give the same image (a point on an axis, or a point with equal coordinates), except on card 13.
+Chosen by the run (28 Dec 2026). Every shape is a scalene triangle, so a slide and a flip can be told apart. No point whose image is asked for lies on an axis or has coordinates of equal size, except on card 13.
+
+1. Triangle A(−5, 1), B(−1, 1), C(−5, 4), translated 6 right and 3 down: A′(1, −2), B′(5, −2), C′(1, 1). Answer B′ = (5, −2). Wrong: (1, −2) (that is A′), (5, 4) (up, not down), (5, 1) (x only), (−7, 4) (the other way), (−2, 5) (order), (5, −1) and (1, −1) (the signs of A or of B changed). (Numbers changed by the run: with 2 down, A′ was (1, −1), which is B with both signs changed, and A with both signs changed was the answer.)
+2. Triangle A(−1, 1), B(2, 1), C(2, 3) on a plane from −6 to 6 across and −3 to 6 up, so that every wrong slide below can be made. Slide 4 left and 3 down. Answer A′(−5, −2), B′(−2, −2), C′(−2, 0). Wrong: 4 right 3 up; 3 left 4 down (numbers swapped); 3 left 2 down (grid points counted, one too few steps); one direction wrong.
+3. Triangle A(−5, −4), B(−2, −4), C(−5, −2) and its image A′(2, 1), B′(5, 1), C′(2, 3). Part 1 answer: 7 right, 5 up. Wrong: 8 and 6 (grid points counted: one too many), 7 left 5 down (image to object), 5 right 7 up (swapped). Part 2: the point (−10, −9) goes to (−3, −4). Wrong: (−17, −14) (subtracted), (−5, −2) (7 and 5 swapped), (−2, −3) (8 and 6).
+5. P(−4, 3), mirror the y-axis. Answer (4, 3). Wrong: (−4, −3) (the x-axis), (4, −3) (both), a point on the y-axis, a point still on the left.
+6. Triangle A(2, 1), B(5, 1), C(2, 5) reflected in the x-axis (the plane shows −5 to 5 each way, so grid points are 28 px apart or more on a phone). Answer A′(2, −1), B′(5, −1), C′(2, −5). Wrong: any slide of the triangle (for example A′(2, −5), B′(5, −5), C′(2, −1)); the y-axis (−2, 1), (−5, 1), (−2, 5); both signs changed; the right three points with the labels in another order.
+7. (5, −2) reflected in the y-axis. Answer (−5, −2). Wrong: (5, 2) (the x-axis, or the minus sign dropped), (−5, 2) (both signs), (−2, −5) and (2, 5) (order). (Numbers changed by the run: from (−5, 2), dropping the minus sign gave the answer.)
+8. Triangle A(−6, 1), B(−2, 1), C(−2, 4) and its image A′(−6, −1), B′(−2, −1), C′(−2, −4). Part 1 answer: the x-axis (first choice). Wrong: the y-axis; neither, it is a translation. Part 2 answer: keeps x and changes the sign of y (second choice).
+10. Picture A: (−4, 1), (−1, 1), (−4, 3) to (4, 1), (1, 1), (4, 3): a reflection (in the y-axis). Picture B: (−4, −1), (−2, −1), (−4, 2) to (1, −1), (3, −1), (1, 2): a translation, 5 right, across the y-axis. Picture C: (1, 1), (4, 1), (4, 3) to (1, −1), (4, −1), (4, −3): a reflection (in the x-axis).
+11. 8 right and 2 down, then 3 left and 6 up. Answer: 5 right, 4 up. Wrong: 11 and 8 (sizes added), the first or the second translation alone, 5 left 4 down. Picture: A(−6, −1), B(−4, −1), C(−6, 2), then (2, −3), (4, −3), (2, 0), then (−1, 3), (1, 3), (−1, 6).
+12. Triangle A(1, −2), B(5, −2), C(5, −4) and its image in the y-axis (−1, −2), (−5, −2), (−5, −4). Answer: back where it started (second choice).
+13. Triangle A(−4, 0), B(0, 3), C(−2, 5), reflected in the y-axis. Answer: B. Wrong: A (it is on the other axis), C.
+14. Shapes 3 wide, repeated every 4 units: marked corners at (−6, 3), (−2, 3), (2, 3). Given (−2, 3) and (2, 3). Answer: 4 right, 0 up or down. Wrong: 0 (2 − 2, signs ignored), 3 (the width of one shape), 5 (grid points counted).
+15. Claims: disagree, agree, disagree.
+
+```python
+def tr(pts, dx, dy): return [(x + dx, y + dy) for x, y in pts]
+def rx(pts): return [(x, -y) for x, y in pts]      # mirror: the x-axis
+def ry(pts): return [(-x, y) for x, y in pts]      # mirror: the y-axis
+def is_slide(a, b): return len({(q[0] - p[0], q[1] - p[1]) for p, q in zip(a, b)}) == 1
+def scalene(t):
+    d = sorted((t[i][0] - t[i - 1][0]) ** 2 + (t[i][1] - t[i - 1][1]) ** 2 for i in range(3))
+    return len(set(d)) == 3
+def clear(p): return p[0] != 0 and p[1] != 0 and abs(p[0]) != abs(p[1])
+
+# 1
+T1 = [(-5, 1), (-1, 1), (-5, 4)]
+assert scalene(T1) and tr(T1, 6, -3) == [(1, -2), (5, -2), (1, 1)]
+assert len({(5, -2), (1, -2), (5, 4), (5, 1), (-7, 4), (-2, 5), (5, -1), (1, -1)}) == 8 and clear((5, -2))
+# 2
+T2 = [(-1, 1), (2, 1), (2, 3)]
+assert scalene(T2) and tr(T2, -4, -3) == [(-5, -2), (-2, -2), (-2, 0)]
+assert all(-6 <= x + dx <= 6 and -3 <= y + dy <= 6 for x, y in T2 for dx, dy in [(-4, -3), (4, 3), (-3, -4), (-3, -2), (4, -3), (-4, 3)])
+assert len({(-4, -3), (4, 3), (-3, -4), (-3, -2), (4, -3), (-4, 3)}) == 6
+# 3
+T3 = [(-5, -4), (-2, -4), (-5, -2)]
+assert scalene(T3) and tr(T3, 7, 5) == [(2, 1), (5, 1), (2, 3)]
+assert (7, 5) not in [(8, 6), (-7, -5), (5, 7), (6, 4)]
+assert tr([(-10, -9)], 7, 5) == [(-3, -4)] and clear((-3, -4))
+assert len({(-3, -4), (-17, -14), (-5, -2), (-2, -3)}) == 4
+# 5
+assert ry([(-4, 3)]) == [(4, 3)] and rx([(-4, 3)]) == [(-4, -3)] and clear((-4, 3))
+# 6
+T6 = [(2, 1), (5, 1), (2, 5)]
+assert scalene(T6) and rx(T6) == [(2, -1), (5, -1), (2, -5)] and all(clear(p) for p in T6)
+assert not is_slide(T6, rx(T6)) and is_slide(T6, [(2, -5), (5, -5), (2, -1)])
+assert ry(T6) != rx(T6) and rx(ry(T6)) != rx(T6)
+# 7
+assert ry([(5, -2)]) == [(-5, -2)] and clear((5, -2))
+assert len({(-5, -2), (5, 2), (-5, 2), (-2, -5), (2, 5), (abs(5), abs(-2))}) == 5 and (abs(5), abs(-2)) != (-5, -2)
+# 8
+T8 = [(-6, 1), (-2, 1), (-2, 4)]
+assert scalene(T8) and rx(T8) == [(-6, -1), (-2, -1), (-2, -4)] and all(clear(p) for p in T8)
+assert ry(T8) != rx(T8) and not is_slide(T8, rx(T8))
+# 10
+A, B, C = [(-4, 1), (-1, 1), (-4, 3)], [(-4, -1), (-2, -1), (-4, 2)], [(1, 1), (4, 1), (4, 3)]
+assert scalene(A) and scalene(B) and scalene(C)
+assert ry(A) == [(4, 1), (1, 1), (4, 3)] and not is_slide(A, ry(A))
+assert tr(B, 5, 0) == [(1, -1), (3, -1), (1, 2)] and tr(B, 5, 0) != ry(B) and tr(B, 5, 0) != rx(B)
+assert rx(C) == [(1, -1), (4, -1), (4, -3)] and not is_slide(C, rx(C))
+# 11
+assert (8 - 3, -2 + 6) == (5, 4) and (5, 4) not in [(11, 8), (8, -2), (-3, 6), (-5, -4)]
+assert 5 not in (8, 2, 3, 6) and 4 not in (8, 2, 3, 6)
+T11 = [(-6, -1), (-4, -1), (-6, 2)]
+assert scalene(T11) and tr(T11, 8, -2) == [(2, -3), (4, -3), (2, 0)] and tr(tr(T11, 8, -2), -3, 6) == [(-1, 3), (1, 3), (-1, 6)] == tr(T11, 5, 4)
+# 12
+T12 = [(1, -2), (5, -2), (5, -4)]
+assert scalene(T12) and ry(T12) == [(-1, -2), (-5, -2), (-5, -4)] and ry(ry(T12)) == T12
+# 13
+T13 = [(-4, 0), (0, 3), (-2, 5)]
+assert scalene(T13) and [p for p in T13 if ry([p]) == [p]] == [(0, 3)] and [p for p in T13 if rx([p]) == [p]] == [(-4, 0)]
+# 14
+marks = [(-6, 3), (-2, 3), (2, 3)]
+assert all(b[0] - a[0] == 4 and b[1] - a[1] == 0 for a, b in zip(marks, marks[1:]))
+assert 2 - (-2) == 4 and 2 - 2 == 0 and 4 not in (3, 5, 0) and 4 not in (-2, 3, 2)
+```
