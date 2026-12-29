@@ -1,0 +1,60 @@
+/* Why? panels and bridge pictures */
+.sl-wy{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:.5rem 2rem}
+.sl-wy-pic{flex:0 1 auto;min-width:0;max-width:100%;display:flex;justify-content:center;--sl-u:.85rem}
+.sl-wy-t{flex:1 1 15rem;min-width:0}
+.sl-wy-t p{margin:.3rem 0}
+
+/* stem-and-leaf plots: a yellow leaf is a known value, a blue leaf is the student's own (or the one to find),
+   and a purple leaf belongs to the second group, on the left of a back-to-back plot.
+   --sl-u is the unit every size is built from (1rem on a card, smaller in a Why? panel). */
+.sl-sp{--sl-u:1rem;display:flex;flex-direction:column;align-items:center;gap:.4rem;width:100%;min-width:0}
+.sl-wy-pic .sl-sp{--sl-u:.85rem}
+.sl-body{display:flex;flex-direction:column;align-items:center;gap:.4rem;max-width:100%}
+.sl-plot{display:inline-flex;flex-direction:column;max-width:100%}
+.sl-row{display:grid;grid-template-columns:calc(3.2 * var(--sl-u)) var(--sl-r);align-items:stretch;border-radius:calc(.5 * var(--sl-u))}
+.sl-plot.two .sl-row{grid-template-columns:var(--sl-l) calc(2.6 * var(--sl-u)) var(--sl-r)}
+.sl-row.tap{cursor:pointer}
+.sl-row.sel{background:var(--var-soft)}
+.sl-row.good{background:var(--go-soft)}
+.sl-row.bad{background:var(--no-soft)}
+.sl-stem{display:flex;align-items:center;justify-content:flex-end;min-height:calc(2.3 * var(--sl-u));margin:0;padding:0 calc(.45 * var(--sl-u)) 0 0;background:none;border:0;border-right:2px solid var(--ink);border-radius:0;font:600 calc(1.25 * var(--sl-u))/1 var(--maths);font-variant-numeric:lining-nums;color:var(--ink)}
+.sl-plot.two .sl-stem{justify-content:center;padding:0;border-left:2px solid var(--ink)}
+button.sl-stem{cursor:pointer}
+button.sl-stem span{padding:calc(.3 * var(--sl-u)) calc(.4 * var(--sl-u));border-radius:calc(.4 * var(--sl-u));background:rgba(0,0,0,.07)}
+button.sl-stem:hover span{background:rgba(0,0,0,.13)}
+.sl-row.sel button.sl-stem span{background:var(--var);color:#fff}
+.sl-lv{display:flex;align-items:center;gap:calc(.15 * var(--sl-u));padding:calc(.2 * var(--sl-u)) calc(.35 * var(--sl-u));min-width:0}
+.sl-lv.l{justify-content:flex-end}
+.sl-leaf{flex:none;width:calc(1.9 * var(--sl-u));height:calc(1.9 * var(--sl-u));margin:0;padding:0;border:0;border-radius:calc(.4 * var(--sl-u));background:var(--num);display:flex;align-items:center;justify-content:center;font:400 calc(1.2 * var(--sl-u))/1 var(--maths);font-variant-numeric:lining-nums;color:var(--ink)}
+button.sl-leaf{cursor:pointer}
+.sl-leaf.v{background:var(--var2-soft);box-shadow:inset 0 0 0 1.5px var(--var2)}
+.sl-leaf.b,.sl-leaf.q{background:var(--var-soft);box-shadow:inset 0 0 0 2px var(--var);color:var(--var-deep);font-weight:700}
+.sl-leaf.ring{box-shadow:inset 0 0 0 2.5px var(--ink);font-weight:700}
+.sl-leaf.good{box-shadow:inset 0 0 0 3px var(--go);font-weight:700}
+.sl-leaf.bad{box-shadow:inset 0 0 0 3px var(--no);font-weight:700}
+.sl-leaf.sel{outline:3px solid var(--var);outline-offset:1px}
+.sl-head{align-items:end}
+.sl-nm{padding:0 calc(.4 * var(--sl-u)) calc(.15 * var(--sl-u));font-weight:600;font-size:calc(.95 * var(--sl-u));line-height:1.2;white-space:nowrap}
+.sl-nm.l{text-align:right}
+.sl-key{margin:0;font-size:var(--sl-u);line-height:1.3;color:var(--ink-2);text-align:center}
+.sl-kk{font-family:var(--maths);font-variant-numeric:lining-nums;color:var(--ink);white-space:nowrap}
+.sl-cap{margin:0;font-size:1rem;line-height:1.35;color:var(--ink-2);text-align:center}
+/* the values waiting to go on the plot */
+.sl-tray{display:flex;flex-wrap:wrap;justify-content:center;gap:.4rem}
+.sl-val{margin:0;padding:.45rem .6rem;border:0;border-radius:.5rem;background:var(--num);box-shadow:0 .18rem 0 var(--num-deep);font:400 1.2rem/1 var(--maths);font-variant-numeric:lining-nums;color:var(--ink);cursor:pointer}
+.sl-val.sel{outline:3px solid var(--var);outline-offset:2px}
+.sl-val.gone{visibility:hidden}
+
+/* answers */
+.sl-box{display:inline-flex;align-items:center;gap:.45rem}
+.sl-unit{font-size:1.05rem}
+.choices.sl-three .choice{text-align:center}
+@media (min-width:34.01rem){.choices.sl-three{grid-template-columns:repeat(3,1fr)}}
+
+/* the last card */
+.claims.sl-tight{gap:.3rem}
+.claims.sl-tight .claim{padding:.3rem .9rem}
+.claims.sl-tight .claim .why{line-height:1.3}
+
+/* finish screen */
+.recap.sl-recap li{grid-template-columns:1fr}
