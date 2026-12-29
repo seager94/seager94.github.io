@@ -46,4 +46,52 @@ Section "What they tell you"
 - Put the data in order first.
 
 ## Numbers
-The run chooses the data and writes this section (cards/batch-4/README.md): one line per scored card, then a python block of asserts (use the statistics module).
+Chosen by the run (29 Dec 2026). All data is made up. A median of an odd number of values, and a mode, is always one of the values shown, so on cards 1, 2, 5 and 8 the right answer cannot be kept out of the picture; every planned wrong answer differs from it.
+
+1. Heights in cm, as given: 161, 149, 170, 152, 158, 163, 155. Answer (the card left after ordering and crossing off): 158. Wrong: 152 (the middle card of the list as given).
+2. Trip times in minutes, as given: 9, 22, 14, 31, 27, 18, 12, 25, 16. Part 1: in order 9, 12, 14, 16, 18, 22, 25, 27, 31. Part 2: median 18. Wrong: 27 (middle as given), 5 (the place of the middle card), 16 and 22 (the cards beside it), 20 (halfway between the smallest and largest), 9 (the number of values).
+3. Pages read, in order: 3, 5, 8, 10, 14, 15, 19, 27. Answer 12. Wrong: 10 and 14 (one middle value), 24 (the two added, not halved), 4 (the gap between them), 2 (half the gap), 4.5 (the place of the middle), 15 (halfway between the smallest and largest). The mean is 12.625 (numbers changed by the run: the largest value was 24, and the mean, 12.25, rounded to the answer).
+5. Shoe sizes on a dot plot, 16 values: one 4, two 5s, one 6, three 7s, two 8s, six 9s, one 10. Answer 9. Wrong: 6 (the height of the tallest stack), 10 (the largest), 16 (the number of dots), 7 (the middle of the number line, and the number of columns), 8 (the median).
+6. Hours of sport: 3, 5, 5, 7, 8, 8, 10. Answer: two modes, 5 and 8. Wrong: no mode; a mode of 6.5 (halfway between them).
+7. Top temperatures in °C, as given: 24, 31, 19, 27, 35, 22, 29. Answer 16. Wrong: 35 (the largest), 19 (the smallest), 54 (added), 5 (last card minus first), 27 (the median, and the middle card as given), 7 (the number of values).
+8. Quiz scores out of 25 on a dot plot, 11 values: 12, 12, 12, 13, 13, 15, 18, 19, 19, 20, 21. Part 1: median 15. Wrong: 18 (the middle of the seven different scores), 12 (the mode), 16 and 17 (the middle of the number line, 16.5), 6 (the place of the middle dot), 11 (the number of dots). Part 2: range 9. Wrong: 21 (the largest), 12 (the smallest), 10 (the numbers on the line from 12 to 21), 33 (added), 7 (the number of different scores), 6 and 3 (from the median to an end).
+10. Class A: 6, 9, 11, 12, 13, 15, 16, 18, 20 (median 13, range 14). Class B: 10, 11, 12, 12, 13, 14, 14, 15, 16 (median 13, range 6). Answer: Class A. Wrong: Class B (taller stacks); the same (equal medians).
+11. Build five values on a number line from 1 to 10 with median 7 and range 6. Any such set is accepted; Show me gives 3, 5, 7, 8, 9. A set whose largest value is 6 cannot have median 7.
+12. Pocket money in dollars: 4, 6, 7, 9, 12; the 12 becomes 40. The median stays at 7; the range goes up from 8 to 36.
+13. No numbers (the shoe shop: the mode).
+14. Scores in order 6, 9, 11, 14 and a missing largest; range 12. Answer 18. Wrong: 12 (the range as it stands), 26 (14 + 12), 23 (median 11 + 12), 6 (12 − 6), 2 (14 − 12).
+15. Median of 9, 2, 7 is 7, not 2. Range of 4, 6, 15 is 11. Shoe sizes (card 5): the mode is 9 and it appears 6 times.
+
+```python
+from statistics import median, multimode, mean
+rng = lambda d: max(d) - min(d)
+c1 = [161, 149, 170, 152, 158, 163, 155]
+assert median(c1) == 158 and c1[3] == 152 and c1[3] != 158 and sorted(c1) != c1 and sorted(c1)[::-1] != c1
+c2 = [9, 22, 14, 31, 27, 18, 12, 25, 16]
+assert sorted(c2) == [9, 12, 14, 16, 18, 22, 25, 27, 31] and median(c2) == 18 and c2[4] == 27
+assert 18 not in (c2[4], 5, 16, 22, (9 + 31) / 2, len(c2)) and mean(c2) != 18
+c3 = [3, 5, 8, 10, 14, 15, 19, 27]
+assert c3 == sorted(c3) and median(c3) == 12 and 12 not in c3
+assert 12 not in (10, 14, 10 + 14, 14 - 10, (14 - 10) / 2, 4.5, (3 + 27) / 2) and mean(c3) == 12.625 and round(mean(c3)) != 12
+c5 = [4] + [5] * 2 + [6] + [7] * 3 + [8] * 2 + [9] * 6 + [10]
+assert len(c5) == 16 and multimode(c5) == [9] and c5.count(9) == 6
+assert 9 not in (c5.count(9), max(c5), len(c5), (4 + 10) / 2, len(set(c5)), median(c5), rng(c5)) and median(c5) == 8
+c6 = [3, 5, 5, 7, 8, 8, 10]
+assert multimode(c6) == [5, 8] and (5 + 8) / 2 == 6.5 and 6.5 not in c6
+c7 = [24, 31, 19, 27, 35, 22, 29]
+assert rng(c7) == 16 and 16 not in c7 and 16 not in (35, 19, 35 + 19, c7[-1] - c7[0], median(c7), len(c7)) and c7[-1] - c7[0] == 5 and median(c7) == 27
+c8 = [12, 12, 12, 13, 13, 15, 18, 19, 19, 20, 21]
+assert len(c8) == 11 and median(c8) == 15 and rng(c8) == 9 and multimode(c8) == [12]
+assert median(sorted(set(c8))) == 18 and (12 + 21) / 2 == 16.5 and 15 not in (18, 12, 16, 17, 6, 11)
+assert 9 not in c8 and 9 not in (21, 12, 21 - 12 + 1, 21 + 12, len(set(c8)), 21 - 15, 15 - 12) and len(set(c8)) == 7
+a10 = [6, 9, 11, 12, 13, 15, 16, 18, 20]
+b10 = [10, 11, 12, 12, 13, 14, 14, 15, 16]
+assert median(a10) == median(b10) == 13 and rng(a10) == 14 and rng(b10) == 6 and len(a10) == len(b10) == 9
+c11 = [3, 5, 7, 8, 9]
+assert len(c11) == 5 and median(c11) == 7 and rng(c11) == 6 and 1 <= min(c11) and max(c11) <= 10
+b12, a12 = [4, 6, 7, 9, 12], [4, 6, 7, 9, 40]
+assert median(b12) == median(a12) == 7 and rng(b12) == 8 and rng(a12) == 36
+c14 = [6, 9, 11, 14]
+assert 6 + 12 == 18 and 18 > max(c14) and rng(c14 + [18]) == 12 and 18 not in (12, 14 + 12, 11 + 12, 12 - 6, 14 - 12)
+assert median([9, 2, 7]) == 7 and [9, 2, 7][1] == 2 and rng([4, 6, 15]) == 11
+```
