@@ -1,0 +1,1788 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>Area of composite and irregular shapes</title>
+<meta name="description" content="Year 8 card lesson on the area of composite shapes: splitting a shape into rectangles and triangles, or subtracting a piece from a larger shape.">
+<meta name="lesson-id" content="area-of-composite-shapes">
+<meta name="lesson-format" content="card">
+<meta name="lesson-version" content="1">
+<meta name="ac9-descriptor" content="AC9M8M01">
+<meta name="sa-year" content="8">
+<meta name="sa-strand" content="Measurement">
+<style>
+
+:root{
+  /* Shared card frame. Approved style 17 Nov 2026: white page, sans-serif text, maths font for maths only,
+     full-width Check in a bottom bar, feedback that slides up (green right, amber not yet).
+     Colour carries meaning: blue is always the variable; yellow is always a known number;
+     purple is a second variable in the same problem and means nothing else. */
+  --ink:#1C1E21; --ink-2:#5F6670; --desk:#F3F4F6; --paper:#FFFFFF; --grid:#E6E9EE; --line:#D8DCE3;
+  --charcoal:#2B2D2F; --charcoal-deep:#121314;
+  --var:#2F6FED; --var-deep:#1F55C8; --var-soft:#E6EEFF;
+  --var2:#8A2BB8; --var2-deep:#6B1F91; --var2-soft:#F2E3FA;
+  --num:#FFCB3D; --num-deep:#D9A300; --num-soft:#FFF4D1;
+  --go:#2EAD5B; --go-deep:#1F8A45; --go-soft:#E7F7EC;
+  --no:#E0A100; --no-soft:#FFF4D6; --no-ink:#6B4E00;
+  --body:"Segoe UI Variable Text","Segoe UI",system-ui,-apple-system,Roboto,"Helvetica Neue",Arial,sans-serif;
+  --display:var(--body);
+  --maths:"Schola","Century Schoolbook","Cambria","Georgia",serif;
+  color-scheme:light;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{height:100%;font-size:clamp(15px,min(1.2vw + 6px,2.4vh + 1px),40px);-webkit-text-size-adjust:100%}
+body{height:100%;margin:0;background:var(--desk);color:var(--ink);font:400 1rem/1.5 var(--body);overflow:hidden}
+button,input{font:inherit;color:inherit}
+[hidden]{display:none !important}
+:focus-visible{outline:3px solid var(--var);outline-offset:3px}
+.app{height:100%;display:grid;grid-template-rows:auto minmax(0,1fr) auto}
+.wrap{width:100%;max-width:47rem;margin:0 auto;padding:0 1rem}
+
+/* top bar */
+.top{padding:.45rem 0 .2rem}
+.top .wrap{position:relative}
+.top-row{display:flex;align-items:center;gap:.4rem}
+.title{flex:1;margin:0;font:700 1rem/1.2 var(--display);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.count{font-size:.85rem;color:var(--ink-2);font-variant-numeric:tabular-nums;white-space:nowrap}
+.icon-btn{width:2.1rem;height:2.1rem;flex:none;border:0;border-radius:.65rem;background:transparent;display:grid;place-items:center;cursor:pointer}
+.icon-btn svg{width:1.15rem;height:1.15rem}
+.icon-btn:hover{background:#DCE1EE}
+.icon-btn:disabled{opacity:.3;cursor:default;background:transparent}
+.progress{display:flex;gap:3px;margin-top:.1rem}
+.seg{flex:1;height:1.2rem;padding:0;border:0;background:none;cursor:pointer;position:relative;min-width:0}
+.seg::after{content:"";position:absolute;left:0;right:0;top:50%;height:.45rem;margin-top:-.225rem;border-radius:.25rem;background:#D2D8E7;transition:background .25s}
+.seg.sec{margin-left:.5rem}
+.seg.done::after{background:var(--ink)}
+.seg.now::after{background:var(--var);height:.7rem;margin-top:-.35rem;border-radius:.35rem}
+.seg:disabled{cursor:default}
+.menu{position:absolute;right:1rem;top:2.6rem;z-index:20;background:var(--paper);border:1px solid var(--line);border-radius:1rem;padding:.4rem;box-shadow:0 12px 30px rgba(28,35,64,.18);display:grid;min-width:15rem}
+.menu button{border:0;background:none;text-align:left;padding:.65rem .8rem;border-radius:.7rem;cursor:pointer}
+.menu button:hover{background:var(--desk)}
+
+/* card */
+main{overflow:auto;overscroll-behavior:contain}
+.card{display:flex;flex-direction:column;gap:.65rem;padding-top:.45rem;padding-bottom:1rem}
+.prompt{margin:0;font:700 1.42rem/1.24 var(--display);text-wrap:balance}
+.sub{margin:0;color:var(--ink-2);max-width:62ch;line-height:1.4}
+.stage{position:relative;container-type:inline-size;background-color:var(--paper);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:1.5rem 1.5rem;background-position:-1px -1px;border:1px solid var(--line);border-radius:1.4rem;padding:.8rem .9rem;display:flex;flex-direction:column;align-items:center;gap:.5rem;-webkit-user-select:none;user-select:none}
+.ctl{display:flex;flex-direction:column;gap:.65rem;-webkit-user-select:none;user-select:none}
+
+/* maths */
+.m{font-family:var(--maths);white-space:nowrap;font-size:1.1em;font-variant-numeric:lining-nums}
+i.v{font-style:italic;font-weight:400;color:var(--var);font-family:var(--maths)}
+.prompt .m{font-size:1em;font-weight:400}
+
+/* drawn objects */
+.mb-b{fill:var(--num);stroke:var(--num-deep);stroke-width:1.5}
+.mb-h{fill:#fff;opacity:.8}
+.mb.rm{cursor:pointer}
+.bag-body,.bag-neck{fill:var(--var);stroke:var(--var-deep);stroke-width:2;stroke-linejoin:round}
+.bag-tie{fill:var(--var-deep)}
+.bag.xray .bag-body{fill:var(--var-soft)}
+.bag-txt{font:700 26px var(--maths);fill:#fff}
+.bag-tag rect{fill:#fff;stroke:var(--var-deep);stroke-width:1.5}
+.bag-tag line{stroke:var(--var-deep);stroke-width:1.5}
+.bag-tag text{font:italic 400 15px var(--maths);fill:var(--var)}
+
+/* balance */
+.scale-wrap{width:min(100%,36rem,calc(34vh * 2.42))}
+.scale{display:block;width:100%;height:auto;overflow:visible}
+.sc-ink{fill:var(--ink)}
+.sc-plate{fill:#8B95B4}
+.sc-beam{transform-origin:280px 214.5px;transition:transform .6s cubic-bezier(.3,1.35,.5,1)}
+.sc-pan{transition:transform .6s cubic-bezier(.3,1.35,.5,1)}
+.sc-hit{fill:transparent}
+.sc-hit.drop-hot{fill:var(--var-soft);stroke:var(--var);stroke-width:2;stroke-dasharray:6 5}
+.sc-pivot{fill:var(--paper);stroke:var(--ink);stroke-width:4;transition:fill .3s}
+.scale.level .sc-pivot{fill:var(--go)}
+.eqbar{display:grid;grid-template-columns:35.6% 28.8% 35.6%;text-align:center;align-items:start;font-size:1.2rem;line-height:1.25;margin-top:.2rem}
+.eqbar small{display:block;font-size:.85rem;color:var(--ink-2);font-family:var(--body)}
+.eq-m{font-family:var(--maths);font-size:1.5rem;color:var(--ink-2)}
+.eq-m.ok{color:var(--go);font-weight:700}
+.eq-m.word{font-family:var(--body);font-size:.95rem;padding-top:.2rem}
+
+/* slider */
+.slider{display:flex;align-items:center;gap:.8rem;background:var(--paper);border:1px solid var(--line);border-radius:1rem;padding:.35rem 1rem}
+.slider label{font-size:1.35rem;min-width:4.6rem;white-space:nowrap}
+.slider .end{font-size:.85rem;color:var(--ink-2)}
+.slider input{flex:1;min-width:0}
+input[type=range]{-webkit-appearance:none;appearance:none;height:2.2rem;background:transparent;margin:0;cursor:pointer}
+input[type=range]::-webkit-slider-runnable-track{height:.55rem;border-radius:.3rem;background:linear-gradient(90deg,var(--var) var(--fill,0%),#D2D8E7 var(--fill,0%))}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:1.8rem;height:1.8rem;border-radius:50%;background:var(--var);border:.22rem solid #fff;box-shadow:0 2px 6px rgba(28,35,64,.4);margin-top:-.63rem}
+input[type=range]::-moz-range-track{height:.55rem;border-radius:.3rem;background:#D2D8E7}
+input[type=range]::-moz-range-progress{height:.55rem;border-radius:.3rem;background:var(--var)}
+input[type=range]::-moz-range-thumb{width:1.4rem;height:1.4rem;border-radius:50%;background:var(--var);border:.22rem solid #fff;box-shadow:0 2px 6px rgba(28,35,64,.4)}
+
+/* sources and mat */
+.tray{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:.6rem 1rem}
+.src{display:flex;align-items:center;gap:.6rem;text-align:left;background:var(--paper);border:0;border-radius:1rem;padding:.4rem 1rem .4rem .6rem;cursor:grab;touch-action:none;box-shadow:0 .22rem 0 var(--line),inset 0 0 0 2px var(--line);line-height:1.25}
+.src:active{cursor:grabbing}
+.src svg{width:2.5rem;height:2.5rem;flex:none}
+.src small{display:block;color:var(--ink-2);font-size:.8rem}
+.linkbtn{border:0;background:none;color:var(--ink-2);text-decoration:underline;cursor:pointer;padding:.5rem}
+.mat{width:100%;display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:center;gap:.5rem .7rem;padding:.6rem;border-radius:1rem;border:2px dashed transparent}
+.mat.droppable{border-color:var(--line);min-height:9.6rem}
+.mat.drop-hot{border-color:var(--var);background:rgba(227,233,255,.65)}
+.it{border:0;background:none;padding:0;display:block;line-height:0}
+button.it{cursor:pointer}
+.bagit svg{width:5.4rem;height:5.9rem;display:block}
+.mbit svg{width:2.3rem;height:2.3rem;display:block}
+.mbs{display:flex;flex-wrap:wrap-reverse;gap:.25rem;max-width:8rem;justify-content:center}
+.mat-empty{align-self:center;color:var(--ink-2)}
+.live{font-size:1.2rem;text-align:center;min-height:1.9rem;line-height:1.3}
+.live .lab{font-size:.9rem;color:var(--ink-2);margin-right:.5rem}
+.live small{display:block;font-size:.95rem;color:var(--ink-2)}
+.note{background:var(--var-soft);border-radius:2rem;padding:.15rem .9rem;font-size:1.15rem}
+.pic{height:8.5rem;display:block}
+
+/* tiles */
+.tile{min-width:3rem;height:3.1rem;padding:0 .6rem;border:0;border-radius:.75rem;display:inline-grid;place-items:center;font:400 1.5rem/1 var(--maths);cursor:grab;touch-action:none;margin-bottom:.22rem}
+.tile.var{background:var(--var);color:#fff;font-style:italic;box-shadow:0 .22rem 0 var(--var-deep)}
+.tile.num{background:var(--num);color:var(--ink);box-shadow:0 .22rem 0 var(--num-deep)}
+.tile.op{background:var(--paper);color:var(--ink);box-shadow:0 .22rem 0 var(--line),inset 0 0 0 2px var(--line)}
+.tile.still{cursor:default}
+.strip{width:100%;min-height:4.3rem;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:.4rem;padding:.5rem .7rem .3rem;border:2px dashed var(--line);border-radius:1rem;background:rgba(255,255,255,.8)}
+.strip .tile{cursor:pointer}
+.strip.drop-hot{border-color:var(--var);background:var(--var-soft)}
+.strip .ph{color:var(--ink-2);font-size:.95rem;padding-bottom:.2rem}
+.tiles{display:flex;flex-wrap:wrap;justify-content:center;gap:.5rem}
+
+/* tile pattern */
+.pat{display:flex;gap:.25rem;justify-content:center;align-items:flex-start;padding:.9rem 0 0;--pt:min(3rem,calc((100cqw - 5.5rem) / 14))}
+.pt{flex:none;width:var(--pt);height:var(--pt);border-radius:.4rem}
+.pt.e{background:var(--num);box-shadow:inset 0 -.2rem 0 var(--num-deep)}
+.pt.n{background:var(--var);box-shadow:inset 0 -.2rem 0 var(--var-deep)}
+.pat-mid{display:flex;flex-direction:column;align-items:stretch}
+.pat-row{display:flex;gap:.25rem}
+.brace{height:.5rem;margin-top:.35rem;border:2px solid var(--var);border-top:0;border-radius:0 0 .4rem .4rem}
+.brace-l{text-align:center;font-size:1.15rem;white-space:nowrap;line-height:1.5}
+.readout{font-size:1.1rem;text-align:center}
+
+/* sorter */
+.bins{display:grid;grid-template-columns:1fr 1fr;gap:.7rem;width:100%}
+.bin{min-height:8.2rem;border:2px dashed var(--line);border-radius:1rem;padding:.5rem;display:flex;flex-direction:column;gap:.5rem;background:rgba(255,255,255,.8);cursor:pointer}
+.bin.drop-hot{border-color:var(--var);background:var(--var-soft)}
+.bin-h{border:0;background:none;font-weight:600;font-size:.95rem;padding:.2rem;cursor:pointer}
+.bin-c{display:flex;flex-wrap:wrap;gap:.5rem;justify-content:center}
+.chips{display:flex;flex-wrap:wrap;gap:.6rem;justify-content:center;min-height:4rem;border-radius:1rem;padding:.2rem}
+.chips.drop-hot{background:var(--var-soft)}
+.chip{border:0;background:var(--paper);border-radius:.9rem;padding:.4rem .8rem .45rem;box-shadow:0 .22rem 0 var(--line),inset 0 0 0 2px var(--line);cursor:grab;touch-action:none;text-align:center;line-height:1.25;margin-bottom:.22rem}
+.chip .m{display:block;font-size:1.3rem}
+.chip small{color:var(--ink-2);font-size:.78rem}
+.chip.sel{box-shadow:0 .22rem 0 var(--var-deep),inset 0 0 0 3px var(--var);background:var(--var-soft)}
+.chip.bad{box-shadow:0 .22rem 0 var(--no),inset 0 0 0 3px var(--no);background:var(--no-soft);animation:shake .4s}
+.chip.good{box-shadow:0 .22rem 0 var(--go),inset 0 0 0 3px var(--go);background:var(--go-soft)}
+
+/* machine */
+.mach{display:flex;align-items:center;justify-content:center;row-gap:2rem;width:100%;padding-top:1.6rem}
+.m-slot{width:4.8rem;height:4.8rem;flex:none;border-radius:1rem;border:2px dashed var(--line);display:grid;place-items:center;background:rgba(255,255,255,.85);position:relative}
+.m-slot .tile,.m-wide .tile{margin-bottom:0}
+.cap{position:absolute;top:-1.5rem;left:0;right:0;text-align:center;font-size:.82rem;color:var(--ink-2)}
+.m-in.drop-hot{border-color:var(--var);background:var(--var-soft)}
+.m-pipe{flex:0 1 2.6rem;min-width:.8rem;height:.7rem;background:var(--ink)}
+.m-body{width:8.6rem;height:6.4rem;flex:none;border-radius:1.4rem;background:var(--ink);display:grid;place-items:center}
+.m-body svg{width:3.3rem;height:3.3rem}
+.m-body.run svg{animation:spin .6s cubic-bezier(.4,0,.2,1)}
+.m-wide{flex:1 1 12rem;min-width:11rem;position:relative}
+.mach.wide{flex-wrap:wrap}
+.m-log{display:flex;flex-wrap:wrap;gap:.4rem .5rem;justify-content:center;min-height:2.2rem}
+.pair{font-family:var(--maths);font-size:1.1rem;background:var(--paper);border:1px solid var(--line);border-radius:.6rem;padding:.1rem .6rem;white-space:nowrap}
+.pop{animation:pop .22s cubic-bezier(.3,1.5,.5,1)}
+
+/* answers */
+.choices{display:grid;grid-template-columns:1fr 1fr;gap:.6rem}
+.choice{border:0;background:var(--paper);border-radius:1rem;padding:.7rem 1rem;text-align:left;cursor:pointer;box-shadow:0 .22rem 0 var(--line),inset 0 0 0 2px var(--line);min-height:3.3rem;margin-bottom:.22rem;line-height:1.3}
+.choice .m{font-size:1.35rem}
+.choice[aria-pressed=true]{box-shadow:0 .22rem 0 var(--var-deep),inset 0 0 0 3px var(--var);background:var(--var-soft)}
+.choice.bad{box-shadow:0 .22rem 0 var(--no),inset 0 0 0 3px var(--no);background:var(--no-soft)}
+.choice.good{box-shadow:0 .22rem 0 var(--go-deep),inset 0 0 0 3px var(--go);background:var(--go-soft)}
+.choice:disabled{cursor:default;color:var(--ink)}
+.answer{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:.5rem .8rem;font-size:1.05rem}
+.answer input{width:6rem;font:400 1.5rem var(--maths);text-align:center;padding:.3rem .5rem;border:2px solid var(--line);border-radius:.8rem;background:var(--paper);-webkit-user-select:text;user-select:text}
+.answer input:focus{outline:3px solid var(--var);outline-offset:2px;border-color:var(--var)}
+.answer input.bad{border-color:var(--no);background:var(--no-soft)}
+.answer input.good{border-color:var(--go);background:var(--go-soft)}
+.claims{display:grid;gap:.45rem}
+.claim{background:var(--paper);border:2px solid var(--line);border-radius:1rem;padding:.5rem .9rem;display:grid;grid-template-columns:auto 1fr auto;gap:.5rem .9rem;align-items:center}
+.av{width:2.2rem;height:2.2rem;border-radius:50%;background:#DCE1EE;display:grid;place-items:center;font:700 1.05rem var(--display)}
+.claim p{margin:0;line-height:1.4}
+.claim .who{font-weight:600}
+.claim.bad{border-color:var(--no);background:var(--no-soft)}
+.claim.good{border-color:var(--go);background:var(--go-soft)}
+.claim .why{grid-column:2 / -1;font-size:.93rem;line-height:1.35}
+.yn{display:inline-flex;border-radius:.8rem;box-shadow:inset 0 0 0 2px var(--line);background:var(--paper);overflow:hidden}
+.yn button{border:0;background:none;padding:.5rem .85rem;cursor:pointer;font-size:.93rem}
+.yn button[aria-pressed=true]{background:var(--ink);color:#fff}
+.yn button:disabled{cursor:default}
+
+/* dock */
+.dock{background:var(--paper);border-top:1px solid var(--line);transition:background .25s}
+.dock .wrap{display:flex;align-items:center;gap:1rem;min-height:4.5rem;padding-top:.65rem;padding-bottom:.8rem}
+.dock.good{background:var(--go-soft)}
+.dock.bad{background:var(--no-soft)}
+.dock.info{background:var(--var-soft)}
+.fb{flex:1;min-width:0;display:flex;gap:.7rem;align-items:flex-start;font-size:.96rem;line-height:1.4}
+.fb.in{animation:rise .22s ease-out}
+.fb .ic{flex:none;width:1.6rem;height:1.6rem;border-radius:50%;display:grid;place-items:center;color:#fff;margin-top:.1rem}
+.fb .ic svg{width:1rem;height:1rem}
+.good .ic{background:var(--go)} .bad .ic{background:var(--no)} .info .ic{background:var(--var)}
+.verdict{display:block;font-weight:700}
+.good .verdict{color:var(--go-deep)} .bad .verdict{color:var(--no)} .info .verdict{color:var(--var-deep)}
+.acts{display:flex;gap:.6rem;flex:none;align-items:center;justify-content:flex-end}
+.btn{font-weight:600;font-size:1.05rem;border:0;border-radius:.9rem;padding:.7rem 1.5rem;cursor:pointer;white-space:nowrap}
+.primary{background:var(--ink);color:#fff;box-shadow:0 .25rem 0 #080C20;margin-bottom:.25rem}
+.primary:active:not(:disabled){transform:translateY(.18rem);box-shadow:0 .07rem 0 #080C20}
+.primary:disabled{background:#C3C9DA;box-shadow:0 .25rem 0 #AAB1C6;color:#F3F5FA;cursor:not-allowed}
+.dock.good .primary{background:var(--go);box-shadow:0 .25rem 0 var(--go-deep)}
+.ghost{background:transparent;box-shadow:inset 0 0 0 2px var(--line);margin-bottom:.25rem}
+.ghost:hover{background:rgba(255,255,255,.6)}
+
+/* recap */
+.recap{display:grid;gap:.6rem;width:100%;margin:0;padding:0;list-style:none}
+.recap li{display:grid;grid-template-columns:4.6rem 1fr;gap:.9rem;align-items:center;background:rgba(255,255,255,.9);border:1px solid var(--line);border-radius:.9rem;padding:.55rem .8rem;line-height:1.4}
+.recap .art{display:flex;justify-content:center;align-items:flex-end;gap:.15rem}
+.recap .art svg{height:2.7rem;display:block}
+.recap .art .pt{width:.85rem;height:.85rem;border-radius:.2rem;box-shadow:none}
+.recap .art .tile{min-width:1.35rem;height:1.6rem;padding:0 .2rem;font-size:1rem;border-radius:.4rem;box-shadow:none;margin:0;cursor:default}
+
+.drag-ghost{position:fixed;left:0;top:0;z-index:60;pointer-events:none;margin:0 !important;animation:none !important;transform:translate(-50%,-50%) scale(1.08) !important;filter:drop-shadow(0 8px 10px rgba(28,35,64,.28))}
+.drag-ghost svg{width:2.6rem;height:2.6rem;display:block}
+.dragging{opacity:.45}
+
+@keyframes pop{from{transform:scale(.5);opacity:0}}
+@keyframes shake{20%{transform:translateX(-5px)}40%{transform:translateX(5px)}60%{transform:translateX(-3px)}80%{transform:translateX(3px)}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes rise{from{transform:translateY(.5rem);opacity:0}}
+@media (max-width:34rem){
+  .choices{grid-template-columns:1fr}
+  .dock .wrap{flex-direction:column;align-items:stretch;gap:.5rem}
+  .claim{grid-template-columns:auto 1fr}
+  .claim .yn{grid-column:2;justify-self:start}
+  .mach.wide .p2{display:none}
+  .prompt{font-size:1.25rem}
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms !important;transition-duration:.01ms !important}}
+
+
+/* ===================== approved style (17 Nov 2026) ===================== */
+body{background:#fff}
+.top{padding:.6rem 0 .3rem}
+.top-row{gap:.7rem}
+.top-row .progress{flex:1;margin:0}
+a.icon-btn{color:var(--ink-2);text-decoration:none}
+.icon-btn:hover{background:var(--desk)}
+.seg{height:1.4rem}
+.seg::after{height:.62rem;margin-top:-.31rem;border-radius:.31rem;background:#E6E9EE}
+.seg.sec{margin-left:.35rem}
+.seg.done::after{background:var(--go)}
+.seg.now::after{background:#9EDDB5;height:.62rem;margin-top:-.31rem;border-radius:.31rem;box-shadow:0 0 0 2px var(--go)}
+.count{min-width:3.2rem;text-align:right}
+.menu{top:2.9rem}
+.card{gap:.6rem;padding-top:.55rem}
+.prompt{font:650 1.42rem/1.24 var(--body);letter-spacing:-.005em}
+.prompt .m{font-size:1.12em}
+.stage{background:transparent;background-image:none;border:0;border-radius:0;padding:.3rem 0}
+.card{padding-bottom:.6rem}
+.dock .wrap{padding-top:.6rem;padding-bottom:.8rem}
+.tools{display:flex;justify-content:flex-end;margin-top:-.4rem}
+.again{border:0;background:none;color:var(--ink-2);font-size:.95rem;cursor:pointer;padding:.3rem .5rem;border-radius:.6rem;display:inline-flex;align-items:center;gap:.35rem}
+.again:hover{background:var(--desk);color:var(--ink)}
+.again svg{width:1rem;height:1rem}
+.m-body,.m-pipe{background:var(--charcoal)}
+.m-body{box-shadow:inset 0 -.3rem 0 var(--charcoal-deep),0 .5rem 1.1rem rgba(0,0,0,.12)}
+.tile.num{box-shadow:0 .22rem 0 var(--num-deep)}
+i.v2{font-style:italic;font-weight:400;color:var(--var2);font-family:var(--maths)}
+.tile.var2{background:var(--var2);color:#fff;font-style:italic;box-shadow:0 .22rem 0 var(--var2-deep)}
+
+/* bottom bar and feedback sheet */
+.dock{background:#fff;border-top:0;position:relative;z-index:5}
+.dock .wrap{flex-direction:column;align-items:stretch;gap:.65rem;min-height:0;padding-top:.75rem;padding-bottom:1rem}
+.dock.good,.dock.bad,.dock.info{border-radius:1.2rem 1.2rem 0 0;box-shadow:0 -.4rem 1.2rem rgba(0,0,0,.06);animation:sheet .25s ease-out}
+.dock.good{background:var(--go-soft)} .dock.bad{background:var(--no-soft)} .dock.info{background:var(--var-soft)}
+.fb:empty{display:none}
+.fb{font-size:1rem}
+.verdict{font-size:1.15rem;margin-bottom:.1rem}
+.bad .verdict{color:var(--no-ink)}
+.bad .ic{background:var(--no)}
+.acts{width:100%;justify-content:stretch}
+.acts .primary{flex:1}
+.btn{border-radius:999px;padding:.78rem 1.4rem}
+.primary{background:var(--charcoal);box-shadow:0 .25rem 0 var(--charcoal-deep);font-size:1.1rem}
+.primary:active:not(:disabled){box-shadow:0 .07rem 0 var(--charcoal-deep)}
+.primary:disabled{background:#E9ECEF;box-shadow:none;color:#A9B0B9}
+.dock.good .primary{background:var(--go);box-shadow:0 .25rem 0 var(--go-deep)}
+.dock.bad .primary{background:#F2B01E;color:#3A2A00;box-shadow:0 .25rem 0 #C98F00}
+.dock.info .primary{background:var(--var);box-shadow:0 .25rem 0 var(--var-deep)}
+.ghost{background:rgba(0,0,0,.06);box-shadow:none}
+.again-btn{display:inline-flex;align-items:center;gap:.4rem;color:var(--ink-2);background:none;padding-left:.6rem;padding-right:.9rem}
+.again-btn svg{width:1.05rem;height:1.05rem}
+.again-btn:hover{background:var(--desk);color:var(--ink)}
+/* With feedback showing on a wide screen, message left and buttons right, so the card keeps its height. */
+@media (min-width:34.01rem){
+  .dock.good .wrap,.dock.bad .wrap,.dock.info .wrap{flex-direction:row;align-items:center;gap:1.2rem}
+  .dock.good .acts,.dock.bad .acts,.dock.info .acts{width:auto;flex:none}
+  .dock.good .acts .primary,.dock.bad .acts .primary,.dock.info .acts .primary{flex:none;min-width:11rem}
+}
+/* Why? sits beside the verdict ("Correct!  Why?"), so the sheet's text keeps the full width. */
+.why-chip{margin-left:.6rem;font:600 .85rem/1 var(--body);padding:.34rem .8rem;border:0;border-radius:999px;background:rgba(0,0,0,.08);color:var(--ink);cursor:pointer;vertical-align:.12rem}
+.why-chip:hover{background:rgba(0,0,0,.14)}
+.why-chip:focus-visible{outline:3px solid var(--var);outline-offset:2px}
+
+/* Phones: Start over, Show me and Try again must fit side by side in 390px. */
+@media (max-width:34rem){
+  .acts{gap:.45rem}
+  .acts .btn{padding-left:1rem;padding-right:1rem}
+  .acts .again-btn{padding-left:.25rem;padding-right:.45rem}
+  /* The finish screen's button holds the next lesson's title: let it wrap, or the page grows wider than the phone. */
+  .acts .primary{min-width:0;white-space:normal;line-height:1.2;text-wrap:balance}
+}
+/* Short laptop screens: keep the answered sheet to two lines where possible, so nothing scrolls. */
+@media (min-width:34.01rem) and (max-height:760px){
+  .dock.good .wrap,.dock.bad .wrap,.dock.info .wrap{gap:1rem;padding-top:.55rem;padding-bottom:.7rem}
+  .dock.good .acts .primary,.dock.bad .acts .primary,.dock.info .acts .primary{min-width:9rem}
+  .fb{font-size:.93rem;line-height:1.36}
+}
+.ghost:hover{background:rgba(0,0,0,.1)}
+
+/* Why? panel */
+/* the overlay is .whysheet, not .why: lesson claim cards use <p class="why"> for their notes */
+.whysheet{position:fixed;inset:0;z-index:70;background:rgba(28,30,33,.35);display:flex;align-items:flex-end}
+.why-panel{width:100%;max-height:85%;overflow:auto;background:#fff;border-radius:1.3rem 1.3rem 0 0;padding:1.1rem 0 1.2rem;animation:sheet .25s ease-out}
+.why-panel h2{margin:0 0 .6rem;font:700 1.2rem/1.3 var(--body)}
+.why-body{line-height:1.5}
+.why-panel .primary{width:100%;margin-top:1rem}
+
+/* Maths words: a dotted underline on a word that has a definition; tapping it opens .termpop.
+   Lessons opt in with const TERMS = [...]; the definitions come from cards/src/glossary.json. */
+.term{all:unset;display:inline;cursor:help;text-decoration:underline dotted rgba(28,30,33,.5);text-decoration-thickness:.09em;text-underline-offset:.2em;padding:.25em 0;margin:-.25em 0;-webkit-tap-highlight-color:transparent}
+.term:hover,.term[aria-expanded="true"]{text-decoration-color:var(--var)}
+.term:focus-visible{outline:3px solid var(--var);outline-offset:2px;border-radius:.25rem}
+.termnw{white-space:nowrap}   /* keeps punctuation that touches a word on the same line as the word */
+.termpop{position:fixed;z-index:60;left:0;top:0;width:max-content;max-width:min(22rem,calc(100vw - 1rem));background:var(--paper);color:var(--ink);border:1px solid var(--line);border-radius:.9rem;padding:.6rem .85rem .7rem;box-shadow:0 12px 30px rgba(28,35,64,.18);font:400 .98rem/1.45 var(--body);text-align:left}
+.termpop[hidden]{display:none}
+.termpop p{margin:0}
+.termpop .tp-word{font-weight:700}
+.termpop .tp-eg{margin-top:.3rem;color:var(--ink-2);font-size:.92rem}
+.gfr{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;line-height:1.05;font-size:.86em;margin:0 .12em}
+.gfr span:first-child{border-bottom:.09em solid currentColor;padding:0 .2em .04em}
+.gfr span:last-child{padding:.04em .2em 0}
+
+/* two-part cards: part 1, answered, shrinks to one line above part 2 */
+.part1{display:flex;gap:.45rem;align-items:flex-start;margin:0 0 .3rem;color:var(--ink-2);font-size:.92rem;line-height:1.35}
+.part1 svg{width:1.05rem;height:1.05rem;color:var(--go);flex:none;margin-top:.1rem}
+.part1[hidden]{display:none}
+.card.part2 .prompt{animation:rise .22s ease-out}
+
+/* Level Check finish */
+.lc-score{font:700 2.6rem/1 var(--body);color:var(--ink);margin:.4rem 0 .2rem}
+.lc-list{list-style:none;margin:.6rem 0 0;padding:0;display:grid;gap:.45rem;width:100%;max-width:30rem}
+.lc-list li{display:flex;justify-content:space-between;gap:1rem;align-items:center;border:2px solid var(--line);border-radius:.9rem;padding:.55rem .9rem;background:#fff}
+.lc-list li.miss{border-color:var(--no);background:var(--no-soft)}
+.lc-list a{color:var(--var-deep);font-weight:600}
+.lc-list small{color:var(--ink-2);white-space:nowrap}
+
+/* bridge cards: text only */
+.card.bridge .prompt{font-size:1.3rem;font-weight:600;margin-top:12vh}
+.card.bridge.shows .prompt{margin-top:1.5rem}
+.card.bridge .prompt b,.card.bridge .prompt strong{font-weight:800}
+
+@keyframes sheet{from{transform:translateY(1rem);opacity:0}}
+@media (max-width:34rem){.prompt{font-size:1.25rem}}
+
+
+/* ===================== this lesson ===================== */
+/* Why? panels */
+.ac-wy{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:.5rem 2rem}
+.ac-wy-pic{flex:0 1 auto;min-width:0;max-width:100%;display:flex;justify-content:center}
+.ac-wy-t{flex:1 1 13rem;min-width:0}
+.ac-wy-t p{margin:.3rem 0}
+.ac-wy-pic .ac-pic{width:100% !important}
+.ac-wy-pic .ac-row{width:100%;flex-wrap:nowrap;gap:.6rem}
+
+/* answers */
+.ac-box{display:inline-flex;align-items:center;gap:.3rem}
+.answer .ac-box .m{font-size:1.25rem}
+.answer .ac-box input{width:6.4rem}
+.answer{row-gap:.3rem}
+
+/* choices */
+.choices.ac-three .choice{text-align:center}
+@media (min-width:34.01rem){.choices.ac-three,.choices.ac-pics{grid-template-columns:repeat(3,1fr)}}
+.choices.ac-pics .choice{padding:.4rem .5rem;display:flex;justify-content:center}
+.choices.ac-pics .ac-fig{width:100%}
+
+/* pictures: yellow is a known shape, blue is the side to find or the student's own mark,
+   purple is a second shape shown beside the first */
+.ac-svg{display:block;width:100%;height:auto;overflow:visible}
+.ac-pic{max-width:100%;margin:0 auto}
+.ac-row{display:flex;flex-wrap:wrap;justify-content:center;align-items:flex-end;gap:.6rem 1.6rem;width:100%}
+.ac-row .ac-pic{flex:0 1 auto;min-width:0;margin:0}
+.ac-fig{margin:0;display:flex;flex-direction:column;align-items:center;gap:.3rem;flex:0 1 auto;min-width:0;max-width:100%}
+.ac-fig figcaption{font-size:1rem;line-height:1.3;color:var(--ink);text-align:center;max-width:17rem}
+.ac-shape{stroke-width:2;stroke-linejoin:round}
+.ac-shape.known{fill:var(--num-soft);stroke:var(--num-deep)}
+.ac-shape.other{fill:var(--var2-soft);stroke:var(--var2)}
+.ac-shape.plain{fill:none;stroke:var(--num-deep)}
+.ac-gl{stroke:var(--num-deep);stroke-width:1;opacity:.55}
+.ac-dash{stroke:var(--ink);stroke-width:2;stroke-dasharray:5 4}
+.ac-ra{fill:none;stroke:var(--ink);stroke-width:1.6}
+.ac-l{font:400 17px var(--maths);fill:var(--ink);font-variant-numeric:lining-nums}
+.ac-l.q{fill:var(--var-deep)}
+.ac-l.q{font-weight:700;font-size:19px}
+
+/* the line under a picture that can be tapped */
+.ac-walk{display:flex;flex-direction:column;align-items:center;gap:.3rem;width:100%}
+.ac-tot{margin:0;min-height:1.6em;text-align:center;color:var(--ink);font-size:1.1rem;line-height:1.4}
+
+/* finish screen */
+.recap .art .ac-svg{width:auto}
+
+/* the last card */
+.claims.ac-tight{gap:.3rem}
+.claims.ac-tight .claim{padding:.3rem .9rem}
+.claims.ac-tight .claim .why{line-height:1.3}
+
+/* pieces after a cut: the larger piece yellow, the smaller purple; the surrounding rectangle and what is missing from it */
+.ac-piece{stroke:none}
+.ac-piece.known{fill:var(--num-soft)}
+.ac-piece.other{fill:var(--var2-soft)}
+.ac-pline{fill:none;stroke-width:2;stroke-linejoin:round}
+.ac-pline.known{stroke:var(--num-deep)}
+.ac-pline.other{stroke:var(--var2)}
+.ac-miss{fill:var(--desk);stroke:none}
+.ac-cut{stroke:var(--ink);stroke-width:2;stroke-dasharray:5 4}
+.ac-cut.sel{stroke:var(--var);stroke-width:4;stroke-dasharray:none;stroke-linecap:round}
+.ac-l.in{font-size:16px;paint-order:stroke;stroke:rgba(255,255,255,.85);stroke-width:5px;stroke-linejoin:round}
+.ac-dot{fill:var(--ink);opacity:.5;pointer-events:none}
+.ac-dot.on{fill:var(--var);opacity:1}
+.ac-dhit{fill:transparent;cursor:pointer;outline:none}
+.ac-dhit:hover{fill:rgba(47,111,237,.12)}
+.ac-dhit:focus-visible{fill:rgba(47,111,237,.25)}
+
+/* an irregular shape over a grid: the pond is the known shape (yellow), the student's marks are blue */
+.ac-cover{display:flex;flex-direction:column;align-items:center;gap:.3rem;width:100%}
+.ac-pond{fill:var(--num-soft);stroke:none}
+.ac-pondline{fill:none;stroke:var(--num-deep);stroke-width:2.5;stroke-linejoin:round}
+.ac-cg{stroke:var(--ink-2);stroke-width:1;opacity:.5}
+.ac-cw{fill:var(--var);opacity:.4}
+.ac-cp{opacity:.75}
+.ac-hbg{fill:var(--var-soft)}
+.ac-hln{stroke:var(--var);stroke-width:3}
+.ac-scale{fill:none;stroke:var(--ink);stroke-width:1.6}
+.ac-chit{fill:transparent;cursor:pointer;outline:none}
+.ac-chit:hover{fill:rgba(47,111,237,.1)}
+.ac-chit:focus-visible{stroke:var(--var);stroke-width:3}
+.ac-key{display:inline-block;width:.9em;height:.9em;margin:0 .3em 0 .7em;border-radius:.15em;vertical-align:-.08em;border:1.5px solid var(--var)}
+.ac-key.w{background:rgba(47,111,237,.4);margin-left:0}
+.ac-key.p{background:repeating-linear-gradient(45deg,var(--var) 0 2px,var(--var-soft) 2px 5px)}
+.ac-tog{display:flex;gap:.4rem;justify-content:center}
+.ac-tog button{border:0;background:var(--paper);border-radius:.7rem;padding:.25rem .8rem;cursor:pointer;box-shadow:inset 0 0 0 2px var(--line);font-size:.95rem}
+.ac-tog button[aria-pressed=true]{box-shadow:inset 0 0 0 3px var(--var);background:var(--var-soft)}
+
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="top"><div class="wrap">
+    <div class="top-row">
+      <a class="icon-btn" id="close" href="index.html" aria-label="Back to the course map"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 5l10 10M15 5L5 15" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></a>
+      <div class="progress" id="progress"></div>
+      <span class="count" id="count"></span>
+      <button type="button" class="icon-btn" id="menuBtn" aria-label="Lesson menu" aria-expanded="false"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="4" cy="10" r="1.8" fill="currentColor"/><circle cx="10" cy="10" r="1.8" fill="currentColor"/><circle cx="16" cy="10" r="1.8" fill="currentColor"/></svg></button>
+    </div>
+    <div class="menu" id="menu" hidden>
+      <button type="button" id="back">Previous card</button>
+      <button type="button" id="restart">Restart the lesson</button>
+      <button type="button" id="unlock">Unlock all cards (teacher)</button>
+    </div>
+  </div></header>
+  <main id="main"><div class="wrap card" id="card">
+    <p class="part1" id="part1" hidden></p>
+    <h1 class="prompt" id="prompt"></h1>
+    <p class="sub" id="sub"></p>
+    <div class="stage" id="stage"></div>
+    <div class="ctl" id="ctl"></div>
+  </div></main>
+  <footer class="dock" id="dock"><div class="wrap">
+    <div class="fb" id="fb" role="status" aria-live="polite"></div>
+    <div class="acts">
+      <button type="button" class="btn ghost again-btn" id="startOver"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4.5 10a5.5 5.5 0 1 0 1.7-4" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><path d="M5.4 2.6v3.8h3.8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Start over</span></button>
+      <button type="button" class="why-chip" id="whyBtn" hidden>Why?</button>
+      <button type="button" class="btn ghost" id="showMe" hidden>Show me</button>
+      <button type="button" class="btn ghost" id="skip" hidden>Next</button>
+      <button type="button" class="btn ghost" id="again" hidden>Start again</button>
+      <button type="button" class="btn primary" id="primary" disabled>Check</button>
+    </div>
+  </div></footer>
+  <div class="whysheet" id="why" hidden role="dialog" aria-modal="true" aria-labelledby="whyTitle">
+    <div class="why-panel"><div class="wrap">
+      <h2 id="whyTitle">Why</h2>
+      <div class="why-body" id="whyBody"></div>
+      <button type="button" class="btn primary" id="whyOk">Got it</button>
+    </div></div>
+  </div>
+  <div class="termpop" id="termPop" hidden role="note" aria-live="polite"></div>
+</div>
+
+<script>
+(() => {
+'use strict';
+
+/* ---------- lesson settings (written by build_cards.py) ---------- */
+const LESSON = {"slug": "area-of-composite-shapes", "title": "Area of composite and irregular shapes", "version": 1, "map": "index.html", "next": {"title": "Index laws", "href": "index-laws.html"}, "terms": {"composite shape": {"forms": ["composite shape", "composite shapes"], "def": "A shape made by joining simpler shapes.", "eg": "An L-shape is two rectangles joined together."}, "area": {"forms": ["area", "areas"], "def": "The amount of flat space inside a shape, measured in square units.", "eg": "A 4 m by 3 m room has an area of 12 m²."}}};
+
+/* ===================== this lesson: helpers, components, cards ===================== */
+// Maths words a student can tap for a definition (from cards/src/glossary.json).
+const TERMS = ['composite shape', 'area'];
+
+/* ---------- helpers ---------- */
+const $ = (s, r = document) => r.querySelector(s);
+const h = html => { const t = document.createElement('template'); t.innerHTML = html.trim(); return t.content.firstElementChild; };
+const mx = s => '<span class="m">' + s + '</span>';
+const andList = a => a.length < 2 ? String(a[0]) : a.slice(0, -1).join(', ') + ' and ' + a[a.length - 1];
+const more = (...a) => Object.assign({}, ...a);
+
+/* ---------- components ---------- */
+function makeChoices(host, items, ctx, multi) {
+  const wrap = h('<div class="choices" role="group"></div>');
+  const btns = items.map(html => {
+    const b = h('<button type="button" class="choice" aria-pressed="false">' + html + '</button>');
+    b.onclick = () => {
+      if (multi) b.setAttribute('aria-pressed', b.getAttribute('aria-pressed') !== 'true');
+      else btns.forEach(x => x.setAttribute('aria-pressed', x === b));
+      btns.forEach(x => x.classList.remove('bad', 'good'));
+      ctx.touch(sel().length > 0);
+    };
+    wrap.append(b);
+    return b;
+  });
+  const sel = () => btns.map((b, i) => b.getAttribute('aria-pressed') === 'true' ? i : -1).filter(i => i >= 0);
+  host.append(wrap);
+  return {
+    wrap, sel,
+    mark: (i, c) => btns[i].classList.add(c),
+    set: arr => btns.forEach((b, i) => b.setAttribute('aria-pressed', arr.includes(i))),
+    lock: () => btns.forEach(b => { b.disabled = true; })
+  };
+}
+
+// A typed number. post: the unit shown after the box. A decimal is read as well, so that a wrong
+// answer such as 58.5 can get its own feedback; a typed $, comma or space is ignored.
+function makeAnswer(host, label, ctx, post) {
+  const row = h('<div class="answer"><label for="ans">' + label + '</label><span class="ac-box">' +
+    '<input id="ans" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" maxlength="8">' + (post ? '<span class="m">' + post + '</span>' : '') + '</span></div>');
+  const inp = $('input', row);
+  inp.addEventListener('input', () => { inp.classList.remove('bad', 'good'); ctx.touch(inp.value.trim() !== ''); });
+  inp.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); ctx.submit(); } });
+  host.append(row);
+  return {
+    value: () => { const v = inp.value.replace(/[\s,$]/g, ''); return /^\d+(\.\d+)?$/.test(v) ? +v : NaN; },
+    mark: c => { inp.classList.remove('bad', 'good'); if (c) inp.classList.add(c); },
+    set: v => { inp.value = v; },
+    lock: () => { inp.disabled = true; }
+  };
+}
+const NUM = 'Type a number, using digits only.';
+
+// Why? panels: the card's picture, width in rem, beside two short lines of working.
+const whyBox = (pic, width, lines) => '<div class="ac-wy"><div class="ac-wy-pic" style="width:' + width + 'rem">' + pic + '</div><div class="ac-wy-t">' + lines.map(l => '<p>' + l + '</p>').join('') + '</div></div>';
+
+// Agree or disagree with each student. claims: [{ who, say, agree, hint, why }]
+function makeClaims(host, claims, ctx) {
+  const pick = claims.map(() => null);
+  let locked = false;
+  const list = h('<div class="claims"></div>');
+  const rows = claims.map((c, i) => {
+    const row = h('<div class="claim"><span class="av" aria-hidden="true">' + c.who[0] + '</span><p><span class="who">' + c.who + ':</span> ' + c.say + '</p><div class="yn" role="group" aria-label="' + c.who + '">' +
+      '<button type="button" aria-pressed="false">Agree</button><button type="button" aria-pressed="false">Disagree</button></div></div>');
+    const btns = row.querySelectorAll('.yn button');
+    btns.forEach((b, k) => { b.onclick = () => { if (locked) return; pick[i] = k === 0; paint(i); ctx.touch(pick.every(p => p !== null)); }; });
+    list.append(row);
+    return { row, btns };
+  });
+  function paint(i) {
+    const r = rows[i];
+    r.btns[0].setAttribute('aria-pressed', pick[i] === true);
+    r.btns[1].setAttribute('aria-pressed', pick[i] === false);
+    r.row.classList.remove('bad', 'good');
+    const w = $('.why', r.row); if (w) w.remove();
+  }
+  const explain = (i, cls, txt) => { rows[i].row.classList.add(cls); const w = $('.why', rows[i].row); if (w) w.remove(); rows[i].row.append(h('<p class="why">' + txt + '</p>')); };
+  host.append(list);
+  return {
+    wrong: () => claims.map((c, i) => pick[i] !== c.agree ? i : -1).filter(i => i >= 0),
+    hint: i => explain(i, 'bad', claims[i].hint),
+    lock() { locked = true; claims.forEach((c, i) => { rows[i].row.classList.remove('bad'); explain(i, 'good', c.why); rows[i].btns.forEach(b => { b.disabled = true; }); }); },
+    solve() { claims.forEach((c, i) => { pick[i] = c.agree; paint(i); }); }
+  };
+}
+
+/* ---------- composite shapes, drawn to scale ---------- */
+// compSvg(o, live): a composite shape drawn from its corner points (copied from perimeter-of-composite-shapes, with
+// pieces, cuts, the surrounding rectangle and tappable points added). All lengths are in units; k is the number of
+// pixels to a unit. Side i runs from corner i to corner i + 1 (the last side runs back to corner 0).
+// o: { pts: [[x, y], ...] the corners in order round the shape (either way), y upwards,
+//      k, pad: [top, right, bottom, left] room for the labels in pixels, s: scale on the page,
+//      labs: one entry for each side: a label ('6 m'), '?' or '? m' (blue: the side to find) or null (no label).
+//            A label is written outside the shape beside its side,
+//      at: { 3: 0.7 } moves the label of side 3 along its side (0 = its first corner, 1 = its second; default 0.5),
+//      ra: which corners get a right-angle mark: true (the default: every right-angled corner), false, or a list of
+//          corner numbers. At a corner that turns outwards (a notch) the mark is drawn in the notch,
+//      dash: [{ a: [x, y], b: [x, y], lab, side: 1 or -1 (which side of the line its label goes), t: place along it }]
+//            dashed lines: a join between two parts, a height, or the corner a shape was cut from,
+//      marks: [[x, y, ux, uy, vx, vy]] extra right-angle marks at (x, y) between the directions u and v (in units),
+//      fill: 'known' (yellow, the default), 'other' (purple: a second shape) or 'plain',
+//      cells: true draws the unit squares inside the shape,
+//      mid: [text, x, y] a label inside the shape; mids: a list of them,
+//      around: true draws the surrounding rectangle dashed, with the part that is missing from it in grey,
+//      pieces: [{ pts, fill: 'known' or 'other' }] the pieces a cut makes, shaded over the shape,
+//      cuts: [[a, b, cls]] cut lines from a to b: dashed, or solid blue with cls 'sel' (the student's own line),
+//      segs: [{ a, b, lab, out: [x, y], t }] a label beside the line from a to b, on the side that out points to,
+//      dots: [{ p: [x, y], on }] points on the outline that can be tapped (makeCutShape), say: the description }
+const AC_PAD = [26, 52, 28, 52];
+let AC_ID = 0;
+function compBox(o) {
+  const all = o.pts.concat((o.dash || []).flatMap(d => [d.a, d.b])), xs = all.map(p => p[0]), ys = all.map(p => p[1]), pad = o.pad || AC_PAD;
+  const x0 = Math.min(...xs), x1 = Math.max(...xs), y0 = Math.min(...ys), y1 = Math.max(...ys);
+  return { x0, x1, y0, y1, pad, W: pad[3] + (x1 - x0) * o.k + pad[1], H: pad[0] + (y1 - y0) * o.k + pad[2] };
+}
+function compSvg(o, live) {
+  const { x0, x1, y0, y1, pad, W, H } = compBox(o), k = o.k, n = o.pts.length, labs = o.labs || [], at = o.at || {}, dash = o.dash || [];
+  const P = p => [pad[3] + (p[0] - x0) * k, pad[0] + (y1 - p[1]) * k];
+  const n1 = v => (+v).toFixed(1), q = o.pts.map(P), nxt = i => (i + 1) % n;
+  const line = (cls, a, b) => '<line class="' + cls + '" x1="' + n1(a[0]) + '" y1="' + n1(a[1]) + '" x2="' + n1(b[0]) + '" y2="' + n1(b[1]) + '"/>';
+  const txt = (cls, x, y, anchor, t) => '<text class="ac-l' + (String(t)[0] === '?' ? ' q' : '') + (cls ? ' ' + cls : '') + '" x="' + n1(x) + '" y="' + n1(y) + '" text-anchor="' + anchor + '">' + t + '</text>';
+  // twice the signed area on the page: its sign says which way round the corners go
+  const turn = q.reduce((t, a, i) => t + a[0] * q[nxt(i)][1] - q[nxt(i)][0] * a[1], 0) > 0 ? 1 : -1;
+  // a label beside the line ab, t of the way along it, on the side of the unit normal (nx, ny)
+  const beside = (a, b, t, nx, ny, label, cls) => {
+    const x = a[0] + (b[0] - a[0]) * t, y = a[1] + (b[1] - a[1]) * t;
+    return txt(cls, x + nx * 9, y + ny * 9 + (ny > 0.5 ? 14 : ny < -0.5 ? -2 : 6), nx > 0.4 ? 'start' : nx < -0.4 ? 'end' : 'middle', label);
+  };
+  const normal = (a, b, sign) => { const len = Math.hypot(b[0] - a[0], b[1] - a[1]); return [sign * (b[1] - a[1]) / len, -sign * (b[0] - a[0]) / len]; };
+  const ra = (v, u, w) => '<path class="ac-ra" d="M' + n1(v[0] + u[0] * 9) + ' ' + n1(v[1] + u[1] * 9) + 'L' + n1(v[0] + (u[0] + w[0]) * 9) + ' ' + n1(v[1] + (u[1] + w[1]) * 9) + 'L' + n1(v[0] + w[0] * 9) + ' ' + n1(v[1] + w[1] * 9) + '"/>';
+  const unit = (a, b) => { const len = Math.hypot(b[0] - a[0], b[1] - a[1]); return [(b[0] - a[0]) / len, (b[1] - a[1]) / len]; };
+  const pg = pts => pts.map(p => { const z = P(p); return n1(z[0]) + ',' + n1(z[1]); }).join(' ');
+  const id = 'ac-clip' + (++AC_ID), poly = pg(o.pts), pieces = o.pieces || [];
+  let s = '';
+  let rim = '';
+  const box4 = [[x0, y0], [x1, y0], [x1, y1], [x0, y1]];
+  if (o.around) {
+    s += '<rect class="ac-miss" x="' + n1(pad[3]) + '" y="' + n1(pad[0]) + '" width="' + n1((x1 - x0) * k) + '" height="' + n1((y1 - y0) * k) + '"/>';
+    // the sides of the surrounding rectangle, dashed wherever the shape's own outline does not run along them
+    box4.forEach((a, i) => {
+      const b = box4[(i + 1) % 4], ts = [0, 1].concat(o.pts.filter(p => onSeg(p, a, b)).map(p => Math.hypot(p[0] - a[0], p[1] - a[1]) / Math.hypot(b[0] - a[0], b[1] - a[1]))).sort((u, v) => u - v);
+      const at2 = t => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t];
+      ts.forEach((t, j) => { if (j && t - ts[j - 1] > 1e-6 && !onEdge(o.pts, at2((t + ts[j - 1]) / 2))) rim += line('ac-dash', P(at2(ts[j - 1])), P(at2(t))); });
+    });
+  }
+  s += '<polygon class="ac-shape ' + (o.fill || 'known') + '" points="' + poly + '"/>';
+  pieces.forEach(pc => { s += '<polygon class="ac-piece ' + pc.fill + '" points="' + pg(pc.pts) + '"/>'; });
+  if (o.cells) {
+    s += '<clipPath id="' + id + '"><polygon points="' + poly + '"/></clipPath><g clip-path="url(#' + id + ')">';
+    for (let x = Math.ceil(x0); x <= x1; x++) s += line('ac-gl', P([x, y0]), P([x, y1]));
+    for (let y = Math.ceil(y0); y <= y1; y++) s += line('ac-gl', P([x0, y]), P([x1, y]));
+    s += '</g>';
+  }
+  if (pieces.length) pieces.forEach(pc => { s += '<polygon class="ac-pline ' + pc.fill + '" points="' + pg(pc.pts) + '"/>'; });
+  else if (o.cells) s += '<polygon class="ac-shape plain" points="' + poly + '"/>';
+  s += rim;
+  dash.forEach(d => { if (!(rim && onEdge(box4, [(d.a[0] + d.b[0]) / 2, (d.a[1] + d.b[1]) / 2]))) s += line('ac-dash', P(d.a), P(d.b)); });
+  (o.cuts || []).forEach(c => { s += line('ac-cut' + (c[2] ? ' ' + c[2] : ''), P(c[0]), P(c[1])); });
+  if (o.ra !== false) q.forEach((v, i) => {
+    if (Array.isArray(o.ra) && !o.ra.includes(i)) return;
+    const u = unit(v, q[(i + n - 1) % n]), w = unit(v, q[nxt(i)]);
+    if (Math.abs(u[0] * w[0] + u[1] * w[1]) < 0.001) s += ra(v, u, w);
+  });
+  (o.marks || []).forEach(m => { s += ra(P([m[0], m[1]]), [m[2], -m[3]], [m[4], -m[5]]); });
+  q.forEach((a, i) => {
+    if (labs[i] == null) return;
+    const b = q[nxt(i)], nm = normal(a, b, turn);
+    s += beside(a, b, at[i] == null ? 0.5 : at[i], nm[0], nm[1], labs[i], '');
+  });
+  dash.forEach(d => {
+    if (d.lab == null) return;
+    const a = P(d.a), b = P(d.b), nm = normal(a, b, d.side || 1);
+    s += beside(a, b, d.t == null ? 0.5 : d.t, nm[0], nm[1], d.lab, '');
+  });
+  (o.segs || []).forEach(g => { s += beside(P(g.a), P(g.b), g.t == null ? 0.5 : g.t, g.out[0], -g.out[1], g.lab, ''); });
+  (o.mids || (o.mid ? [o.mid] : [])).forEach(m => { const p = P([m[1], m[2]]); s += txt('in', p[0], p[1] + 6, 'middle', m[0]); });
+  if (o.dots) {
+    const r = Math.min(k / 2, 17);
+    o.dots.forEach((d, i) => {
+      const p = P(d.p);
+      s += '<circle class="ac-dot' + (d.on ? ' on' : '') + '" cx="' + n1(p[0]) + '" cy="' + n1(p[1]) + '" r="' + (d.on ? 6.5 : 3.5) + '"/>';
+      if (live) s += '<circle class="ac-dhit" cx="' + n1(p[0]) + '" cy="' + n1(p[1]) + '" r="' + n1(r) + '" data-i="' + i + '" tabindex="0" role="button" aria-pressed="' + !!d.on + '" aria-label="Point on the outline, ' + (d.p[0] - x0) + ' across and ' + (d.p[1] - y0) + ' up"/>';
+    });
+  }
+  return '<svg class="ac-svg" viewBox="0 0 ' + n1(W) + ' ' + n1(H) + '" role="' + (live && o.dots ? 'group' : 'img') + '" aria-label="' + (o.say || 'A composite shape') + '">' + s + '</svg>';
+}
+const compWidth = o => 'width:min(100%,' + (compBox(o).W / 16 * (o.s || 1)).toFixed(2) + 'rem)';
+// compPic(o): a still, labelled composite shape, as HTML (for bridges, Why? panels and rows of pictures).
+const compPic = o => '<div class="ac-pic" style="' + compWidth(o) + '">' + compSvg(o, false) + '</div>';
+// makeComp(host, o): the same picture on a card. update(more) redraws it with changes.
+function makeComp(host, o) {
+  o = Object.assign({}, o);
+  const box = h('<div class="ac-pic" style="' + compWidth(o) + '">' + compSvg(o, false) + '</div>');
+  host.append(box);
+  return { update(more2) { Object.assign(o, more2); box.innerHTML = compSvg(o, false); } };
+}
+
+/* ---------- cutting a shape into pieces ---------- */
+const EPS = 1e-9;
+const same = (a, b) => Math.abs(a[0] - b[0]) < EPS && Math.abs(a[1] - b[1]) < EPS;
+const onSeg = (p, a, b) => Math.abs((b[0] - a[0]) * (p[1] - a[1]) - (b[1] - a[1]) * (p[0] - a[0])) < 1e-7 &&
+  Math.min(a[0], b[0]) - EPS <= p[0] && p[0] <= Math.max(a[0], b[0]) + EPS && Math.min(a[1], b[1]) - EPS <= p[1] && p[1] <= Math.max(a[1], b[1]) + EPS;
+const onEdge = (pts, p) => pts.some((a, i) => onSeg(p, a, pts[(i + 1) % pts.length]));
+const inPoly = (pts, p) => { let c = false; pts.forEach((a, i) => { const b = pts[(i + 1) % pts.length]; if ((a[1] > p[1]) !== (b[1] > p[1]) && p[0] < a[0] + (p[1] - a[1]) * (b[0] - a[0]) / (b[1] - a[1])) c = !c; }); return c; };
+// the signed area of a polygon (positive when its corners go anticlockwise, y upwards)
+const polyArea = pts => pts.reduce((t, a, i) => { const b = pts[(i + 1) % pts.length]; return t + a[0] * b[1] - b[0] * a[1]; }, 0) / 2;
+// a polygon without the points that lie on a straight side
+const tidy = pts => pts.filter((p, i) => { const a = pts[(i + pts.length - 1) % pts.length], b = pts[(i + 1) % pts.length]; return Math.abs((p[0] - a[0]) * (b[1] - p[1]) - (p[1] - a[1]) * (b[0] - p[0])) > 1e-7; });
+const gcd = (a, b) => b ? gcd(b, a % b) : Math.abs(a);
+// every whole-number point on the outline, in order round the shape
+function outlineDots(pts) {
+  const out = [];
+  pts.forEach((a, i) => {
+    const b = pts[(i + 1) % pts.length], g = gcd(Math.round(Math.abs(b[0] - a[0])), Math.round(Math.abs(b[1] - a[1]))) || 1;
+    for (let j = 0; j < g; j++) out.push([a[0] + (b[0] - a[0]) * j / g, a[1] + (b[1] - a[1]) * j / g]);
+  });
+  return out;
+}
+// cutParts(pts, a, b, unit): what one straight cut from a to b (two points on the outline) does to the shape.
+// Returns { kind: 'none' (no cut), 'edge' (the line runs along the outline or touches it on the way),
+//           'outside' (part of the line is outside the shape) or 'split',
+//           and for a split: a, b, big and small: the two pieces, each { pts, area, rect: is it a rectangle, w, ht: the
+//           width and height of its box, cx, cy: the middle of its box }, and
+//           segs: a label for every side of a piece that lies on the outline, for compSvg }.
+function cutParts(pts, a, b, unit) {
+  const ring = [];
+  pts.forEach((p, i) => {
+    const q = pts[(i + 1) % pts.length];
+    ring.push(p);
+    [a, b].filter(c => !same(c, p) && !same(c, q) && onSeg(c, p, q)).sort((c, d) => Math.hypot(c[0] - p[0], c[1] - p[1]) - Math.hypot(d[0] - p[0], d[1] - p[1])).forEach(c => ring.push(c));
+  });
+  const ia = ring.findIndex(p => same(p, a)), ib = ring.findIndex(p => same(p, b));
+  if (ia < 0 || ib < 0 || ia === ib) return { kind: 'none' };
+  let edge = 0, out = 0;
+  for (let j = 1; j < 40; j++) {
+    const s = [a[0] + (b[0] - a[0]) * j / 40, a[1] + (b[1] - a[1]) * j / 40];
+    if (onEdge(pts, s)) edge++; else if (!inPoly(pts, s)) out++;
+  }
+  if (pts.some(p => !same(p, a) && !same(p, b) && onSeg(p, a, b))) edge++;
+  if (out) return { kind: 'outside' };
+  if (edge) {
+    // a line that carries on along the outline past a corner: the part of it inside the shape is the cut
+    for (const v of pts.filter(p => !same(p, a) && !same(p, b) && onSeg(p, a, b))) {
+      for (const c of [cutParts(pts, a, v, unit), cutParts(pts, v, b, unit)]) if (c.kind === 'split') return c;
+    }
+    return { kind: 'edge' };
+  }
+  const lo = Math.min(ia, ib), hi = Math.max(ia, ib);
+  const piece = raw => {
+    const p = tidy(raw), A = polyArea(p), xs = p.map(v => v[0]), ys = p.map(v => v[1]);
+    const w = Math.max(...xs) - Math.min(...xs), ht = Math.max(...ys) - Math.min(...ys);
+    return { pts: p, area: Math.abs(A), sign: A > 0 ? 1 : -1, w, ht, cx: Math.min(...xs) + w / 2, cy: Math.min(...ys) + ht / 2,
+      rect: p.length === 4 && p.every((v, i) => { const u = p[(i + 1) % 4]; return Math.abs(v[0] - u[0]) < EPS || Math.abs(v[1] - u[1]) < EPS; }) };
+  };
+  const ps = [piece(ring.slice(lo, hi + 1)), piece(ring.slice(hi).concat(ring.slice(0, lo + 1)))].sort((u, v) => v.area - u.area);
+  const segs = [];
+  ps.forEach(pc => pc.pts.forEach((v, i) => {
+    const w = pc.pts[(i + 1) % pc.pts.length], dx = w[0] - v[0], dy = w[1] - v[1], len = Math.hypot(dx, dy);
+    if (![0.1, 0.3, 0.5, 0.7, 0.9].every(t => onEdge(pts, [v[0] + dx * t, v[1] + dy * t]))) return;
+    segs.push({ a: v, b: w, lab: (Math.abs(len - Math.round(len)) < 1e-6 ? Math.round(len) : len.toFixed(1)) + (unit ? ' ' + unit : ''), out: [pc.sign * dy / len, -pc.sign * dx / len] });
+  }));
+  return { kind: 'split', a, b, big: ps[0], small: ps[1], segs };
+}
+// cutView(o, c, more): the picture of a shape after the cut c (from cutParts): the larger piece yellow, the smaller
+// purple, each piece's own sides labelled, the cut dashed. more: changes, such as { labs: o.labs, segs: [] } to keep
+// the whole shape's labels.
+const cutView = (o, c, more2) => Object.assign({}, o, { labs: [], pieces: [{ pts: c.big.pts, fill: 'known' }, { pts: c.small.pts, fill: 'other' }], segs: c.segs, cuts: [[c.a, c.b]] }, more2);
+const cutPic = (o, a, b, more2) => compPic(cutView(o, cutParts(o.pts, a, b, o.unit), more2));
+
+// makeCutShape(host, o, ctx, onchange): a composite shape that the student cuts with one straight line. Every
+// whole-number point on the outline is a button; a tap on two of them draws the cut between them (in blue). If the line
+// splits the shape, the two pieces are shaded (the larger yellow, the smaller purple) and each piece's own sides are
+// labelled in place of the whole shape's. A third tap starts a new cut.
+// o: as for compSvg (give labs for the uncut shape), with unit: 'm'. Use cells: true to show the grid.
+// For the surrounding rectangle and the piece missing from it, pass around: true (to makeCutShape or to compSvg).
+// Returns { cut(): null until two points are chosen, then what cutParts gives, set(a, b): draw the cut from a to b,
+//           lock(): no more taps, and the cut turns into a dashed line, update(more): redraw with changes }.
+function makeCutShape(host, o, ctx, onchange) {
+  o = Object.assign({}, o);
+  const dots = outlineDots(o.pts), wrap = h('<div class="ac-walk"><div class="ac-pic" style="' + compWidth(o) + '"></div><p class="ac-tot" aria-live="polite"></p></div>');
+  const box = $('.ac-pic', wrap), tot = $('.ac-tot', wrap);
+  let sel = [], locked = false, extra = {};
+  const cut = () => sel.length === 2 ? cutParts(o.pts, dots[sel[0]], dots[sel[1]], o.unit) : null;
+  function draw(focus) {
+    const c = cut(), split = c && c.kind === 'split';
+    let v = split ? cutView(o, c, locked ? {} : { cuts: [[c.a, c.b, 'sel']] }) : Object.assign({}, o, sel.length === 2 ? { cuts: [[dots[sel[0]], dots[sel[1]], 'sel']] } : {});
+    v = Object.assign(v, extra);
+    if (!locked) v.dots = dots.map((p, i) => ({ p, on: sel.includes(i) }));
+    box.innerHTML = compSvg(v, !locked);
+    tot.textContent = locked ? '' : sel.length === 0 ? 'Tap a point on the outline to start a cut.' : sel.length === 1 ? 'Now tap a second point to finish the cut.'
+      : split ? 'One cut, two pieces. Tap another point to start a new cut.' : 'This line does not cut the shape in two. Tap another point to start again.';
+    tot.hidden = locked;
+    if (focus != null) { const el = box.querySelector('.ac-dhit[data-i="' + focus + '"]'); if (el) el.focus({ preventScroll: true }); }
+  }
+  function tap(i, byKey) {
+    if (locked || isNaN(i)) return;
+    sel = sel.includes(i) ? sel.filter(x => x !== i) : sel.length === 2 ? [i] : sel.concat([i]);
+    draw(byKey ? i : null);
+    if (onchange) onchange();
+  }
+  box.addEventListener('click', e => { const el = e.target.closest('.ac-dhit'); if (el) tap(+el.dataset.i, false); });
+  box.addEventListener('keydown', e => {
+    const el = e.target.closest('.ac-dhit');
+    if (!el || (e.key !== 'Enter' && e.key !== ' ')) return;
+    e.preventDefault(); e.stopPropagation(); tap(+el.dataset.i, true);
+  });
+  draw();
+  host.append(wrap);
+  return {
+    cut,
+    set(a, b) { sel = [a, b].map(p => dots.findIndex(d => same(d, p))); draw(); },
+    lock() { locked = true; draw(); },
+    update(more2) { Object.assign(extra, more2); draw(); }
+  };
+}
+
+/* ---------- an irregular shape over a square grid ---------- */
+// The outline is a smooth closed curve through o.pts (a Catmull-Rom spline, drawn as cubic Bezier curves).
+// pondCtl: the two control points of the curve from point i to point i + 1.
+function pondCtl(pts, i) {
+  const m = pts.length, p0 = pts[(i + m - 1) % m], p1 = pts[i], p2 = pts[(i + 1) % m], p3 = pts[(i + 2) % m];
+  return [p1, [p1[0] + (p2[0] - p0[0]) / 6, p1[1] + (p2[1] - p0[1]) / 6], [p2[0] - (p3[0] - p1[0]) / 6, p2[1] - (p3[1] - p1[1]) / 6], p2];
+}
+// the curve as a polygon with n points on each span (for counting squares and for the area)
+function pondPoly(pts, n) {
+  const out = [];
+  pts.forEach((_, i) => {
+    const c = pondCtl(pts, i);
+    for (let j = 0; j < n; j++) {
+      const t = j / n, u = 1 - t;
+      out.push([u * u * u * c[0][0] + 3 * u * u * t * c[1][0] + 3 * u * t * t * c[2][0] + t * t * t * c[3][0], u * u * u * c[0][1] + 3 * u * u * t * c[1][1] + 3 * u * t * t * c[2][1] + t * t * t * c[3][1]]);
+    }
+  });
+  return out;
+}
+// coverCells(o, fine): every grid square as { c, r, v }: column and row from the bottom left, and v: 0 if none of
+// it is inside the outline, 1 if all of it is (a whole square), 2 if part of it is. A square is tested at a grid of
+// points inside it (20 by 20 on the 1-unit grid, 10 by 10 on the half-unit grid).
+function coverCells(o, fine) {
+  const poly = pondPoly(o.pts, 24), size = fine ? 0.5 : 1, S = fine ? 10 : 20, out = [];
+  for (let c = 0; c < o.cols / size; c++) for (let r = 0; r < o.rows / size; r++) {
+    let cnt = 0;
+    for (let i = 0; i < S; i++) for (let j = 0; j < S; j++) if (inPoly(poly, [(c + (i + 0.5) / S) * size, (r + (j + 0.5) / S) * size])) cnt++;
+    out.push({ c, r, v: cnt === S * S ? 1 : cnt ? 2 : 0 });
+  }
+  return out;
+}
+const coverCount = cells => ({ whole: cells.filter(x => x.v === 1).length, part: cells.filter(x => x.v === 2).length });
+// coverSvg(o, st): the picture. st: { fine: the half-unit grid, marks: { 'c,r': 1 (whole) or 2 (part) }, live: squares
+// can be tapped, bare: no scale label (for the finish screen) }
+const COVER_PAD = [6, 6, 26, 6];
+function coverSvg(o, st) {
+  const k = o.k, pad = st.bare ? [2, 2, 2, 2] : COVER_PAD, W = pad[3] + o.cols * k + pad[1], H = pad[0] + o.rows * k + pad[2], size = st.fine ? 0.5 : 1;
+  const n1 = v => (+v).toFixed(1), P = p => [pad[3] + p[0] * k, pad[0] + (o.rows - p[1]) * k], id = 'ac-hatch' + (++AC_ID);
+  let d = '';
+  o.pts.forEach((_, i) => { const c = pondCtl(o.pts, i).map(P); d += (i ? '' : 'M' + n1(c[0][0]) + ' ' + n1(c[0][1])) + 'C' + c.slice(1).map(p => n1(p[0]) + ' ' + n1(p[1])).join(' '); });
+  d += 'Z';
+  let s = '<defs><pattern id="' + id + '" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect class="ac-hbg" width="7" height="7"/><line class="ac-hln" x1="0" y1="0" x2="0" y2="7"/></pattern></defs>';
+  s += '<path class="ac-pond" d="' + d + '"/>';
+  const cell = (c, r) => 'x="' + n1(pad[3] + c * size * k) + '" y="' + n1(pad[0] + (o.rows - (r + 1) * size) * k) + '" width="' + n1(size * k) + '" height="' + n1(size * k) + '"';
+  Object.keys(st.marks || {}).forEach(key => {
+    const cr = key.split(',');
+    s += st.marks[key] === 1 ? '<rect class="ac-cw" ' + cell(+cr[0], +cr[1]) + '/>' : '<rect class="ac-cp" fill="url(#' + id + ')" ' + cell(+cr[0], +cr[1]) + '/>';
+  });
+  for (let x = 0; x <= o.cols / size; x++) s += '<line class="ac-cg" x1="' + n1(pad[3] + x * size * k) + '" y1="' + n1(pad[0]) + '" x2="' + n1(pad[3] + x * size * k) + '" y2="' + n1(pad[0] + o.rows * k) + '"/>';
+  for (let y = 0; y <= o.rows / size; y++) s += '<line class="ac-cg" x1="' + n1(pad[3]) + '" y1="' + n1(pad[0] + y * size * k) + '" x2="' + n1(pad[3] + o.cols * k) + '" y2="' + n1(pad[0] + y * size * k) + '"/>';
+  s += '<path class="ac-pondline" d="' + d + '"/>';
+  if (!st.bare) {
+    const y = pad[0] + o.rows * k + 6, x2 = pad[3] + size * k;
+    s += '<path class="ac-scale" d="M' + n1(pad[3]) + ' ' + n1(y - 3) + 'v6M' + n1(pad[3]) + ' ' + n1(y) + 'H' + n1(x2) + 'M' + n1(x2) + ' ' + n1(y - 3) + 'v6"/>';
+    s += '<text class="ac-l" x="' + n1(x2 + 7) + '" y="' + n1(y + 6) + '" text-anchor="start">' + (st.fine ? '0.5' : '1') + ' ' + o.unit + '</text>';
+  }
+  if (st.live) for (let c = 0; c < o.cols; c++) for (let r = 0; r < o.rows; r++) {
+    const m = (st.marks || {})[c + ',' + r];
+    s += '<rect class="ac-chit" ' + cell(c, r) + ' data-k="' + c + ',' + r + '" tabindex="0" role="button" aria-label="Square in column ' + (c + 1) + ', row ' + (o.rows - r) + ': ' + (m === 1 ? 'marked whole' : m === 2 ? 'marked part' : 'not marked') + '"/>';
+  }
+  return '<svg class="ac-svg" viewBox="0 0 ' + n1(W) + ' ' + n1(H) + '" role="' + (st.live ? 'group' : 'img') + '" aria-label="' + (o.say || 'An irregular shape on a square grid') + '">' + s + '</svg>';
+}
+// makeCover(host, o, ctx, onchange): an irregular outline (a pond) over a square grid.
+// o: { pts: the points the smooth outline passes through, in grid units (y upwards), cols, rows: the size of the grid,
+//      k: pixels to a unit, unit: 'm', given: true shows every square already marked (nothing to tap),
+//      toggle: true shows the buttons that switch between the 1-unit grid and the half-unit grid, say }
+// The student taps a square to mark it: once for a whole square (solid blue), twice for a part square (striped), a
+// third time to clear it. The counts show under the picture. On the half-unit grid the squares are too small to tap
+// on a phone, so they are always shown marked.
+// Returns { counts(): { whole, part } as shown, truth(fine): the right counts, setFine(yes), fine(), showAll(): mark
+//           every square and stop taps, toggle(show), lock() }.
+function makeCover(host, o, ctx, onchange) {
+  o = Object.assign({}, o);
+  const truth = { coarse: coverCells(o, false), fine: coverCells(o, true) };
+  const asMarks = cells => { const m = {}; cells.forEach(x => { if (x.v) m[x.c + ',' + x.r] = x.v; }); return m; };
+  const wrap = h('<div class="ac-cover"><div class="ac-tog" role="group" aria-label="Size of the grid squares"><button type="button">1 ' + o.unit + ' squares</button><button type="button">0.5 ' + o.unit + ' squares</button></div>' +
+    '<div class="ac-pic" style="width:min(100%,' + ((COVER_PAD[3] + o.cols * o.k + COVER_PAD[1]) / 16 * (o.s || 1)).toFixed(2) + 'rem)"></div><p class="ac-tot" aria-live="polite"></p></div>');
+  const tog = $('.ac-tog', wrap), box = $('.ac-pic', wrap), tot = $('.ac-tot', wrap), tbs = tog.querySelectorAll('button');
+  let fine = false, marks = {}, given = !!o.given, locked = !!o.given;
+  tog.hidden = !o.toggle;
+  const shown = () => fine ? asMarks(truth.fine) : given ? asMarks(truth.coarse) : marks;
+  const counts = () => { const v = Object.values(shown()); return { whole: v.filter(x => x === 1).length, part: v.filter(x => x === 2).length }; };
+  function draw(focus) {
+    const live = !locked && !fine, n = counts();
+    box.innerHTML = coverSvg(o, { fine, marks: shown(), live });
+    tot.innerHTML = '<span class="ac-key w" aria-hidden="true"></span>Whole squares: ' + n.whole + ' <span class="ac-key p" aria-hidden="true"></span>Part squares: ' + n.part;
+    tbs.forEach((b, i) => b.setAttribute('aria-pressed', (i === 1) === fine));
+    if (focus != null) { const el = box.querySelector('.ac-chit[data-k="' + focus + '"]'); if (el) el.focus({ preventScroll: true }); }
+  }
+  function tap(key, byKey) {
+    if (locked || fine || !key) return;
+    const v = ((marks[key] || 0) + 1) % 3;
+    if (v) marks[key] = v; else delete marks[key];
+    draw(byKey ? key : null);
+    if (onchange) onchange();
+  }
+  box.addEventListener('click', e => { const el = e.target.closest('.ac-chit'); if (el) tap(el.dataset.k, false); });
+  box.addEventListener('keydown', e => {
+    const el = e.target.closest('.ac-chit');
+    if (!el || (e.key !== 'Enter' && e.key !== ' ')) return;
+    e.preventDefault(); e.stopPropagation(); tap(el.dataset.k, true);
+  });
+  tbs.forEach((b, i) => { b.onclick = () => { fine = i === 1; draw(); }; });
+  draw();
+  host.append(wrap);
+  return {
+    counts, fine: () => fine,
+    truth: f => coverCount(f ? truth.fine : truth.coarse),
+    setFine(yes) { fine = !!yes; draw(); },
+    showAll() { given = true; locked = true; draw(); },
+    toggle(show) { tog.hidden = !show; },
+    lock() { locked = true; draw(); }
+  };
+}
+
+/* ---------- cards ---------- */
+// A typed-answer card, or one part of a two-part card.
+// q: { draw(stage, p1): draws or changes the picture and returns it, label, post, ans, fb(v): feedback for one wrong value,
+//      hint: feedback for any other, win, done(pic, p1): changes the picture once the answer is right, recap }
+const typed = q => (stage, ctl, ctx, p1) => {
+  const pic = q.draw ? q.draw(stage, p1) : null;
+  const ans = makeAnswer(ctl, q.label, ctx, q.post);
+  return Object.assign({
+    pic,
+    check() {
+      const v = ans.value();
+      if (v === q.ans) return true;
+      ans.mark('bad');
+      if (isNaN(v)) return NUM;
+      return (q.fb && q.fb(v)) || q.hint;
+    },
+    win: () => q.win,
+    won() { ans.mark('good'); ans.lock(); if (q.done) q.done(pic, p1); },
+    solve() { ans.set(String(q.ans)); }
+  }, q.recap ? { recap: () => q.recap } : {});
+};
+// A single-choice card. q: { draw(stage): returns the picture, items, ans, fb, win, cols: 'ac-three', done(pic) }
+const choice = q => (stage, ctl, ctx) => {
+  const pic = q.draw(stage);
+  const ch = makeChoices(ctl, q.items, ctx);
+  if (q.cols) ch.wrap.classList.add(q.cols);
+  return {
+    check() {
+      const s = ch.sel()[0];
+      if (s === q.ans) return true;
+      ch.mark(s, 'bad');
+      return q.fb[s];
+    },
+    win: () => q.win,
+    won() { ch.mark(q.ans, 'good'); ch.lock(); if (q.done) q.done(pic); },
+    solve() { ch.set([q.ans]); }
+  };
+};
+const M2 = 'm²';
+const fig = (pic, cap) => '<figure class="ac-fig">' + pic + '<figcaption>' + cap + '</figcaption></figure>';
+
+/* ---------- the shapes (the numbers are in the brief's Numbers section) ---------- */
+const RIGHT = 'Every corner is a right angle. ';
+// 1: an L-shaped floor on a grid of 1 m squares
+const S1 = { pts: [[0, 0], [7, 0], [7, 3], [4, 3], [4, 5], [0, 5]], k: 34, pad: [8, 10, 28, 10], cells: true, ra: false,
+  segs: [{ a: [0, 0], b: [1, 0], lab: '1 m', out: [0, -1] }],
+  say: 'An L-shaped floor on a grid of 1 metre squares. The bottom three rows are 7 squares long and the top two rows are 4 squares long.' };
+// 2, 3 and 4: an L shape on a grid, to cut into two rectangles
+const S2 = { pts: [[0, 0], [9, 0], [9, 3], [5, 3], [5, 7], [0, 7]], k: 30, pad: [26, 44, 28, 44], cells: true, ra: false, unit: 'm',
+  labs: ['9 m', '3 m', '4 m', '4 m', '5 m', '7 m'],
+  say: 'An L shape on a grid of 1 metre squares, with six sides. ' + RIGHT + 'Going round from the bottom: 9 metres, 3 metres, 4 metres, 4 metres, 5 metres and 7 metres. The inside corner is 5 metres across and 3 metres up.' };
+const S2_DOWN = [[5, 0], [5, 3]], S2_ACROSS = [[0, 3], [5, 3]];
+const S2_SMALL = more(S2, { k: 20, cells: false, ra: true });
+// the student's own cut on card 2, kept for that card's Why? panels (a cut straight down until there is one)
+let CUT2 = null;
+const cut2 = () => CUT2 || cutParts(S2.pts, S2_DOWN[0], S2_DOWN[1], 'm');
+const areaMid = pc => [pc.area + ' ' + M2, pc.cx, pc.cy];
+const times = pc => pc.w + ' × ' + pc.ht + ' = ' + pc.area;
+// 5: an L-shaped courtyard with no grid
+const S5 = { pts: [[0, 0], [13, 0], [13, 4], [6, 4], [6, 9], [0, 9]], k: 20, s: 1.1, unit: 'm', labs: ['13 m', '4 m', '7 m', '5 m', '6 m', '9 m'], at: { 3: 0.6 },
+  say: 'An L-shaped courtyard with six sides. ' + RIGHT + 'Going round from the bottom: 13 metres, 4 metres, 7 metres, 5 metres, 6 metres and 9 metres.' };
+const S5_CUT = [[0, 4], [6, 4]];
+// 6: a rectangle with a corner cut away (the corner is dashed and grey)
+const S6 = { pts: [[0, 0], [15, 0], [15, 5], [9, 5], [9, 8], [0, 8]], k: 18, s: 1.1, around: true, labs: ['15 m', null, null, null, null, '8 m'],
+  dash: [{ a: [9, 8], b: [15, 8], lab: '6 m', side: 1 }, { a: [15, 8], b: [15, 5], lab: '3 m', side: 1 }],
+  say: 'A rectangle 15 metres long and 8 metres high, with a rectangle 6 metres long and 3 metres high cut from its top right corner. The corner that was cut away is drawn dashed.' };
+// 7: a rectangle with a triangle on top
+const S7 = { pts: [[0, 0], [8, 0], [8, 6], [4, 9], [0, 6]], k: 24, s: 1.1, labs: ['8 m', '6 m', '5 m', '5 m', '6 m'],
+  dash: [{ a: [0, 6], b: [8, 6] }, { a: [4, 6], b: [4, 9], lab: '3 m', side: -1, t: 0.3 }], marks: [[4, 6, 1, 0, 0, 1]],
+  say: 'The end wall of a shed: a rectangle 8 metres wide and 6 metres high with a triangle on top. A dashed line shows where they join. The two slanted sides of the triangle are 5 metres each, and a dashed line from the join straight up to the top point is 3 metres.' };
+// 8: a trapezium with two right angles, cut into a rectangle and a triangle
+const S8 = { pts: [[0, 0], [13, 0], [5, 6], [0, 6]], k: 22, s: 1.1, labs: ['13 m', '10 m', '5 m', '6 m'],
+  dash: [{ a: [5, 0], b: [5, 6] }], marks: [[5, 0, 1, 0, 0, 1]],
+  say: 'A trapezium with right angles at its two left corners. The bottom is 13 metres, the top 5 metres, the left side 6 metres and the slanted right side 10 metres. A dashed line straight down from the right end of the top cuts it into a rectangle and a right-angled triangle.' };
+const S8_PARTS = { labs: [null, '10 m', '5 m', '6 m'], segs: [{ a: [0, 0], b: [5, 0], lab: '5 m', out: [0, -1] }, { a: [5, 0], b: [13, 0], lab: '8 m', out: [0, -1] }] };
+// 12: a paddock: a rectangle with one corner cut off on a slant
+const S12 = { pts: [[0, 0], [30, 0], [30, 12], [15, 20], [0, 20]], k: 9, s: 1.1, labs: ['30 m', '12 m', '17 m', '15 m', '20 m'],
+  say: 'A paddock with five sides. The bottom is 30 metres, the right side 12 metres, a slanted side 17 metres, the top 15 metres and the left side 20 metres. The corners at the bottom and at the top left are right angles.' };
+const S12_CORNER = { around: true, dash: [{ a: [15, 20], b: [30, 20], lab: '15 m', side: 1 }, { a: [30, 20], b: [30, 12], lab: '8 m', side: 1 }], marks: [[30, 20, -1, 0, 0, -1]] };
+// 13: an L shape with its area given and one side to find
+const S13 = { pts: [[0, 0], [13, 0], [13, 3], [6, 3], [6, 8], [0, 8]], k: 20, s: 1.1, labs: [null, '3 m', '?', '5 m', '6 m', '8 m'], at: { 3: 0.6 }, mid: ['Area 69 ' + M2, 3, 5],
+  say: 'An L shape with an area of 69 square metres. ' + RIGHT + 'The left side is 8 metres, the top 6 metres, the side going down from the top 5 metres, and the right side 3 metres. The side that runs across to the right side is marked with a question mark. The bottom has no number.' };
+// 14: one shape, three students' workings
+const S14 = { pts: [[0, 0], [10, 0], [10, 3], [4, 3], [4, 8], [0, 8]], k: 12, pad: [22, 46, 24, 46], unit: 'cm', labs: ['10 cm', '3 cm', '6 cm', '5 cm', '4 cm', '8 cm'], at: { 2: 0.4, 3: 0.72 } };
+const KEEP = { labs: S14.labs, segs: [] };
+const S14_SAY = 'An L shape. ' + RIGHT + 'Going round from the bottom: 10, 3, 6, 5, 4 and 8 centimetres. ';
+const three14 = () => [
+  fig(cutPic(more(S14, { say: S14_SAY + 'Dee cuts straight down from the inside corner.' }), [4, 0], [4, 3], KEEP), 'Dee: ' + mx('4 × 8 + 6 × 3')),
+  fig(compPic(more(S14, { around: true, say: S14_SAY + 'Leo draws the rectangle around it.' })), 'Leo: ' + mx('10 × 8 − 6 × 5')),
+  fig(cutPic(more(S14, { say: S14_SAY + 'Mia cuts straight across from the inside corner.' }), [0, 3], [4, 3], KEEP), 'Mia: ' + mx('10 × 3 + 4 × 8'))];
+
+// 10 and 11: a made-up pond on a 7 m by 5 m grid. The counts come from the outline itself (coverCells).
+const POND = { pts: [[0.4, 2.5], [0.7, 0.9], [2.5, 0.5], [3.7, 0.7], [4.5, 0.2], [5.8, 0.8], [6.6, 2.2], [5.3, 3.5], [4.3, 3.2], [3.2, 4.7], [1.8, 4.3], [0.9, 3.5]], cols: 7, rows: 5, k: 36, unit: 'm',
+  say: 'A pond with a curved, irregular outline, drawn over a grid 7 squares wide and 5 squares high.' };
+const G1 = coverCount(coverCells(POND, false)), G2 = coverCount(coverCells(POND, true));
+const E1 = G1.whole + G1.part / 2, N2 = G2.whole + G2.part / 2, E2 = N2 / 4;
+const POND_AREA = Math.abs(polyArea(pondPoly(POND.pts, 24)));
+const coverPic = (st, w) => '<div class="ac-pic" style="width:min(100%,' + w + 'rem)">' + coverSvg(POND, st) + '</div>';
+const allMarks = fine => { const m = {}; coverCells(POND, fine).forEach(x => { if (x.v) m[x.c + ',' + x.r] = x.v; }); return m; };
+
+const cards = [
+
+/* 1: the hook (plan for the surrounding rectangle) */ {
+  prompt: 'This L-shaped floor is drawn on a grid of 1 m squares. One tile covers one square. How many tiles are needed to cover the floor?',
+  sub: 'Tiles, turf, paint and seed are all bought by area, and floors and yards are often not plain rectangles.',
+  why: () => whyBox(compPic(more(S1, { cuts: [[[0, 3], [4, 3]]], mids: [['21', 3.5, 1.5], ['8', 2, 4]] })), 15, [
+    'Split the floor into two rectangles. The bottom one is 7 squares by 3 squares: ' + mx('7 × 3 = 21') + '. The top one is 4 squares by 2 squares: ' + mx('4 × 2 = 8') + '.',
+    mx('21 + 8 = 29') + ' squares, so 29 tiles. ' + mx('7 × 5 = 35') + ' would cover the whole rectangle around the floor, and 6 of those squares are not floor.'
+  ]),
+  build: typed({
+    draw: stage => makeComp(stage, S1),
+    label: 'Tiles needed =', ans: 29,
+    fb: v => v === 35 ? 'That is ' + mx('7 × 5') + ', the longest side times the widest side. It gives the rectangle around the floor, and one corner of that rectangle is not floor. Count only the squares inside the yellow shape.'
+      : v === 24 ? 'That is the distance around the floor. Tiles cover the inside: count the squares.'
+      : v === 21 || v === 20 || v === 8 || v === 9 ? 'That is one part of the floor. Count the squares in the rest of it as well.'
+      : v === 6 ? 'That is the corner that is missing from the rectangle around the floor. Count the squares that are floor.'
+      : v > 29 && v < 35 ? 'Too many. Count only the squares inside the yellow shape: the top two rows are shorter than the bottom three.' : '',
+    hint: 'Count the squares row by row. The bottom three rows are the same length, and the top two rows are shorter.',
+    win: '29 tiles. Three rows of 7 and two rows of 4: ' + mx('21 + 8 = 29') + '.'
+  })
+},
+
+/* 2: cut into two rectangles (makeCutShape); part 2: the total */ {
+  prompt: 'Cut this L shape into two rectangles: tap two points on its outline. Then find the area of the smaller rectangle, shown in purple.',
+  why: () => { const c = cut2(); return whyBox(compPic(cutView(more(S2, { k: 24 }), c, { mids: [areaMid(c.small)] })), 16, [
+    'After the cut, the purple rectangle is ' + c.small.w + ' m by ' + c.small.ht + ' m. Those are its own lengths, read from its own sides.',
+    mx(times(c.small) + ' ' + M2) + '.'
+  ]); },
+  build(stage, ctl, ctx) {
+    const ans = makeAnswer(ctl, 'Area of the purple rectangle =', ctx, M2);
+    const cs = makeCutShape(stage, S2, ctx);
+    const good = () => { const c = cs.cut(); return c && c.kind === 'split' && c.big.rect && c.small.rect ? c : null; };
+    return {
+      cs, good,
+      check() {
+        const c = cs.cut(), v = ans.value();
+        if (!c) return 'Make the cut first. Tap one point on the outline, then a second point: a straight line joins them.';
+        if (c.kind === 'edge') return 'Your line runs along the outline, so it does not cut the shape. A cut goes across the inside of the shape, from one side to another.';
+        if (c.kind === 'outside') return 'Part of your line is outside the shape. A cut stays inside the shape all the way.';
+        if (c.kind !== 'split' || !c.big.rect || !c.small.rect) return 'Your cut makes two pieces, but they are not both rectangles. Start at the inside corner of the L and cut straight across or straight down, along a grid line.';
+        if (v === c.small.area) return true;
+        ans.mark('bad');
+        if (isNaN(v)) return NUM;
+        const down = c.small.area === 12;
+        return v === c.big.area ? 'That is the larger rectangle, the yellow one. The question asks for the purple one.'
+          : v === (down ? 27 : 35) ? 'You used the whole ' + (down ? '9 m' : '7 m') + ' side. The purple rectangle has only part of that side. Read its own lengths from the picture.'
+          : v === 47 ? 'That is the whole L shape. This part asks for the purple rectangle only.'
+          : v === c.small.w + c.small.ht || v === 2 * (c.small.w + c.small.ht) ? 'You added side lengths. The area of a rectangle is its length times its width.'
+          : 'The cut gives the purple rectangle its own sides, and each one is labelled. Multiply its length by its width.';
+      },
+      win: () => { const c = good(); return c.small.area + ' ' + M2 + '. The purple rectangle is ' + c.small.w + ' m by ' + c.small.ht + ' m: ' + mx(times(c.small)) + '.'; },
+      won() { CUT2 = good(); ans.mark('good'); ans.lock(); cs.lock(); cs.update({ mids: [areaMid(CUT2.small)] }); },
+      solve() { cs.set(S2_DOWN[0], S2_DOWN[1]); ans.set('12'); },
+      recap: () => { const c = good() || cut2(); return 'The purple rectangle has an area of ' + mx(times(c.small) + ' ' + M2) + '.'; }
+    };
+  },
+  then: {
+    prompt: 'Now find the area of the whole L shape.',
+    why: () => { const c = cut2(); return whyBox(compPic(cutView(more(S2, { k: 24 }), c, { mids: [areaMid(c.big), areaMid(c.small)] })), 16, [
+      'Yellow rectangle: ' + mx(times(c.big) + ' ' + M2) + '. Purple rectangle: ' + mx(times(c.small) + ' ' + M2) + '.',
+      'The L shape is the two rectangles together: ' + mx(c.big.area + ' + ' + c.small.area + ' = 47 ' + M2) + '. ' + mx('9 × 7 = 63') + ' would be the rectangle around the L shape, which has a corner the L shape does not have.'
+    ]); },
+    build: typed({
+      draw: (stage, p1) => p1.cs,
+      label: 'Area of the L shape =', post: M2, ans: 47,
+      fb: v => { const c = cut2();
+        return v === 63 ? 'That is ' + mx('9 × 7') + ', the longest side times the widest side. It gives the rectangle around the L shape, and one corner of that rectangle is not part of the shape.'
+          : v === c.big.area ? 'That is the yellow rectangle alone. The L shape is the yellow rectangle and the purple rectangle together.'
+          : v === c.small.area ? 'That is the purple rectangle alone. The L shape is the yellow rectangle and the purple rectangle together.'
+          : v === 62 ? 'You have used a whole side of the L shape for one of the rectangles, so your two rectangles overlap and a corner is counted twice. Use the lengths written on each piece.'
+          : v === 32 ? 'That is the distance around the L shape. The area is the space inside: find the area of each rectangle, then add.' : ''; },
+      hint: 'Find the area of the yellow rectangle from its own sides. Then add the area of the purple rectangle.',
+      win: '47 ' + M2 + '. The two rectangles together make the L shape, so their areas add.',
+      done: pic => { const c = cut2(); pic.update({ mids: [areaMid(c.big), areaMid(c.small)] }); }
+    })
+  }
+},
+
+/* 3: the other cut gives the same total */ {
+  prompt: 'Ava and Ben cut the same L shape in different ways. Do they get the same total area?',
+  why: () => whyBox('<div class="ac-row">' + fig(cutPic(more(S2_SMALL, { k: 13 }), S2_DOWN[0], S2_DOWN[1], { mids: [['35', 2.5, 3.5], ['12', 7, 1.5]] }), 'Ava') + fig(cutPic(more(S2_SMALL, { k: 13 }), S2_ACROSS[0], S2_ACROSS[1], { mids: [['27', 4.5, 1.5], ['20', 2.5, 5]] }), 'Ben') + '</div>', 26, [
+    'Ava: ' + mx('5 × 7 = 35') + ' and ' + mx('4 × 3 = 12') + ', and ' + mx('35 + 12 = 47 ' + M2) + '. Ben: ' + mx('9 × 3 = 27') + ' and ' + mx('5 × 4 = 20') + ', and ' + mx('27 + 20 = 47 ' + M2) + '.',
+    'A cut changes how the shape is split up. It does not change how much space the shape covers.'
+  ]),
+  build: choice({
+    draw: stage => { stage.append(h('<div class="ac-row">' + fig(cutPic(more(S2_SMALL, { say: S2.say + ' Ava cuts it straight down from the inside corner.' }), S2_DOWN[0], S2_DOWN[1]), 'Ava’s cut') + fig(cutPic(more(S2_SMALL, { say: S2.say + ' Ben cuts it straight across from the inside corner.' }), S2_ACROSS[0], S2_ACROSS[1]), 'Ben’s cut') + '</div>')); },
+    items: ['Yes: both cuts give the same total', 'No: the total depends on the cut'], ans: 0,
+    fb: [, 'Work out both totals. Ava has a 5 m by 7 m rectangle and a 4 m by 3 m rectangle. Ben has a 9 m by 3 m rectangle and a 5 m by 4 m rectangle. Compare the two sums.'],
+    win: 'Yes. Ava: ' + mx('35 + 12 = 47 ' + M2) + '. Ben: ' + mx('27 + 20 = 47 ' + M2) + '. The shape covers the same space however it is cut.'
+  })
+},
+
+/* 4 (bridge) */ {
+  bridge: true,
+  prompt: 'A <b>composite shape</b> is made of simpler shapes. Split it into shapes you know, find each area, then add.',
+  show(stage) { stage.append(h(fig(cutPic(more(S2_SMALL, { k: 22 }), S2_DOWN[0], S2_DOWN[1], { mids: [['35 ' + M2, 2.5, 3.5], ['12 ' + M2, 7, 1.5]] }), mx('35 + 12 = 47 ' + M2)))); }
+},
+
+/* 5: no grid (the target misconception: the two longest sides, or a whole side for a piece) */ {
+  prompt: 'This courtyard is a composite shape, and every corner is a right angle. What is its area?',
+  why: () => whyBox(cutPic(more(S5, { k: 17 }), S5_CUT[0], S5_CUT[1], { mids: [['52 ' + M2, 6.5, 2], ['30 ' + M2, 3, 6.5]] }), 17, [
+    'Cut straight across from the inside corner. The bottom rectangle is 13 m by 4 m: ' + mx('13 × 4 = 52 ' + M2) + '. The top rectangle is 6 m wide and only ' + mx('9 − 4 = 5 m') + ' high: ' + mx('6 × 5 = 30 ' + M2) + '.',
+    mx('52 + 30 = 82 ' + M2) + '. ' + mx('13 × 9 = 117') + ' is the rectangle around the courtyard, and ' + mx('13 × 4 + 6 × 9 = 106') + ' gives the top piece the whole 9 m.'
+  ]),
+  build: typed({
+    draw: stage => makeComp(stage, S5),
+    label: 'Area =', post: M2, ans: 82,
+    fb: v => v === 117 ? 'That is ' + mx('13 × 9') + ', the two longest sides multiplied. It gives the rectangle around the courtyard, and one corner of that rectangle is not courtyard. Split the courtyard into two rectangles instead.'
+      : v === 106 ? 'You multiplied ' + mx('13 × 4') + ' and ' + mx('6 × 9') + '. Those two rectangles overlap, so one corner is counted twice. After a cut, one piece has only part of the 13 m side or part of the 9 m side.'
+      : v === 87 ? 'One piece has a wrong length. The piece above the 13 m by 4 m rectangle is as wide as the top of the courtyard. Which label is that?'
+      : v === 89 ? 'One piece has a wrong length. The piece to the right of the 6 m by 9 m rectangle is as high as the right side of the courtyard. Which label is that?'
+      : v === 44 ? 'That is the sum of the six sides, the distance around the courtyard. Area is the space inside: split the shape into two rectangles.'
+      : v === 52 || v === 54 || v === 30 || v === 28 ? 'That is one rectangle. The courtyard is made of two: add the other one.' : '',
+    hint: 'Split the courtyard into two rectangles with one straight cut. Before you multiply, write down the length and width of each piece: one piece has only part of a long side.',
+    win: '82 ' + M2 + '. One way: ' + mx('13 × 4 = 52') + ' and ' + mx('6 × 5 = 30') + ', and ' + mx('52 + 30 = 82') + '.',
+    done: pic => pic.update(cutView(S5, cutParts(S5.pts, S5_CUT[0], S5_CUT[1], 'm'), { labs: S5.labs, segs: [], mids: [['52 ' + M2, 6.5, 2], ['30 ' + M2, 3, 6.5]] }))
+  })
+},
+
+/* 6: the surrounding rectangle minus the missing piece */ {
+  prompt: 'A rectangle has been cut from one corner of a rectangular sheet of turf. What is the area of the yellow piece that is left?',
+  sub: 'The dashed lines show the corner that was cut away.',
+  why: () => whyBox(compPic(more(S6, { mids: [['18 ' + M2, 12, 6.5]] })), 17, [
+    'The whole sheet was ' + mx('15 × 8 = 120 ' + M2) + '. The corner that was cut away is ' + mx('6 × 3 = 18 ' + M2) + '.',
+    'What is left: ' + mx('120 − 18 = 102 ' + M2) + '. Adding the parts agrees: ' + mx('15 × 5 = 75') + ' and ' + mx('9 × 3 = 27') + ', and ' + mx('75 + 27 = 102') + '.'
+  ]),
+  build: typed({
+    draw: stage => makeComp(stage, S6),
+    label: 'Area left =', post: M2, ans: 102,
+    fb: v => v === 120 ? 'That is the whole sheet, ' + mx('15 × 8') + '. The dashed corner has been cut away, so the yellow piece is smaller.'
+      : v === 138 ? 'You added the corner. It was cut away from the sheet, so its area comes off.'
+      : v === 18 ? 'That is the corner that was cut away. Take it from the area of the whole sheet.'
+      : v === 111 ? 'You took away ' + mx('6 + 3') + '. The corner that was cut away is a rectangle, so its area is its length times its width.'
+      : v === 46 ? 'That is the distance around the sheet. Find the area of the whole sheet, then take away the area of the corner.' : '',
+    hint: 'Find the area of the whole 15 m by 8 m sheet. Then take away the area of the dashed corner.',
+    win: '102 ' + M2 + '. ' + mx('15 × 8 = 120') + ', ' + mx('6 × 3 = 18') + ' and ' + mx('120 − 18 = 102') + '.',
+    done: pic => pic.update({ mids: [['18 ' + M2, 12, 6.5]] })
+  })
+},
+
+/* 7: a rectangle and a triangle; part 2: the total */ {
+  prompt: 'The end wall of this shed is a rectangle with a triangle on top. What is the area of the triangle?',
+  why: () => whyBox(compPic(more(S7, { mids: [['12 ' + M2, 2.55, 6.5]] })), 14, [
+    'A triangle is half of the rectangle with the same base and the same perpendicular height. The base is the dashed join, 8 m long. The height is the dashed 3 m.',
+    mx('½ × 8 × 3 = 12 ' + M2) + '. The 5 m sides are slanted, so neither of them is the height.'
+  ]),
+  build: typed({
+    draw: stage => makeComp(stage, S7),
+    label: 'Area of the triangle =', post: M2, ans: 12,
+    fb: v => v === 24 ? 'That is ' + mx('8 × 3') + ', a rectangle as wide and as high as the triangle. The triangle fills half of it.'
+      : v === 20 || v === 40 ? 'The 5 m is a slanted side. The height of a triangle is measured straight up from its base, at a right angle.'
+      : v === 7.5 || v === 15 ? 'The 5 m is a slanted side. Use the base, which is as long as the join, and the height that meets it at a right angle.'
+      : v === 6 ? 'That uses half of the base. The base of the triangle is the whole dashed join, which is as long as the 8 m side below it.'
+      : v === 48 ? 'That is the rectangle. This part asks for the triangle on top.' : '',
+    hint: 'Area of a triangle = ½ × base × perpendicular height. The base is the dashed join, as long as the 8 m side below it.',
+    win: '12 ' + M2 + '. ' + mx('½ × 8 × 3 = 12') + '.',
+    recap: 'The triangle has an area of ' + mx('½ × 8 × 3 = 12 ' + M2) + '.',
+    done: pic => pic.update({ mids: [['12 ' + M2, 2.55, 6.5]] })
+  }),
+  then: {
+    prompt: 'Now find the area of the whole wall.',
+    why: () => whyBox(compPic(more(S7, { mids: [['12 ' + M2, 2.55, 6.5], ['48 ' + M2, 4, 3]] })), 14, [
+      'The rectangle is ' + mx('8 × 6 = 48 ' + M2) + ', and the triangle is 12 ' + M2 + '.',
+      mx('48 + 12 = 60 ' + M2) + '. ' + mx('8 × 9 = 72') + ' would be the rectangle around the whole wall. The triangle fills only half of its top part.'
+    ]),
+    build: typed({
+      draw: (stage, p1) => p1.pic,
+      label: 'Area of the wall =', post: M2, ans: 60,
+      fb: v => v === 72 ? 'That is the rectangle around the whole wall, 8 m wide and 9 m high. The triangle fills only half of the top part of that rectangle.'
+        : v === 48 ? 'That is the rectangle alone. Add the triangle.'
+        : v === 12 ? 'That is the triangle alone. Add the rectangle under it.'
+        : v === 68 || v === 88 ? 'Check the triangle: its area was 12 ' + M2 + '. Add that to the rectangle.'
+        : v === 30 ? 'That is the distance around the wall. Find the area of the rectangle, then add the triangle.' : '',
+      hint: 'Find the area of the 8 m by 6 m rectangle. Then add the area of the triangle.',
+      win: '60 ' + M2 + '. ' + mx('8 × 6 = 48') + ' and ' + mx('48 + 12 = 60') + '.',
+      done: pic => pic.update({ mids: [['12 ' + M2, 2.55, 6.5], ['48 ' + M2, 4, 3]] })
+    })
+  }
+},
+
+/* 8: a trapezium as a rectangle and a triangle (the triangle has only part of the long side) */ {
+  prompt: 'The dashed line cuts this trapezium into a rectangle and a right-angled triangle. What is the area of the trapezium?',
+  why: () => whyBox(compPic(more(S8, S8_PARTS, { mids: [['30 ' + M2, 2.5, 3], ['24 ' + M2, 7.4, 1.9]] })), 17, [
+    'The rectangle is ' + mx('5 × 6 = 30 ' + M2) + '. The triangle has what is left of the 13 m side as its base, ' + mx('13 − 5 = 8 m') + ', and its height is 6 m: ' + mx('½ × 8 × 6 = 24 ' + M2) + '.',
+    mx('30 + 24 = 54 ' + M2) + '. The 10 m side is slanted, so it is not used.'
+  ]),
+  build: typed({
+    draw: stage => makeComp(stage, S8),
+    label: 'Area =', post: M2, ans: 54,
+    fb: v => v === 78 ? 'That is ' + mx('13 × 6') + ', the rectangle around the trapezium. To the right of the dashed line the shape is a triangle, which fills only half of that part.'
+      : v === 69 ? 'You gave the triangle the whole 13 m as its base. The triangle starts at the dashed line. How much of the 13 m is left for it?'
+      : v === 70 || v === 60 || v === 55 ? 'The 10 m is the slanted side of the triangle. Its base and its height are the two sides that meet at the right angle.'
+      : v === 30 ? 'That is the rectangle alone. Add the triangle.'
+      : v === 24 ? 'That is the triangle alone. Add the rectangle.'
+      : v === 108 ? 'That adds the top and the bottom and multiplies by the height, which counts the shape twice. Find the rectangle and the triangle one at a time.'
+      : v === 34 ? 'That is the distance around the trapezium. Find the area of the rectangle and of the triangle, then add.' : '',
+    hint: 'The rectangle is 5 m by 6 m. The base of the triangle is the part of the 13 m side to the right of the dashed line, and its height is 6 m.',
+    win: '54 ' + M2 + '. Rectangle ' + mx('5 × 6 = 30') + ', triangle ' + mx('½ × 8 × 6 = 24') + ', and ' + mx('30 + 24 = 54') + '.',
+    done: pic => pic.update(more(S8_PARTS, { mids: [['30 ' + M2, 2.5, 3], ['24 ' + M2, 7.4, 1.9]] }))
+  })
+},
+
+/* 9 (bridge) */ {
+  bridge: true,
+  prompt: 'Two ways to find the area of a composite shape: <b>add the parts</b>, or take the rectangle around it and <b>subtract what is missing</b>.',
+  show(stage) {
+    const o = more(S5, { k: 13, s: 1, pad: [24, 46, 26, 46] });
+    stage.append(h('<div class="ac-row">' + fig(cutPic(o, S5_CUT[0], S5_CUT[1], { labs: o.labs, segs: [], mids: [['52', 6.5, 2], ['30', 3, 6.5]] }), 'Add: ' + mx('52 + 30 = 82 ' + M2)) +
+      fig(compPic(more(o, { around: true, labs: ['13 m', '4 m', null, null, '6 m', '9 m'], segs: [{ a: [6, 9], b: [13, 9], lab: '7 m', out: [0, 1] }, { a: [13, 9], b: [13, 4], lab: '5 m', out: [1, 0] }], mids: [['35', 9.5, 6.5]] })), 'Subtract: ' + mx('13 × 9 − 35 = 82 ' + M2)) + '</div>'));
+  }
+},
+
+/* 10: an irregular shape on a grid (makeCover) */ {
+  prompt: 'This pond is drawn on a grid of 1 m squares. Count the whole squares and the part squares. Which is the best estimate of the area of the pond?',
+  sub: 'Tap a square once for a whole square and twice for a part square. (A made-up pond.)',
+  why: () => whyBox(coverPic({ marks: allMarks(false) }, 17), 17, [
+    'There are ' + G1.whole + ' whole squares and ' + G1.part + ' part squares. Some part squares are nearly full and some are nearly empty, so on average a part square is about half a square.',
+    mx(G1.whole + ' + ' + G1.part + ' ÷ 2 = ' + E1 + ' ' + M2) + '. ' + G1.whole + ' ' + M2 + ' leaves out all the water in the part squares, and ' + (G1.whole + G1.part) + ' ' + M2 + ' counts each of them as full.'
+  ]),
+  build(stage, ctl, ctx) {
+    const cv = makeCover(stage, POND, ctx);
+    const ch = makeChoices(ctl, [G1.whole, E1, G1.whole + G1.part].map(v => mx(v + ' ' + M2)), ctx);
+    ch.wrap.classList.add('ac-three');
+    return {
+      check() {
+        const s = ch.sel()[0];
+        if (s === 1) return true;
+        ch.mark(s, 'bad');
+        return s === 0 ? 'That counts only the squares that are all water. The part squares hold water too, so this estimate is too small.'
+          : 'That counts every part square as a whole square. Some of them are nearly empty, so this estimate is too large. What is a fair amount to count for a part square?';
+      },
+      win: () => E1 + ' ' + M2 + '. ' + G1.whole + ' whole squares, and ' + G1.part + ' part squares counted as half a square each: ' + mx(G1.whole + ' + ' + G1.part / 2 + ' = ' + E1) + '.',
+      won() { ch.mark(1, 'good'); ch.lock(); cv.showAll(); },
+      solve() { ch.set([1]); }
+    };
+  }
+},
+
+/* 11: the same pond; part 2: a finer grid */ {
+  prompt: 'The same pond, with every square marked: ' + G1.whole + ' whole squares and ' + G1.part + ' part squares. What is the estimate of its area from this 1 m grid?',
+  why: () => whyBox(coverPic({ marks: allMarks(false) }, 17), 17, [
+    'Each whole square is 1 ' + M2 + '. Each part square is counted as half a square.',
+    mx(G1.whole + ' + ' + G1.part + ' ÷ 2 = ' + G1.whole + ' + ' + G1.part / 2 + ' = ' + E1 + ' ' + M2) + '.'
+  ]),
+  build(stage, ctl, ctx) {
+    const cv = makeCover(stage, more(POND, { given: true, k: 30 }), ctx);
+    const t = typed({
+      label: 'Estimate =', post: M2, ans: E1,
+      fb: v => v === G1.whole ? 'That counts only the whole squares. The part squares hold water too.'
+        : v === G1.whole + G1.part ? 'That counts every part square as a whole square. Count each part square as half a square.'
+        : v === G1.part / 2 ? 'That is the part squares, counted as halves. Add the whole squares.'
+        : v === (G1.whole + G1.part) / 2 ? 'Only the part squares are halved. A whole square counts as a whole square.' : '',
+      hint: 'Count each whole square as 1 ' + M2 + ' and each part square as half of 1 ' + M2 + '.',
+      win: E1 + ' ' + M2 + '. ' + mx(G1.whole + ' + ' + G1.part / 2 + ' = ' + E1) + '.',
+      recap: 'On the 1 m grid the estimate is ' + mx(G1.whole + ' + ' + G1.part / 2 + ' = ' + E1 + ' ' + M2) + '.'
+    })(stage, ctl, ctx);
+    t.cv = cv;
+    return t;
+  },
+  then: {
+    prompt: 'Now the squares are half as wide: 0.5 m. There are ' + G2.whole + ' whole squares and ' + G2.part + ' part squares. What is the estimate of the area now, in square metres?',
+    why: () => whyBox(coverPic({ fine: true, marks: allMarks(true) }, 17), 17, [
+      'Count as before: ' + mx(G2.whole + ' + ' + G2.part + ' ÷ 2 = ' + N2) + ' small squares. A small square is 0.5 m by 0.5 m, so four of them cover 1 ' + M2 + ': ' + mx(N2 + ' ÷ 4 = ' + E2 + ' ' + M2) + '.',
+      'The small squares follow the edge more closely, so less of the estimate is guessed. This pond was drawn with an area of about ' + POND_AREA.toFixed(1) + ' ' + M2 + ': the 1 m grid gave ' + E1 + ' ' + M2 + ' and the finer grid gives ' + E2 + ' ' + M2 + '.'
+    ]),
+    build: typed({
+      draw: (stage, p1) => { p1.cv.toggle(true); p1.cv.setFine(true); return p1.cv; },
+      label: 'Estimate =', post: M2, ans: E2,
+      fb: v => v === N2 ? 'That is the number of small squares. A small square is 0.5 m by 0.5 m, so it covers less than 1 ' + M2 + '. How many small squares fit in one 1 m square?'
+        : v === N2 / 2 ? 'A small square is half as wide and half as high as a 1 m square, so it is not half of its area. How many small squares fit in one 1 m square?'
+        : v === G2.whole / 4 ? 'That uses only the whole squares. The part squares hold water too: count each one as half a square.'
+        : v === (G2.whole + G2.part) / 4 ? 'That counts every part square as a whole square. Count each part square as half a square.'
+        : v === G2.whole + G2.part ? 'That is the number of marked squares. Count each part square as half a square, then change small squares to square metres.' : '',
+      hint: 'Count each part square as half a square, as before. Then change small squares to square metres: tap “1 m squares” and “0.5 m squares” to see how many small squares fit in one large one.',
+      win: E2 + ' ' + M2 + '. ' + mx(G2.whole + ' + ' + G2.part / 2 + ' = ' + N2) + ' small squares, and four of them cover 1 ' + M2 + ': ' + mx(N2 + ' ÷ 4 = ' + E2) + '. A finer grid follows the edge more closely, so it gives a closer estimate.'
+    })
+  }
+},
+
+/* 12: a paddock and seed */ {
+  prompt: 'This paddock is to be sown with grass seed. Every 100 m² needs 5 kg of seed. How many kilograms of seed are needed?',
+  why: () => whyBox(compPic(more(S12, S12_CORNER, { k: 8 })), 17, [
+    'The paddock is a 30 m by 20 m rectangle with a triangle missing from one corner. The triangle’s two short sides are ' + mx('30 − 15 = 15 m') + ' and ' + mx('20 − 12 = 8 m') + ', so the area is ' + mx('30 × 20 − ½ × 15 × 8 = 600 − 60 = 540 ' + M2) + '.',
+    '540 ' + M2 + ' is ' + mx('540 ÷ 100 = 5.4') + ' lots of 100 ' + M2 + ', and each lot needs 5 kg: ' + mx('5.4 × 5 = 27 kg') + '. The 17 m side is slanted, so it is not used.'
+  ]),
+  build: typed({
+    draw: stage => makeComp(stage, S12),
+    label: 'Seed needed =', post: 'kg', ans: 27,
+    fb: v => v === 30 ? 'That is the seed for a whole 30 m by 20 m rectangle. One corner of that rectangle is not paddock. Take its area away first.'
+      : v === 540 ? 'That is the area in square metres. Every 100 ' + M2 + ' needs 5 kg of seed.'
+      : v === 5.4 ? 'That is the number of lots of 100 ' + M2 + '. Each lot needs 5 kg.'
+      : v === 2700 ? 'You multiplied the area by 5. The 5 kg is for 100 ' + M2 + ', not for 1 ' + M2 + '.'
+      : v === 108 ? 'You divided the area by 5. Find how many lots of 100 ' + M2 + ' there are, then allow 5 kg for each.'
+      : v === 33 ? 'You added the corner triangle. It is missing from the rectangle, so its area is taken away.'
+      : v === 24 ? 'The missing corner is a triangle. It is half of a 15 m by 8 m rectangle.'
+      : v === 600 || v === 660 || v === 480 ? 'That is an area. Check it, then work out the seed: every 100 ' + M2 + ' needs 5 kg.' : '',
+    hint: 'Find the area first. The paddock is a 30 m by 20 m rectangle with a right-angled triangle missing from one corner: work out the triangle’s two short sides from the labels. Then count the lots of 100 ' + M2 + '.',
+    win: '27 kg. The area is ' + mx('600 − 60 = 540 ' + M2) + ', which is 5.4 lots of 100 ' + M2 + ', and ' + mx('5.4 × 5 = 27') + '.',
+    done: pic => pic.update(S12_CORNER)
+  })
+},
+
+/* 13: working backwards from the area */ {
+  prompt: 'The area of this L shape is 69 m². How long is the side marked with a blue question mark?',
+  why: () => whyBox(compPic(more(S13, { k: 17, labs: ['13 m', '3 m', '7 m', '5 m', '6 m', '8 m'], mid: null, cuts: [[[6, 0], [6, 3]]], mids: [['48 ' + M2, 3, 4], ['21 ' + M2, 9.5, 1.5]] })), 17, [
+    'Cut straight down from the inside corner. The left rectangle is ' + mx('6 × 8 = 48 ' + M2) + ', so the right rectangle has what is left: ' + mx('69 − 48 = 21 ' + M2) + '.',
+    'The right rectangle is 3 m high, so its length is ' + mx('21 ÷ 3 = 7 m') + '.'
+  ]),
+  build: typed({
+    draw: stage => makeComp(stage, S13),
+    label: 'Missing side =', post: 'm', ans: 7,
+    fb: v => v === 21 ? 'That is the area left for the right-hand rectangle, in square metres. That rectangle is 3 m high. How long must it be?'
+      : v === 48 ? 'That is the area of the 6 m by 8 m rectangle on the left. Take it from 69 ' + M2 + ' to find the area of the other rectangle.'
+      : v === 47 ? 'You took the side lengths away from the area. An area is not a sum of lengths. Take away the area of the 6 m by 8 m rectangle instead.'
+      : v === 23 ? mx('69 ÷ 3') + ' would be right if the whole shape were 3 m high. Only the right-hand rectangle is. Take away the 6 m by 8 m rectangle first.'
+      : v === 13 ? 'That is the whole bottom side. The question mark is on the shorter side above it, to the right of the inside corner.' : '',
+    hint: 'Cut straight down from the inside corner. The left rectangle is 6 m by 8 m. What area is left for the right rectangle, which is 3 m high?',
+    win: '7 m. ' + mx('6 × 8 = 48') + ', ' + mx('69 − 48 = 21') + ' and ' + mx('21 ÷ 3 = 7') + '.',
+    done: pic => pic.update({ labs: ['13 m', '3 m', '7 m', '5 m', '6 m', '8 m'] })
+  })
+},
+
+/* 14: find the working that gives a piece the wrong length */ {
+  prompt: 'Three students find the area of the same shape. One of them gives a piece a length that belongs to the whole shape. Tap the working that is wrong.',
+  why: () => whyBox(cutPic(more(S14, { k: 16 }), [0, 3], [4, 3], { mids: [['30', 5, 1.5], ['20', 2, 5.5]] }), 15, [
+    'Mia cut straight across, so her top piece is 4 cm wide and only ' + mx('8 − 3 = 5 cm') + ' high. The 8 cm is the height of the whole shape. Her working should be ' + mx('10 × 3 + 4 × 5 = 50 cm²') + '.',
+    'Dee: ' + mx('4 × 8 + 6 × 3 = 32 + 18 = 50 cm²') + '. Leo: ' + mx('10 × 8 − 6 × 5 = 80 − 30 = 50 cm²') + '. Mia’s own working gives 62 cm².'
+  ]),
+  build: choice({
+    draw: stage => { stage.hidden = true; },
+    items: three14(), ans: 2, cols: 'ac-pics',
+    fb: ['Dee cut straight down. Her left piece is 4 cm wide and runs the full 8 cm from bottom to top, and her right piece is 6 cm by 3 cm. Each piece has its own lengths. Check the other two the same way.',
+      'Leo took the 10 cm by 8 cm rectangle around the shape and subtracted the grey corner, which is 6 cm by 5 cm. Those lengths are right. Check the other two the same way.'],
+    win: 'Mia. Her top piece is 4 cm wide but only 5 cm high: the 8 cm is the height of the whole shape. After a cut, each piece has its own lengths.'
+  })
+},
+
+/* 15: claims */ {
+  prompt: 'Three students talk about the area of shapes. Agree with the ones who are right.',
+  why: () => whyBox(compPic(more(S5, { k: 15, around: true, mids: [['82 ' + M2, 3, 4.5]] })), 16, [
+    'Ava’s rule gave ' + mx('13 × 9 = 117 ' + M2) + ' for the courtyard, the rectangle around it. The courtyard itself was 82 ' + M2 + '.',
+    'Ben’s way works: ' + mx('117 − 7 × 5 = 82 ' + M2) + '. Cam is right as well: the pond’s estimate moved from ' + E1 + ' ' + M2 + ' to ' + E2 + ' ' + M2 + ' on the finer grid, closer to its area of about ' + POND_AREA.toFixed(1) + ' ' + M2 + '.'
+  ]),
+  build(stage, ctl, ctx) {
+    stage.hidden = true;
+    const who = ['Ava', 'Ben', 'Cam'];
+    const cl = makeClaims(ctl, [
+      { who: who[0], say: '“The area of an L shape is its longest side times its widest side.”', agree: false,
+        hint: 'Think of the courtyard. Its longest side times its widest side gave the rectangle around it. Did the courtyard fill that rectangle?', why: 'That gives the rectangle around the L shape, which includes a corner the L shape does not have.' },
+      { who: who[1], say: '“You can find the area of a composite shape by subtracting from the rectangle around it.”', agree: true,
+        hint: 'Think of the sheet of turf with one corner cut away.', why: 'The rectangle around the shape, minus the pieces that are missing, leaves the shape.' },
+      { who: who[2], say: '“A finer grid gives a closer estimate of an irregular area.”', agree: true,
+        hint: 'Think of the pond on the 1 m grid and on the 0.5 m grid.', why: 'Smaller squares follow the edge more closely, so less of the estimate is guessed.' }
+    ], ctx);
+    $('.claims', ctl).classList.add('ac-tight');
+    return {
+      check() {
+        const wrong = cl.wrong();
+        if (!wrong.length) return true;
+        wrong.forEach(cl.hint);
+        return wrong.length === 1 ? 'Look again at what ' + who[wrong[0]] + ' said. The note under it gives a hint.'
+                                  : 'Look again at ' + andList(wrong.map(i => who[i])) + '. The notes under them give hints.';
+      },
+      win: () => 'Split a composite shape into shapes you know and add, or subtract what is missing from the rectangle around it. Each piece has its own lengths.',
+      won() { cl.lock(); },
+      solve() { cl.solve(); }
+    };
+  }
+}
+];
+
+const SECTIONS = [[0, 'Split and add'], [4, 'Other ways'], [9, 'Irregular shapes']];
+
+// Finish screen: sets the prompt, sub-line and recap for this lesson.
+function drawFinish() {
+  promptEl.textContent = 'The area of a composite shape is the sum of the areas of its parts.';
+  subEl.hidden = false; subEl.textContent = 'Four things to remember:';
+  ctl.replaceChildren(); stage.hidden = false;
+  const bare = { pad: [4, 4, 4, 4], labs: [], segs: [], ra: false, say: '', mid: null, mids: null, marks: null, dash: [], at: {} };
+  const art = svg => '<span class="art">' + svg + '</span>';
+  stage.replaceChildren(h('<ul class="recap">' +
+    '<li>' + art(compSvg(cutView(more(S2, { k: 5, cells: false }), cutParts(S2.pts, S2_DOWN[0], S2_DOWN[1]), bare), false)) + '<span>Split a composite shape into rectangles and triangles, and add their areas.</span></li>' +
+    '<li>' + art(compSvg(more(S6, bare, { k: 3.2 }), false)) + '<span>Or subtract the missing piece from the rectangle around it.</span></li>' +
+    '<li>' + art(compSvg(cutView(more(S14, { k: 4.6 }), cutParts(S14.pts, [0, 3], [4, 3]), bare), false)) + '<span>Check that each piece has its own lengths.</span></li>' +
+    '<li>' + art(coverSvg(more(POND, { k: 7.4, say: '' }), { fine: true, bare: true })) + '<span>Estimate an irregular area with a grid. A finer grid is closer.</span></li></ul>'));
+}
+
+
+/* ===================== shared card engine ===================== */
+// A card is { prompt, sub, build(stage, ctl, ctx) } and build returns { check(attempt), win(), won(), solve() }.
+// Optional on a card: why (string or function: the Why? panel), reset: false (hide Start over),
+// bridge: true (a screen between groups of cards that names the idea just met; no check, not scored; optional
+// show(stage) draws a still diagram under the text),
+// then: { prompt, sub, why, reset, build(stage, ctl, ctx, part1) } (a second question on the same card, shown once
+// part 1 is right: part 1's prompt shrinks to a recap line, the stage stays, and build gets part 1's controller;
+// part 1's controller may add recap() returning HTML for that line), from: '<lesson slug>' (Level Checks: the lesson
+// the question comes from, for the review list at the end).
+// LESSON.kind === 'check' makes a Level Check: no Show me; a second wrong answer shows the answer and moves on.
+const sectionOf = i => SECTIONS.filter(s => s[0] <= i).pop() || [0, ''];
+const KEY = 'card-lesson:' + LESSON.slug + ':v' + LESSON.version;
+const DONE_KEY = 'card-lesson:' + LESSON.slug + ':done';
+const fresh = () => ({ i: 0, done: [], first: [], unlocked: false });
+let S = fresh();
+try { const saved = JSON.parse(localStorage.getItem(KEY)); if (saved && typeof saved.i === 'number' && Array.isArray(saved.done)) S = Object.assign(fresh(), saved); } catch (_) {}
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (_) {} };
+
+const part1El = $('#part1'), cardEl = $('#card'), promptEl = $('#prompt'), subEl = $('#sub'), stage = $('#stage'), ctl = $('#ctl'), dock = $('#dock'), fb = $('#fb');
+const primary = $('#primary'), showMe = $('#showMe'), skip = $('#skip'), back = $('#back'), progress = $('#progress'), count = $('#count');
+const tools = $('#startOver'), startOver = $('#startOver'), whyBtn = $('#whyBtn'), whyWrap = $('#why'), whyBody = $('#whyBody'), whyOk = $('#whyOk'), againBtn = $('#again');
+const menu = $('#menu'), menuBtn = $('#menuBtn');
+$('#close').href = LESSON.map;
+const ICON = {
+  good: '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4.5 10.5l3.5 3.5 7.5-8" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+  bad: '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M15.5 10a5.5 5.5 0 1 1-1.7-4" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><path d="M14.6 2.6v3.8h-3.8" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+  info: '<svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="5" r="1.6" fill="currentColor"/><path d="M10 9v7" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"/></svg>'
+};
+const VERDICT = { good: 'Correct!', bad: 'Not yet.', info: 'Here’s how it works.' };
+let ctrl = null, attempts = 0, mode = 'check', fbKind = null, part = 0, partFirst = true;
+const IS_CHECK = LESSON.kind === 'check';
+const partSpec = () => { const c = cards[S.i]; return part ? c.then : c; };
+const scored = () => cards.map((_, k) => k).filter(k => !cards[k].bridge);
+
+function setFb(kind, html, verdict) {
+  fbKind = kind;
+  dock.className = 'dock' + (kind ? ' ' + kind : '');
+  fb.className = 'fb' + (kind ? ' in' : '');
+  fb.innerHTML = kind ? '<span class="ic">' + ICON[kind] + '</span><div><span class="verdict">' + (verdict || VERDICT[kind]) + '</span>' + html + '</div>' : '';
+}
+// After the sheet opens, move focus to the main button, late enough that the key which opened it can't press it.
+function focusPrimary() { setTimeout(() => { if (!primary.disabled && whyWrap.hidden) primary.focus({ preventScroll: true }); }, 200); }
+function focusCard() { const el = cardEl.querySelector('input:not([disabled]), [tabindex="0"]'); if (el) el.focus({ preventScroll: true }); }
+const ctx = {
+  // A card calls touch() whenever its state changes. ready = there is something to check.
+  touch(ready) {
+    if (mode === 'retry') { mode = 'check'; setFb(null); primary.textContent = 'Check'; }
+    if (mode !== 'check') return;
+    primary.disabled = !ready;
+    if (fbKind === 'bad') setFb(null);
+  },
+  submit() { if (!primary.disabled && mode === 'check') primary.click(); }
+};
+const cardWhy = () => { const c = cards[S.i] && partSpec(); if (!c || !c.why) return ''; return typeof c.why === 'function' ? c.why() : c.why; };
+
+function drawProgress() {
+  const firstOpen = cards.findIndex((_, k) => !S.done[k]);
+  const reach = firstOpen < 0 ? cards.length : firstOpen;
+  [...progress.children].forEach((b, k) => {
+    b.className = 'seg' + (k && SECTIONS.some(s => s[0] === k) ? ' sec' : '') + (S.done[k] ? ' done' : '') + (k === S.i ? ' now' : '');
+    b.disabled = !(S.unlocked || k <= reach);
+    if (k === S.i) b.setAttribute('aria-current', 'step'); else b.removeAttribute('aria-current');
+  });
+  count.textContent = S.i < cards.length ? (S.i + 1) + ' / ' + cards.length : 'Finished';
+  back.disabled = S.i === 0;
+}
+
+// ---- Maths words ----
+// A lesson lists the words it wants defined: const TERMS = ['numerator', 'denominator']. The build puts their
+// definitions (from cards/src/glossary.json) in LESSON.terms. On each card the first use of each word in the
+// prompt or the line under it becomes a button with a dotted underline; tapping it opens the definition.
+// Bridge screens are skipped.
+// Words in bold are left alone (a bridge is already defining them), and so is anything inside a button or a picture.
+const TERM_DEFS = LESSON.terms || {};
+// The order a card's choices are shown in, where the lesson sets one (CHOICE_ORDER in lesson.js, keyed by card
+// number, with b for part 2). Only the order on screen changes: the card's own code still numbers its choices
+// as it wrote them, so marking and feedback are untouched.
+const CHOICE_ORD = LESSON.choiceOrder || {};
+function orderChoices() {
+  const ord = CHOICE_ORD[(S.i + 1) + (part === 1 ? 'b' : '')];
+  if (!ord) return;
+  const groups = cardEl.querySelectorAll('.choices');
+  if (groups.length !== 1) return;
+  const g = groups[0], bs = [...g.children].filter(b => b.classList.contains('choice'));
+  if (bs.length !== ord.length || bs.length !== g.children.length) return;
+  ord.forEach(i => g.appendChild(bs[i]));
+  g.dataset.ordered = '1';
+}
+const TERM_FORMS = Object.keys(TERM_DEFS).flatMap(k => (TERM_DEFS[k].forms || [k]).map(f => [f, k])).sort((a, b) => b[0].length - a[0].length)
+  .map(([f, k]) => [new RegExp('(^|[^A-Za-z])(' + f.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + ')(?![A-Za-z])', 'i'), k]);
+const termPop = $('#termPop');
+let termBtn = null;
+const termText = t => String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;')
+  .replace(/\{(-?\d+)\/(\d+)\}/g, '<span class="gfr"><span>$1</span><span>$2</span></span>').replace(/\^(\d+)/g, '<sup>$1</sup>');
+function closeTerm() {
+  if (termBtn) termBtn.setAttribute('aria-expanded', 'false');
+  termBtn = null; termPop.hidden = true;
+}
+function openTerm(btn) {
+  const d = TERM_DEFS[btn.dataset.term];
+  if (!d) return;
+  closeTerm();
+  termPop.innerHTML = '<p class="tp-word">' + termText(btn.dataset.term) + '</p><p>' + termText(d.def) + '</p>' + (d.eg ? '<p class="tp-eg">' + termText(d.eg) + '</p>' : '');
+  termPop.hidden = false; termBtn = btn; btn.setAttribute('aria-expanded', 'true');
+  // under the word if there is room above the bottom bar, otherwise over it; never off the side of the window
+  const r = btn.getBoundingClientRect(), w = termPop.offsetWidth, ht = termPop.offsetHeight;
+  const floor = Math.min(window.innerHeight, dock.getBoundingClientRect().top) - 6;
+  const top = r.bottom + 6 + ht <= floor || r.top - 6 - ht < 6 ? r.bottom + 6 : r.top - 6 - ht;
+  termPop.style.left = Math.max(6, Math.min(r.left, window.innerWidth - w - 6)) + 'px';
+  termPop.style.top = Math.max(6, Math.min(top, window.innerHeight - ht - 6)) + 'px';
+}
+function gloss(...els) {
+  closeTerm();
+  if (!TERM_FORMS.length) return;
+  const used = new Set();
+  els.forEach(el => {
+    const walk = document.createTreeWalker(el, NodeFilter.SHOW_TEXT, { acceptNode: n => n.parentElement.closest('b, strong, button, a, svg, input, .term') ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT });
+    const nodes = [];
+    while (walk.nextNode()) nodes.push(walk.currentNode);
+    nodes.forEach(node => {
+      const text = node.nodeValue;
+      let pos = 0, frag = null;
+      for (;;) {
+        let best = null;                                   // the earliest word not yet used on this card
+        for (const [re, k] of TERM_FORMS) {
+          if (used.has(k)) continue;
+          const m = re.exec(text.slice(pos));
+          if (m && (!best || pos + m.index + m[1].length < best.at)) best = { at: pos + m.index + m[1].length, len: m[2].length, k };
+        }
+        if (!best) break;
+        frag = frag || document.createDocumentFragment();
+        const b = document.createElement('button');
+        b.type = 'button'; b.className = 'term'; b.dataset.term = best.k; b.setAttribute('aria-expanded', 'false');
+        b.textContent = text.slice(best.at, best.at + best.len);
+        // A button cannot share a line box the way a word does, so a full stop or bracket touching the word
+        // could wrap onto the next line by itself. Tie that punctuation to the word.
+        let before = text.slice(pos, best.at), end = best.at + best.len;
+        const lead = /[(\[\u201c"']$/.exec(before), trail = /^[.,;:?!)\]\u201d"'%]+/.exec(text.slice(end));
+        if (lead || trail) {
+          const nw = document.createElement('span');
+          nw.className = 'termnw';
+          if (lead) { before = before.slice(0, -1); nw.append(lead[0]); }
+          nw.append(b);
+          if (trail) { nw.append(trail[0]); end += trail[0].length; }
+          frag.append(before, nw);
+        } else frag.append(before, b);
+        used.add(best.k); pos = end;
+      }
+      if (frag) { frag.append(text.slice(pos)); node.replaceWith(frag); }
+    });
+  });
+}
+document.addEventListener('click', e => {
+  const b = e.target.closest('.term');
+  if (b) { if (b === termBtn) closeTerm(); else openTerm(b); }
+  else if (!termPop.hidden && !e.target.closest('#termPop')) closeTerm();
+});
+$('#main').addEventListener('scroll', closeTerm, { passive: true });
+window.addEventListener('resize', closeTerm);
+
+function render() {
+  if (S.i >= cards.length) return renderFinish();
+  const c = cards[S.i];
+  attempts = 0; mode = 'check'; part = 0; partFirst = true;
+  part1El.hidden = true; part1El.replaceChildren(); cardEl.classList.remove('part2');
+  cardEl.classList.toggle('bridge', !!c.bridge);
+  promptEl.innerHTML = c.prompt;
+  subEl.innerHTML = c.sub || ''; subEl.hidden = !c.sub;
+  if (c.bridge) closeTerm(); else gloss(promptEl, subEl);   // a bridge is itself defining words, so none are underlined there
+  stage.hidden = false; stage.replaceChildren(); ctl.replaceChildren();
+  setFb(null);
+  primary.textContent = 'Check'; primary.disabled = true;
+  showMe.hidden = true; whyBtn.hidden = true; againBtn.hidden = true;
+  skip.hidden = !(S.done[S.i] || S.unlocked);
+  if (c.bridge) {
+    ctrl = null; mode = 'done'; tools.hidden = true;
+    stage.hidden = !c.show; if (c.show) c.show(stage);
+    cardEl.classList.toggle('shows', !!c.show);
+    S.done[S.i] = true; S.first[S.i] = true;
+    primary.textContent = S.i === cards.length - 1 ? 'Finish' : 'Continue'; primary.disabled = false; skip.hidden = true;
+  } else {
+    tools.hidden = c.reset === false;
+    ctrl = c.build(stage, ctl, ctx);
+    orderChoices();
+  }
+  drawProgress(); save();
+  $('#main').scrollTop = 0;
+}
+
+function finishCard(kind, first, verdict) {
+  mode = 'done';
+  const c = cards[S.i], more = !!c.then && part === 0;
+  if (more) partFirst = first;
+  else if (!S.done[S.i]) { S.done[S.i] = true; S.first[S.i] = !!(first && partFirst); }
+  if (ctrl.won) ctrl.won();
+  setFb(kind, ctrl.win(), verdict);
+  primary.textContent = more || S.i < cards.length - 1 ? 'Continue' : 'Finish';
+  primary.disabled = false;
+  showMe.hidden = true; skip.hidden = true; tools.hidden = true;
+  whyBtn.hidden = !cardWhy();
+  if (!whyBtn.hidden) { const v = fb.querySelector('.verdict'); if (v) v.append(whyBtn); }
+  drawProgress(); save();
+  focusPrimary();
+}
+
+// Part 2 of a two-part card: part 1 shrinks to a recap line, the stage stays, new controls replace the old.
+function toPart2() {
+  const c = cards[S.i], p1 = ctrl;
+  part = 1; attempts = 0; mode = 'check';
+  part1El.innerHTML = ICON.good + '<span>' + (p1 && p1.recap ? p1.recap() : c.prompt) + '</span>';
+  part1El.hidden = false; cardEl.classList.add('part2');
+  promptEl.innerHTML = c.then.prompt;
+  subEl.innerHTML = c.then.sub || ''; subEl.hidden = !c.then.sub;
+  gloss(promptEl, subEl);
+  ctl.replaceChildren(); setFb(null);
+  primary.textContent = 'Check'; primary.disabled = true;
+  showMe.hidden = true; whyBtn.hidden = true; skip.hidden = true;
+  tools.hidden = c.then.reset === false;
+  ctrl = c.then.build(stage, ctl, ctx, p1);
+  orderChoices();
+  save();
+  $('#main').scrollTop = 0;
+  focusCard();
+}
+
+function renderFinish() {
+  ctrl = null; mode = 'finish';
+  cardEl.classList.remove('bridge'); tools.hidden = true; whyBtn.hidden = true;
+  const ks = scored();
+  const done = ks.filter(k => S.done[k]).length, firsts = ks.filter(k => S.first[k]).length;
+  if (IS_CHECK) {
+    checkFinish(ks, firsts);
+    setFb('good', done === ks.length ? 'Your result shows on the course map with a tick.' : 'Answer every question to get the tick on the course map.', 'Level Check finished.');
+  } else {
+    drawFinish();
+    setFb('good', 'You completed ' + done + ' of ' + ks.length + ' cards and got ' + firsts + ' right on the first try.', 'Lesson finished.');
+  }
+  if (done === ks.length) {
+    try { localStorage.setItem(DONE_KEY, JSON.stringify({ date: new Date().toISOString().slice(0, 10), first: firsts, total: ks.length, version: LESSON.version })); } catch (_) {}
+  }
+  primary.textContent = LESSON.next ? 'Next lesson: ' + LESSON.next.title : 'Back to the course map';
+  primary.disabled = false;
+  showMe.hidden = true; skip.hidden = true; againBtn.hidden = false;
+  drawProgress(); save();
+  $('#main').scrollTop = 0;
+}
+
+// Level Check finish: score, then each lesson the questions came from, with the ones to revisit highlighted.
+function checkFinish(ks, firsts) {
+  promptEl.innerHTML = 'You got ' + firsts + ' of ' + ks.length + ' right first time.';
+  subEl.innerHTML = 'Questions you missed point back to the lesson they came from.'; subEl.hidden = false;
+  stage.hidden = false; stage.replaceChildren(); ctl.replaceChildren();
+  const by = {};
+  ks.forEach(k => { const f = cards[k].from || ''; (by[f] = by[f] || { n: 0, ok: 0 }).n++; if (S.first[k]) by[f].ok++; });
+  const titles = LESSON.review || {};
+  const rows = Object.keys(by).filter(f => f).map(f => {
+    const r = by[f], miss = r.ok < r.n, t = titles[f] || f;
+    return '<li class="' + (miss ? 'miss' : '') + '">' + (miss ? '<a href="' + f + '.html">' + t + '</a>' : '<span>' + t + '</span>') +
+      '<small>' + r.ok + ' of ' + r.n + (miss ? ' · revisit' : '') + '</small></li>';
+  }).join('');
+  stage.append(h('<div class="lc-score" aria-hidden="true">' + firsts + ' / ' + ks.length + '</div>'));
+  if (rows) stage.append(h('<ul class="lc-list">' + rows + '</ul>'));
+}
+
+function go(i) { S.i = Math.max(0, Math.min(cards.length, i)); render(); }
+function restart() { S = fresh(); render(); }
+
+primary.addEventListener('click', () => {
+  if (mode === 'finish') { location.href = LESSON.next ? LESSON.next.href : LESSON.map; return; }
+  if (mode === 'done') { if (cards[S.i] && cards[S.i].then && part === 0) return toPart2(); return go(S.i + 1); }
+  if (mode === 'retry') { mode = 'check'; setFb(null); primary.textContent = 'Check'; primary.disabled = true; focusCard(); return; }
+  attempts++;
+  const r = ctrl.check(attempts);
+  if (r === true) return finishCard('good', attempts === 1);
+  if (IS_CHECK && attempts >= 2) { ctrl.solve(); return finishCard('info', false, 'Here’s the answer.'); }
+  setFb('bad', r);
+  mode = 'retry'; primary.textContent = 'Try again'; primary.disabled = false;
+  if (attempts >= 2 && !IS_CHECK) showMe.hidden = false;
+  focusPrimary();
+});
+showMe.addEventListener('click', () => { ctrl.solve(); finishCard('info', false); });
+skip.addEventListener('click', () => go(S.i + 1));
+back.addEventListener('click', () => { closeMenu(); go(S.i - 1); });
+againBtn.addEventListener('click', () => restart());
+// Start over redraws the card. Tries already used still count, so it can't reset "Show me" or the first-try score.
+startOver.addEventListener('click', () => {
+  if (mode !== 'check' && mode !== 'retry') return;
+  const used = attempts, inPart2 = part === 1, pf = partFirst;
+  render();
+  if (inPart2) { ctrl.solve(); if (ctrl.won) ctrl.won(); toPart2(); partFirst = pf; }
+  attempts = used; showMe.hidden = !(used >= 2) || IS_CHECK;
+});
+whyBtn.addEventListener('click', () => { whyBody.innerHTML = cardWhy(); whyWrap.hidden = false; whyOk.focus(); });
+whyOk.addEventListener('click', () => { whyWrap.hidden = true; primary.focus({ preventScroll: true }); });
+
+cards.forEach((_, k) => {
+  const b = h('<button type="button" class="seg" aria-label="Card ' + (k + 1) + ' of ' + cards.length + ', ' + sectionOf(k)[1] + '"></button>');
+  b.addEventListener('click', () => go(k));
+  progress.append(b);
+});
+
+const closeMenu = () => { menu.hidden = true; menuBtn.setAttribute('aria-expanded', 'false'); };
+menuBtn.addEventListener('click', e => {
+  e.stopPropagation();
+  menu.hidden = !menu.hidden;
+  menuBtn.setAttribute('aria-expanded', String(!menu.hidden));
+  $('#unlock').textContent = S.unlocked ? 'Lock cards again' : 'Unlock all cards (teacher)';
+});
+document.addEventListener('click', e => { if (!menu.hidden && !e.target.closest('#menu')) closeMenu(); });
+$('#restart').addEventListener('click', () => { closeMenu(); restart(); });
+$('#unlock').addEventListener('click', () => { S.unlocked = !S.unlocked; closeMenu(); render(); });
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') { closeMenu(); closeTerm(); if (!whyWrap.hidden) whyOk.click(); }
+  if (e.key === 'Enter' && !e.target.closest('button, input, a, textarea, select') && !primary.disabled && whyWrap.hidden) primary.click();
+});
+
+// Test hook for cards/check_cards.py: only when the page is opened with ?test.
+if (/[?&]test\b/.test(location.search)) window.__T = { get cards() { return cards; }, go, get ctrl() { return ctrl; }, finishCard, get mode() { return mode; }, nextPart: toPart2, get part() { return part; }, kind: LESSON.kind || 'lesson', terms: TERM_DEFS, choiceOrder: CHOICE_ORD };
+
+render();
+})();
+</script>
+<script id="fonts">
+/* Embedded type: TeX Gyre Schola (a Century Schoolbook revival), subset. GUST Font License. Falls back to Georgia if it cannot load. */
+(() => {
+  const F = [["400","normal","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"],
+["700","normal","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"],
+["400","italic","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"]];
+  if (!window.FontFace || !document.fonts) return;
+  F.forEach(f => { try { new FontFace('Schola', 'url(data:font/woff;base64,' + f[2] + ')', { weight: f[0], style: f[1] }).load().then(x => document.fonts.add(x)).catch(() => {}); } catch (_) {} });
+})();
+</script>
+</body>
+</html>
