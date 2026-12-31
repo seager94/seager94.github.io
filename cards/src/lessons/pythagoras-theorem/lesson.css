@@ -1,0 +1,55 @@
+/* Why? panels */
+.py-wy{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:.5rem 2rem}
+.py-wy-pic{flex:0 1 auto;min-width:0;max-width:100%;display:flex;justify-content:center}
+.py-wy-t{flex:1 1 13rem;min-width:0}
+.py-wy-t p{margin:.3rem 0}
+.py-two{display:flex;gap:.5rem;width:100%}
+.py-two .py-pic{flex:1 1 0;min-width:0;width:auto !important}
+
+/* answers */
+.py-box{display:inline-flex;align-items:center;gap:.3rem}
+.answer .py-box .m{font-size:1.25rem}
+.answer .py-box input{width:6.4rem}
+
+/* pictures: yellow is a known square or shape, blue is the thing to find or the student's own choice */
+.py-svg{display:block;width:100%;height:auto;overflow:visible}
+.py-pic{max-width:100%;margin:0 auto}
+.py-hold{width:100%}
+.py-col{display:flex;flex-direction:column;align-items:center;gap:.2rem;width:100%}
+.py-eq{margin:0;font-size:1.2rem;text-align:center}
+.py-tri{fill:var(--paper);stroke:var(--ink);stroke-width:2;stroke-linejoin:round}
+.py-rect{fill:var(--num-soft);stroke:var(--num-deep);stroke-width:2;stroke-linejoin:round}
+.py-sq{fill:var(--num-soft);stroke:var(--num-deep);stroke-width:2;stroke-linejoin:round}
+.py-sq.q{fill:var(--var-soft);stroke:var(--var)}
+.py-dot{fill:var(--ink-2)}
+.py-ra{fill:none;stroke:var(--ink);stroke-width:1.6}
+.py-side{stroke:var(--var);stroke-width:3.2;stroke-linecap:round}
+.py-side.sel{stroke-width:6}
+.py-l{font:400 16px var(--maths);fill:var(--ink);font-variant-numeric:lining-nums}
+.py-l.q{fill:var(--var-deep);font-weight:700}
+.py-al{font:400 15px var(--maths);fill:var(--ink);font-variant-numeric:lining-nums}
+.py-al.q{fill:var(--var-deep);font-weight:700;font-size:17px}
+.py-pt{fill:var(--ink)}
+.py-hit{stroke:transparent;stroke-width:30;stroke-linecap:round;cursor:pointer;outline:none}
+.py-hit:hover{stroke:rgba(47,111,237,.14)}
+.py-hit:focus-visible{stroke:rgba(47,111,237,.24)}
+.py-pic.bad .py-side.sel{stroke:var(--no)}
+.py-pic.good .py-side.sel{stroke:var(--go)}
+
+/* a row of choices, three across on a wide screen */
+.choices.py-three-c .choice{text-align:center}
+@media (min-width:34.01rem){.choices.py-three-c{grid-template-columns:repeat(3,1fr)}}
+
+/* four triangles in a square: the triangles slide, and the labels of the spaces fade in and out */
+.py-slide{display:flex;flex-direction:column;align-items:center;gap:.4rem;width:100%}
+.py-pf-bg{fill:var(--var-soft)}
+.py-pf-out{fill:none;stroke:var(--ink);stroke-width:2}
+.py-pf-t{fill:var(--num-soft);stroke:var(--num-deep);stroke-width:2;stroke-linejoin:round;transition:transform .9s ease}
+.py-s0,.py-s1{transition:opacity .5s ease}
+.py-proof.s1 .py-s0{opacity:0}
+.py-proof:not(.s1) .py-s1{opacity:0}
+.py-go{margin:0;padding:.45rem 1.2rem;font-size:1rem}
+@media (prefers-reduced-motion:reduce){.py-pf-t,.py-s0,.py-s1{transition:none}}
+
+/* finish screen */
+.recap .art .py-svg{width:auto}

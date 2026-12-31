@@ -47,3 +47,57 @@ Section "Using it"
 
 ## Numbers
 The run chooses the numbers and writes this section (cards/batch-4/README.md): one line per scored card, then a python block of asserts. Do not use the shorter sides 2 and 2, where a + b and a × b and a² are all 4.
+
+Written by the run, 1 Jan 2027. No two cards share a triangle; card 15's 6 and 8 (fixed in the card list) are used nowhere else.
+
+1. Shorter sides 3 cm and 4 cm on a dot grid, squares of 9 cm² and 16 cm² shown. Answer 25 cm² (the 7 by 7 square around the tilted square, less four triangles of 6 cm²). Wrong: 49 (the square around it), 24 (the four triangles), 7 (the sides added), 12 (the sides multiplied), 5 (a side of the tilted square), 9 and 16 (a smaller square).
+2. Shorter sides 2 cm and 3 cm, squares of 4 cm² and 9 cm². Part 1: answer 13 cm² (the 5 by 5 square, less four triangles of 3 cm²). Wrong: 25 (the square around it), 12 (the four triangles), 5 (sides added), 6 (sides multiplied), 4 and 9 (a smaller square). Part 2: equal to (4 + 9 = 13); the choices are less than, equal to, more than.
+3. Shorter sides 3 and 6 (not labelled), the hypotenuse flat along the bottom and the right angle at the top. Answer: the bottom side. Wrong: the longer sloping side; the shorter sloping side.
+5. The slide proof, drawn with shorter sides in the ratio 3 to 5 and labelled a, b, c only. Answer: the empty space stays the same (the third choice).
+6. Shorter sides 5 cm and 12 cm. Part 1: c² = 169. Wrong: 17 (sides added), 289 (the sum squared), 60 (multiplied), 34 (each side doubled), 13 (c, not c²), 119 (subtracted). Part 2: c = 13 cm. Wrong: 169 (c² given as c), 84.5 (169 halved), 17 (sides added).
+7. Shorter sides 20 m and 21 m. Answer 29 m. Wrong: 41 (sides added), 841 (c² given as c), 420.5 (841 halved), 420 (multiplied), 6.4 (subtracted, then the root). (numbers changed by the run: the triangle was 8 m and 15 m, answer 17 and c² = 289, straight after card 6, whose feedback says that 17 and 289 are wrong for its triangle)
+8. Shorter sides 4 cm and 7 cm, answer to one decimal place. c² = 65, c = 8.06…, answer 8.1 cm. Wrong: 11 (sides added), 65 (no square root), 32.5 (65 halved), 8 (rounded to a whole number), 8.06 (not rounded to one place), 5.7 (subtracted, then the root).
+10. Shorter sides 9 cm and 12 cm. Choices 10 cm, 15 cm, 21 cm. Answer 15 cm. Wrong: 10 (shorter than the 12 cm side), 21 (the sum).
+11. A park 240 m by 70 m. Answer 250 m; walking two sides is 310 m, so the path is 60 m shorter. Wrong: 310 (sides added), 62,500 (no square root), 31,250 (halved), 229.6 (subtracted, then the root).
+12. P(1, 1) and Q(7, 6) on a dot grid: 6 across and 5 up (not labelled), answer to one decimal place. c² = 61, c = 7.81…, answer 7.8 units. Wrong: 11 (sides added), 61 (no square root), 30.5 (halved), 8 (rounded to a whole number), 7.81 (not rounded to one place), 6 and 5 (a shorter side), 3.3 (subtracted, then the root).
+13. The fixed facts. Answer: known in Mesopotamia, India and China as well as in Greece (the first choice).
+14. Sides 7 cm and 9 cm with a 70° angle between them. Answer: no (the third choice). With a right angle the third side would be √130, about 11.4 cm; here it is about 9.3 cm.
+15. Claims: 6 and 8 give 14 (disagree: 10); the hypotenuse is always opposite the right angle (agree); if a² + b² is 50 then c is 50 (disagree: c is about 7.1).
+
+```python
+from math import sqrt, cos, radians
+# 1
+assert 7 * 7 - 4 * (3 * 4 / 2) == 25 == 3 ** 2 + 4 ** 2
+assert 25 not in [49, 24, 3 + 4, 3 * 4, 5, 9, 16]
+# 2
+assert 5 * 5 - 4 * (2 * 3 / 2) == 13 == 2 ** 2 + 3 ** 2
+assert 13 not in [25, 12, 2 + 3, 2 * 3, 4, 9] and sqrt(13) != int(sqrt(13))
+# 3
+assert sqrt(3 ** 2 + 6 ** 2) > 6 > 3
+# 6
+assert 5 ** 2 + 12 ** 2 == 169 and sqrt(169) == 13
+assert 169 not in [5 + 12, (5 + 12) ** 2, 5 * 12, 2 * 5 + 2 * 12, 13, 12 ** 2 - 5 ** 2] and [(5 + 12) ** 2, 12 ** 2 - 5 ** 2] == [289, 119]
+assert 13 not in [169, 169 / 2, 5 + 12] and 169 / 2 == 84.5
+# 7
+assert 20 ** 2 + 21 ** 2 == 841 and sqrt(841) == 29
+assert 29 not in [20 + 21, 841, 841 / 2, 20 * 21, round(sqrt(21 ** 2 - 20 ** 2), 1)] and round(sqrt(21 ** 2 - 20 ** 2), 1) == 6.4 and 841 / 2 == 420.5
+assert not {29, 841, 41} & {17, 289, 13, 169}
+# 8
+assert 4 ** 2 + 7 ** 2 == 65 and round(sqrt(65), 1) == 8.1 and round(sqrt(65), 2) == 8.06
+assert 8.1 not in [4 + 7, 65, 65 / 2, 8, 8.06, round(sqrt(7 ** 2 - 4 ** 2), 1)] and round(sqrt(7 ** 2 - 4 ** 2), 1) == 5.7
+# 10
+assert 9 ** 2 + 12 ** 2 == 15 ** 2 and 10 < 12 < 15 < 9 + 12 == 21
+# 11
+assert 240 ** 2 + 70 ** 2 == 62500 == 250 ** 2 and 240 + 70 == 310 and 310 - 250 == 60
+assert 250 not in [310, 62500, 31250, 240, 70] and round(sqrt(240 ** 2 - 70 ** 2), 1) == 229.6
+# 12
+assert (7 - 1, 6 - 1) == (6, 5) and 6 ** 2 + 5 ** 2 == 61 and round(sqrt(61), 1) == 7.8 and round(sqrt(61), 2) == 7.81
+assert 7.8 not in [6 + 5, 61, 61 / 2, 8, 7.81, 6, 5, round(sqrt(6 ** 2 - 5 ** 2), 1)] and round(sqrt(6 ** 2 - 5 ** 2), 1) == 3.3
+# 14
+assert round(sqrt(7 ** 2 + 9 ** 2), 1) == 11.4 and round(sqrt(7 ** 2 + 9 ** 2 - 2 * 7 * 9 * cos(radians(70))), 1) == 9.3
+# 15
+assert 6 ** 2 + 8 ** 2 == 100 and sqrt(100) == 10 != 6 + 8 and round(sqrt(50), 1) == 7.1
+# no answer repeats on consecutive cards (card 2 part 1 and card 6 part 2 are both 13, four cards apart)
+ans = [25, 13, 169, 13, 29, 8.1, 250, 7.8]
+assert all(a != b for a, b in zip(ans, ans[1:]))
+```
