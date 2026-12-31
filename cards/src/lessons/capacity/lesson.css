@@ -1,0 +1,76 @@
+/* Why? panels */
+.vc-wy{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:.5rem 2rem}
+.vc-wy-pic{flex:0 1 auto;min-width:0;max-width:100%;display:flex;justify-content:center}
+.vc-wy-t{flex:1 1 13rem;min-width:0}
+.vc-wy-t p{margin:.3rem 0}
+.vc-wy-pic > .vc-pic{width:100% !important}
+.vc-wy-pic .vc-row{width:100%;flex-wrap:nowrap;gap:.6rem}
+.vc-wy-pic .vc-row .vc-pic{flex:var(--w,1) 1 0}
+
+/* answers */
+.vc-box{display:inline-flex;align-items:center;gap:.3rem}
+.answer .vc-box .m{font-size:1.25rem}
+.answer .vc-box input{width:6.4rem}
+
+/* pictures: yellow is a known solid (the cross-section a deeper yellow), blue is the thing to find, the student's own
+   choice or a slice, purple is a second solid shown beside the first */
+.vc-svg{display:block;width:100%;height:auto;overflow:visible}
+.vc-pic{max-width:100%;margin:0 auto}
+.vc-row{display:flex;flex-wrap:wrap;justify-content:center;align-items:flex-end;gap:.6rem 1.4rem;width:100%}
+.vc-row .vc-pic{flex:0 1 auto;min-width:0;margin:0}
+.vc-col{display:flex;flex-direction:column;align-items:center;gap:.2rem;width:100%}
+.vc-eq{margin:0;font-size:1.2rem;text-align:center}
+.vc-f{stroke-width:2;stroke-linejoin:round}
+.vc-f.known{fill:var(--num-soft);stroke:var(--num-deep)}
+.vc-f.known.end{fill:#FFE28A}
+.vc-f.other{fill:var(--var2-soft);stroke:var(--var2)}
+.vc-f.q{fill:var(--var-soft);stroke:var(--var)}
+.vc-f.plain{fill:none;stroke:var(--ink)}
+.vc-hid{fill:none;stroke:var(--ink-2);stroke-width:1.5;stroke-dasharray:5 4;stroke-linejoin:round}
+.vc-dash{stroke:var(--ink);stroke-width:2;stroke-dasharray:5 4}
+.vc-ra{fill:none;stroke:var(--ink);stroke-width:1.6}
+.vc-l{font:400 16px var(--maths);fill:var(--ink);font-variant-numeric:lining-nums}
+.vc-l.q{fill:var(--var-deep);font-weight:700}
+.vc-l.cap{font:400 13px var(--body);fill:var(--ink-2)}
+.vc-hit{fill:transparent;stroke:none;cursor:pointer;outline:none}
+.vc-hit:hover{fill:rgba(47,111,237,.12)}
+.vc-hit:focus-visible{fill:rgba(47,111,237,.2)}
+.vc-pic.bad .vc-f.sel{fill:var(--no-soft);stroke:var(--no)}
+.vc-pic.good .vc-f.sel{fill:var(--go-soft);stroke:var(--go)}
+
+/* a row of choices, three across on a wide screen */
+.choices.vc-three-c .choice{text-align:center}
+@media (min-width:34.01rem){.choices.vc-three-c{grid-template-columns:repeat(3,1fr)}}
+
+/* a solid beside its cross-section, each with a caption */
+.vc-hold{width:100%}
+.vc-fig{margin:0;display:flex;flex-direction:column;align-items:center;gap:.2rem;flex:0 0 auto;min-width:0;max-width:100%}
+.vc-fig figcaption{font-size:.95rem;line-height:1.3;color:var(--ink);text-align:center}
+.vc-fig > .vc-pic{width:100% !important;margin:0}
+
+/* one choice in each row */
+.vc-pk{display:grid;gap:.5rem;width:100%}
+.vc-pk-row{display:grid;grid-template-columns:1fr auto;align-items:center;gap:.4rem 1rem}
+.vc-pk-row p{margin:0;line-height:1.35}
+.vc-opts{display:grid;grid-template-columns:1fr 1fr;gap:.4rem}
+@media (max-width:34rem){.vc-pk-row{grid-template-columns:1fr}}
+.vc-opt{border:0;border-radius:.8rem;background:var(--paper);box-shadow:inset 0 0 0 2px var(--line);padding:.45rem .9rem;cursor:pointer;min-height:2.6rem}
+.vc-opt[aria-pressed="true"]{box-shadow:inset 0 0 0 2px var(--var);background:var(--var-soft)}
+.vc-opt.bad{box-shadow:inset 0 0 0 2px var(--no);background:var(--no-soft)}
+.vc-opt.good{box-shadow:inset 0 0 0 2px var(--go);background:var(--go-soft)}
+.vc-opt:disabled{cursor:default;color:inherit}
+
+/* finish screen */
+.recap .art .vc-svg{width:auto}
+
+/* water (blue: the amount to find), and the small cubes a solid is made of */
+.vc-f.q.new{fill:#BFD3FF}
+.vc-gl{stroke:var(--num-deep);stroke-width:1;opacity:.7}
+.vc-gl.fine{stroke-width:.6;opacity:.8}
+
+/* a tank with its readout and, once the card is answered, a slider for the water level */
+.vc-tank{display:flex;flex-direction:column;align-items:center;gap:.3rem;width:100%}
+.vc-read{margin:0;text-align:center;line-height:1.35}
+.vc-sl{width:min(100%,24rem);padding:.2rem .8rem;gap:.6rem}
+.vc-wy-pic .vc-row{flex-wrap:nowrap}
+.vc-opt{min-width:3.4rem}
