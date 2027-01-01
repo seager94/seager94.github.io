@@ -46,4 +46,55 @@ Section "Changing the units of a rate"
 - To change the units of a rate, change one quantity at a time.
 
 ## Numbers
-The run chooses the numbers and writes this section (cards/batch-4/README.md): one line per scored card, then a python block of asserts. Keep the claims card's numbers.
+The run chose these numbers (1 Jan 2027). Every exchange rate is made up: A$1 = 100 yen, A$1 = 0.6 euros, A$1 = 0.5 pounds. Fixed fact: 1 mile is about 1.6 km. The claims card keeps the brief's numbers.
+
+1. A meal costs 1,800 yen; A$1 = 100 yen. Answer A$18. Wrong: 180,000 (multiplied), 1,800 (as it stands, 1 yen taken as A$1), 1,700 (subtracted), 1,900 (added), 180 (divided by 10).
+2. A$12.50 into yen. Answer 1,250 yen. Wrong: 0.125 (divided), 12.5 (as it stands), 112.5 (added), 125 (multiplied by 10).
+3. A$1 = 0.6 euros. Part 1: A$10 into euros. Answer 6. Wrong: 16.67 (divided), 10 (as it stands), 10.6 (added). Part 2: an ice cream costs 3 euros. Answer A$5. Wrong: 1.8 (multiplied again), 3 (as it stands), 3.6 (added), 2.4 (subtracted).
+5. A ticket is priced at 60 euros; A$1 = 0.6 euros. Answer: more than 60 Australian dollars (it is A$100). Wrong: fewer (60 × 0.6 = 36), exactly 60.
+6. 15 miles in kilometres. Answer 24. Wrong: 9.375 (divided), 16.6 (added), 15 (as it stands), 13.4 (subtracted).
+7. 32 km in miles. Answer 20. Wrong: 51.2 (multiplied), 30.4 (subtracted), 33.6 (added), 32 (as it stands).
+8. 3 nights at 8,500 yen a night and a rail pass for 12,500 yen. Part 1: 38,000 yen. Wrong: 21,000 (one night), 25,500 (no rail pass), 63,000 (the pass counted three times), 46,000 (three passes and one night). Part 2: A$380. Wrong: 3,800,000 (multiplied), 38,000 (as it stands), 3,800 (divided by 10), 255 (the hotel only).
+10. 90 km/h in kilometres per minute. Answer 1.5. Wrong: 5,400 (multiplied by 60), 30 (subtracted), 0.67 (60 ÷ 90), 90 (as it stands), 0.025 (per second).
+11. 108 km/h in metres per second. Answer 30. Wrong: 108,000 (metres in an hour, stopped early), 1,800 (metres per minute), 388.8 (multiplied by 3.6), 0.03 (kilometres per second), 1.8 (kilometres per minute).
+12. 500 g of strawberries cost $4.30. Answer $8.60 per kilogram. Wrong: 2.15 (halved), 4.30 (as it stands), 2,150 (4.30 × 500), 4,300 (4.30 × 1000), 0.0086 (per gram).
+13. Table with A$1 = 0.6 euros: A$35 is 21 euros; 27 euros is A$45; A$120 is 72 euros. Wrong: 58.33 and 200 (divided), 16.2 (multiplied), 35, 27, 120 (as they stand).
+14. Headphones: A$90 at home, 50 pounds in London; A$1 = 0.5 pounds. 50 pounds is A$100, so they are cheaper at home. Wrong: London because 50 < 90 (no conversion); London because 50 × 0.5 = 25 (multiplied).
+15. Claims: kilometres to miles is divide by 1.6 (disagree). 2,500 yen at 100 yen to A$1 is A$25 (agree). 30 euros at 0.6 euros to A$1 is A$50, not A$18 (disagree).
+
+```python
+from math import isclose
+# 1
+assert 1800 / 100 == 18 and all(w != 18 for w in (1800 * 100, 1800, 1800 - 100, 1800 + 100, 1800 / 10, 100))
+# 2
+assert 12.5 * 100 == 1250 and all(w != 1250 for w in (12.5 / 100, 12.5, 12.5 + 100, 12.5 * 10, 100))
+# 3
+assert isclose(10 * 0.6, 6) and all(not isclose(w, 6) for w in (10 / 0.6, 10, 10 + 0.6, 10 - 0.6, 0.6))
+assert isclose(3 / 0.6, 5) and all(not isclose(w, 5) for w in (3 * 0.6, 3, 3 + 0.6, 3 - 0.6, 0.6, 6, 10))
+# 5
+assert isclose(60 / 0.6, 100) and 60 / 0.6 > 60 and isclose(60 * 0.6, 36) and 60 * 0.6 < 60
+# 6
+assert isclose(15 * 1.6, 24) and all(not isclose(w, 24) for w in (15 / 1.6, 15 + 1.6, 15, 15 - 1.6, 1.6))
+# 7
+assert isclose(32 / 1.6, 20) and all(not isclose(w, 20) for w in (32 * 1.6, 32 - 1.6, 32 + 1.6, 32, 1.6))
+# 8
+assert 3 * 8500 + 12500 == 38000 and all(w != 38000 for w in (8500 + 12500, 3 * 8500, 3 * (8500 + 12500), 8500, 12500, 8500 + 3 * 12500, 380))
+assert 38000 / 100 == 380 and all(w != 380 for w in (38000 * 100, 38000, 38000 / 10, 3 * 8500 / 100, 38000 / 1000))
+# 10
+assert 90 / 60 == 1.5 and all(w != 1.5 for w in (90 * 60, 90 - 60, round(60 / 90, 2), 90, 90 / 3600))
+# 11
+assert 108 * 1000 / 3600 == 30 and all(not isclose(w, 30) for w in (108 * 1000, 108 * 1000 / 60, 108 * 3.6, 108 / 3600, 108 / 60, 108))
+# 12
+assert isclose(4.30 * 2, 8.60) and 1000 / 500 == 2 and all(not isclose(w, 8.60) for w in (4.30 / 2, 4.30, 4.30 * 500, 4.30 * 1000, 4.30 / 500))
+# 13
+assert isclose(35 * 0.6, 21) and isclose(27 / 0.6, 45) and isclose(120 * 0.6, 72)
+assert not isclose(35 / 0.6, 21) and not isclose(27 * 0.6, 45) and not isclose(120 / 0.6, 72)
+assert len({35, 21, 27, 45, 120, 72}) == 6
+# 14
+assert 50 / 0.5 == 100 and 100 > 90 and 50 < 90 and 50 * 0.5 < 90
+# 15
+assert isclose(8 / 1.6, 5) and 2500 / 100 == 25 and isclose(30 / 0.6, 50) and isclose(30 * 0.6, 18)
+# no answer repeats on consecutive cards, and no answer is repeated in the lesson
+answers = [18, 1250, 6, 5, 24, 20, 38000, 380, 1.5, 30, 8.6, 21, 45, 72]
+assert len(set(answers)) == len(answers)
+```
