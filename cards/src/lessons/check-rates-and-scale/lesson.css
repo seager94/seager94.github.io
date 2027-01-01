@@ -1,0 +1,71 @@
+/* Why? panels */
+.rs-wy{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:.5rem 2rem}
+.rs-wy-pic{flex:0 1 auto;min-width:0;max-width:100%;display:flex;justify-content:center}
+.rs-wy-t{flex:1 1 15rem;min-width:0}
+.rs-wy-t p{margin:.3rem 0}
+
+/* answers */
+.rs-abox{display:inline-flex;align-items:center;gap:.3rem}
+.answer .rs-abox .m{font-size:1.25rem}
+.answer .rs-abox input{width:6.4rem}
+
+/* pictures: yellow is a known shape or amount, blue is the amount to find or the student's ruler */
+.rs-hold{width:100%;display:flex;justify-content:center}
+.rs-svg{display:block;width:100%;height:auto;overflow:visible}
+.rs-col{display:flex;flex-direction:column;align-items:center;gap:.3rem;width:100%}
+.rs-note{margin:0;font-size:1.05rem;text-align:center}
+
+/* the double number line: two scales kept in step */
+.rs-dbl{position:relative;width:min(100%,26rem);margin:0 auto}
+.rs-ln{stroke:var(--ink);stroke-width:2;stroke-linecap:round}
+.rs-tk{stroke:var(--ink);stroke-width:2}
+.rs-tie{stroke:var(--ink-2);stroke-width:1.2;stroke-dasharray:3 4}
+.rs-dot{fill:var(--num-soft);stroke:var(--num-deep);stroke-width:2}
+.rs-dot.q{fill:var(--var-soft);stroke:var(--var)}
+.rs-t{font:400 16px var(--maths);fill:var(--ink);font-variant-numeric:lining-nums}
+.rs-t.q{fill:var(--var-deep);font-weight:700}
+.rs-u{font:600 14px var(--body);fill:var(--ink-2)}
+
+/* a map or plan on a centimetre grid */
+.rs-map{width:100%;max-width:var(--rs-mw);margin:0 auto;display:flex;flex-direction:column;align-items:center;gap:.2rem}
+.rs-mapsvg{width:100%}
+/* on a short laptop screen the tapped map is drawn a little smaller, so that the card needs no scrolling */
+@media (min-width:34.01rem) and (max-height:760px){.rs-map.live{max-width:calc(var(--rs-mw) * .82)}}
+.rs-bg{fill:var(--paper)}
+.rs-g{stroke:var(--line);stroke-width:1}
+.rs-room{fill:var(--num-soft);stroke:var(--num-deep);stroke-width:2}
+.rs-room.two{fill:var(--var2-soft);stroke:var(--var2)}
+.rs-route{fill:none;stroke:var(--num-deep);stroke-width:3;stroke-linejoin:round;stroke-linecap:round}
+.rs-lab{font:400 16px var(--maths);fill:var(--ink);font-variant-numeric:lining-nums;paint-order:stroke;stroke:var(--paper);stroke-width:5px;stroke-linejoin:round}
+.rs-lab.name{font:600 15px var(--body)}
+.rs-lab.in{stroke:none}
+.rs-lab.q{fill:var(--var-deep);font-weight:700}
+.rs-bar{stroke:var(--ink);stroke-width:2;stroke-linecap:round}
+.rs-pl{cursor:pointer;outline:none}
+.rs-pl.off{cursor:default}
+.rs-hit{fill:transparent}
+.rs-pdot{fill:var(--num-soft);stroke:var(--num-deep);stroke-width:2}
+.rs-pl.on .rs-pdot{fill:var(--var-soft);stroke:var(--var);stroke-width:3}
+.rs-pl:focus-visible .rs-hit{stroke:var(--var);stroke-width:2;stroke-dasharray:4 3}
+.rs-rline{stroke:var(--var);stroke-width:3;stroke-linecap:round}
+.rs-rtick{stroke:var(--var-deep);stroke-width:2}
+.rs-read{margin:0;min-height:1.5em;font-size:.95rem;text-align:center;color:var(--ink-2);white-space:nowrap}
+.rs-read b{color:var(--var-deep);font-family:var(--maths);font-size:1.1rem}
+.rs-key{margin:0;font-size:1rem;text-align:center;white-space:nowrap}
+.rs-key .m{font-size:1.1rem}
+
+/* tables */
+.rs-tb{max-width:100%;display:flex;justify-content:center}
+.rs-tbl{border-collapse:collapse;background:var(--paper);font-size:1rem}
+.rs-tbl th,.rs-tbl td{border:1px solid var(--line);padding:.25rem .7rem;text-align:center}
+.rs-tbl th{font-weight:600;background:var(--desk);font-size:.95rem;text-align:left}
+.rs-tbl td{font-family:var(--maths);font-variant-numeric:lining-nums;font-size:1.15rem;white-space:nowrap}
+.rs-tbl td.ask{color:var(--var-deep);font-weight:700;background:var(--var-soft)}
+@media (max-width:34rem){.rs-tbl th,.rs-tbl td{padding:.25rem .45rem}.rs-tbl th{font-size:.9rem}}
+
+/* a row of choices, three across on a wide screen */
+.choices.rs-three-c .choice{text-align:center}
+@media (min-width:34.01rem){.choices.rs-three-c{grid-template-columns:repeat(3,1fr)}}
+
+/* a list: a table written down the page */
+.rs-list .rs-tbl td{text-align:left;white-space:normal}
