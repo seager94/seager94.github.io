@@ -10,6 +10,7 @@
 | Also read | `prime-factors` for the batch 3 versions of `makeClaims` and `whyBox` |
 | New components | None. |
 | Target misconception | Multiplying the indices when multiplying powers (6³ × 6⁴ = 6¹²), multiplying the bases as well (7³ × 7² = 49⁵), and using the law across different bases (2⁴ × 5² = 10⁶). No source claimed. |
+| Terms | `power`, `base`, `index` |
 | Model | Strips of repeated factors: multiplying joins two strips; dividing cancels factors in a fraction. |
 | Not in this lesson | Letters as bases and negative indices (Year 9). The zero index and powers of powers (next lesson). Every base here is a number and every index is a positive whole number. Year 9's `index-laws` then works as spaced review, so use the numbers in this brief: none repeats a calculation in that lesson. |
 

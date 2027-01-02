@@ -1,0 +1,91 @@
+/* stacked fractions in text */
+.pl-fr{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;font-family:var(--maths);font-weight:400;font-size:.9em;line-height:1.1;margin:0 .14em;font-variant-numeric:lining-nums;white-space:nowrap}
+.pl-fr span{padding:0 .22em}
+.pl-fr span+span{border-top:.09em solid currentColor}
+.pl-nw{white-space:nowrap}
+.prompt .pl-fr{font-size:.82em}
+.prompt .m,.sub .m{white-space:nowrap}
+.claim .pl-fr{font-size:.85em}
+.answer label .pl-fr{font-size:1.25em}
+.recap .art .pl-fr{font-size:1.05rem}
+.recap .art .m{font-size:1.1rem;white-space:nowrap}
+
+/* percent bar: yellow is a known amount, a blue ? is the number to find */
+.pl-barbox{width:min(100%,37rem);display:flex;justify-content:center}
+.pl-bar{display:block;width:100%;height:auto;overflow:visible}
+.pl-bg{fill:#fff}
+.pl-on{fill:var(--num)}
+.pl-o{fill:none;stroke:var(--ink);stroke-width:2}
+.pl-t{stroke:#9AA1AC;stroke-width:1}
+.pl-pb{stroke:var(--num-deep);stroke-width:1.6}
+.pl-in{font:600 12.5px var(--body);fill:var(--ink)}
+.pl-in.off{fill:var(--ink-2);font-weight:500}
+.pl-tk{stroke:var(--ink);stroke-width:1.6}
+.pl-pl{font:500 13px var(--body);fill:var(--ink-2)}
+.pl-pl.b{font-weight:700;fill:var(--ink)}
+.pl-pl.q{font:700 17px var(--body);fill:var(--var)}
+.pl-al{font:400 16px var(--maths);fill:var(--ink);font-variant-numeric:lining-nums}
+.pl-al.q{font:700 19px var(--body);fill:var(--var)}
+.pl-br{fill:none;stroke:var(--ink-2);stroke-width:1.3}
+.pl-barbox.good .pl-o{stroke:var(--go-deep);stroke-width:2.6}
+.pl-two{display:flex;flex-direction:column;align-items:center;gap:.1rem;width:100%}
+.stage .pl-two .pl-barbox{width:min(100%,31rem)}
+
+/* answers */
+.pl-box{display:inline-flex;align-items:center;gap:.3rem}
+.pl-box .m{font-size:1.5rem}
+.pl-box .pl-u{font-size:1.3rem}
+.pl-blanks{gap:.4rem .7rem}
+.pl-blanks .m{font-size:1.4rem}
+.answer.pl-blanks input{width:4.2rem;padding:.08rem .3rem;font-size:1.3rem}
+.pl-fbx{display:inline-flex;flex-direction:column;align-items:center;gap:.2rem}
+.pl-fbx i{display:block;width:100%;min-width:2.4rem;height:.16rem;background:var(--ink);border-radius:.1rem}
+.pl-fbx .m{line-height:1.2}
+.choices.pl-three .choice,.choices.pl-four .choice{text-align:center}
+@media (min-width:34.01rem){.choices.pl-three{grid-template-columns:repeat(3,1fr)}.choices.pl-four{grid-template-columns:1fr 1fr}}
+
+/* Why? panels and bridge pictures */
+.pl-wy{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:.5rem 2rem}
+.pl-wy-pic{flex:0 1 auto;min-width:0;max-width:100%;display:flex;justify-content:center}
+.pl-wy-pic .pl-barbox{width:100%}
+.pl-wy-t{flex:1 1 17rem;min-width:0}
+.pl-wy-t p{margin:.3rem 0}
+.card.bridge .pl-barbox{margin-top:.4rem}
+
+/* money sheets and statements: '?' and the box are the amounts to find */
+.pl-tbox{display:flex;justify-content:center;width:100%}
+.pl-tb{border-collapse:collapse;background:#fff;font-size:1rem;border-radius:.4rem}
+.pl-tb th,.pl-tb td{border:1.5px solid var(--line);padding:.22rem .7rem;text-align:right}
+.pl-tb th:first-child,.pl-tb td:first-child{text-align:left}
+.pl-tb th{font-weight:600;font-size:.85rem;color:var(--ink-2);background:var(--paper)}
+.pl-tb .pl-n{font-family:var(--maths);font-size:1.15rem;font-variant-numeric:lining-nums;white-space:nowrap}
+.pl-tb .pl-q{font-weight:700;font-size:1.15rem;color:var(--var)}
+.pl-tb tr.pl-tot td{border-top:2.5px solid var(--ink);font-weight:600}
+.pl-tb input{width:4.6rem;font:400 1.15rem var(--maths);text-align:center;padding:.1rem .3rem;border:2px solid var(--var);border-radius:.6rem;background:var(--paper);-webkit-user-select:text;user-select:text}
+.pl-tb input:focus{outline:3px solid var(--var);outline-offset:2px}
+.pl-tb input.bad{border-color:var(--no);background:var(--no-soft)}
+.pl-tbox.good .pl-tb{outline:2.6px solid var(--go-deep);outline-offset:2px}
+.pl-wy-pic .pl-tb{font-size:.92rem}
+.card.bridge .pl-linebox,.card.bridge .pl-tbox{margin-top:.4rem}
+
+/* integer number line with jumps: yellow is the known starting amount */
+.pl-hold{width:100%;display:flex;justify-content:center}
+.pl-linebox{width:min(100%,37rem);display:flex;justify-content:center}
+.pl-wy-pic .pl-linebox{width:100%}
+.pl-line{display:block;width:100%;height:auto;overflow:visible}
+.pl-ax{stroke:var(--ink);stroke-width:2.5;stroke-linecap:round}
+.pl-ar{fill:none;stroke:var(--ink);stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
+.pl-mk{stroke:var(--ink);stroke-width:2}
+.pl-lb{font:400 16px var(--maths);fill:var(--ink)}
+.pl-fx{fill:var(--num);stroke:var(--num-deep);stroke-width:2}
+.pl-arc{fill:none;stroke:var(--num-deep);stroke-width:2.6;stroke-linecap:round}
+.pl-hd{fill:var(--num-deep)}
+.pl-jl{font:500 13.5px var(--body);fill:var(--ink)}
+
+/* pick one option per row */
+.pl-pr{display:grid;gap:.45rem;width:min(100%,26rem);margin:0 auto}
+.pl-prow{background:var(--paper);border:2px solid var(--line);border-radius:1rem;padding:.4rem .8rem;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.4rem .8rem}
+.pl-prow p{margin:0}
+.pl-prow.bad{border-color:var(--no);background:var(--no-soft)}
+.pl-prow.good{border-color:var(--go);background:var(--go-soft)}
+.pl-prow .yn button{padding:.5rem .65rem}

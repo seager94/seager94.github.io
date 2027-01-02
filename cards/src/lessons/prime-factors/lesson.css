@@ -1,0 +1,64 @@
+.prompt .m,.sub .m{white-space:nowrap}
+
+/* factor tree: yellow ends are prime, a blue ring is a number still to split */
+.pf-treebox{width:min(100%,17rem);margin:0 auto}
+.pf-svg{display:block;width:100%;height:auto;overflow:visible}
+.pf-ln{stroke:var(--ink-2);stroke-width:1.6}
+.pf-nd circle{fill:var(--paper);stroke:var(--ink);stroke-width:1.6}
+.pf-nd text{font:400 17px var(--maths);fill:var(--ink);font-variant-numeric:lining-nums}
+.pf-nd.p circle{fill:var(--num);stroke:var(--num-deep)}
+.pf-nd.c circle{stroke:var(--var);stroke-width:2.4}
+.pf-nd.c.live{cursor:pointer}
+.pf-nd.c.sel circle{fill:var(--var-soft);stroke-width:3.4}
+.pf-nd.q circle{stroke:var(--var);stroke-width:2.4;stroke-dasharray:4 3}
+.pf-nd.q text{font:700 18px var(--body);fill:var(--var)}
+.pf-nd:focus{outline:none}
+.pf-nd:focus-visible circle{stroke:var(--var-deep);stroke-width:4.5}
+.pf-treebox.good .pf-nd.p circle{stroke:var(--go-deep);stroke-width:2.4}
+.pf-pick{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:.35rem .5rem;min-height:2.9rem;font-size:1rem}
+.pf-pick:empty{display:none}
+.pf-pb{border:0;background:#fff;color:var(--ink);border-radius:.7rem;padding:.2rem .7rem;cursor:pointer;box-shadow:inset 0 0 0 2px var(--var);min-height:2.5rem;font:400 1.15rem var(--maths);font-variant-numeric:lining-nums}
+.pf-pb:hover{background:var(--var-soft)}
+.pf-pb:focus-visible{outline:3px solid var(--var);outline-offset:2px}
+.pf-two{display:flex;justify-content:center;align-items:flex-start;gap:.6rem;width:min(100%,30rem);margin:0 auto}
+.pf-two figure{flex:1 1 0;min-width:0;margin:0}
+.pf-two figcaption{text-align:center;font-size:.98rem;line-height:1.3;margin-bottom:.2rem}
+.pf-two .pf-treebox{width:100%}
+.card.bridge .pf-treebox{margin-top:.4rem;width:min(100%,15rem)}
+
+/* prime tiles: tiles in a group touch, because they are multiplied together */
+.pf-strip{display:flex;flex-wrap:wrap;justify-content:center;align-items:flex-start;gap:.3rem .45rem;--pt:2.1rem;margin:.2rem auto 0}
+.pf-g{display:inline-flex;flex-direction:column;align-items:stretch}
+.pf-row{display:flex;gap:2px;justify-content:center}
+.pf-t{flex:none;width:var(--pt);height:var(--pt);border-radius:.45rem;background:var(--num);box-shadow:inset 0 -.18rem 0 var(--num-deep);color:var(--ink);display:grid;place-items:center;font:400 1.15rem/1 var(--maths);font-variant-numeric:lining-nums}
+.pf-br{height:.4rem;margin-top:.2rem;border:1.5px solid var(--ink-2);border-top:0}
+.pf-lab{text-align:center;font:400 1.05rem/1.3 var(--maths);min-height:1.3rem}
+.pf-op{font:400 1.2rem/1 var(--maths);height:var(--pt);display:grid;place-items:center}
+.card.bridge .pf-strip{margin-top:.8rem}
+
+/* the doubling list */
+.pf-dbl{display:flex;flex-wrap:wrap;justify-content:center;align-items:flex-start;gap:.3rem 0}
+.pf-d{display:inline-flex;flex-direction:column;align-items:center;min-width:2.5rem}
+.pf-d b{display:grid;place-items:center;min-width:2.3rem;height:2.1rem;padding:0 .35rem;border-radius:.5rem;background:var(--num);font:400 1.15rem/1 var(--maths);font-variant-numeric:lining-nums}
+.pf-d.q b{background:var(--paper);box-shadow:inset 0 0 0 2px var(--var);color:var(--var);font:700 1.1rem/1 var(--body)}
+.pf-d small{font:400 .95rem/1.5 var(--maths);min-height:1.4rem;color:var(--ink-2)}
+.pf-x{font:400 .8rem/2.1rem var(--body);color:var(--ink-2);padding:0 .2rem;white-space:nowrap}
+
+/* answers */
+.pf-blanks{gap:.45rem 1.6rem}
+.pf-blanks .m{font-size:1.4rem}
+.answer.pf-blanks input{width:4rem;margin:0 .2rem;padding:.1rem .3rem;font-size:1.3rem;vertical-align:middle}
+.pf-blanks .m sup.pf-bx{font-size:1em;top:-.8rem}
+.answer.pf-blanks sup input{width:2.7rem;margin:0 .1rem;padding:.05rem .2rem;font-size:1.1rem}
+.answer label .m{font-size:1.4rem}
+.choices.pf-six .choice{text-align:center;font-family:var(--maths);font-size:1.25rem}
+@media (min-width:34.01rem){.choices.pf-six{grid-template-columns:repeat(6,1fr)}}
+@media (max-width:34rem){.choices.pf-six{grid-template-columns:repeat(3,1fr)}.pf-blanks .m{font-size:1.25rem}}
+
+/* Why? panels */
+.pf-wy{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:.5rem 2rem}
+.pf-wy-pic{flex:0 1 auto;min-width:0;max-width:100%;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.pf-wy-pic .pf-treebox,.pf-wy-pic .pf-two{width:100%}
+.pf-wy-t{flex:1 1 17rem;min-width:0}
+.pf-wy-t p{margin:.3rem 0}
+.recap .art .m{font-size:1.2rem;white-space:nowrap}

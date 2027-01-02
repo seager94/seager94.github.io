@@ -10,6 +10,7 @@
 | Also read | `makeHop` in `adding-integers` (a running balance on a number line); `makeMoney` in `percentage-of-an-amount`; `makePick` in `index-laws`; `makeTable` in `tables-to-rules` |
 | New components | A statement table: rows of credit or debit with a running-balance column the student fills in. Build it from `makeTable`. Balances may be negative, so those boxes use `makeBlanks`. |
 | Target misconception | Taking percentage profit as a percentage of the selling price instead of the cost, and reading the takings as the profit (ignoring costs). No source claimed. |
+| Terms | `profit`, `loss`, `credit`, `debit`, `balance` |
 | Model | Money in and money out on a running balance (integers from the Integers unit), then profit over cost on the percent bar. |
 | Not in this lesson | The single multiplier, mark-up and GST (Year 8). Elaboration 4 (traditional grain belt). |
 

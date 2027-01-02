@@ -1,0 +1,91 @@
+/* numbers kept on one line */
+.mi-nw{white-space:nowrap}
+.prompt .m,.sub .m{white-space:nowrap}
+.mi-q{display:inline-block;min-width:1.5em;margin:0 .25em;border:2px dashed var(--var);border-radius:.35em;color:var(--var);text-align:center;font-weight:700;line-height:1.25}
+.recap .art .m{font-size:.95rem;white-space:nowrap}
+.recap li{grid-template-columns:5.6rem 1fr}
+
+/* jumps on an integer number line: yellow is a known number, purple is a second known number, blue is the student's own jump */
+.mi-box{width:min(100%,40rem);display:flex;justify-content:center}
+.mi-svg{display:block;width:100%;height:auto;overflow:visible}
+.mi-ax{stroke:var(--ink);stroke-width:2.5;stroke-linecap:round}
+.mi-ar{fill:none;stroke:var(--ink);stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
+.mi-tk{stroke:var(--ink);stroke-width:2.2}
+.mi-tk.s{stroke-width:1.6}
+.mi-fx{fill:var(--num);stroke:var(--num-deep);stroke-width:2}
+.mi-fx.p2{fill:var(--var2);stroke:var(--var2-deep)}
+.mi-lb{font:400 17px var(--maths);fill:var(--ink)}
+.mi-lb.sm{font-size:15px}
+.mi-arc{fill:none;stroke:var(--num-deep);stroke-width:2.6;stroke-linecap:round}
+.mi-hd{fill:var(--num-deep)}
+.mi-arc.me{stroke:var(--var)}
+.mi-hd.me{fill:var(--var)}
+.mi-jl{font:400 17px var(--maths);fill:var(--ink)}
+.mi-mk{outline:none}
+.mi-mhit{fill:transparent;cursor:pointer}
+.mi-pin{fill:var(--var);opacity:0}
+.mi-mk[data-v]:hover .mi-pin{opacity:.3}
+.mi-mk.on .mi-pin{opacity:1}
+.mi-mk.on.bad .mi-pin{fill:var(--no)}
+.mi-mk.on.good .mi-pin{fill:var(--go)}
+.mi-mk:focus-visible .mi-mhit{stroke:var(--var);stroke-width:2.5}
+
+/* answers */
+.mi-blanks{gap:.4rem .6rem}
+.mi-blanks .m{font-size:1.4rem;white-space:nowrap}
+.answer.mi-blanks input{width:4.4rem;padding:.08rem .3rem;font-size:1.3rem}
+
+/* pick one option per row */
+.mi-pr{display:grid;gap:.45rem}
+.mi-prow{background:var(--paper);border:2px solid var(--line);border-radius:1rem;padding:.45rem .8rem;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.4rem .8rem}
+.mi-prow p{margin:0}
+.mi-prow .m{font-size:1.25rem;white-space:nowrap}
+.mi-prow.bad{border-color:var(--no);background:var(--no-soft)}
+.mi-prow.good{border-color:var(--go);background:var(--go-soft)}
+.mi-prow .yn button{padding:.5rem .65rem}
+@media (max-width:34rem){.mi-prow .yn{display:grid;grid-template-columns:repeat(2,1fr);width:100%}}
+
+/* Why? panels and bridge pictures */
+.mi-wy{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:.5rem 2rem}
+.mi-wy-pic{flex:0 1 auto;min-width:0;max-width:100%;display:flex;justify-content:center}
+.mi-wy-t{flex:1 1 17rem;min-width:0}
+.mi-wy-t p{margin:.3rem 0}
+.mi-wy-pic .mi-box{width:100%}
+.card.bridge .mi-box{margin-top:.4rem}
+
+/* the pattern table: products one under another, with the step between answers at the side */
+.mi-pat{--rh:2.3rem;border-collapse:collapse}
+.mi-pat td{height:var(--rh);padding:0 .35rem;white-space:nowrap}
+.mi-pat td.e{text-align:right}
+.mi-pat td.a{text-align:center;min-width:4.6rem}
+.mi-pat .m{font-size:1.35rem}
+.mi-pat .st{min-width:3rem;padding-left:.5rem;text-align:left}
+.mi-pat .st span{position:relative;top:calc(var(--rh) / -2);font:600 .9rem var(--body);color:var(--ink-2);border-left:2px solid var(--line);padding:.15rem 0 .15rem .4rem}
+.mi-patbox{display:flex;justify-content:center;width:100%}
+.mi-wy-pic .mi-pat{--rh:1.8rem}
+.mi-wy-pic .mi-pat .m{font-size:1.1rem}
+.mi-wy-pic .mi-pat td.a{min-width:2.4rem}
+.mi-wy-pic .mi-pat .st{min-width:2.6rem}
+
+/* a power as a chain of products */
+.mi-chain{display:flex;flex-wrap:wrap;justify-content:center;align-items:flex-start;gap:.3rem 0}
+.mi-cd{display:inline-flex;flex-direction:column;align-items:center;min-width:2.5rem}
+.mi-cd b{display:grid;place-items:center;min-width:2.3rem;height:2.1rem;padding:0 .35rem;border-radius:.5rem;background:var(--num);font:400 1.15rem/1 var(--maths);font-variant-numeric:lining-nums}
+.mi-cd small{font:400 .95rem/1.5 var(--maths);min-height:1.4rem;color:var(--ink-2);white-space:nowrap}
+.mi-cx{font:400 .85rem/2.1rem var(--maths);color:var(--ink-2);padding:0 .3rem;white-space:nowrap}
+.mi-two-chains{display:grid;gap:.4rem;justify-items:center;width:100%}
+
+/* equations shown as a picture, and the sign rule */
+.mi-eqs{display:grid;gap:.3rem;justify-items:center;width:100%;font-size:1.1rem}
+.mi-eqs p{margin:0;white-space:nowrap}
+.mi-eqs.big .m{font-size:1.4rem}
+.mi-rule{display:flex;flex-wrap:wrap;justify-content:center;gap:.6rem 2.4rem;margin-top:.8rem}
+.mi-rule p{margin:.15rem 0;text-align:center;white-space:nowrap}
+.mi-rule .m{font-size:1.3rem}
+.mi-rule .mi-rh{font:600 .9rem var(--body);color:var(--ink-2)}
+
+/* choices */
+.choices.mi-two .choice{text-align:center}
+@media (min-width:34.01rem){.choices.mi-leo{grid-template-columns:2.2fr 1fr 1fr}}
+@media (max-width:34rem){.choices.mi-leo{grid-template-columns:1fr}}
+.answer.mi-blanks>span:not(.m){font-size:1.05rem}

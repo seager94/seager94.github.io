@@ -1,0 +1,64 @@
+/* Why? panels */
+.fs-wy{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:.5rem 2rem}
+.fs-wy-pic{flex:0 1 auto;min-width:0;max-width:100%;display:flex;justify-content:center}
+.fs-wy-t{flex:1 1 13rem;min-width:0}
+.fs-wy-t p{margin:.3rem 0}
+.fs-two{display:flex;gap:.5rem;width:100%}
+.fs-two .fs-pic{flex:1 1 0;min-width:0;width:auto !important}
+
+/* answers */
+.fs-box{display:inline-flex;align-items:center;gap:.3rem}
+.answer .fs-box .m{font-size:1.25rem}
+.answer .fs-box input{width:6.4rem}
+
+/* pictures: yellow is a known square or shape, blue is the thing to find or the student's own choice */
+.fs-svg{display:block;width:100%;height:auto;overflow:visible}
+.fs-pic{max-width:100%;margin:0 auto}
+.fs-hold{width:100%}
+.fs-col{display:flex;flex-direction:column;align-items:center;gap:.2rem;width:100%}
+.fs-eq{margin:0;font-size:1.2rem;text-align:center}
+.fs-tri{fill:var(--paper);stroke:var(--ink);stroke-width:2;stroke-linejoin:round}
+.fs-rect{fill:var(--num-soft);stroke:var(--num-deep);stroke-width:2;stroke-linejoin:round}
+.fs-sq{fill:var(--num-soft);stroke:var(--num-deep);stroke-width:2;stroke-linejoin:round}
+.fs-sq.q{fill:var(--var-soft);stroke:var(--var)}
+.fs-dot{fill:var(--ink-2)}
+.fs-ra{fill:none;stroke:var(--ink);stroke-width:1.6}
+.fs-side{stroke:var(--var);stroke-width:3.2;stroke-linecap:round}
+.fs-side.sel{stroke-width:6}
+.fs-l{font:400 16px var(--maths);fill:var(--ink);font-variant-numeric:lining-nums}
+.fs-l.q{fill:var(--var-deep);font-weight:700}
+.fs-al{font:400 15px var(--maths);fill:var(--ink);font-variant-numeric:lining-nums}
+.fs-al.q{fill:var(--var-deep);font-weight:700;font-size:17px}
+.fs-pt{fill:var(--ink)}
+.fs-hit{stroke:transparent;stroke-width:30;stroke-linecap:round;cursor:pointer;outline:none}
+.fs-hit:hover{stroke:rgba(47,111,237,.14)}
+.fs-hit:focus-visible{stroke:rgba(47,111,237,.24)}
+.fs-pic.bad .fs-side.sel{stroke:var(--no)}
+.fs-pic.good .fs-side.sel{stroke:var(--go)}
+
+/* a row of choices, three across on a wide screen */
+.choices.fs-three-c .choice{text-align:center}
+@media (min-width:34.01rem){.choices.fs-three-c{grid-template-columns:repeat(3,1fr)}}
+
+/* finish screen */
+.recap .art .fs-svg{width:auto}
+
+/* a wall and the ground, a known diagonal, tick marks on equal sides and a dashed height */
+.fs-wall{stroke:var(--ink-2);stroke-width:4;stroke-linecap:round}
+.fs-diag{stroke:var(--ink);stroke-width:2}
+.fs-tick{stroke:var(--ink);stroke-width:2}
+.fs-dash{stroke:var(--ink);stroke-width:2;stroke-dasharray:6 5}
+.fs-dash.q{stroke:var(--var)}
+
+/* one choice for each picture: three across on a wide screen, one under another on a phone */
+.fs-pk{display:grid;grid-template-columns:repeat(3,1fr);gap:.5rem 1rem;width:100%}
+.fs-pk-row{display:flex;flex-direction:column;align-items:center;gap:.3rem;min-width:0}
+.fs-pk-row p{margin:0;font-weight:700}
+.fs-pk-pic{flex:1 1 auto;display:flex;align-items:center;justify-content:center;width:100%}
+.fs-opts{display:grid;grid-template-columns:1fr 1fr;gap:.4rem;width:100%;max-width:16rem}
+.fs-opt{border:0;border-radius:.8rem;background:var(--paper);box-shadow:inset 0 0 0 2px var(--line);padding:.45rem .6rem;cursor:pointer;min-height:2.6rem;font:inherit;color:inherit}
+.fs-opt[aria-pressed="true"]{box-shadow:inset 0 0 0 2px var(--var);background:var(--var-soft)}
+.fs-opt.bad{box-shadow:inset 0 0 0 2px var(--no);background:var(--no-soft)}
+.fs-opt.good{box-shadow:inset 0 0 0 2px var(--go);background:var(--go-soft)}
+.fs-opt:disabled{cursor:default;color:inherit}
+@media (max-width:34rem){.fs-pk{grid-template-columns:1fr}}

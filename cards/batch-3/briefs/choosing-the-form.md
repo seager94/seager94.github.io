@@ -10,6 +10,7 @@
 | Also read | `makeMatch` in `factorised-form`; `makeFrac` in `equivalent-fractions` |
 | New components | None. `makeBar` is used with a bar that halves (50%, 25%, 12.5%) and, in section 3, with a piece added past 100% or taken off the end. |
 | Target misconception | Giving the percentage amount as the final answer: the fee instead of the new bill, the discount instead of the sale price. Also treating the three forms as three different numbers (Moss and Case 1999). |
+| Terms | `percentage`, `discount` |
 | Model | Percent bar with benchmark fractions marked on it. |
 | Not in this lesson | The single multiplier (× 1.10, × 0.75): that is Year 8 (`percentage-change`). Here an increase or decrease is always two steps: find the percentage, then add or subtract it. |
 

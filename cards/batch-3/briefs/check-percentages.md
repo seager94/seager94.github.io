@@ -7,6 +7,7 @@
 | Curriculum | AC9M7N06, AC9M7N09 |
 | Unit | Percentages and money. Lessons: `percentage-of-an-amount`, `choosing-the-form`, `one-amount-as-a-percentage`, `profit-and-loss`. |
 | Copy from | `check-year8` for the Level Check shape (BUILD-RULES section 8); take helpers and components from the four lessons above. |
+| Terms | None. A Level Check has no tappable definitions (no `TERMS` line). |
 
 Ten new questions, interleaved (Rohrer and Taylor 2007). Questions 5, 6, 7 and 10 surface the target misconceptions.
 

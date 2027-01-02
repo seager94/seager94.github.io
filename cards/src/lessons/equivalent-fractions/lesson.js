@@ -1,3 +1,6 @@
+// Maths words a student can tap for a definition (from cards/src/glossary.json).
+const TERMS = ['numerator', 'denominator', 'simplest form'];
+
 /* ---------- helpers ---------- */
 const $ = (s, r = document) => r.querySelector(s);
 const h = html => { const t = document.createElement('template'); t.innerHTML = html.trim(); return t.content.firstElementChild; };

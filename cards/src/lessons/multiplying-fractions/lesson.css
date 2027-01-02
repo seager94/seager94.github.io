@@ -1,0 +1,79 @@
+/* stacked fractions in text */
+.mf-fr{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;font-family:var(--maths);font-weight:400;font-size:.9em;line-height:1.1;margin:0 .14em;font-variant-numeric:lining-nums;white-space:nowrap}
+.mf-fr span{padding:0 .22em}
+.mf-fr span+span{border-top:.09em solid currentColor}
+.mf-nw{white-space:nowrap}
+.prompt .mf-fr{font-size:.82em}
+.choice .mf-fr{font-size:1.15em}
+.claim .mf-fr{font-size:.85em}
+.recap .art .mf-fr{font-size:.95rem}
+.recap .art .m{font-size:1.05rem;white-space:nowrap}
+
+/* fraction strips: yellow is the known amount, blue is the number still to find */
+.mf-wallbox{width:min(100%,37rem);display:flex;justify-content:center;border-radius:.6rem}
+.mf-wall{display:block;width:100%;height:auto;overflow:visible}
+.mf-p{fill:#fff}
+.mf-p.on{fill:var(--num)}
+.mf-o{fill:none;stroke:var(--ink);stroke-width:2}
+.mf-b{stroke:var(--ink);stroke-width:1.6}
+.mf-b.thin{stroke:#9AA1AC;stroke-width:1}
+.mf-c{stroke:var(--ink-2);stroke-width:1.1;stroke-dasharray:3 3}
+.mf-g{stroke:var(--ink);stroke-width:3.4}
+.mf-hit{fill:transparent;cursor:pointer;outline:none}
+.mf-hit:hover{fill:rgba(47,111,237,.12)}
+.mf-hit:focus-visible{stroke:var(--var);stroke-width:3}
+.mf-nm{font:600 15px var(--body);fill:var(--ink)}
+.mf-cap{font:500 13px var(--body);fill:var(--ink-2)}
+.mf-sf text{font:400 17px var(--maths);fill:var(--ink)}
+.mf-sf line{stroke:var(--ink);stroke-width:1.4}
+.mf-sf.q text{fill:var(--var-deep)}
+.mf-q{font:700 20px var(--body);fill:var(--var)}
+.mf-wallbox.bad .mf-o{stroke:var(--no);stroke-width:3}
+.mf-wallbox.good .mf-o{stroke:var(--go-deep);stroke-width:2.6}
+
+/* answers: fraction boxes */
+.mf-blanks{gap:.4rem .7rem}
+.mf-blanks .m{font-size:1.4rem}
+.answer.mf-blanks input{width:4.2rem;padding:.08rem .3rem;font-size:1.3rem}
+.mf-fbx{display:inline-flex;flex-direction:column;align-items:center;gap:.2rem}
+.mf-fbx i{display:block;width:100%;min-width:2.4rem;height:.16rem;background:var(--ink);border-radius:.1rem}
+.mf-fbx .m{line-height:1.2}
+.choices.mf-three .choice,.choices.mf-four .choice{text-align:center}
+@media (min-width:34.01rem){.choices.mf-three{grid-template-columns:repeat(3,1fr)}.choices.mf-four{grid-template-columns:repeat(4,1fr)}}
+@media (max-width:34rem){.choices.mf-four{grid-template-columns:1fr 1fr}}
+
+/* Why? panels and bridge pictures */
+.mf-wy{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:.5rem 2rem}
+.mf-wy-pic{flex:0 1 auto;min-width:0;max-width:100%;display:flex;justify-content:center}
+.mf-wy-t{flex:1 1 17rem;min-width:0}
+.mf-wy-t p{margin:.3rem 0}
+.card.bridge .mf-wallbox{margin-top:.4rem}
+.mf-wy-pic .mf-wallbox{width:100%}
+.mf-ld{font-family:var(--maths);font-weight:400;font-variant-numeric:lining-nums}
+.claim .mf-ld{font-size:1.05em}
+
+
+/* rectangle cut both ways: yellow columns are one fraction, purple stripes on rows are the other, the overlap is the product */
+.mf-rects{display:flex;align-items:flex-start;justify-content:center;gap:.3rem .7rem;width:min(100%,31rem);border-radius:.6rem}
+.mf-rect{margin:0;flex:1 1 0;min-width:0;max-width:10.5rem;text-align:center}
+.mf-rects.mf-big .mf-rect{max-width:14rem}
+.mf-rect svg{display:block;width:100%;height:auto;overflow:visible}
+.mf-rect figcaption{font-size:.95rem;line-height:1.3;margin-top:.3rem;color:var(--ink)}
+.mf-op{flex:0 0 auto;font-size:1.5rem;padding-top:1.4rem}
+.mf-cl{fill:#fff}
+.mf-cl.on{fill:var(--num)}
+.mf-h{stroke:var(--var2);stroke-width:1.7}
+.mf-l{stroke:var(--ink);stroke-width:1.5}
+.mf-d{stroke:var(--ink-2);stroke-width:1.1;stroke-dasharray:3 3}
+.mf-ro{fill:none;stroke:var(--ink);stroke-width:2}
+.mf-ov{fill:none;stroke:var(--ink);stroke-width:3.6}
+.mf-rects.bad .mf-ro{stroke:var(--no);stroke-width:3}
+.mf-rects.good .mf-ro{stroke:var(--go-deep);stroke-width:2.6}
+.mf-wy-pic .mf-rects{width:100%}
+.card.bridge .mf-rects{margin-top:.6rem}
+@media (max-width:34rem){.mf-op{font-size:1.2rem;padding-top:.9rem}.mf-rect figcaption{font-size:.85rem}}
+
+/* answers: lines of working side by side, units */
+.mf-ln{display:flex;flex:1 0 100%;align-items:center;justify-content:center;gap:.4rem .6rem}
+.mf-unit{font-size:1.1rem}
+.mf-pair{display:inline-flex;align-items:center;gap:.4rem .6rem;margin:0 .7rem}

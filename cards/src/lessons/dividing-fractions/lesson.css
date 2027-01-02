@@ -1,0 +1,84 @@
+/* stacked fractions in text */
+.df-fr{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;font-family:var(--maths);font-weight:400;font-size:.9em;line-height:1.1;margin:0 .14em;font-variant-numeric:lining-nums;white-space:nowrap}
+.df-fr span{padding:0 .22em}
+.df-fr span+span{border-top:.09em solid currentColor}
+.df-nw{white-space:nowrap}
+.prompt .df-fr{font-size:.82em}
+.choice .df-fr{font-size:1.15em}
+.claim .df-fr{font-size:.85em}
+.recap .art .df-fr{font-size:.95rem}
+.recap .art .m{font-size:1.05rem;white-space:nowrap}
+
+/* fraction strips: yellow is the known amount, blue is the number still to find */
+.df-wallbox{width:min(100%,37rem);display:flex;justify-content:center;border-radius:.6rem}
+.df-wall{display:block;width:100%;height:auto;overflow:visible}
+.df-p{fill:#fff}
+.df-p.on{fill:var(--num)}
+.df-o{fill:none;stroke:var(--ink);stroke-width:2}
+.df-b{stroke:var(--ink);stroke-width:1.6}
+.df-b.thin{stroke:#9AA1AC;stroke-width:1}
+.df-c{stroke:var(--ink-2);stroke-width:1.1;stroke-dasharray:3 3}
+.df-g{stroke:var(--ink);stroke-width:3.4}
+.df-hit{fill:transparent;cursor:pointer;outline:none}
+.df-hit:hover{fill:rgba(47,111,237,.12)}
+.df-hit:focus-visible{stroke:var(--var);stroke-width:3}
+.df-nm{font:600 15px var(--body);fill:var(--ink)}
+.df-cap{font:500 13px var(--body);fill:var(--ink-2)}
+.df-sf text{font:400 17px var(--maths);fill:var(--ink)}
+.df-sf line{stroke:var(--ink);stroke-width:1.4}
+.df-sf.q text{fill:var(--var-deep)}
+.df-q{font:700 20px var(--body);fill:var(--var)}
+.df-wallbox.bad .df-o{stroke:var(--no);stroke-width:3}
+.df-wallbox.good .df-o{stroke:var(--go-deep);stroke-width:2.6}
+
+/* answers: fraction boxes */
+.df-blanks{gap:.4rem .7rem}
+.df-blanks .m{font-size:1.4rem}
+.answer.df-blanks input{width:4.2rem;padding:.08rem .3rem;font-size:1.3rem}
+.df-fbx{display:inline-flex;flex-direction:column;align-items:center;gap:.2rem}
+.df-fbx i{display:block;width:100%;min-width:2.4rem;height:.16rem;background:var(--ink);border-radius:.1rem}
+.df-fbx .m{line-height:1.2}
+.choices.df-three .choice,.choices.df-four .choice{text-align:center}
+@media (min-width:34.01rem){.choices.df-three{grid-template-columns:repeat(3,1fr)}.choices.df-four{grid-template-columns:repeat(4,1fr)}}
+@media (max-width:34rem){.choices.df-four{grid-template-columns:1fr 1fr}}
+
+/* Why? panels and bridge pictures */
+.df-wy{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:.5rem 2rem}
+.df-wy-pic{flex:0 1 auto;min-width:0;max-width:100%;display:flex;justify-content:center}
+.df-wy-t{flex:1 1 17rem;min-width:0}
+.df-wy-t p{margin:.3rem 0}
+.card.bridge .df-wallbox{margin-top:.4rem}
+.df-wy-pic .df-wallbox{width:100%}
+.df-ld{font-family:var(--maths);font-weight:400;font-variant-numeric:lining-nums}
+.claim .df-ld{font-size:1.05em}
+
+
+/* "how many fit" line: the yellow strip is the known amount, the blue jumps are the student's count */
+.df-fitbox{width:min(100%,36rem);border-radius:.6rem;text-align:center}
+.df-fit{display:block;width:100%;height:auto;overflow:visible}
+.df-amt{fill:var(--num);stroke:var(--ink);stroke-width:1.6}
+.df-ax{stroke:var(--ink);stroke-width:2.5;stroke-linecap:round}
+.df-tk{stroke:var(--ink);stroke-width:2.2}
+.df-tk.s{stroke-width:1.4}
+.df-int{font:400 17px var(--maths);fill:var(--ink)}
+.df-jump{fill:none;stroke:var(--var);stroke-width:2.4}
+.df-cut{stroke:var(--var);stroke-width:2.4}
+.df-num{font:700 14px var(--body);fill:var(--var-deep)}
+.df-hit{fill:transparent;cursor:pointer;outline:none}
+.df-hit:hover{fill:rgba(47,111,237,.07)}
+.df-hit:focus-visible{stroke:var(--var);stroke-width:2.5}
+.df-tip{margin:.1rem 0 0;font-size:.9rem;color:var(--ink-2)}
+.df-fitbox.good .df-amt{stroke:var(--go-deep);stroke-width:2.4}
+.df-wy-pic .df-fitbox{width:100%}
+.card.bridge .df-fitbox{margin-top:.5rem}
+
+/* one choice per row */
+.df-pr{display:grid;gap:.45rem;width:min(100%,30rem)}
+.df-prow{background:var(--paper);border:2px solid var(--line);border-radius:1rem;padding:.4rem .8rem;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.4rem .8rem}
+.df-prow p{margin:0}
+.df-prow.bad{border-color:var(--no);background:var(--no-soft)}
+.df-prow.good{border-color:var(--go);background:var(--go-soft)}
+.df-prow .yn button{padding:.5rem .65rem}
+
+/* answers */
+.df-unit{font-size:1.1rem}

@@ -1,0 +1,59 @@
+/* squares and square roots in text */
+.sw-nw{white-space:nowrap}
+.sw-rt{white-space:nowrap}
+.sw-rt span{display:inline-block;line-height:.8;border-top:.07em solid currentColor;padding:.05em .08em 0 .05em;margin-left:-.03em}
+.prompt .m,.sub .m{white-space:nowrap}
+
+/* the area model: a square split into tens and ones each way. Yellow parts are known lengths multiplied. */
+.sw-box{width:min(100%,16.5rem);margin:0 auto}
+.sw-am{display:grid;grid-template-columns:2.7rem minmax(0,1fr);grid-template-rows:1.55rem auto;gap:.25rem .3rem}
+.sw-top{grid-area:1/2;display:grid;column-gap:4px}
+.sw-side{grid-area:2/1;display:grid;row-gap:4px}
+.sw-len{font:400 1.08rem/1 var(--maths);font-variant-numeric:lining-nums;white-space:nowrap;display:flex;min-width:0;min-height:0}
+.sw-top .sw-len{align-items:flex-end;justify-content:center;padding-bottom:.25rem;box-shadow:inset 0 -2px 0 var(--ink-2)}
+.sw-side .sw-len{align-items:center;justify-content:flex-end;padding-right:.4rem;box-shadow:inset -2px 0 0 var(--ink-2)}
+.sw-sq{grid-area:2/2;aspect-ratio:1;display:grid;background:var(--ink);gap:2px;border:2px solid var(--ink)}
+.sw-part{background:var(--num-soft);display:grid;place-items:center;min-width:0;min-height:0;overflow:hidden}
+.sw-sq.shaded .sw-part{background:var(--paper)}
+.sw-sq.shaded .sw-part.on{background:var(--num)}
+.sw-lab{font:400 1.05rem/1.1 var(--maths);font-variant-numeric:lining-nums;white-space:nowrap;background:rgba(255,255,255,.88);border-radius:.4rem;padding:.12rem .3rem}
+.sw-lab .m{font-size:1em}
+.sw-part.sm .sw-lab{font-size:.92rem;padding:.1rem .15rem}
+.sw-in{width:min(4.2rem,88%);font:400 1.2rem var(--maths);text-align:center;padding:.12rem .1rem;border:2px solid var(--var);border-radius:.6rem;background:var(--paper);-webkit-user-select:text;user-select:text}
+.sw-in:focus{outline:3px solid var(--var);outline-offset:1px}
+.sw-in.bad{border-color:var(--no);background:var(--no-soft)}
+.sw-in.good{border-color:var(--go);background:var(--go-soft)}
+.sw-note{grid-area:3/2;margin:0;text-align:center;font-size:.78rem;line-height:1.1;color:var(--ink-2)}
+.sw-box.good .sw-sq{border-color:var(--go-deep);box-shadow:0 0 0 1.5px var(--go-deep)}
+.card.bridge .sw-box{margin:.4rem auto 0;width:min(100%,15.5rem)}
+
+/* the square of tiles: yellow tiles are known, blue is what is still to find */
+.sw-tbox{width:min(100%,14.5rem);display:flex;justify-content:center;margin:0 auto}
+.sw-svg{display:block;width:100%;height:auto;overflow:visible}
+.sw-y{fill:var(--num)}
+.sw-g{fill:none;stroke:var(--num-deep);stroke-width:.8}
+.sw-o{fill:none;stroke:var(--ink);stroke-width:2}
+.sw-br{fill:none;stroke:var(--ink-2);stroke-width:1.3}
+.sw-sl{font:400 17px var(--maths);fill:var(--ink);font-variant-numeric:lining-nums}
+.sw-sl.q{font:700 19px var(--body);fill:var(--var)}
+.sw-edge{stroke:var(--var);stroke-width:6;stroke-linecap:round}
+.sw-pill{fill:#fff;stroke:var(--ink);stroke-width:1.4}
+.sw-ct{font:600 16px var(--body);fill:var(--ink);font-variant-numeric:lining-nums}
+.sw-tbox.good .sw-o{stroke:var(--go-deep);stroke-width:2.8}
+
+/* answers */
+.sw-blanks{gap:.4rem .7rem}
+.sw-blanks .m{font-size:1.25rem}
+.answer.sw-blanks input{width:4.6rem;padding:.08rem .3rem;font-size:1.3rem}
+.answer label .m{font-size:1.4rem}
+.choices.sw-four .choice{text-align:center;font-family:var(--maths);font-size:1.25rem}
+@media (min-width:34.01rem){.choices.sw-four{grid-template-columns:repeat(4,1fr)}.choices.sw-three{grid-template-columns:repeat(3,1fr)}}
+@media (max-width:34rem){.choices.sw-four{grid-template-columns:1fr 1fr}}
+
+/* Why? panels */
+.sw-wy{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:.5rem 2rem}
+.sw-wy-pic{flex:0 1 auto;min-width:0;max-width:100%;display:flex;justify-content:center}
+.sw-wy-pic .sw-box,.sw-wy-pic .sw-tbox{width:100%}
+.sw-wy-t{flex:1 1 17rem;min-width:0}
+.sw-wy-t p{margin:.3rem 0}
+.recap .art .m{font-size:1.2rem;white-space:nowrap}

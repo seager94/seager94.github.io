@@ -7,6 +7,7 @@
 | Curriculum | AC9M7N04, AC9M7N05 |
 | Unit | Fractions, decimals and percentages. Lessons: `equivalent-fractions`, `fractions-decimals-percentages`, `fractions-on-the-number-line`, `rounding`. |
 | Copy from | `check-year8` for the Level Check shape (BUILD-RULES section 8); take helpers and components from the four lessons above. |
+| Terms | None. A Level Check has no tappable definitions (no `TERMS` line). |
 
 Ten new questions, interleaved (Rohrer and Taylor 2007). Each has `from`, targeted feedback and a `why`. Questions 9 and 10 surface the unit's target misconceptions.
 

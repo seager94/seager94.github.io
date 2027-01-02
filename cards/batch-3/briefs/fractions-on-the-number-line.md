@@ -10,6 +10,7 @@
 | Also read | `makeLine` in `inequalities` (a line with negative numbers) |
 | New components | `makeRL`: a number line on any interval. Options: `lo`, `hi` (integers, may be negative), `den` (parts per unit), which marks are labelled, fixed points, tappable marks, and a zoom strip under the line for a finer scale. Labels are fractions or mixed numerals drawn with `svgFr`. A still version for Why? panels. Most later lessons copy this, so keep it self-contained. |
 | Target misconception | Counting marks instead of equal jumps, and treating the whole drawn line as the unit, so 1/2 is put at the middle of a 0 to 2 line (Bright et al. 1988). For negatives: reading −1 1/2 as −1 + 1/2 and placing it between −1 and 0 (no source claimed). |
+| Terms | `improper fraction`, `mixed numeral` |
 | Model | The number line throughout (Siegler et al. 2010, recommendation 2). |
 | Not in this lesson | Adding or subtracting on the line. Comparing integers is its own lesson; here negatives are only placed. Decimals (next lesson). |
 

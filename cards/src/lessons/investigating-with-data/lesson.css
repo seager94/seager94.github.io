@@ -1,0 +1,96 @@
+/* Why? panels and bridge pictures */
+.iv-wy{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:.5rem 2rem}
+.iv-wy-pic{flex:0 1 auto;min-width:0;max-width:100%;display:flex;justify-content:center}
+.iv-wy-t{flex:1 1 15rem;min-width:0}
+.iv-wy-t p{margin:.3rem 0}
+
+/* number cards: yellow is a known value; a long list is set out in rows of --iv-per cards */
+.iv-cw{display:flex;flex-direction:column;align-items:center;gap:.45rem;width:100%;min-width:0}
+.iv-cards{display:flex;justify-content:center;align-items:flex-start;gap:.3rem;width:100%}
+.iv-cards.wrap{flex-wrap:wrap;max-width:32rem}
+.iv-cell{flex:0 1 3.7rem;min-width:0;display:flex;flex-direction:column;align-items:center;gap:.1rem}
+.iv-cards.wrap .iv-cell{flex:0 1 calc((100% - (var(--iv-per) - 1) * .3rem) / var(--iv-per));max-width:3.7rem}
+.iv-cell .iv-card{flex:none;width:100%}
+.iv-nm{font-size:1rem;line-height:1.2;color:var(--ink-2)}
+.iv-card{flex:0 1 3.7rem;min-width:0;height:3.4rem;padding:0;border:0;border-radius:.6rem;background:var(--num);box-shadow:0 .2rem 0 var(--num-deep);display:flex;align-items:center;justify-content:center;font:400 1.3rem/1 var(--maths);font-variant-numeric:lining-nums;color:var(--ink);margin-bottom:.2rem}
+.iv-cards.wrap .iv-card{height:2.9rem}
+button.iv-card:not(:disabled){cursor:pointer}
+.iv-card.sel{outline:3px solid var(--var);outline-offset:2px}
+.iv-card.x{background:#EEF0F3;box-shadow:0 .2rem 0 #D8DCE3;color:#8A9099;text-decoration:line-through}
+.iv-card.ring{box-shadow:0 .2rem 0 var(--ink),inset 0 0 0 2.5px var(--ink)}
+.iv-card.good{box-shadow:0 .2rem 0 var(--go-deep),inset 0 0 0 3px var(--go)}
+.iv-card.bad{box-shadow:0 .2rem 0 var(--no),inset 0 0 0 3px var(--no)}
+.iv-cb{border:0;border-radius:999px;padding:.45rem 1rem;background:rgba(0,0,0,.07);color:var(--ink);font-weight:600;font-size:.95rem;cursor:pointer}
+.iv-cb:hover:not(:disabled){background:rgba(0,0,0,.12)}
+.iv-cb:disabled{opacity:.4;cursor:default}
+.iv-cap{margin:0;font-size:1rem;line-height:1.35;color:var(--ink-2);text-align:center}
+.iv-wy-pic .iv-card{height:2.5rem;font-size:1.1rem}
+.iv-pairs{display:flex;gap:1.2rem;width:100%}
+
+/* dot plots: yellow dots are known data, blue dots are the student's own, purple dots are a second data set */
+/* on a wide screen a plot on the card is drawn 1.3 times as big (a phone already shows it at full width) */
+@media (min-width:34.01rem){.stage{--iv-z:1.3}.stage .iv-dp.two{--iv-z:1}.stage .iv-dp.wy{--iv-z:.9}}
+.iv-dp{width:100%;margin:0 auto;display:flex;flex-direction:column;align-items:stretch;gap:.2rem}
+.iv-pics{display:flex;flex-direction:column;gap:.1rem}
+.iv-plot{display:block;width:100%;height:auto;margin:0 auto;overflow:visible}
+.iv-ax{stroke:var(--ink);stroke-width:2;stroke-linecap:round}
+.iv-tk{stroke:var(--ink);stroke-width:1.5}
+.iv-n{font:500 15px var(--body);fill:var(--ink);text-anchor:middle}
+.iv-t{font:600 15px var(--body);fill:var(--ink);text-anchor:middle}
+.iv-ti{font:500 15px var(--body);fill:var(--ink-2);text-anchor:middle}
+.iv-t.s{text-anchor:start}
+.iv-t.e{text-anchor:end}
+.iv-d{stroke-width:1.5}
+.iv-d.k{fill:var(--num);stroke:var(--num-deep)}
+.iv-d.b{fill:var(--var);stroke:var(--var-deep)}
+.iv-d.v{fill:var(--var2);stroke:var(--var2-deep)}
+.iv-d.hot{stroke:var(--ink);stroke-width:2.5}
+.iv-d.own{stroke-width:2.5}
+.iv-mk{fill:var(--ink)}
+.iv-ol{fill:none;stroke:var(--ink-2);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.iv-pk{fill:var(--var-soft);fill-opacity:.55;stroke:var(--var);stroke-width:2.5}
+.iv-gap{fill:none;stroke:var(--ink);stroke-width:2;stroke-dasharray:5 4}
+.iv-name{margin:0;font-weight:600;line-height:1.2}
+.iv-dp.bad .iv-plot{outline:3px solid var(--no);outline-offset:3px;border-radius:.4rem}
+.iv-dp.good .iv-plot{outline:3px solid var(--go);outline-offset:3px;border-radius:.4rem}
+.iv-hit{fill:transparent;cursor:pointer;outline-offset:-2px}
+.iv-hit:hover{fill:rgba(47,111,237,.08)}
+.iv-hit:focus-visible{outline:2px solid var(--var)}
+.iv-bb{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:.3rem .8rem;min-height:2.2rem}
+.iv-dp.wy{gap:.1rem}
+.iv-wy-pic .iv-dp{width:100%}
+
+/* the reaction timer: a large panel that turns blue (the student's own measurement) */
+.iv-rt{display:flex;flex-direction:column;align-items:center;gap:.35rem;width:100%}
+.iv-pad{width:100%;max-width:30rem;height:6.2rem;padding:.4rem 1rem;border:0;border-radius:1rem;background:var(--paper);box-shadow:inset 0 0 0 2px var(--line);color:var(--ink);font:400 1rem/1.3 var(--body);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.15rem;cursor:pointer;touch-action:manipulation;user-select:none;-webkit-user-select:none}
+.iv-pad b{font-size:1.5rem;line-height:1.15}
+.iv-pad span{color:var(--ink-2)}
+.iv-pad.wait{background:#EEF0F3;box-shadow:none}
+.iv-pad.go{background:var(--var);box-shadow:none;color:#fff}
+.iv-pad.full{cursor:default}
+
+/* the five parts of an investigation */
+.iv-steps{list-style:none;margin:0 auto;padding:0;display:flex;flex-wrap:wrap;justify-content:center;gap:.4rem;max-width:36rem}
+.iv-steps li{display:flex;align-items:center;gap:.4rem;background:var(--paper);border:2px solid var(--line);border-radius:.8rem;padding:.35rem .7rem;line-height:1.2}
+.iv-steps li span{display:inline-flex;align-items:center;justify-content:center;width:1.5rem;height:1.5rem;border-radius:50%;background:rgba(0,0,0,.07);font-weight:700;font-size:.9rem}
+.iv-steps li.on{border-color:var(--ink);font-weight:700}
+.iv-steps li.on span{background:var(--ink);color:#fff}
+.iv-wy-pic .iv-steps{flex-direction:column;align-items:stretch}
+
+/* answers */
+.iv-box{display:inline-flex;align-items:center;gap:.45rem}
+.iv-unit{font-size:1.05rem}
+.choices.iv-three .choice{text-align:center}
+.choices.iv-one{grid-template-columns:1fr;max-width:44rem;width:100%;margin:0 auto}
+/* three long choices: one under another on a phone, side by side on a wider screen, so the plots above keep their room */
+.choices.iv-cols{grid-template-columns:1fr}
+.choices.iv-cols .choice{align-self:stretch}
+@media (min-width:34.01rem){.choices.iv-three,.choices.iv-cols{grid-template-columns:repeat(3,1fr)}}
+
+/* the last card */
+.claims.iv-tight{gap:.3rem}
+.claims.iv-tight .claim{padding:.3rem .9rem}
+.claims.iv-tight .claim .why{line-height:1.3}
+
+/* finish screen */
+.recap.iv-recap li{grid-template-columns:1fr}

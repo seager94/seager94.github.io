@@ -1,0 +1,101 @@
+/* Why? panels */
+.cs-wy{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:.5rem 2rem}
+.cs-wy-pic{flex:0 1 auto;min-width:0;max-width:100%;display:flex;justify-content:center}
+.cs-wy-t{flex:1 1 13rem;min-width:0}
+.cs-wy-t p{margin:.3rem 0}
+.cs-wy-pic .cs-pic{width:100% !important}
+.cs-wy-pic .cs-row{width:100%;flex-wrap:nowrap;gap:.6rem}
+.cs-wy-pic .cs-row .cs-pic{flex:var(--w,1) 1 0}
+.cs-wy.cs-stack{flex-direction:column;gap:.3rem}
+.cs-wy.cs-stack .cs-wy-t{flex:0 0 auto}
+.cs-wy.cs-stack .cs-wy-pic .cs-row{gap:1.4rem}
+
+/* choices */
+.choices.cs-three .choice,.choices.cs-five .choice,.choices.cs-six .choice{text-align:center}
+.choices.cs-six{grid-template-columns:repeat(3,1fr)}
+@media (min-width:34.01rem){.choices.cs-three{grid-template-columns:repeat(3,1fr)}.choices.cs-five{grid-template-columns:repeat(5,1fr)}}
+@media (max-width:34rem){.choices.cs-five{grid-template-columns:repeat(3,1fr)}.choices.cs-six{gap:.45rem}.choices.cs-six .choice{padding:.6rem .25rem;font-size:.92rem}}
+
+/* pick one option per row */
+.cs-pr{display:grid;gap:.45rem}
+.cs-prow{background:var(--paper);border:2px solid var(--line);border-radius:1rem;padding:.45rem .8rem;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.4rem .8rem}
+.cs-prow p{margin:0}
+.cs-sets .cs-prow p{font-family:var(--maths);font-size:1.15rem;font-variant-numeric:lining-nums}
+.cs-prow.bad{border-color:var(--no);background:var(--no-soft)}
+.cs-prow.good{border-color:var(--go);background:var(--go-soft)}
+.cs-prow .yn button{padding:.5rem .65rem}
+
+/* match each name to a picture */
+.cs-match{display:grid;gap:.4rem;width:100%;max-width:24rem;margin:0 auto}
+.cs-mr{background:var(--paper);border:2px solid var(--line);border-radius:1rem;padding:.22rem .8rem;display:flex;align-items:center;justify-content:space-between;gap:.8rem}
+.cs-mr.bad{border-color:var(--no);background:var(--no-soft)}
+.cs-mr.good{border-color:var(--go);background:var(--go-soft)}
+.cs-mr .yn button{padding:.5rem .85rem;font-size:1rem}
+
+/* pictures: yellow is a known shape or side, blue is the thing to find */
+.cs-svg{display:block;width:100%;height:auto;overflow:visible}
+.cs-pic{max-width:100%;margin:0 auto}
+.cs-cap{margin:.1rem 0 0;text-align:center;font-weight:600;line-height:1.2}
+.cs-row{display:flex;flex-wrap:wrap;justify-content:center;align-items:flex-end;gap:.5rem 1.6rem;width:100%}
+.cs-row .cs-pic{flex:0 1 auto;min-width:0;margin:0}
+.cs-row.cs-close{gap:.4rem 1.2rem}
+.cs-hold{width:100%}
+.cs-shape{stroke-width:2;stroke-linejoin:round}
+.cs-shape.known{fill:var(--num-soft);stroke:var(--num-deep)}
+.cs-ra,.cs-arc{fill:none;stroke:var(--ink);stroke-width:1.6}
+.cs-arw{fill:none;stroke:var(--ink);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.cs-tick{stroke:var(--ink);stroke-width:2}
+.cs-l{font:400 16px var(--maths);fill:var(--ink);font-variant-numeric:lining-nums}
+.cs-l.cs-lq{fill:var(--var-deep);font-weight:700}
+.cs-so{stroke:var(--num-deep);stroke-width:11;stroke-linecap:round}
+.cs-si{stroke:var(--num);stroke-width:7;stroke-linecap:round}
+.cs-pin{fill:#fff;stroke:var(--ink);stroke-width:1.6}
+.cs-gap{stroke:var(--ink-2);stroke-width:1.6;stroke-dasharray:5 4}
+.cs-q{stroke:var(--var);stroke-width:2.5;stroke-dasharray:6 5}
+
+/* a picture beside a flowchart */
+.cs-stage{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:.6rem 1.4rem;width:100%}
+.cs-stage>.cs-pic{flex:none;margin:0}
+.cs-stage>.cs-scroll{flex:0 0 auto;max-width:100%}
+@media (min-width:34.01rem){.cs-stage{flex-wrap:nowrap}}
+
+/* flowcharts: every length is in em, so a chart shrinks with its font size. Yellow boxes are the given questions;
+   blue is the path the shape has taken */
+.cs-scroll{overflow-x:auto;max-width:100%;padding:.15rem .15rem .45rem}
+.cs-wy-pic .cs-scroll{width:100%}
+.cs-flow{font-size:.88rem;line-height:1.15;display:inline-flex;flex-direction:column;align-items:flex-start;vertical-align:top}
+.cs-flow.cs-small{font-size:.74rem}
+.cs-start{width:11.5em;text-align:center;font-weight:600;color:var(--ink-2)}
+.cs-start.on{color:var(--var-deep)}
+.cs-node{display:grid;grid-template-columns:auto auto;justify-items:start;align-items:start}
+.cs-top{grid-area:1/1;display:flex;align-items:center;width:100%;min-height:3.3em}
+.cs-side{grid-area:1/2/4/3}
+.cs-down{grid-area:3/1;padding-right:.7em}
+.cs-h,.cs-v{color:var(--ink-2);background:currentColor;position:relative}
+.cs-h.on,.cs-v.on{color:var(--var-deep)}
+.cs-h{flex:1 0 2.9em;height:2px;margin-right:1px}
+.cs-h.cs-short{flex:0 0 2.9em}
+.cs-h::after{content:'';position:absolute;right:-1px;top:-4px;border:5px solid transparent;border-left:7px solid currentColor;border-right:0}
+.cs-h em{position:absolute;left:.45em;bottom:.25em;font-style:normal;font-size:.88em;font-weight:600}
+.cs-v{grid-area:2/1;width:2px;height:1.2em;margin-left:calc(5.75em - 1px)}
+.cs-v::after{content:'';position:absolute;bottom:-1px;left:-4px;border:5px solid transparent;border-top:7px solid currentColor;border-bottom:0}
+.cs-v em{position:absolute;left:.5em;top:-.05em;font-style:normal;font-size:.88em;font-weight:600}
+.cs-flow>.cs-v0{height:.8em}
+.cs-qb{width:11.5em;min-height:3.3em;flex:none;display:flex;position:relative;border:0;padding:0;margin:0;font:inherit;color:inherit;background:var(--num-deep);clip-path:polygon(.8em 0,calc(100% - .8em) 0,100% 50%,calc(100% - .8em) 100%,.8em 100%,0 50%)}
+.cs-qb>span{flex:1;margin:2px;box-sizing:border-box;display:flex;align-items:center;justify-content:center;text-align:center;padding:.25em 1.05em;background:var(--num-soft);clip-path:polygon(.75em 0,calc(100% - .75em) 0,100% 50%,calc(100% - .75em) 100%,.75em 100%,0 50%)}
+.cs-qb.on,.cs-qb.cur{background:var(--var)}
+.cs-qb.cur>span{background:var(--var-soft);margin:3px}
+.cs-e{box-sizing:border-box;min-width:5.5em;max-width:10.5em;min-height:3.3em;flex:none;display:flex;align-items:center;justify-content:center;text-align:center;padding:0 .9em;margin:0;border:2px solid var(--line);border-radius:1.65em;background:var(--paper);font:inherit;color:inherit}
+.cs-down>.cs-e{width:11.5em;max-width:none}
+.cs-e.on{border-color:var(--var)}
+.cs-e.cur{border-color:var(--var);background:var(--var-soft)}
+.cs-scroll.bad .cs-e.cur{border-color:var(--no);background:var(--no-soft)}
+.cs-scroll.good .cs-e.cur{border-color:var(--go);background:var(--go-soft)}
+
+/* Yes, No and Back */
+.cs-ask{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:.4rem 1.2rem;width:100%}
+.cs-now{margin:0;text-align:center;min-height:1.4em}
+.cs-btns{display:flex;gap:.6rem}
+.cs-b{min-height:2.9rem;min-width:5.5rem;border:0;border-radius:.9rem;background:var(--paper);box-shadow:0 .2rem 0 var(--line),inset 0 0 0 2px var(--line);margin-bottom:.2rem;font:inherit;font-weight:600;color:inherit;cursor:pointer}
+.cs-b.cs-back{min-width:4.2rem;font-weight:400}
+.cs-b:disabled{opacity:.4;cursor:default}

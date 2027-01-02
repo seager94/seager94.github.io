@@ -1,0 +1,80 @@
+/* stacked fractions in text */
+.pg-fr{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;font-family:var(--maths);font-weight:400;font-size:.9em;line-height:1.1;margin:0 .14em;font-variant-numeric:lining-nums;white-space:nowrap}
+.pg-fr span{padding:0 .22em}
+.pg-fr span+span{border-top:.09em solid currentColor}
+.pg-nw{white-space:nowrap}
+.prompt .pg-fr{font-size:.82em}
+.prompt .m,.sub .m{white-space:nowrap}
+.choice .pg-fr{font-size:1.3em}
+.claim .pg-fr{font-size:.85em}
+.recap .art .pg-fr{font-size:1.05rem}
+.recap .art .m{font-size:1.1rem;white-space:nowrap}
+
+/* percent bar: yellow is a known amount, a blue ? is the amount to find */
+.pg-barbox{width:min(100%,37rem);display:flex;justify-content:center}
+.pg-bar{display:block;width:100%;height:auto;overflow:visible}
+.pg-bg{fill:#fff}
+.pg-on{fill:var(--num)}
+.pg-o{fill:none;stroke:var(--ink);stroke-width:2}
+.pg-t{stroke:#9AA1AC;stroke-width:1}
+.pg-pb{stroke:var(--num-deep);stroke-width:1.6}
+.pg-in{font:600 12.5px var(--body);fill:var(--ink)}
+.pg-in.off{fill:var(--ink-2);font-weight:500}
+.pg-tk{stroke:var(--ink);stroke-width:1.6}
+.pg-pl{font:500 13px var(--body);fill:var(--ink-2)}
+.pg-pl.b{font-weight:700;fill:var(--ink)}
+.pg-al{font:400 16px var(--maths);fill:var(--ink);font-variant-numeric:lining-nums}
+.pg-al.g{fill:var(--ink-2)}
+.pg-al.q{font:700 19px var(--body);fill:var(--var)}
+.pg-br{fill:none;stroke:var(--ink-2);stroke-width:1.3}
+.pg-barbox.good .pg-o{stroke:var(--go-deep);stroke-width:2.6}
+.pg-two{display:flex;flex-direction:column;gap:.2rem;width:100%}
+
+/* answers */
+.pg-box{display:inline-flex;align-items:center;gap:.3rem}
+.pg-box .m{font-size:1.5rem}
+.choices.pg-four .choice,.choices.pg-three .choice{text-align:center}
+@media (min-width:34.01rem){.choices.pg-four{grid-template-columns:repeat(4,1fr)}.choices.pg-three{grid-template-columns:repeat(3,1fr)}}
+@media (max-width:34rem){.choices.pg-four{grid-template-columns:1fr 1fr}}
+
+/* match each change to a multiplier: one row for each change */
+.pg-match{display:grid;gap:.4rem;width:min(100%,30rem);margin:0 auto}
+.pg-mr{display:grid;grid-template-columns:8.6rem 1fr;align-items:center;gap:.5rem;background:var(--paper);border:2px solid var(--line);border-radius:1rem;padding:.3rem .5rem .3rem .7rem}
+.pg-mr.bad{border-color:var(--no);background:var(--no-soft)}
+.pg-mr.good{border-color:var(--go);background:var(--go-soft)}
+.pg-mn{font-size:1.02rem;white-space:nowrap}
+.pg-opts{display:grid;grid-template-columns:repeat(4,1fr);gap:.35rem}
+.pg-opt{border:0;background:#fff;color:var(--ink);border-radius:.7rem;padding:.15rem .2rem;cursor:pointer;box-shadow:inset 0 0 0 2px var(--line);min-height:2.9rem;font-size:1.15rem}
+.pg-opt[aria-pressed=true]{box-shadow:inset 0 0 0 3px var(--var);background:var(--var-soft)}
+.pg-opt:disabled{cursor:default;color:var(--ink)}
+.pg-opt:focus-visible{outline:3px solid var(--var);outline-offset:2px}
+
+/* Why? panels and bridge pictures */
+.pg-wy{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:.5rem 2rem}
+.pg-wy-pic{flex:0 1 auto;min-width:0;max-width:100%;display:flex;justify-content:center}
+.pg-wy-pic .pg-barbox{width:100%}
+.pg-wy-t{flex:1 1 17rem;min-width:0}
+.pg-wy-t p{margin:.3rem 0}
+.pg-eqs{display:grid;gap:.35rem;font-size:1.05rem}
+.pg-eqs p{margin:0;white-space:nowrap}
+.card.bridge .pg-barbox{margin-top:.4rem}
+
+/* the multiplier, written under the end of the new amount; a blue ? inside the piece still to find */
+.pg-mu{font:400 15px var(--maths);fill:var(--ink);font-variant-numeric:lining-nums}
+.pg-in.q{font:700 17px var(--body);fill:var(--var)}
+.pg-pl.q{font-weight:700;fill:var(--var)}
+
+/* pick one option per row */
+.pg-pr{display:grid;gap:.45rem;width:100%}
+@media (min-width:44rem){.pg-pr{grid-template-columns:1fr 1fr}}
+.pg-prow{background:var(--paper);border:2px solid var(--line);border-radius:1rem;padding:.45rem .8rem;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.4rem .8rem}
+.pg-prow p{margin:0}
+.pg-prow .m{font-size:1.3rem}
+.pg-prow.bad{border-color:var(--no);background:var(--no-soft)}
+.pg-prow.good{border-color:var(--go);background:var(--go-soft)}
+.pg-prow .yn button{padding:.5rem .65rem}
+
+@media (max-width:34rem){
+  .pg-mr{grid-template-columns:1fr;gap:.25rem;padding:.35rem .5rem}
+  .pg-prow .yn{display:grid;grid-template-columns:1fr 1fr;width:100%}
+}

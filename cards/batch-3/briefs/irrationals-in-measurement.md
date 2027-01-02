@@ -10,6 +10,7 @@
 | Also read | `makeSquare` in `square-numbers`; `makeDecimal` in `fractions-decimals-percentages` |
 | New components | `makeDots`: a square dot grid (1 unit apart) with a square drawn on it, upright or tilted, and optional shading that cuts the surrounding upright square into the tilted square and four right triangles. Still pictures only, plus one card where the student taps the four corner dots. A still version for Why? panels. |
 | Target misconception | The diagonal of a unit square is 1 unit ("one step") or 2 units ("one across and one up"). No source claimed. |
+| Terms | `irrational number`, `rational number`, `square root`, `diagonal`, `area` |
 | Model | Area first: find the area of a tilted square by cutting, then its side is the square root of that area. This reaches √2, √5 and √8 without Pythagoras' theorem. |
 | Not in this lesson | Pythagoras' theorem by name or formula (AC9M8M06). Circle formulas (Year 8 Measurement). At most 2 cards on the golden ratio and 2 on the history of π, as below. No invented cultural content: the three historical values are the ones given, with their sources. |
 

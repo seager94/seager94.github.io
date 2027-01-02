@@ -1,0 +1,102 @@
+/* Why? panels and bridge pictures */
+.cd-wy{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:.5rem 2rem}
+.cd-wy-pic{flex:0 1 auto;min-width:0;max-width:100%;display:flex;justify-content:center}
+.cd-wy-t{flex:1 1 15rem;min-width:0}
+.cd-wy-t p{margin:.3rem 0}
+
+/* dot plots: yellow dots are known data, blue dots are the student's own, purple dots are a second data set */
+/* on a wide screen a plot on the card is drawn 1.3 times as big (a phone already shows it at full width) */
+@media (min-width:34.01rem){.stage{--cd-z:1.3}.stage .cd-dp.two{--cd-z:1}}
+.cd-dp{width:100%;margin:0 auto;display:flex;flex-direction:column;align-items:stretch;gap:.2rem}
+.cd-pics{display:flex;flex-direction:column;gap:.1rem}
+.cd-plot{display:block;width:100%;height:auto;margin:0 auto;overflow:visible}
+.cd-ax{stroke:var(--ink);stroke-width:2;stroke-linecap:round}
+.cd-tk{stroke:var(--ink);stroke-width:1.5}
+.cd-n{font:500 15px var(--body);fill:var(--ink);text-anchor:middle}
+.cd-t{font:600 15px var(--body);fill:var(--ink);text-anchor:middle}
+.cd-ti{font:500 15px var(--body);fill:var(--ink-2);text-anchor:middle}
+.cd-d{stroke-width:1.5}
+.cd-d.k{fill:var(--num);stroke:var(--num-deep)}
+.cd-d.b{fill:var(--var);stroke:var(--var-deep)}
+.cd-d.v{fill:var(--var2);stroke:var(--var2-deep)}
+.cd-d.hot{stroke:var(--ink);stroke-width:2.5}
+.cd-br{fill:none;stroke:var(--ink);stroke-width:2}
+.cd-mk{fill:var(--ink)}
+.cd-name{margin:0;font-weight:600;line-height:1.2}
+.cd-dp.bad .cd-plot{outline:3px solid var(--no);outline-offset:3px;border-radius:.4rem}
+.cd-dp.good .cd-plot{outline:3px solid var(--go);outline-offset:3px;border-radius:.4rem}
+
+/* answers */
+.choices.cd-three .choice{text-align:center}
+.choices.cd-one{grid-template-columns:1fr;max-width:28rem;width:100%;margin:0 auto}
+@media (min-width:34.01rem){.choices.cd-three{grid-template-columns:repeat(3,1fr)}}
+
+/* this lesson: the pair of markers, the dot the student moves, stacks that can be tapped */
+.cd-t.s{text-anchor:start}
+.cd-t.e{text-anchor:end}
+.cd-dp.wy{gap:.1rem}
+
+/* pick one option per row */
+.cd-pr{display:grid;gap:.4rem;width:100%;max-width:33rem;margin:0 auto}
+.cd-prow{background:var(--paper);border:2px solid var(--line);border-radius:1rem;padding:.3rem .8rem;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.4rem .8rem}
+.cd-prow p{margin:0;font-weight:600}
+.cd-prow.bad{border-color:var(--no);background:var(--no-soft)}
+.cd-prow.good{border-color:var(--go);background:var(--go-soft)}
+.cd-prow .yn button{padding:.5rem .7rem}
+
+/* this lesson: the outline of the shape, several dots to move, steps that can be tapped, a gap */
+.cd-ol{fill:none;stroke:var(--ink-2);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.cd-d.own.sel{stroke:var(--ink);stroke-width:3}
+.cd-pk{fill:var(--var-soft);fill-opacity:.55;stroke:var(--var);stroke-width:2.5}
+.cd-gap{fill:none;stroke:var(--ink);stroke-width:2;stroke-dasharray:5 4}
+.cd-trio{display:grid;grid-template-columns:1fr;gap:.3rem;width:100%;justify-items:center}
+.cd-tp{width:100%;min-width:0;display:flex;flex-direction:column;align-items:center}
+.cd-tp .cd-name{font-size:.95rem}
+@media (min-width:34.01rem){.stage .cd-trio,.cd-wy-pic .cd-trio{--cd-z:1}.cd-trio.n3{grid-template-columns:repeat(3,1fr);gap:.8rem}.cd-trio.n2{grid-template-columns:repeat(2,1fr);gap:1.5rem;max-width:30rem;margin:0 auto}}
+.cd-wy-pic .cd-dp,.cd-wy-pic .cd-trio{width:100%}
+
+
+/* stem-and-leaf plots: a yellow leaf is a known value, a blue leaf is the student's own (or the one to find),
+   and a purple leaf belongs to the second group, on the left of a back-to-back plot.
+   --cd-u is the unit every size is built from (1rem on a card, smaller in a Why? panel). */
+.cd-sp{--cd-u:1rem;display:flex;flex-direction:column;align-items:center;gap:.4rem;width:100%;min-width:0}
+.cd-wy-pic .cd-sp{--cd-u:.85rem}
+.cd-body{display:flex;flex-direction:column;align-items:center;gap:.4rem;max-width:100%}
+.cd-sl{display:inline-flex;flex-direction:column;max-width:100%}
+.cd-row{display:grid;grid-template-columns:calc(3.2 * var(--cd-u)) var(--cd-r);align-items:stretch;border-radius:calc(.5 * var(--cd-u))}
+.cd-sl.two .cd-row{grid-template-columns:var(--cd-l) calc(2.6 * var(--cd-u)) var(--cd-r)}
+.cd-row.tap{cursor:pointer}
+.cd-row.sel{background:var(--var-soft)}
+.cd-row.good{background:var(--go-soft)}
+.cd-row.bad{background:var(--no-soft)}
+.cd-stem{display:flex;align-items:center;justify-content:flex-end;min-height:calc(2.3 * var(--cd-u));margin:0;padding:0 calc(.45 * var(--cd-u)) 0 0;background:none;border:0;border-right:2px solid var(--ink);border-radius:0;font:600 calc(1.25 * var(--cd-u))/1 var(--maths);font-variant-numeric:lining-nums;color:var(--ink)}
+.cd-sl.two .cd-stem{justify-content:center;padding:0;border-left:2px solid var(--ink)}
+button.cd-stem{cursor:pointer}
+button.cd-stem span{padding:calc(.3 * var(--cd-u)) calc(.4 * var(--cd-u));border-radius:calc(.4 * var(--cd-u));background:rgba(0,0,0,.07)}
+button.cd-stem:hover span{background:rgba(0,0,0,.13)}
+.cd-row.sel button.cd-stem span{background:var(--var);color:#fff}
+.cd-lv{display:flex;align-items:center;gap:calc(.15 * var(--cd-u));padding:calc(.2 * var(--cd-u)) calc(.35 * var(--cd-u));min-width:0}
+.cd-lv.l{justify-content:flex-end}
+.cd-leaf{flex:none;width:calc(1.9 * var(--cd-u));height:calc(1.9 * var(--cd-u));margin:0;padding:0;border:0;border-radius:calc(.4 * var(--cd-u));background:var(--num);display:flex;align-items:center;justify-content:center;font:400 calc(1.2 * var(--cd-u))/1 var(--maths);font-variant-numeric:lining-nums;color:var(--ink)}
+button.cd-leaf{cursor:pointer}
+.cd-leaf.v{background:var(--var2-soft);box-shadow:inset 0 0 0 1.5px var(--var2)}
+.cd-leaf.b,.cd-leaf.q{background:var(--var-soft);box-shadow:inset 0 0 0 2px var(--var);color:var(--var-deep);font-weight:700}
+.cd-leaf.ring{box-shadow:inset 0 0 0 2.5px var(--ink);font-weight:700}
+.cd-leaf.good{box-shadow:inset 0 0 0 3px var(--go);font-weight:700}
+.cd-leaf.bad{box-shadow:inset 0 0 0 3px var(--no);font-weight:700}
+.cd-leaf.sel{outline:3px solid var(--var);outline-offset:1px}
+.cd-head{align-items:end}
+.cd-nm{padding:0 calc(.4 * var(--cd-u)) calc(.15 * var(--cd-u));font-weight:600;font-size:calc(.95 * var(--cd-u));line-height:1.2;white-space:nowrap}
+.cd-nm.l{text-align:right}
+.cd-key{margin:0;font-size:var(--cd-u);line-height:1.3;color:var(--ink-2);text-align:center}
+.cd-kk{font-family:var(--maths);font-variant-numeric:lining-nums;color:var(--ink);white-space:nowrap}
+
+/* answers */
+.cd-box{display:inline-flex;align-items:center;gap:.45rem}
+.cd-pic{width:100%}
+.cd-unit{font-size:1.05rem}
+/* three long choices: one under another on a phone, side by side on a wider screen */
+.choices.cd-cols{grid-template-columns:1fr}
+@media (min-width:34.01rem){.choices.cd-cols{grid-template-columns:repeat(3,1fr)}}
+.cd-wy-pic{--cd-u:.85rem}
+.cd-list{margin:0;padding-left:1.2rem;line-height:1.4}

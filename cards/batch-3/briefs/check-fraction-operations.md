@@ -7,6 +7,7 @@
 | Curriculum | AC9M7N06 |
 | Unit | Calculating with fractions and decimals. Lessons: `adding-fractions`, `multiplying-fractions`, `dividing-fractions`, `multiplying-and-dividing-decimals`. |
 | Copy from | `check-year8` for the Level Check shape (BUILD-RULES section 8); take helpers and components from the four lessons above. |
+| Terms | None. A Level Check has no tappable definitions (no `TERMS` line). |
 
 Ten new questions, interleaved (Rohrer and Taylor 2007). Mixing the four operations matters here: students must choose the operation as well as carry it out. Questions 1, 3, 4 and 6 surface the target misconceptions.
 

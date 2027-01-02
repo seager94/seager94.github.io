@@ -10,6 +10,7 @@
 | Also read | `makePick` in `index-laws`; `makeRL` in `fractions-on-the-number-line` (multiples marked on a line) |
 | New components | `makeShare`: two rows of prime tiles, one for each number. The student taps tiles to pair a tile in the top row with an equal tile in the bottom row; paired tiles move to a shared middle column. HCF is the product of the shared column; LCM is the shared column times everything left over. A still version for Why? panels. |
 | Target misconception | Mixing up the two (giving a common multiple for the HCF), taking any common factor as the highest, and always multiplying the two numbers for the LCM. No source claimed. |
+| Terms | `HCF`, `LCM`, `common factor`, `multiple`, `prime factors` |
 | Model | Listing first (so the meaning is clear), then the paired prime tiles. |
 | Not in this lesson | Three numbers at once. Algebraic terms (Year 8 factorising). |
 

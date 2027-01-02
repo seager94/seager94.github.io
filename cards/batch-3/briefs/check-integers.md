@@ -7,6 +7,7 @@
 | Curriculum | AC9M7N07, AC9M7N09 |
 | Unit | Integers. Lessons: `comparing-integers`, `adding-integers`, `subtracting-integers`. |
 | Copy from | `check-year8` for the Level Check shape (BUILD-RULES section 8); take helpers and components from the three lessons above. |
+| Terms | None. A Level Check has no tappable definitions (no `TERMS` line). |
 
 Nine new questions, interleaved (Rohrer and Taylor 2007). Mixing additions with subtractions is the point: the student has to read each sign. Questions 1, 5 and 6 surface the target misconceptions.
 

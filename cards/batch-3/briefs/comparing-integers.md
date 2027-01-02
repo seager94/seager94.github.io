@@ -10,6 +10,7 @@
 | Also read | `makeOrder` in `backtracking`; `makePick` in `index-laws` |
 | New components | None beyond an integer setting for `makeRL` (every mark an integer, labels every 1, 2 or 5). |
 | Target misconception | Ordering negatives by magnitude: "−8 is greater than −3 because 8 is greater than 3" (Bofferding 2014). |
+| Terms | `integer`, `magnitude`, `opposite` |
 | Model | Horizontal number line, with temperature, sea level and money as the contexts. Further left is less. |
 | Not in this lesson | Adding or subtracting integers (next two lessons). Negative fractions and decimals. |
 

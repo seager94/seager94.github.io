@@ -10,6 +10,7 @@
 | Also read | `makeRL` in `fractions-on-the-number-line`; `makeFrac` and `gradeFrac` in `equivalent-fractions`; `makeDecimal` in `fractions-decimals-percentages`; `adding-fractions` for common denominators |
 | New components | Signed inputs. `makeFrac` gains an option that lets the numerator be negative (the sign is typed in the numerator box; the denominator stays positive). `makeDecimal` gains an option for a negative value. `makeHop` works on a line marked in halves, quarters or tenths. |
 | Target misconception | Doing the fraction or decimal arithmetic on the sizes and attaching a sign afterwards: −1/2 + 3/4 = −5/4; −0.5 − 0.3 = −0.2. The sign of a number and the operation are not kept apart (Vlassis 2004). |
+| Terms | `simplest form`, `common denominator`, `opposite`, `balance` |
 | Model | The Year 7 integer number line with finer steps: nothing about the direction rules changes. |
 | Not in this lesson | Multiplying and dividing (next lesson). Mixed numerals with unlike signs beyond card 9. |
 

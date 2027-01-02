@@ -1,0 +1,88 @@
+/* stacked fractions in text */
+.im-fr{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;font-family:var(--maths);font-weight:400;font-size:.9em;line-height:1.1;margin:0 .14em;font-variant-numeric:lining-nums;white-space:nowrap}
+.im-fr span{padding:0 .22em}
+.im-fr span+span{border-top:.09em solid currentColor}
+.im-nw{white-space:nowrap}
+.prompt .im-fr{font-size:.82em}
+.choice .im-fr{font-size:1em}
+.recap .art .m{font-size:1.05rem;white-space:nowrap}
+
+/* Why? panels */
+.im-wy{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:.5rem 2rem}
+.im-wy-pic{flex:0 1 auto;min-width:0;max-width:100%;display:flex;justify-content:center}
+.im-wy-t{flex:1 1 13rem;min-width:0}
+.im-wy-t p{margin:.3rem 0}
+.im-wy-pic .im-line,.im-wy-pic .im-dots,.im-wy-pic .im-sq,.im-wy-pic .im-rect{width:100% !important}
+.im-eqs{display:grid;grid-template-columns:auto;gap:.4rem 1.4rem;justify-content:center;align-items:center}
+.im-eqs span{white-space:nowrap}
+.im-eqs .m{font-size:1.2rem}
+.im-eqs .m .m{font-size:1em}
+
+/* answers */
+.im-blanks{gap:.4rem .6rem}
+.answer.im-blanks input{width:4.6rem;padding:.2rem .3rem;font-size:1.35rem}
+.im-box{display:inline-flex;align-items:center;gap:.3rem}
+.answer .im-box .m{font-size:1.25rem}
+.answer label .m{font-size:1.35rem}
+
+/* choices */
+.choices.im-three .choice,.choices.im-four .choice{text-align:center}
+@media (min-width:34.01rem){.choices.im-three{grid-template-columns:repeat(3,1fr)}.choices.im-four{grid-template-columns:repeat(4,1fr)}}
+@media (max-width:34rem){.choices.im-three{grid-template-columns:1fr}}
+
+/* pictures: yellow is a known amount, blue is the number still to find */
+.im-svg{display:block;width:100%;height:auto;overflow:visible}
+.im-dots,.im-sq,.im-rect{max-width:100%}
+.im-gl{stroke:var(--line);stroke-width:1}
+.im-bx{fill:none;stroke:var(--ink);stroke-width:2}
+.im-tri{fill:var(--num-soft);stroke:var(--num-deep);stroke-width:1.2;stroke-linejoin:round}
+.im-trl{font:400 15px var(--maths);fill:var(--ink);font-variant-numeric:lining-nums}
+.im-tsq{fill:var(--var-soft);stroke:var(--var);stroke-width:2.2;stroke-linejoin:round}
+.im-tsq.known{fill:var(--num-soft);stroke:var(--num-deep)}
+.im-al{font:400 17px var(--maths);fill:var(--var-deep);font-variant-numeric:lining-nums}
+.im-al.known{fill:var(--ink)}
+.im-side{stroke:var(--var);stroke-width:4;stroke-linecap:round}
+.im-sdl{font:400 15px var(--maths);fill:var(--var-deep);font-variant-numeric:lining-nums}
+.im-un{fill:none;stroke:var(--ink-2);stroke-width:1.3}
+.im-unl{font:400 13.5px var(--maths);fill:var(--ink-2);font-variant-numeric:lining-nums}
+.im-dot{fill:var(--ink-2)}
+.im-pick{fill:var(--var);stroke:#fff;stroke-width:1.5}
+.im-hit{fill:transparent;cursor:pointer;outline:none}
+.im-hit:hover{fill:rgba(47,111,237,.12)}
+.im-hit:focus-visible{stroke:var(--var);stroke-width:2.5}
+.im-dots.bad .im-pick{fill:var(--no);}
+.im-dots.bad .im-tsq{fill:var(--no-soft);stroke:var(--no)}
+.im-pair{display:flex;justify-content:center;align-items:flex-end;gap:1.5rem;width:100%}
+.im-pair .im-dots{flex:0 1 auto;min-width:0}
+
+.im-tile,.im-rc{fill:var(--num-soft);stroke:var(--num-deep);stroke-width:2}
+.im-rc.plain{fill:#fff;stroke:var(--ink-2);stroke-width:1.5}
+.im-dg{stroke:var(--var);stroke-width:3.5;stroke-linecap:round}
+.im-dgl{font:400 13.5px var(--maths);fill:var(--var-deep);font-variant-numeric:lining-nums}
+.im-ta{font:400 17px var(--maths);fill:var(--ink);font-variant-numeric:lining-nums}
+.im-tl,.im-rl{font:400 15px var(--maths);fill:var(--ink);font-variant-numeric:lining-nums}
+.im-tl.q{fill:var(--var-deep)}
+.im-fold{stroke:var(--ink);stroke-width:1.6;stroke-dasharray:5 4}
+
+/* decimals one under another */
+.im-dt{border-collapse:collapse;font-family:var(--maths);font-size:1.35rem;font-variant-numeric:lining-nums tabular-nums}
+.im-dt th{font-weight:400;text-align:right;padding:.15rem .3rem .15rem 0}
+.im-dt td{text-align:center;padding:.15rem .22rem;min-width:.95rem}
+.im-dt td.pt{min-width:.4rem;padding:.15rem 0}
+.im-dt td.hi{background:var(--var-soft);box-shadow:inset 2px 0 0 var(--var),inset -2px 0 0 var(--var)}
+.im-dt tr:first-child td.hi{box-shadow:inset 2px 0 0 var(--var),inset -2px 0 0 var(--var),inset 0 2px 0 var(--var)}
+.im-dt tr:last-child td.hi{box-shadow:inset 2px 0 0 var(--var),inset -2px 0 0 var(--var),inset 0 -2px 0 var(--var)}
+.im-dt .im-fr{font-size:.8em}
+@media (max-width:24rem){.im-dt{font-size:1.15rem}.im-dt td{padding:.15rem .12rem;min-width:.8rem}}
+
+/* number line in Why? panels */
+.im-line{width:min(100%,33rem)}
+.im-ax{stroke:var(--ink);stroke-width:2.4;stroke-linecap:round}
+.im-tk{stroke:var(--ink);stroke-width:2}
+.im-lb{font:400 15px var(--maths);fill:var(--ink);font-variant-numeric:lining-nums}
+.im-sl{stroke:var(--ink-2);stroke-width:1}
+.im-sqn{font:400 13.5px var(--maths);fill:var(--ink-2);font-variant-numeric:lining-nums}
+.im-band{fill:var(--var-soft);stroke:var(--var);stroke-width:1.5}
+.im-bl{font:400 15px var(--maths);fill:var(--var-deep)}
+.im-pt{fill:var(--num);stroke:var(--num-deep);stroke-width:2}
+.im-pl{font:400 15px var(--maths);fill:var(--ink)}

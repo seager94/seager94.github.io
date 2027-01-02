@@ -16,6 +16,7 @@ mistake. Published at `seager94.github.io/cards/`, with the course map at `cards
 | `check_cards.py` | Click-tests every card in a headless browser. Also runs on pull requests into `lesson-gen`. |
 | `<slug>.html`, `index.html`, `lessons.json` | Built output. Don't edit these by hand. |
 | `BUILD-RULES.md` | The rules a build session follows for one lesson. |
+| `src/glossary.json` | Definitions of maths words. A lesson lists the ones it wants in `const TERMS = [...]`; students tap a dotted-underlined word to read its definition. Edit a definition here and rebuild. |
 | `batch-3/` | Years 7 and 8 Number: one brief per lesson, the build queue and the build log. See `batch-3/README.md`. |
 
 ## Everyday commands (from the repo folder)

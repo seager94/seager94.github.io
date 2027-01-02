@@ -10,6 +10,7 @@
 | Also read | `makeTable` in `tables-to-rules` (a year-by-year table) |
 | New components | A two-step bar: the first change is drawn, then the new amount becomes the 100% of a second bar underneath, so the second percentage is visibly a percentage of a different amount. |
 | Target misconception | Percentages add: 10% then 10% is 20%; a 20% rise then a 20% fall returns to the start (Parker and Leinhardt 1995). |
+| Terms | `multiplier`, `discount` |
 | Model | Each change multiplies the current amount. The second bar's 100% is the first bar's result. |
 | Not in this lesson | The compound interest formula (Year 10). Finding the number of periods. Powers of the multiplier are written out as repeated multiplication; card 11 names 1.1³ once. |
 

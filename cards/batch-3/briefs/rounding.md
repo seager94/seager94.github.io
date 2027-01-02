@@ -10,6 +10,7 @@
 | Also read | `makeDecimal` in `fractions-decimals-percentages`; `makeMoney` in `percentage-of-an-amount` |
 | New components | None. `makeDecimal` is used with a stated number of places, so the typed digits must match exactly (4.0, not 4). |
 | Target misconception | Rounding in a chain (2.449 to 2.45 to 2.5); dropping a final zero that the accuracy needs (3.96 to 1 decimal place given as 4); rounding by rule when the context decides (3.2 tins of paint means 4 tins). No source claimed. |
+| Terms | `rounding`, `decimal places`, `estimate`, `integer` |
 | Model | Zoomed number line: the number sits between two marks of the coarser scale and is closer to one of them. |
 | Not in this lesson | Significant figures. Rounding negative decimals (negatives appear only in "between which integers"). |
 

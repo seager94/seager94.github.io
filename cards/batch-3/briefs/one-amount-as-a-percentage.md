@@ -10,6 +10,7 @@
 | Also read | `makeFrac`, `missFr` and `gradeFrac` in `equivalent-fractions` |
 | New components | None. `makeBar` is used the other way round: the amounts are known and the percentage is the `?`. |
 | Target misconception | Comparing counts instead of proportions (40 out of 50 "beats" 18 out of 20), and choosing the wrong whole (Parker and Leinhardt 1995). |
+| Terms | `percentage`, `simplest form` |
 | Model | Part over whole as a fraction, then out of 100, on the percent bar. |
 | Not in this lesson | Percentage change (Year 8). Elaboration 4 (traditional grain belt) is left to the standard lesson; do not add cultural content. |
 
@@ -26,8 +27,8 @@ Section "Part out of whole"
 Section "Awkward wholes"
 5. 30 out of 40: simplify first. Answer 75. Plan for 30 and 70.
 6. `[2P]` 45 out of 150. Part 1: the fraction in simplest form. Answer 3/10. Plan for 9/30 (equal hint). Part 2: as a percentage. Answer 30. Plan for 45.
-7. 36 out of 60. Answer 60. Plan for 36 and 24.
-8. A drink costs $2.50 and the bottle refund is 10 cents. What percentage of the cost is the refund? Answer 4. Plan for 10 and 25: put both amounts in cents first.
+7. $48 saved towards an $80 pair of headphones. Answer 60. Plan for 48, 80 (the price) and 32. (Changed 25 Dec: with $36 of $60 the price itself, 60, was marked right.)
+8. A hike takes 5 hours and the lunch stop is 45 minutes. What percentage of the hike is the lunch stop? Answer 15. Plan for 9 (45 ÷ 5, or 45 out of 500), 45 and 75: put both amounts in minutes first. (Changed 25 Dec: cents over dollars gives the right number without changing units, because 10 ÷ 2.50 = 4.)
 9. `[B]` Use the **same units** for both amounts. Then part ÷ whole.
 
 Section "Which whole?"
@@ -56,8 +57,8 @@ assert as_pct(11, 20) == 55
 assert as_pct(12, 25) == 48
 assert as_pct(30, 40) == 75
 assert F(45, 150) == F(3, 10) and as_pct(45, 150) == 30
-assert as_pct(36, 60) == 60
-assert as_pct(10, 250) == 4
+assert as_pct(48, 80) == 60 and 80 != 60
+assert as_pct(45, 300) == 15 and F(45, 5) != 15 and as_pct(45, 500) != 15
 assert as_pct(10, 25) == 40 and round(as_pct(10, 15)) == 67
 assert as_pct(2, 5) == 40
 assert as_pct(60, 150) == 40 < as_pct(50, 100) == 50

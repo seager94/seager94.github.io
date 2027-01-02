@@ -7,6 +7,7 @@
 | Curriculum | AC9M7N08 |
 | Unit | Ratios. Lessons: `ratios`, `sharing-in-a-ratio`. |
 | Copy from | `check-year8` for the Level Check shape (BUILD-RULES section 8); take helpers and components from the two lessons above. |
+| Terms | None. A Level Check has no tappable definitions (no `TERMS` line). |
 
 Eight new questions, interleaved (Rohrer and Taylor 2007). Questions 3, 4 and 7 surface the target misconceptions.
 

@@ -1,0 +1,110 @@
+/* Why? panels */
+.sf-wy{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:.5rem 2rem}
+.sf-wy-pic{flex:0 1 auto;min-width:0;max-width:100%;display:flex;justify-content:center}
+.sf-wy-t{flex:1 1 13rem;min-width:0}
+.sf-wy-t p{margin:.3rem 0}
+.sf-wy-pic .sf-pic{width:100% !important}
+.sf-wy-pic .sf-row{width:100%;flex-wrap:nowrap;gap:.6rem}
+.sf-wy-pic .sf-row .sf-pic{flex:var(--w,1) 1 0}
+.sf-wy.sf-stack{flex-direction:column;gap:.3rem}
+.sf-wy.sf-stack .sf-wy-t{flex:0 0 auto}
+.sf-wy.sf-stack .sf-wy-pic .sf-row{gap:1.4rem}
+
+/* choices */
+.choices.sf-three .choice{text-align:center}
+@media (min-width:34.01rem){.choices.sf-three{grid-template-columns:repeat(3,1fr)}}
+
+/* pictures: yellow is a known shape, blue is the student's own mark or the thing to find */
+.sf-svg{display:block;width:100%;height:auto;overflow:visible}
+.sf-pic{max-width:100%;margin:0 auto}
+.sf-cap{margin:.1rem 0 0;text-align:center;font-weight:600;line-height:1.2}
+.sf-row{display:flex;flex-wrap:wrap;justify-content:center;align-items:flex-end;gap:.5rem 1.6rem;width:100%}
+.sf-row .sf-pic{flex:0 1 auto;min-width:0;margin:0}
+.sf-shape{stroke-width:2;stroke-linejoin:round}
+.sf-shape.known{fill:var(--num-soft);stroke:var(--num-deep)}
+.sf-shape.find{fill:rgba(47,111,237,.13);stroke:var(--var);pointer-events:none}
+.sf-ra{fill:none;stroke:var(--ink);stroke-width:1.6}
+.sf-arw{fill:none;stroke:var(--ink);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.sf-tick{stroke:var(--ink);stroke-width:2}
+/* the last card */
+.claims.sf-tight{gap:.3rem}
+.claims.sf-tight .claim{padding:.3rem .9rem}
+.claims.sf-tight .claim .why{line-height:1.3}
+
+.sf-l{font:400 16px var(--maths);fill:var(--ink);font-variant-numeric:lining-nums}
+.sf-stage{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:.6rem 1.4rem;width:100%}
+.sf-stage>.sf-pic{flex:none;margin:0}
+.sf-tris,.sf-quads{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:center;gap:.3rem 1.1rem;max-width:100%}
+.sf-tris .sf-pic,.sf-quads .sf-pic{flex:none;margin:0}
+.sf-tris.sf-col{flex-direction:column;align-items:center;gap:.2rem}
+.sf-stage .sf-tray{flex-direction:column;width:auto;max-width:15rem}
+.sf-tris.sf-col .sf-pic{display:flex;flex-direction:row-reverse;align-items:center;gap:1.6rem;width:auto !important}
+.sf-tris.sf-col .sf-svg{width:calc(var(--w) * 1px)}
+.sf-tris.sf-col .sf-cap{margin:0}
+.sf-stage>.sf-scroll{flex:0 0 auto;max-width:100%}
+.sf-stage>.sf-tris{flex:0 1 auto;min-width:0}
+@media (min-width:34.01rem){.sf-stage{flex-wrap:nowrap}}
+@media (max-width:34rem){.sf-tris.sf-col{flex-direction:row;gap:.3rem 2.6rem}}
+.sf-wy-pic .sf-quads{flex-wrap:nowrap}
+.sf-wy-pic .sf-quads .sf-pic{flex:var(--w,1) 1 0}
+
+/* flowcharts: every length is in em, so a chart shrinks with its font size. Yellow boxes are the given questions;
+   blue is the path the shape has taken and the boxes the student has filled */
+.sf-scroll{overflow-x:auto;max-width:100%;padding:.15rem .15rem .45rem}
+.sf-wy-pic .sf-scroll{width:100%}
+.sf-flow{font-size:.88rem;line-height:1.15;display:inline-flex;flex-direction:column;align-items:flex-start;vertical-align:top}
+.sf-flow.sf-small{font-size:.74rem}
+.sf-start{width:11.5em;text-align:center;font-weight:600;color:var(--ink-2)}
+.sf-start.on{color:var(--var-deep)}
+.sf-node{display:grid;grid-template-columns:auto auto;justify-items:start;align-items:start}
+.sf-top{grid-area:1/1;display:flex;align-items:center;width:100%;min-height:3.3em}
+.sf-side{grid-area:1/2/4/3}
+.sf-down{grid-area:3/1;padding-right:.7em}
+.sf-h,.sf-v{color:var(--ink-2);background:currentColor;position:relative}
+.sf-h.on,.sf-v.on{color:var(--var-deep)}
+.sf-h{flex:1 0 2.9em;height:2px;margin-right:1px}
+.sf-h.sf-short{flex:0 0 2.9em}
+.sf-h::after{content:'';position:absolute;right:-1px;top:-4px;border:5px solid transparent;border-left:7px solid currentColor;border-right:0}
+.sf-h em{position:absolute;left:.45em;bottom:.25em;font-style:normal;font-size:.88em;font-weight:600}
+.sf-v{grid-area:2/1;width:2px;height:1.2em;margin-left:calc(5.75em - 1px)}
+.sf-v::after{content:'';position:absolute;bottom:-1px;left:-4px;border:5px solid transparent;border-top:7px solid currentColor;border-bottom:0}
+.sf-v em{position:absolute;left:.5em;top:-.05em;font-style:normal;font-size:.88em;font-weight:600}
+.sf-flow>.sf-v0{height:.8em}
+.sf-q{width:11.5em;min-height:3.3em;flex:none;display:flex;position:relative;border:0;padding:0;margin:0;font:inherit;color:inherit;background:var(--num-deep);clip-path:polygon(.8em 0,calc(100% - .8em) 0,100% 50%,calc(100% - .8em) 100%,.8em 100%,0 50%)}
+.sf-q>span{flex:1;margin:2px;box-sizing:border-box;display:flex;align-items:center;justify-content:center;text-align:center;padding:.25em 1.05em;background:var(--num-soft);clip-path:polygon(.75em 0,calc(100% - .75em) 0,100% 50%,calc(100% - .75em) 100%,.75em 100%,0 50%)}
+.sf-q.on,.sf-q.cur,.sf-q.sf-mine,.sf-q.sf-blank{background:var(--var)}
+.sf-q.cur>span,.sf-q.sf-mine>span,.sf-q.sf-filled>span{background:var(--var-soft)}
+.sf-q.cur>span{margin:3px}
+.sf-q.sf-blank{cursor:pointer}
+.sf-q.sf-blank>span{background:#fff;color:var(--var-deep);font-weight:700}
+.sf-q.sf-blank.sf-filled>span{background:var(--var-soft);color:inherit;font-weight:400}
+.sf-q.sf-blank.sel>span{margin:4px}
+.sf-q.sf-blank:focus-visible>span{margin:5px}
+.sf-e{box-sizing:border-box;min-width:5.5em;max-width:10.5em;min-height:3.3em;flex:none;display:flex;align-items:center;justify-content:center;text-align:center;padding:0 .9em;margin:0;border:2px solid var(--line);border-radius:1.65em;background:var(--paper);font:inherit;color:inherit}
+.sf-down>.sf-e{width:11.5em;max-width:none}
+.sf-e.on{border-color:var(--var)}
+.sf-e.cur,.sf-e.sf-mine{border-color:var(--var);background:var(--var-soft)}
+.sf-e.sf-wait{color:var(--ink-2)}
+.sf-e.sf-blank{border-style:dashed;border-color:var(--var);background:#fff;color:var(--var-deep);font-weight:700;cursor:pointer;min-width:8.5em}
+.sf-e.sf-blank.sf-filled{border-style:solid;background:var(--var-soft);color:inherit;font-weight:400}
+.sf-e.sf-blank.sel{border-width:4px}
+.sf-e.sf-pick{cursor:pointer;box-shadow:0 .18em 0 var(--line)}
+.sf-e.sf-pick[aria-pressed=true]{border:3px solid var(--var);background:var(--var-soft);box-shadow:0 .18em 0 var(--var-deep)}
+.sf-scroll.bad .sf-e.cur,.sf-scroll.bad .sf-e.sf-pick[aria-pressed=true]{border-color:var(--no);background:var(--no-soft)}
+.sf-scroll.good .sf-e.cur{border-color:var(--go);background:var(--go-soft)}
+
+/* Yes, No and Back; chips */
+.sf-ask{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:.4rem 1.2rem;width:100%}
+.sf-now{margin:0;text-align:center;min-height:1.4em}
+.sf-btns{display:flex;gap:.6rem}
+.sf-b,.sf-chip{min-height:2.9rem;border:0;border-radius:.9rem;background:var(--paper);box-shadow:0 .2rem 0 var(--line),inset 0 0 0 2px var(--line);margin-bottom:.2rem;font:inherit;color:inherit;cursor:pointer}
+.sf-b{min-width:5.5rem;font-weight:600}
+.sf-b.sf-back{min-width:4.2rem;font-weight:400}
+.sf-b:disabled,.sf-chip:disabled{opacity:.4;cursor:default}
+.sf-tray{display:flex;flex-wrap:wrap;gap:.5rem;justify-content:center;width:100%}
+.sf-chip{padding:.45rem .95rem}
+
+/* the last card */
+.claims.sf-tight{gap:.3rem}
+.claims.sf-tight .claim{padding:.3rem .9rem}
+.claims.sf-tight .claim .why{line-height:1.3}

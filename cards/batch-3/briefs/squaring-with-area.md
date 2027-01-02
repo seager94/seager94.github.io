@@ -10,6 +10,7 @@
 | Also read | `square-numbers` for `makeSquare`, `makeClaims` and `whyBox` in the batch 3 style |
 | New components | None. `makeArea` is used as a square split into tens and ones on both sides: four parts, each with a typed area. No letters anywhere in this lesson. |
 | Target misconception | Squaring each part and adding: 43² = 40² + 3² = 1609. The two rectangles are left out. No source claimed. |
+| Terms | `area`, `perimeter` |
 | Model | Area model. The same model returns in Year 8 (`area-model-expansion`) and Year 9 (`expanding-binomials`) with letters. |
 | Not in this lesson | Letters or a general rule in symbols. (a − b)². Decimals. |
 

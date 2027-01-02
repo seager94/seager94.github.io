@@ -10,6 +10,7 @@
 | Also read | prime tiles in `prime-factors`; `makePick` in `index-laws` |
 | New components | `makeDivide`: a division worked one digit at a time. Each step shows the remainder, "bring down a zero", the next digit and the new remainder; remainders already seen are ringed in blue so the repeat is visible. Options: numerator, denominator, how many steps are shown, and whether the student steps it with a button. A still version for Why? panels. Recurring decimals are written with a dot over the first and last repeating digit; draw the dot with CSS on a span (not a combining character), with an aria-label such as "0.3 recurring". |
 | Target misconception | A calculator display is the whole decimal: 2 ÷ 3 = 0.666666667 "ends in 7", and 1/3 = 0.33. No source claimed. |
+| Terms | `terminating decimal`, `recurring decimal`, `prime factors`, `denominator`, `simplest form` |
 | Model | The remainder cycle: there are only so many possible remainders, so a division either reaches 0 or repeats. Then prime factors of the denominator. |
 | Not in this lesson | Converting a recurring decimal to a fraction. The claim that 0.9 recurring equals 1. The word "irrational" (next lesson). |
 

@@ -1,0 +1,62 @@
+/* Why? panels */
+.cc-wy{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:.5rem 2rem}
+.cc-wy-pic{flex:0 1 auto;min-width:0;max-width:100%;display:flex;justify-content:center}
+.cc-wy-pic .cc-pic{width:100%}
+.cc-wy-t{flex:1 1 15rem;min-width:0}
+.cc-wy-t p{margin:.3rem 0}
+
+/* answers */
+.cc-abox{display:inline-flex;align-items:center;gap:.3rem}
+.answer .cc-abox input{width:5.2rem}
+
+/* pictures: yellow is the first shape, purple a second shape beside it, blue the length or angle to find */
+.cc-hold{width:100%;display:flex;justify-content:center}
+.cc-pic{width:min(100%,var(--cc-w,23rem));margin:0 auto;display:flex;flex-direction:column;align-items:center;gap:.1rem}
+.cc-svg{display:block;width:100%;height:auto;overflow:visible}
+.cc-cap{margin:0;font-weight:600;line-height:1.2;text-align:center}
+.cc-bg{fill:#fff}
+.cc-gl{stroke:#DCE1EE;stroke-width:1}
+.cc-sh{stroke-width:2;stroke-linejoin:round}
+.cc-sh.obj{fill:rgba(255,203,61,.38);stroke:var(--num-deep)}
+.cc-sh.two{fill:rgba(138,43,184,.16);stroke:var(--var2)}
+.cc-sh.ghost{fill:none;stroke:var(--ink-2);stroke-width:1.6;stroke-dasharray:5 4}
+.cc-sq{fill:none;stroke:var(--ink);stroke-width:1.6}
+.cc-arc{fill:none;stroke:var(--ink);stroke-width:1.6}
+.cc-arc.q{stroke:var(--var);stroke-width:2.5}
+.cc-lb{font:400 16px var(--maths);fill:var(--ink);font-variant-numeric:lining-nums}
+.cc-lb.nm{font:700 16px var(--body)}
+.cc-lb.q{fill:var(--var-deep);font-weight:700;font-size:18px}
+
+/* choices */
+.choices.cc-one{grid-template-columns:1fr}
+.choices.cc-three{grid-template-columns:repeat(3,1fr)}
+.choices.cc-four{grid-template-columns:repeat(4,1fr);gap:.5rem}
+.choices.cc-three .choice,.choices.cc-four .choice,.choices.cc-five .choice{text-align:center;font-weight:600}
+.choices.cc-five{grid-template-columns:repeat(5,1fr);gap:.4rem}
+.choices.cc-five .choice{padding-left:.2rem;padding-right:.2rem}
+
+/* pick one option per row */
+.cc-pr{display:grid;gap:.4rem;width:100%;max-width:31rem;margin:0 auto}
+.cc-prow{background:var(--paper);border:2px solid var(--line);border-radius:1rem;padding:.3rem .8rem;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.4rem .8rem}
+.cc-prow p{margin:0;font-weight:600}
+.cc-prow.bad{border-color:var(--no);background:var(--no-soft)}
+.cc-prow.good{border-color:var(--go);background:var(--go-soft)}
+.cc-prow .yn button{padding:.5rem .7rem}
+
+/* marks: ticks on equal sides, arcs in equal angles */
+.cc-tk{stroke:var(--ink);stroke-width:1.8;stroke-linecap:round}
+.cc-lb.cap{font:600 15px var(--body)}
+
+/* makeCorner: a corner the student can tap */
+.cc-tap{touch-action:manipulation}
+.cc-hit{fill:transparent;cursor:pointer;outline:none}
+.cc-hit:hover{fill:rgba(47,111,237,.12)}
+.cc-hit:focus-visible{fill:rgba(47,111,237,.25)}
+.cc-wedge{fill:var(--var);fill-opacity:.55;stroke:var(--var-deep);stroke-width:2;stroke-linejoin:round;pointer-events:none}
+.cc-wedge.bad{fill:var(--no);stroke:var(--no-ink)}
+.cc-wedge.good{fill:var(--go);stroke:var(--go-deep)}
+
+/* four rows of five options: two to a line on a wide screen */
+.cc-pr.cc-two .cc-prow{padding:.25rem .6rem}
+.cc-pr.cc-two .yn button{padding:.45rem .5rem}
+@media (min-width:48rem){.cc-pr.cc-two{grid-template-columns:1fr 1fr;max-width:46rem}}

@@ -10,6 +10,7 @@
 | Also read | `makeJumps` in `properties-with-letters`; `makePick` in `index-laws` |
 | New components | `makeHop`: an integer number line with a start point and one or more jump arrows. The student sets where a jump ends by tapping a mark (and by arrow keys). Right-pointing jumps for adding a positive, left-pointing for adding a negative; each arrow carries its number. A still version for Why? panels. `subtracting-integers`, `multiplying-integers` and the Year 8 lessons copy it. |
 | Target misconception | Treating the signs as decoration: adding the magnitudes and attaching a sign (−8 + 3 = −11), or "two negatives make a positive" (−3 + (−4) = 7). Students do not separate the sign of a number from the operation (Vlassis 2004). |
+| Terms | `opposite`, `sign`, `balance` |
 | Model | Jumps on the number line, with a lift and a bank balance as contexts (number line and net-worth contexts: Stephan and Akyuz 2012). |
 | Not in this lesson | Subtracting integers (next lesson). Multiplying or dividing integers (Year 8). |
 

@@ -10,6 +10,7 @@
 | Also read | `multiplying-integers` (sign cards, `makePick`); `multiplying-fractions` and `dividing-fractions` for the fraction methods |
 | New components | None. |
 | Target misconception | Choosing the sign of a product from the bigger number, as in addition ("6 is bigger than 1/2, so (−1/2) × 6 is positive"). Also working strictly left to right: −3 + 2 × (−5) = 5. No source claimed. |
+| Terms | `sign`, `reciprocal`, `simplest form`, `order of operations` |
 | Model | Sign first, then size. The fraction and decimal methods are the Year 7 ones; only the sign is new. |
 | Not in this lesson | Powers of fractions. Brackets inside brackets. Letters. |
 

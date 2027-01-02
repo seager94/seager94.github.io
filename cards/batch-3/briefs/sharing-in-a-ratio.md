@@ -10,6 +10,7 @@
 | Also read | `makeMoney` in `percentage-of-an-amount` |
 | New components | None. `makeParts` is used with a total over the bar and an amount on each part. |
 | Target misconception | Using the ratio numbers as the amounts ($20 in 2 : 3 gives $2 and $3) or sharing equally whatever the ratio. Students do not treat the parts as equal units of an unknown size (Hart 1984). |
+| Terms | `ratio` |
 | Model | Part bar: count the parts, find one part, multiply. |
 | Not in this lesson | Rates. Ratios with fractions or decimals as parts. Scale drawings. |
 
@@ -34,7 +35,7 @@ Section "Mixing"
 10. How many millilitres of water in the same drink? Answer 400. Plan for 375.
 11. Which calculation gives the water? Choices: 0.8 × 500 (right); 0.4 × 500; 500 ÷ 4; 0.2 × 500.
 12. `[B]` A ratio of 1 : 4 means **1/5** of the whole and **4/5** of the whole.
-13. Concrete is cement, sand and gravel in the ratio 1 : 2 : 3. A job needs 12 buckets altogether. How many buckets of sand? Answer 4. Plan for 2 (one part) and 6.
+13. Concrete is cement, sand and gravel in the ratio 1 : 2 : 3. A job needs 24 buckets altogether. How many buckets of gravel? Answer 12. Plan for 4 (one part), 8 (24 ÷ 3) and 6 (the number of parts). (Changed 25 Dec: with 12 buckets and sand, 12 ÷ 3 gave the right answer.)
 
 Section "Working backwards"
 14. Paint is mixed blue to white 2 : 5. You use 6 L of blue. How much white? Answer 15. Plan for 9 (added 4) and 30.
@@ -60,7 +61,7 @@ assert share(48, 1, 2, 3) == [8, 16, 24]
 assert share(60, 5, 1) == [50, 10]
 assert share(30, 1, 2) == [10, 20]
 assert share(500, 1, 4) == [100, 400] and F(1, 5) == F('0.2') and F('0.8') * 500 == 400
-assert share(12, 1, 2, 3) == [2, 4, 6]
+assert share(24, 1, 2, 3) == [4, 8, 12] and F(24, 3) != 12 and 1 + 2 + 3 != 12
 assert F(6, 2) * 5 == 15
 assert F(18, 3) * (3 + 2) == 30
 assert share(40, 3, 5) == [15, 25] and F(3, 8) * 40 == 15
