@@ -46,4 +46,64 @@ Section "Planning across zones"
 - For a flight, put both times in the same zone before finding the duration.
 
 ## Numbers
-The run chooses the times and writes this section (cards/batch-4/README.md): one line per scored card, then a python block of asserts (use datetime with fixed offsets).
+Chosen by the run (2 Jan 2027). Offsets are the brief's fixed facts and every card prints the ones it uses. Flight times are made up. A clock time is typed in two boxes (with an am/pm button for a 12-hour time).
+
+1. 7:15 pm in Adelaide (UTC+9:30); Perth (UTC+8) is 1 hour 30 minutes behind. Answer 5:45 pm. Wrong: 8:45 pm (the wrong way), 6:15 pm (1 hour only), 6:45 pm (30 minutes only), 5:15 pm (2 hours), 5:85 (7.15 − 1.30).
+2. 8:40 am in Adelaide; Sydney (UTC+10) is 30 minutes ahead. Answer 9:10 am. Wrong: 8:10 am (the wrong way), 9:40 am (a whole hour), 8:70 (no regrouping).
+3. Adelaide UTC+9:30 and Tokyo UTC+9. Part 1: 30 minutes apart. Wrong: 60 (a whole hour), 0.5 (hours), 0.3 (the :30 read as a decimal). The 30 is in "UTC+9:30", as it must be with these two offsets. Part 2: 14:10 in Adelaide. Answer 13:40 in Tokyo. Wrong: 14:40 (the wrong way), 13:10 (a whole hour), 13:80 (14.10 − 0.30).
+5. 8:15 pm in Adelaide (UTC+9:30). Answer 10:45 am in London (UTC+0). Wrong: 5:45 am (adding), 11:15 am (9 hours), 10:15 am (10 hours), 11:45 am (the 30 minutes taken off the hour wrongly), 10:45 pm.
+6. Sydney UTC+10 and Toronto UTC−5, both in standard time. Answer 15 hours. Wrong: 5 (10 − 5), 10 (UTC to Sydney only).
+7. 9:00 am on Monday in Sydney, 15 hours ahead of Toronto. Answer 6:00 pm on Sunday. Wrong: 6:00 pm on Monday, 6:00 pm on Tuesday.
+8. Brisbane (UTC+10) at 11:45. Part 1, January, Adelaide on daylight saving (UTC+10:30): 12:15. Wrong: 11:15 (behind, as in winter), 12:45 (a whole hour), 11:75. Part 2, July, Adelaide at UTC+9:30: 11:15. Wrong: 12:15 (January's answer), 10:45 (a whole hour).
+10. Perth (UTC+8) and Auckland (UTC+12), a call that starts between 08:00 and 20:00 in both. Choices 06:00, 10:00, 18:00, 21:00 in Perth. Answer 10:00 (14:00 in Auckland). Wrong: 18:00 (22:00 in Auckland; moving the clock the wrong way gives 14:00 and makes it look right), 06:00 and 21:00 (outside the hours in Perth).
+11. Leaves Adelaide (UTC+9:30) at 10:05, flies for 7 hours 15 minutes to Singapore (UTC+8). Answer 15:50. Wrong: 17:20 (Adelaide time), 18:50 (the wrong way), 16:20 (1 hour), 16:50 (30 minutes), 08:35 (no flight added), 15:90 (17.20 − 1.30). (numbers changed by the run: it left at 10:50, and then adding and taking away as decimals, 10.50 + 7.15 = 17.65 and 17.65 − 1.30 = 16.35, gave the right 16:35.)
+12. Leaves Sydney (UTC+10) at 09:40, lands in Tokyo (UTC+9) at 18:25 local time. Answer 9 hours 45 minutes. Wrong: 8 h 45 min (the two clock times), 7 h 45 min (the wrong way), 8 h 85 min and 9 h 85 min (decimals).
+13. Leg 1: leaves Adelaide (UTC+9:30) 07:30, lands in Singapore (UTC+8) 13:20. Leg 2: leaves Singapore 15:05, lands in Tokyo (UTC+9) 22:50. Answer 15 hours 50 minutes (7 h 20 min, a wait of 1 h 45 min, 6 h 45 min). Wrong: 15 h 20 min (22:50 − 07:30), 14 h 50 min (the wrong way), 14 h 5 min (no wait), 13 h 35 min (the clock-time gaps of the two legs).
+14. 7:30 pm on Saturday in London (UTC+0). Answer 5:00 am on Sunday in Adelaide (UTC+9:30). Wrong: 5:00 am on Saturday (the day missed), 10:00 am on Saturday (subtracting), 4:30 am (9 hours), 5:30 am (10 hours), 5:00 pm.
+15. Claims, as in the brief: midday on Monday in Sydney is 9:00 pm on Sunday in Toronto.
+
+```python
+from datetime import datetime, timedelta, timezone
+Z = lambda h, m=0: timezone(timedelta(hours=h, minutes=m) if h >= 0 else -timedelta(hours=-h, minutes=m))
+PER, ADL, ADL_DST, BNE, SYD, TYO, SIN, AKL, LON, TOR = Z(8), Z(9, 30), Z(10, 30), Z(10), Z(10), Z(9), Z(8), Z(12), Z(0), Z(-5)
+# days: 2 Jan 2027 is a Saturday, 3 a Sunday, 4 a Monday
+T = lambda d, s, z: datetime(2027, 1, d, int(s[:2]), int(s[3:]), tzinfo=z)
+there = lambda t, z: t.astimezone(z).strftime('%a %H:%M')
+D = lambda h, m: timedelta(hours=h, minutes=m)
+dec = lambda x: round(x, 2)
+# 1
+assert there(T(4, '19:15', ADL), PER) == 'Mon 17:45' and dec(7.15 - 1.30) == 5.85
+assert '17:45' not in ('20:45', '18:15', '18:45', '17:15')
+# 2
+assert there(T(4, '08:40', ADL), SYD) == 'Mon 09:10' and 40 + 30 == 70
+# 3
+assert ADL.utcoffset(None) - TYO.utcoffset(None) == D(0, 30) and 30 not in (60, 0.5, 0.3)
+assert there(T(4, '14:10', ADL), TYO) == 'Mon 13:40' and dec(14.10 - 0.30) == 13.8
+# 5
+assert there(T(4, '20:15', ADL), LON) == 'Mon 10:45' and (T(4, '20:15', LON) + D(9, 30)).strftime('%H:%M') == '05:45'
+# 6
+assert SYD.utcoffset(None) - TOR.utcoffset(None) == D(15, 0) and 10 - 5 != 15
+# 7
+assert there(T(4, '09:00', SYD), TOR) == 'Sun 18:00'
+# 8
+assert there(T(4, '11:45', BNE), ADL_DST) == 'Mon 12:15' and there(T(4, '11:45', BNE), ADL) == 'Mon 11:15'
+# 10
+ok = lambda s: all('08:00' <= T(4, s, PER).astimezone(z).strftime('%H:%M') <= '20:00' and T(4, s, PER).astimezone(z).day == 4 for z in (PER, AKL))
+assert [ok(s) for s in ('06:00', '10:00', '18:00', '21:00')] == [False, True, False, False]
+assert there(T(4, '10:00', PER), AKL) == 'Mon 14:00' and there(T(4, '18:00', PER), AKL) == 'Mon 22:00' and 18 - 4 == 14
+# 11
+land = T(4, '10:05', ADL) + D(7, 15)
+assert there(land, ADL) == 'Mon 17:20' and there(land, SIN) == 'Mon 15:50' and there(T(4, '10:05', ADL), SIN) == 'Mon 08:35'
+assert '15:50' not in ('17:20', '18:50', '16:20', '16:50', '08:35') and dec(10.05 + 7.15) == 17.2 and dec(17.20 - 1.30) == 15.9
+# 12
+assert T(4, '18:25', TYO) - T(4, '09:40', SYD) == D(9, 45) and there(T(4, '18:25', TYO), SYD) == 'Mon 19:25'
+assert D(9, 45) not in (D(8, 45), D(7, 45)) and T(4, '18:25', SYD) - T(4, '09:40', SYD) == D(8, 45)
+# 13
+a, b, c, d = T(4, '07:30', ADL), T(4, '13:20', SIN), T(4, '15:05', SIN), T(4, '22:50', TYO)
+assert (b - a, c - b, d - c) == (D(7, 20), D(1, 45), D(6, 45)) and d - a == D(15, 50) and there(d, ADL) == 'Mon 23:20'
+assert D(15, 50) not in (D(15, 20), D(14, 50), D(14, 5), D(13, 35)) and D(7, 20) + D(6, 45) == D(14, 5)
+# 14
+assert there(T(2, '19:30', LON), ADL) == 'Sun 05:00' and (T(2, '19:30', LON) - D(9, 30)).strftime('%a %H:%M') == 'Sat 10:00'
+# 15
+assert there(T(4, '12:00', SYD), TOR) == 'Sun 21:00'
+```
